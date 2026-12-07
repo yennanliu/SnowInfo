@@ -24,7 +24,7 @@ SnowInfo 預計 6 週上線（目標：2027-01-18 當週），收錄 NAVITIME �
 4. **合併。** 以日文名稱比對 NAVITIME 的北海道雪場與 SnowJapan 資料，合併為一列，`listedOn` 同時記錄兩個來源。
 5. **指定 id。** 每個雪場一個小寫羅馬拼音 slug，例如 `niseko-grand-hirafu`，全檔不重複。
 
-清單位於 [`data/resort-list.csv`](../data/resort-list.csv)；欄位說明與維護規則見 [`data/README.md`](../data/README.md)，以 `python3 scripts/check_resort_list.py` 驗證。
+清單位於 [`data/resort-list.csv`](../data/resort-list.csv)；欄位說明與維護規則見 [`data/README.md`](../data/README.md)，以 `npm run validate-data` 驗證。
 
 ## 資料欄位：必填與選填
 

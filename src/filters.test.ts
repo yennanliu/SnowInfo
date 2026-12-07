@@ -32,6 +32,33 @@ describe('filterViews', () => {
     expect(filterViews(views, { ...DEFAULT_FILTERS, q: 'furano city' })).toHaveLength(2);
   });
 
+  it('matches across Traditional Chinese and Japanese kanji, kana and accents', () => {
+    const jozankei = view('jozankei', {
+      resort: makeResort({
+        id: 'jozankei',
+        name: { ja: '定山渓三笠スキー場', en: 'Jōzankei Mikasa Ski Area' },
+        municipality: { en: 'Sapporo City', ja: '札幌市' },
+      }),
+    });
+    const kamui = view('kamui', {
+      resort: makeResort({ id: 'kamui', name: { ja: 'カムイスキーリンクス', en: 'Kamui Ski Links', zhTW: '神居滑雪場' } }),
+    });
+    const ids = (q: string) => filterViews([jozankei, kamui], { ...DEFAULT_FILTERS, q }).map((v) => v.resort.id);
+    expect(ids('定山溪')).toEqual(['jozankei']); // Traditional 溪 vs Japanese 渓
+    expect(ids('jozankei')).toEqual(['jozankei']); // no macron
+    expect(ids('かむい')).toEqual(['kamui']); // hiragana vs katakana
+    expect(ids('神居')).toEqual(['kamui']);
+    expect(ids('ＫＡＭＵＩ')).toEqual(['kamui']); // full-width
+  });
+
+  it('matches region and prefecture names in all three languages', () => {
+    const ids = (q: string) => filterViews(views, { ...DEFAULT_FILTERS, q }).map((v) => v.resort.id);
+    expect(ids('山形縣')).toEqual(['zao']);
+    expect(ids('東北')).toEqual(['zao']);
+    expect(ids('tohoku')).toEqual(['zao']);
+    expect(ids('北海道')).toEqual(['niseko', 'furano']);
+  });
+
   it('filters by region, prefecture and status', () => {
     expect(filterViews(views, { ...DEFAULT_FILTERS, regions: ['tohoku'] }).map((v) => v.resort.id)).toEqual(['zao']);
     expect(filterViews(views, { ...DEFAULT_FILTERS, prefectures: ['Hokkaido'] })).toHaveLength(2);

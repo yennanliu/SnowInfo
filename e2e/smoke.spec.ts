@@ -25,6 +25,17 @@ test.describe('resort list', () => {
     await expect(page.getByText('1 resort', { exact: true })).toBeVisible();
   });
 
+  test('search works in English, Japanese and Traditional Chinese', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./');
+    for (const q of ['kamui', 'カムイ', '神居', 'かむい']) {
+      await page.getByRole('searchbox').fill(q);
+      await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Kamui Ski Links']);
+    }
+    await page.getByRole('searchbox').fill('定山溪');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Jozankei Mikasa Ski Area']);
+  });
+
   test('status chips filter by status', async ({ page, apis }) => {
     void apis;
     await page.goto('./');

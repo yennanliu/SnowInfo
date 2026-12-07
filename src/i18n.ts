@@ -239,7 +239,12 @@ const PREFECTURE_ZH: Record<string, string> = {
 const prefectureKey = (name: string) =>
   name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s*prefecture$/, '').trim();
 
+/** Traditional Chinese prefecture name, or '' when unknown. "Hokkaido" -> "北海道". */
+export function prefectureZh(prefecture: string): string {
+  return PREFECTURE_ZH[prefectureKey(prefecture)] ?? '';
+}
+
 export function placeName(resort: Pick<Resort, 'municipality' | 'prefecture'>, lang: Lang): string {
-  if (lang === 'zh-TW') return `${PREFECTURE_ZH[prefectureKey(resort.prefecture)] ?? ''}${resort.municipality.ja}`;
+  if (lang === 'zh-TW') return `${prefectureZh(resort.prefecture)}${resort.municipality.ja}`;
   return `${resort.municipality.en}, ${resort.prefecture}`;
 }

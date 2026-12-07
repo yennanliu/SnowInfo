@@ -280,6 +280,7 @@ export function BusRoutes({ bus, lang, today }: BusProps) {
                   {text(r.from, lang)}
                   {r.to && <span class="bus__sub">{t(lang, 'bus.to', { stop: text(r.to, lang) })}</span>}
                   {r.reservation && <span class="bus__tag">{t(lang, 'bus.reservation')}</span>}
+                  {r.fareType === 'package' && <span class="bus__tag bus__tag--package">{t(lang, 'bus.package')}</span>}
                   {r.note && <span class="bus__sub">{text(r.note, lang)}</span>}
                 </th>
                 <td><External href={r.url}>{text(r.operator, lang)}<span aria-hidden="true">↗</span></External></td>

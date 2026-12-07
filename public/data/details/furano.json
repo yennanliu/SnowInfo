@@ -503,7 +503,8 @@
      "en": "Ski bus, daily Dec 1 2026 – Mar 31 2027",
      "zhTW": "滑雪巴士，2026/12/1至2027/3/31每日運行"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/chitose_furano.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/chitose_furano.html",
+    "fareType": "package"
    },
    {
     "operator": {

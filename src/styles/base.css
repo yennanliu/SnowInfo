@@ -652,6 +652,7 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 .bus tbody th { font-weight: 600; min-width: 10rem; }
 .bus td.num:nth-child(n + 4) { font-weight: 700; }
 .bus td a { white-space: nowrap; }
+.bus__tag + .bus__tag { margin-left: 4px; }
 .bus__sub { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
 .bus__tag {
   display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;

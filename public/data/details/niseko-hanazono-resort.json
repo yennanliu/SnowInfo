@@ -343,7 +343,8 @@
      "en": "From Hirafu, change to the free HANAZONO Shuttle",
      "zhTW": "於比羅夫轉乘免費花園接駁巴士"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/101chitose_rusutsu_niseko.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/101chitose_rusutsu_niseko.html",
+    "fareType": "package"
    }
   ],
   "source": "https://hanazononiseko.com/ja/winter/resort/access"

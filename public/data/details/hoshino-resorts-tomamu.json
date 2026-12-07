@@ -490,7 +490,8 @@
      "en": "Daily Dec 1 2026 – Mar 31 2027",
      "zhTW": "2026/12/1至2027/3/31每日運行"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/chitose_tomamu.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/chitose_tomamu.html",
+    "fareType": "package"
    },
    {
     "operator": {
@@ -512,7 +513,8 @@
      "en": "Daily Dec 1 2026 – Mar 31 2027",
      "zhTW": "2026/12/1至2027/3/31每日運行"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_tomamu.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_tomamu.html",
+    "fareType": "package"
    },
    {
     "operator": {
@@ -534,7 +536,8 @@
      "en": "Mon, Wed, Fri, Sun; Jan 1 – Mar 1 2027",
      "zhTW": "週一、三、五、日運行；2027/1/1至3/1"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/obohiroairport_tomamu.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/obohiroairport_tomamu.html",
+    "fareType": "package"
    },
    {
     "operator": {

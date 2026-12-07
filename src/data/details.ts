@@ -70,6 +70,8 @@ export interface BusRoute {
   child?: number;
   free?: boolean;
   reservation?: boolean;
+  /** 'package': sold as a tour package (旅行代金), not a regular bus fare. */
+  fareType?: 'package';
   note?: Localized;
   /** Official page this route was read from. */
   url: string;
@@ -237,6 +239,10 @@ export function parseDetails(raw: unknown): { details: ResortDetails | null; err
           if (r[k] == null) continue;
           if (isNum(r[k], 100000) && Number.isInteger(r[k])) route[k] = r[k];
           else bad(`.${k} must be whole yen`);
+        }
+        if (r.fareType != null) {
+          if (r.fareType === 'package') route.fareType = 'package';
+          else bad('.fareType must be "package"');
         }
         for (const k of ['free', 'reservation'] as const) {
           if (r[k] == null) continue;

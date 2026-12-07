@@ -159,6 +159,11 @@ describe('BusRoutes', () => {
     expect(screen.getByRole('link', { name: /Official access page/ }).getAttribute('href')).toBe('https://x.jp/access');
   });
 
+  it('marks tour-package prices', () => {
+    render(<BusRoutes bus={{ ...bus, routes: [{ ...bus.routes[0]!, fareType: 'package' }] }} lang="en" today="2026-12-07" />);
+    expect(screen.getByText('Tour package price')).toBeTruthy();
+  });
+
   it('speaks Chinese in zh-TW and warns about an old season', () => {
     render(<BusRoutes bus={{ ...bus, season: '2025-26' }} lang="zh-TW" today="2026-12-07" />);
     expect(screen.getByRole('row', { name: /新千歲機場/ })).toBeTruthy();

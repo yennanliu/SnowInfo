@@ -95,10 +95,11 @@
     "minutes": 108,
     "adult": 2300,
     "note": {
-     "en": "Route 66 Ideyu-go via Asahikawa Airport, 4 a day",
-     "zhTW": "66路「いで湯號」，經旭川機場，每日4班"
+     "en": "Route 66 Ideyu-go via Asahikawa Airport, 4 a day; timetable revised Oct 1, 2025",
+     "zhTW": "66路「いで湯號」，經旭川機場，每日4班；時刻表2025年10月1日修訂"
     },
-    "url": "https://www.asahikawa-denkikidou.jp/asahikawa-airport/"
+    "url": "https://www.asahikawa-denkikidou.jp/asahidaek_line/",
+    "child": 1150
    },
    {
     "operator": {
@@ -116,10 +117,11 @@
     "minutes": 63,
     "adult": 1650,
     "note": {
-     "en": "Route 66 Ideyu-go; does not wait for flights",
-     "zhTW": "66路「いで湯號」；不配合航班時刻"
+     "en": "Route 66 Ideyu-go, 4 a day; does not wait for flights; timetable revised Oct 1, 2025",
+     "zhTW": "66路「いで湯號」，每日4班；不配合航班時刻；時刻表2025年10月1日修訂"
     },
-    "url": "https://www.asahikawa-denkikidou.jp/asahikawa-airport/"
+    "url": "https://www.asahikawa-denkikidou.jp/asahidaek_line/",
+    "child": 830
    }
   ],
   "source": "https://www.asahikawa-denkikidou.jp/asahikawa-airport/"

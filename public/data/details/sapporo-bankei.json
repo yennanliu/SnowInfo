@@ -101,10 +101,11 @@
     "adult": 240,
     "child": 120,
     "note": {
-     "en": "Maruyama Line, flat fare; winter timetable Dec 20 to Mar 31",
-     "zhTW": "圓山線，均一票價；冬季時刻表12月20日至3月31日"
+     "en": "Maruyama Line, flat fare; winter timetable Dec 20, 2026 to Mar 31, 2027, about every 30 min",
+     "zhTW": "圓山線，均一票價；冬季時刻表2026年12月20日至2027年3月31日，約每30分鐘一班"
     },
-    "url": "https://bankei-bus.com/route_bus/"
+    "url": "https://bankei-bus.com/route_bus/",
+    "minutes": 13
    },
    {
     "operator": {
@@ -119,7 +120,14 @@
      "en": "Sapporo Bankei",
      "zhTW": "札幌盤溪滑雪場"
     },
-    "url": "https://www.bankei.co.jp/access"
+    "url": "https://bankei-bus.com/route_bus/",
+    "minutes": 20,
+    "adult": 240,
+    "child": 120,
+    "note": {
+     "en": "Hassamu-minami–Makomanai Line, 6 a day; winter timetable Dec 20, 2026 to Mar 31, 2027",
+     "zhTW": "發寒南・真駒內線，每日6班；冬季時刻表2026年12月20日至2027年3月31日"
+    }
    },
    {
     "operator": {
@@ -134,9 +142,17 @@
      "en": "Sapporo Bankei",
      "zhTW": "札幌盤溪滑雪場"
     },
-    "url": "https://www.bankei.co.jp/access"
+    "url": "https://bankei-bus.com/route_bus/",
+    "minutes": 21,
+    "adult": 370,
+    "child": 190,
+    "note": {
+     "en": "Hassamu-minami–Makomanai Line, 5 a day to the ski area; winter timetable Dec 20, 2026 to Mar 31, 2027",
+     "zhTW": "發寒南・真駒內線，每日5班開往滑雪場；冬季時刻表2026年12月20日至2027年3月31日"
+    }
    }
   ],
-  "source": "https://www.bankei.co.jp/access"
+  "source": "https://www.bankei.co.jp/access",
+  "season": "2026-27"
  }
 }

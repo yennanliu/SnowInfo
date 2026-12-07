@@ -120,6 +120,12 @@ describe('parseDetails: buses', () => {
   it('needs a source url', () => {
     expect(parseDetails({ ...good, bus: { routes: [route] } }).errors).toEqual(['bus needs routes and a source url']);
   });
+
+  it('marks tour-package prices', () => {
+    const { details, errors } = parseDetails({ ...good, bus: { ...bus, routes: [{ ...route, fareType: 'package' }, { ...route, fareType: 'tour' }] } });
+    expect(errors).toEqual(['bus.routes[1].fareType must be "package"']);
+    expect(details?.bus?.routes[0]?.fareType).toBe('package');
+  });
 });
 
 describe('loadDetails', () => {

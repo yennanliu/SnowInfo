@@ -286,7 +286,8 @@
      "en": "Dec 2, 2026 to Mar 31, 2027; book by 18:00 the day before",
      "zhTW": "2026年12月2日至2027年3月31日；前一天18:00前預約"
     },
-    "url": "https://www.sapporo-kokusai.jp/access/"
+    "url": "https://www.sapporo-kokusai.jp/access/",
+    "fareType": "package"
    }
   ],
   "source": "https://www.sapporo-kokusai.jp/access/"

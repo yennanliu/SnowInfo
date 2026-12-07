@@ -5,6 +5,7 @@ import { BusRoutes, Courses, GettingThere, LiveCams, TicketPrices } from '../com
 import { ResortMap } from '../components/ResortMap';
 import { SnowChart } from '../components/SnowChart';
 import { SnowDepthMeter } from '../components/SnowDepthMeter';
+import { ShareButton } from '../components/ShareButton';
 import { SkillFitView } from '../components/SkillFitView';
 import { StatusBadge } from '../components/StatusBadge';
 import { skillFit } from '../data/skill';
@@ -18,9 +19,8 @@ import { aboutFacts, hostOf, seasonSummary } from '../format';
 import { displayName, formatFullDate, placeName, t, type Lang } from '../i18n';
 import type { Resort } from '../types';
 import type { WeatherState } from './ResortList';
+import { SITE_TITLE } from '../site';
 
-/** Same as <title> in index.html. */
-export const SITE_TITLE = 'SnowInfo — Japan Ski Resorts';
 
 interface Props {
   view: ResortView | undefined;
@@ -165,6 +165,7 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
               {t(lang, 'detail.visitOfficial')} <span aria-hidden="true">↗</span>
             </a>
           )}
+          <ShareButton id={resort.id} title={`${name.primary} — SnowInfo`} lang={lang} />
         </div>
         {status.note && <p class="card__note">{lang === 'en' ? status.note.en : status.note.zhTW}</p>}
       </header>

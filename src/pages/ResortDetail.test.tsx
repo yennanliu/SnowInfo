@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/preact';
-import { ResortDetail, SITE_TITLE } from './ResortDetail';
+import { ResortDetail } from './ResortDetail';
+import { SITE_TITLE } from '../site';
 import { makeResort } from '../test/fixtures';
 import type { ResortView } from '../filters';
 
@@ -299,7 +300,7 @@ describe('ResortDetail course on the map', () => {
     fireEvent.click(await screen.findByRole('button', { name: /^Panorama/ }));
     // Both pieces named Panorama; the Japanese-named run is a different course.
     expect(map.getAttribute('data-highlight')).toBe('0,3');
-    expect(screen.getByRole('status').textContent).toContain('Showing Panorama');
+    expect(screen.getByText('Showing Panorama')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Show all runs' }));
     expect(map.getAttribute('data-highlight')).toBe('');
   });

@@ -18,7 +18,9 @@
     "pistes": "tsx scripts/fetch-pistes.ts",
     "weather": "tsx scripts/update-weather.ts",
     "e2e": "playwright test",
-    "og-image": "tsx scripts/og/render.ts"
+    "og-image": "tsx scripts/og/render.ts",
+    "normals": "tsx scripts/update-normals.ts",
+    "postbuild": "tsx scripts/build-share-pages.ts"
   },
   "dependencies": {
     "maplibre-gl": "^6.21.0",

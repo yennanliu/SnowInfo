@@ -149,6 +149,26 @@ test.describe('landing page', () => {
 });
 
 test.describe('resort detail', () => {
+  test('a shared resort link previews the resort and opens its page', async ({ page, request, apis }) => {
+    void apis;
+    const html = await (await request.get('./resort/furano/')).text();
+    expect(html).toMatch(/<meta property="og:title" content="Furano[^"]*— SnowInfo"/);
+    await page.goto('./resort/furano/');
+    await expect(page).toHaveURL(/#\/resort\/furano$/);
+    await expect(page.locator('.detail h1')).toBeVisible();
+  });
+
+  test('picking a course highlights it on the map', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resort/sapporo-teine');
+    const pick = page.locator('.course-pick').first();
+    await pick.click();
+    await expect(pick).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.map-showing')).toBeVisible();
+    await page.getByRole('button', { name: 'Show all runs' }).click();
+    await expect(page.locator('.map-showing')).toHaveCount(0);
+  });
+
   test('opens from a card and goes back with filters kept', async ({ page, apis, consoleErrors }) => {
     void apis;
     await page.goto('./#/?q=furano');

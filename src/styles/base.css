@@ -752,3 +752,6 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 .skill__pip--on { background: var(--accent); }
 .skill__fit { font-size: 0.85rem; color: var(--muted); }
 .skill__row--3 .skill__fit { color: var(--text); font-weight: 600; }
+
+.share__status { font-size: 0.85rem; color: var(--muted); }
+.share__status:empty { display: none; }

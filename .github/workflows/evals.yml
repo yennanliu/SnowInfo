@@ -1,0 +1,43 @@
+name: AI evals
+
+# Asks Claude Code the questions in evals/questions.json with the
+# snowinfo-trip-planner skill and grades the answers (evals/grade.mjs).
+# Run by hand from the Actions tab after changing the skill or the data.
+# Needs the ANTHROPIC_API_KEY repository secret; each run makes one
+# Claude Code call per question.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Question ids, comma-separated (empty = all)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build resorts.json for the skill's helper
+        run: npm run data
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Ask and grade
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ONLY: ${{ inputs.only }}
+        run: node evals/run.mjs ${ONLY:+--only "$ONLY"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-answers
+          path: evals/results/

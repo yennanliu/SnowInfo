@@ -1,0 +1,14 @@
+[
+  { "id": "sapporo-first-day", "lang": "en", "question": "I'm staying in Sapporo and want a day trip on 2027-01-20. It's my first time skiing. Where should I go, and what will the day cost including the bus?", "anyOf": ["sapporo-teine", "sapporo-kokusai", "sapporo-bankei", "sapporo-moiwayama", "takino-snow-world", "fus-snow-area", "kiroro-snow-world"] },
+  { "id": "sapporo-budget-zh", "lang": "zh-TW", "question": "我住札幌，初學者，想搭巴士去滑雪一天，一天花費（含纜車票和巴士）一萬日圓以內，推薦哪裡？", "anyOf": ["sapporo-teine", "sapporo-kokusai", "sapporo-bankei", "sapporo-moiwayama", "takino-snow-world", "fus-snow-area"] },
+  { "id": "niseko-powder", "lang": "en", "question": "Staying in Niseko in early February 2027. I'm an advanced skier who wants powder and trees. Which Niseko area should I pick each day?", "anyOf": ["niseko-tokyu-grand-hirafu-ski-area", "niseko-hanazono-resort", "niseko-village-ski-resort", "niseko-annupuri-kokusai", "niseko-moiwa-ski-resort"] },
+  { "id": "furano-family-zh", "lang": "zh-TW", "question": "2027 年 2 月中帶兩個小孩（7 歲、10 歲）去富良野滑雪三天，請幫我規劃行程、交通和住宿區域。", "anyOf": ["furano"] },
+  { "id": "night-skiing-bus", "lang": "en", "question": "Which resorts near Sapporo have night skiing, and how do I get there by bus after work?", "anyOf": ["sapporo-teine", "sapporo-bankei", "sapporo-moiwayama", "fus-snow-area", "otaru-tenguyama"] },
+  { "id": "open-now-zh", "lang": "zh-TW", "question": "北海道現在哪幾個大雪場已經開了？雪況如何？", "anyOf": [] },
+  { "id": "kiroro-vs-rusutsu", "lang": "en", "question": "Compare Kiroro and Rusutsu for an intermediate snowboarder: day pass price, snow, and how to get there from Sapporo.", "anyOf": ["kiroro-snow-world", "rusutsu-resort"] },
+  { "id": "airport-direct-zh", "lang": "zh-TW", "question": "從新千歲機場直接去哪個雪場最方便？搭巴士要多久、多少錢？", "anyOf": [] },
+  { "id": "audit-teine", "lang": "en", "question": "How accurate is SnowInfo's data for Sapporo Teine? What should I double-check before going?", "anyOf": ["sapporo-teine"] },
+  { "id": "asahikawa-cheap-zh", "lang": "zh-TW", "question": "從旭川出發，想找人少、便宜的小雪場，一日券最便宜的有哪些？", "anyOf": [] },
+  { "id": "five-day-budget", "lang": "en", "question": "Plan a 5-day Hokkaido ski trip in late January 2027 for two intermediate skiers on a budget, travelling by bus only and starting from New Chitose Airport.", "anyOf": [] },
+  { "id": "tomamu-sahoro-zh", "lang": "zh-TW", "question": "星野 Tomamu 和 Sahoro 哪個比較適合第一次滑雪的人？", "anyOf": ["hoshino-resorts-tomamu", "sahoro-resort"] }
+]

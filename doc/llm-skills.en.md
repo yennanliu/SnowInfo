@@ -75,3 +75,21 @@ The skill tells the assistant to end each plan with a "How sure is this" table. 
 - The website's AI page imports the same helper (`src/components/SkillDemo.tsx`), so the demo always matches what assistants run. The build writes the download to `dist/snowinfo-trip-planner.zip` (`scripts/build-skill-zip.ts`).
 - The helper follows the website's status rules. The test `scripts/snowinfo.test.mjs` compares the two and fails if they drift apart. It runs with `npm test`.
 - When the data gains a field, add it to `references/data.md`, and to the helper if plans need it.
+
+## Answer-quality evals
+
+`evals/` checks how well an assistant answers with the skill. `evals/questions.json` holds 12 fixed questions, half in English and half in Traditional Chinese: a day trip from Sapporo, a budget, Niseko powder, a family trip, night skiing, what is open now, a two-resort comparison, the airport, a data audit, cheap small resorts and a five-day plan.
+
+`node evals/run.mjs` (or `npm run evals`) asks each one through Claude Code (`claude -p`) in this repository, saves the answers to `evals/results/`, and grades them. Use `--agent codex` for Codex CLI, `--only <id>,<id>` for a few questions, and `--grade <folder>` to regrade saved answers without asking again. It exits with an error when any answer fails. The **AI evals** workflow in GitHub Actions runs it by hand; it needs the `ANTHROPIC_API_KEY` secret.
+
+The grading (`evals/grade.mjs`) uses fixed rules, not another model:
+
+| Check | Passes when |
+|---|---|
+| language | The answer is in the language of the question. Japanese names are fine. |
+| reliability | There is a "how sure is this" table, as the skill asks. |
+| links | It links at least one SnowInfo resort page, and every linked resort exists. |
+| resorts | It names at least one resort the question is about (for questions that name a place). |
+| prices | Every lift ticket or bus price it states is in the data, or worked out from it: an adult day pass or fare times 2–6, or a pass plus one or two fares. Totals, budgets, hotels and rentals are not checked. |
+
+`evals/grade.test.mjs` tests the grader on sample answers and runs with `npm test`.

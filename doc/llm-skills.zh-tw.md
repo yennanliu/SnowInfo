@@ -75,3 +75,21 @@ SnowInfo 沒有住宿、機票、火車或租借裝備的資料，助理會即�
 - 網站的 AI 頁面直接匯入同一個小工具（`src/components/SkillDemo.tsx`），因此示範結果與助理執行的一致。建置時會產生下載檔 `dist/snowinfo-trip-planner.zip`（`scripts/build-skill-zip.ts`）。
 - 小工具與網站採用相同的營業狀態規則。`scripts/snowinfo.test.mjs` 會比對兩者，規則不一致時測試就會失敗。這個測試包含在 `npm test` 中。
 - 資料新增欄位時，請更新 `references/data.md`；如果行程規劃用得到，也請更新小工具。
+
+## 回答品質測試（evals）
+
+`evals/` 用來檢查助理使用技能回答得好不好。`evals/questions.json` 有 12 個固定問題，英文與繁體中文各半，包括：札幌出發一日行程、預算、二世谷粉雪、親子行程、夜間滑雪、現在哪裡開了、兩個雪場比較、從機場出發、資料可靠度、便宜的小雪場，以及五天行程。
+
+`node evals/run.mjs`（或 `npm run evals`）會在這個專案中用 Claude Code（`claude -p`）逐一提問，把回答存到 `evals/results/`，然後評分。加上 `--agent codex` 改用 Codex CLI，`--only <id>,<id>` 只問部分問題，`--grade <資料夾>` 重新評分已存的回答而不再提問。只要有一個回答沒通過，程式就會以錯誤結束。GitHub Actions 中的 **AI evals** 工作流程可以手動執行，需要設定 `ANTHROPIC_API_KEY` secret。
+
+評分（`evals/grade.mjs`）使用固定規則，不用另一個模型判斷：
+
+| 檢查 | 通過條件 |
+|---|---|
+| 語言 | 用提問的語言回答，日文名稱不算錯。 |
+| 可靠度 | 有技能要求的「資料可靠度」表格。 |
+| 連結 | 至少連結一個 SnowInfo 雪場頁面，且連到的雪場都存在。 |
+| 雪場 | 提到至少一個問題相關的雪場（問題有指定地點時）。 |
+| 價格 | 寫出的每個纜車票或巴士價格都在資料中，或能由資料算出：成人一日券或車資乘以 2 到 6，或一日券加一到兩趟車資。合計、預算、住宿與租借不檢查。 |
+
+`evals/grade.test.mjs` 用範例回答測試評分規則，包含在 `npm test` 中。

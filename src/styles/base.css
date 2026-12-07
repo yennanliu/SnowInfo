@@ -655,7 +655,8 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 .bus__sub { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
 .bus__tag {
   display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
-  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .tickets td.num { font-weight: 700; }
 .tickets__season { font-weight: 600; }

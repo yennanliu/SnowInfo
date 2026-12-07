@@ -6,20 +6,24 @@
   {
    "name": "初級者コース",
    "nameEn": "Beginner course",
+   "nameZhTW": "初級雪道",
    "level": "beginner"
   },
   {
    "name": "林間コース",
-   "nameEn": "Forest course"
+   "nameEn": "Forest course",
+   "nameZhTW": "林間雪道"
   },
   {
    "name": "中級者コース",
    "nameEn": "Intermediate course",
+   "nameZhTW": "中級雪道",
    "level": "intermediate"
   },
   {
    "name": "上級者コース",
    "nameEn": "Advanced course",
+   "nameZhTW": "高級雪道",
    "level": "advanced"
   }
  ],

@@ -18,6 +18,8 @@ export interface Course {
   /** Name as the resort writes it, usually Japanese. */
   name: string;
   nameEn?: string;
+  /** Name in Traditional Chinese, translated for this site. */
+  nameZhTW?: string;
   level?: CourseLevel;
   lengthM?: number;
   maxSlopeDeg?: number;
@@ -54,6 +56,32 @@ export interface Tickets {
   source: string;
 }
 
+/** One bus route to the resort, as its operator or the resort publishes it. */
+export interface BusRoute {
+  operator: Localized;
+  /** Where you board. */
+  from: Localized;
+  /** The stop at the resort. */
+  to?: Localized;
+  /** One-way ride time. */
+  minutes?: number;
+  /** One-way fares in yen. */
+  adult?: number;
+  child?: number;
+  free?: boolean;
+  reservation?: boolean;
+  note?: Localized;
+  /** Official page this route was read from. */
+  url: string;
+}
+
+export interface Bus {
+  /** Season the timetable and fares are for, such as "2026-27". */
+  season?: string;
+  routes: BusRoute[];
+  source: string;
+}
+
 export interface ResortDetails {
   id: string;
   /** YYYY-MM-DD the official site was read. */
@@ -63,6 +91,7 @@ export interface ResortDetails {
   coursesSource?: string;
   access?: Access;
   tickets?: Tickets;
+  bus?: Bus;
 }
 
 type Obj = Record<string, unknown>;
@@ -101,6 +130,10 @@ export function parseDetails(raw: unknown): { details: ResortDetails | null; err
     if (!isObj(c) || !isText(c.name)) return errors.push(`courses[${i}] needs a name`);
     const course: Course = { name: c.name };
     if (isText(c.nameEn)) course.nameEn = c.nameEn;
+    if (c.nameZhTW != null) {
+      if (isText(c.nameZhTW)) course.nameZhTW = c.nameZhTW;
+      else errors.push(`courses[${i}].nameZhTW must be text`);
+    }
     if (c.level != null) {
       if ((COURSE_LEVELS as readonly unknown[]).includes(c.level)) course.level = c.level as CourseLevel;
       else errors.push(`courses[${i}].level is not one of ${COURSE_LEVELS.join(', ')}`);
@@ -176,12 +209,59 @@ export function parseDetails(raw: unknown): { details: ResortDetails | null; err
     }
   }
 
+  if (raw.bus != null) {
+    const b = raw.bus;
+    if (!isObj(b) || !isUrl(b.source) || !Array.isArray(b.routes)) errors.push('bus needs routes and a source url');
+    else {
+      const routes: BusRoute[] = [];
+      b.routes.forEach((r: unknown, i: number) => {
+        if (!isObj(r) || !isLocalized(r.operator) || !isLocalized(r.from) || !isUrl(r.url)) {
+          return errors.push(`bus.routes[${i}] needs operator and from {en, zhTW} and an http(s) url`);
+        }
+        const route: BusRoute = { operator: r.operator, from: r.from, url: r.url };
+        let ok = true;
+        const bad = (msg: string) => {
+          ok = false;
+          errors.push(`bus.routes[${i}]${msg}`);
+        };
+        for (const k of ['to', 'note'] as const) {
+          if (r[k] == null) continue;
+          if (isLocalized(r[k])) route[k] = r[k];
+          else bad(`.${k} needs en and zhTW`);
+        }
+        if (r.minutes != null) {
+          if (isNum(r.minutes, 600)) route.minutes = r.minutes;
+          else bad('.minutes must be a number from 0 to 600');
+        }
+        for (const k of ['adult', 'child'] as const) {
+          if (r[k] == null) continue;
+          if (isNum(r[k], 100000) && Number.isInteger(r[k])) route[k] = r[k];
+          else bad(`.${k} must be whole yen`);
+        }
+        for (const k of ['free', 'reservation'] as const) {
+          if (r[k] == null) continue;
+          if (typeof r[k] === 'boolean') route[k] = r[k];
+          else bad(`.${k} must be true or false`);
+        }
+        if (ok) routes.push(route);
+      });
+      if (routes.length) {
+        const bus: Bus = { routes, source: b.source };
+        if (b.season != null) {
+          if (typeof b.season === 'string' && /^\d{4}-\d{2}$/.test(b.season)) bus.season = b.season;
+          else errors.push('bus.season must look like 2026-27');
+        }
+        out.bus = bus;
+      }
+    }
+  }
+
   return { details: out, errors };
 }
 
 /** True when a details file has anything to show. */
 export const hasDetails = (d: ResortDetails): boolean =>
-  d.liveCams.length > 0 || d.courses.length > 0 || Boolean(d.access) || Boolean(d.tickets);
+  d.liveCams.length > 0 || d.courses.length > 0 || Boolean(d.access) || Boolean(d.tickets) || Boolean(d.bus);
 
 /** The saved details for a resort, or null when there are none. */
 export async function loadDetails(

@@ -14,6 +14,7 @@
   {
    "name": "ノース・ウェイ",
    "nameEn": "North Way",
+   "nameZhTW": "北方之路",
    "level": "advanced",
    "lengthM": 950,
    "maxSlopeDeg": 39,
@@ -22,6 +23,7 @@
   {
    "name": "セントラル・ウェイ",
    "nameEn": "Central Way",
+   "nameZhTW": "中央之路",
    "level": "advanced",
    "lengthM": 890,
    "maxSlopeDeg": 36,
@@ -30,6 +32,7 @@
   {
    "name": "セカンド・セントラル・ウェイ",
    "nameEn": "Second Central Way",
+   "nameZhTW": "第二中央之路",
    "level": "advanced",
    "lengthM": 1250,
    "maxSlopeDeg": 37,
@@ -38,6 +41,7 @@
   {
    "name": "サウス・ウェイ",
    "nameEn": "South Way",
+   "nameZhTW": "南方之路",
    "level": "advanced",
    "lengthM": 400,
    "maxSlopeDeg": 35,
@@ -46,6 +50,7 @@
   {
    "name": "ノース・アベニュー",
    "nameEn": "North Avenue",
+   "nameZhTW": "北大道",
    "level": "intermediate",
    "lengthM": 3000,
    "maxSlopeDeg": 30,
@@ -54,6 +59,7 @@
   {
    "name": "セントラル・アベニュー",
    "nameEn": "Central Avenue",
+   "nameZhTW": "中央大道",
    "level": "intermediate",
    "lengthM": 2840,
    "maxSlopeDeg": 35,
@@ -62,6 +68,7 @@
   {
    "name": "センター・ボウル・ウェイ",
    "nameEn": "Center Bowl Way",
+   "nameZhTW": "中央碗狀之路",
    "level": "advanced",
    "lengthM": 930,
    "maxSlopeDeg": 36,
@@ -70,6 +77,7 @@
   {
    "name": "ノース・ストリート",
    "nameEn": "North Street",
+   "nameZhTW": "北街",
    "level": "beginner",
    "lengthM": 670,
    "maxSlopeDeg": 34,
@@ -78,6 +86,7 @@
   {
    "name": "セントラル・ストリート",
    "nameEn": "Central Street",
+   "nameZhTW": "中央街",
    "level": "beginner",
    "lengthM": 680,
    "maxSlopeDeg": 18,
@@ -86,6 +95,7 @@
   {
    "name": "サウス・ストリート",
    "nameEn": "South Street",
+   "nameZhTW": "南街",
    "level": "beginner",
    "lengthM": 2700,
    "maxSlopeDeg": 24,
@@ -94,6 +104,7 @@
   {
    "name": "ノース・ロード",
    "nameEn": "North Road",
+   "nameZhTW": "北路",
    "level": "beginner",
    "lengthM": 900,
    "maxSlopeDeg": 16,
@@ -102,6 +113,7 @@
   {
    "name": "セントラル・ロード",
    "nameEn": "Central Road",
+   "nameZhTW": "中央路",
    "level": "beginner",
    "lengthM": 1330,
    "maxSlopeDeg": 12,
@@ -110,6 +122,7 @@
   {
    "name": "セカンド・セントラル・ロード",
    "nameEn": "Second Central Road",
+   "nameZhTW": "第二中央路",
    "level": "beginner",
    "lengthM": 900,
    "maxSlopeDeg": 15,
@@ -118,6 +131,7 @@
   {
    "name": "ザ・スカーツ・ロード",
    "nameEn": "The Skirts Road",
+   "nameZhTW": "山麓路",
    "level": "beginner",
    "lengthM": 440,
    "maxSlopeDeg": 12,
@@ -126,6 +140,7 @@
   {
    "name": "サウス・ロード",
    "nameEn": "South Road",
+   "nameZhTW": "南路",
    "level": "beginner",
    "lengthM": 640,
    "maxSlopeDeg": 12,
@@ -134,6 +149,7 @@
   {
    "name": "セカンド・ノース・アベニュー",
    "nameEn": "Second North Avenue",
+   "nameZhTW": "第二北大道",
    "level": "intermediate",
    "lengthM": 1200,
    "maxSlopeDeg": 28,
@@ -142,6 +158,7 @@
   {
    "name": "N1ダウンヒルコース",
    "nameEn": "N1 Downhill",
+   "nameZhTW": "N1 滑降雪道",
    "level": "advanced",
    "lengthM": 1655,
    "maxSlopeDeg": 33,
@@ -150,6 +167,7 @@
   {
    "name": "N2ダイナミックコース",
    "nameEn": "N2 Dynamic",
+   "nameZhTW": "N2 動感雪道",
    "level": "advanced",
    "lengthM": 513,
    "maxSlopeDeg": 26,
@@ -158,6 +176,7 @@
   {
    "name": "N3チャレンジコース",
    "nameEn": "N3 Challenge",
+   "nameZhTW": "N3 挑戰雪道",
    "level": "advanced",
    "lengthM": 1313,
    "maxSlopeDeg": 28,
@@ -166,6 +185,7 @@
   {
    "name": "N4エキスパートコース",
    "nameEn": "N4 Expert",
+   "nameZhTW": "N4 高手雪道",
    "level": "advanced",
    "lengthM": 686,
    "maxSlopeDeg": 23,
@@ -174,6 +194,7 @@
   {
    "name": "N5ロマンスコース",
    "nameEn": "N5 Romance",
+   "nameZhTW": "N5 浪漫雪道",
    "level": "advanced",
    "lengthM": 674,
    "maxSlopeDeg": 24,

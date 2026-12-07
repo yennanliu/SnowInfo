@@ -14,6 +14,7 @@
   {
    "name": "ちびっこ",
    "nameEn": "Kids Garden",
+   "nameZhTW": "兒童區",
    "level": "beginner",
    "lengthM": 100,
    "maxSlopeDeg": 8,
@@ -25,6 +26,7 @@
   {
    "name": "レッスン",
    "nameEn": "First Timer",
+   "nameZhTW": "教學區",
    "level": "beginner",
    "lengthM": 900,
    "maxSlopeDeg": 15,
@@ -36,6 +38,7 @@
   {
    "name": "センター",
    "nameEn": "Center",
+   "nameZhTW": "中央",
    "level": "beginner",
    "lengthM": 800,
    "maxSlopeDeg": 18,
@@ -47,6 +50,7 @@
   {
    "name": "ファミリー",
    "nameEn": "Family",
+   "nameZhTW": "家庭",
    "level": "beginner",
    "lengthM": 900,
    "maxSlopeDeg": 18,
@@ -58,6 +62,7 @@
   {
    "name": "初心者コース",
    "nameEn": "Next Step",
+   "nameZhTW": "初學者雪道",
    "level": "beginner",
    "lengthM": 4000,
    "maxSlopeDeg": 18,
@@ -69,6 +74,7 @@
   {
    "name": "Jr.チャレンジ大岩",
    "nameEn": "The Rock",
+   "nameZhTW": "Jr.挑戰大岩",
    "lengthM": 300,
    "maxSlopeDeg": 15,
    "feature": {
@@ -79,6 +85,7 @@
   {
    "name": "白樺１",
    "nameEn": "Shirakaba 1",
+   "nameZhTW": "白樺1",
    "lengthM": 800,
    "maxSlopeDeg": 20,
    "feature": {
@@ -89,6 +96,7 @@
   {
    "name": "バンク",
    "nameEn": "Roller Coaster",
+   "nameZhTW": "傾斜彎道",
    "lengthM": 700,
    "maxSlopeDeg": 18,
    "feature": {
@@ -99,6 +107,7 @@
   {
    "name": "ゴールド１",
    "nameEn": "Gold 1",
+   "nameZhTW": "黃金1",
    "lengthM": 900,
    "maxSlopeDeg": 18,
    "feature": {
@@ -109,6 +118,7 @@
   {
    "name": "ゴールド３",
    "nameEn": "Gold 3",
+   "nameZhTW": "黃金3",
    "lengthM": 900,
    "maxSlopeDeg": 22,
    "feature": {
@@ -119,6 +129,7 @@
   {
    "name": "Jr.チャレンジ森道",
    "nameEn": "Challenge Forest",
+   "nameZhTW": "Jr.挑戰森道",
    "lengthM": 400,
    "maxSlopeDeg": 20,
    "feature": {
@@ -129,6 +140,7 @@
   {
    "name": "ゴールド２",
    "nameEn": "Gold 2",
+   "nameZhTW": "黃金2",
    "lengthM": 1200,
    "maxSlopeDeg": 30,
    "feature": {
@@ -139,6 +151,7 @@
   {
    "name": "白樺２",
    "nameEn": "Shirakaba 2",
+   "nameZhTW": "白樺2",
    "lengthM": 1000,
    "maxSlopeDeg": 28,
    "feature": {
@@ -149,6 +162,7 @@
   {
    "name": "ロイヤル中級",
    "nameEn": "Royal Intermediate",
+   "nameZhTW": "皇家中級",
    "level": "intermediate",
    "lengthM": 700,
    "maxSlopeDeg": 28,
@@ -160,6 +174,7 @@
   {
    "name": "連絡",
    "nameEn": "Link",
+   "nameZhTW": "連絡道",
    "lengthM": 1100,
    "maxSlopeDeg": 26,
    "feature": {
@@ -170,6 +185,7 @@
   {
    "name": "スラロームバーン",
    "nameEn": "Slalom",
+   "nameZhTW": "迴轉雪道",
    "lengthM": 1100,
    "maxSlopeDeg": 28,
    "feature": {
@@ -180,6 +196,7 @@
   {
    "name": "林道",
    "nameEn": "Logging Road",
+   "nameZhTW": "林道",
    "lengthM": 1300,
    "maxSlopeDeg": 26,
    "feature": {
@@ -190,6 +207,7 @@
   {
    "name": "ロイヤル上級",
    "nameEn": "Royal Advanced",
+   "nameZhTW": "皇家高級",
    "level": "advanced",
    "lengthM": 800,
    "maxSlopeDeg": 28,
@@ -201,6 +219,7 @@
   {
    "name": "シルキー",
    "nameEn": "Silky",
+   "nameZhTW": "絲滑",
    "lengthM": 800,
    "maxSlopeDeg": 30,
    "feature": {
@@ -211,6 +230,7 @@
   {
    "name": "ダイナミック",
    "nameEn": "Dynamic",
+   "nameZhTW": "動感",
    "lengthM": 1100,
    "maxSlopeDeg": 35,
    "feature": {
@@ -221,6 +241,7 @@
   {
    "name": "ディープパウダー",
    "nameEn": "Deep Powder",
+   "nameZhTW": "深粉雪",
    "lengthM": 800,
    "maxSlopeDeg": 32,
    "feature": {
@@ -231,6 +252,7 @@
   {
    "name": "フレッシュパウダー",
    "nameEn": "Fresh Powder",
+   "nameZhTW": "新粉雪",
    "level": "advanced",
    "lengthM": 600,
    "maxSlopeDeg": 30,
@@ -242,6 +264,7 @@
   {
    "name": "ツリーラン",
    "nameEn": "Treerun",
+   "nameZhTW": "樹林滑行",
    "level": "advanced",
    "lengthM": 1200,
    "maxSlopeDeg": 30,
@@ -253,6 +276,7 @@
   {
    "name": "バンプス",
    "nameEn": "Bumps",
+   "nameZhTW": "雪包",
    "level": "advanced",
    "lengthM": 1100,
    "maxSlopeDeg": 30,
@@ -264,6 +288,7 @@
   {
    "name": "トド松",
    "nameEn": "Todomatsu",
+   "nameZhTW": "椴松",
    "lengthM": 800,
    "maxSlopeDeg": 30,
    "feature": {
@@ -274,6 +299,7 @@
   {
    "name": "ロイヤルパウダー",
    "nameEn": "Royalpowder",
+   "nameZhTW": "皇家粉雪",
    "lengthM": 400,
    "maxSlopeDeg": 35,
    "feature": {

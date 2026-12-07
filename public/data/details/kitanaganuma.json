@@ -6,6 +6,7 @@
   {
    "name": "パノラマコース",
    "nameEn": "Panorama",
+   "nameZhTW": "全景雪道",
    "level": "beginner",
    "feature": {
     "en": "Easy run for first-timers and families",
@@ -15,6 +16,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "intermediate",
    "feature": {
     "en": "Wide, fairly easy slope",
@@ -24,6 +26,7 @@
   {
    "name": "メインコース",
    "nameEn": "Main",
+   "nameZhTW": "主雪道",
    "level": "intermediate",
    "feature": {
     "en": "Long mid-pitch run, gentler at the bottom",
@@ -33,6 +36,7 @@
   {
    "name": "アルペンコース",
    "nameEn": "Alpine",
+   "nameZhTW": "阿爾卑斯雪道",
    "level": "advanced",
    "feature": {
     "en": "Fairly steep with moguls",

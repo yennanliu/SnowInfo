@@ -6,6 +6,7 @@
   {
    "name": "カッパコース",
    "nameEn": "Kappa",
+   "nameZhTW": "河童雪道",
    "level": "beginner",
    "lengthM": 600,
    "maxSlopeDeg": 16,
@@ -17,6 +18,7 @@
   {
    "name": "ビギナーコース",
    "nameEn": "Beginner",
+   "nameZhTW": "初學者雪道",
    "level": "beginner",
    "lengthM": 400,
    "maxSlopeDeg": 8
@@ -24,6 +26,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "beginner",
    "lengthM": 2000,
    "maxSlopeDeg": 20
@@ -31,6 +34,7 @@
   {
    "name": "ストロベリーコース",
    "nameEn": "Strawberry",
+   "nameZhTW": "草莓雪道",
    "level": "beginner",
    "lengthM": 2200,
    "maxSlopeDeg": 20
@@ -38,6 +42,7 @@
   {
    "name": "シルバーコース",
    "nameEn": "Silver",
+   "nameZhTW": "銀色雪道",
    "level": "intermediate",
    "lengthM": 700,
    "maxSlopeDeg": 25,
@@ -49,6 +54,7 @@
   {
    "name": "ダイナミックコース",
    "nameEn": "Dynamic",
+   "nameZhTW": "動感雪道",
    "level": "intermediate",
    "lengthM": 1800,
    "maxSlopeDeg": 25
@@ -56,6 +62,7 @@
   {
    "name": "ダイヤモンドコース",
    "nameEn": "Diamond",
+   "nameZhTW": "鑽石雪道",
    "level": "intermediate",
    "lengthM": 1500,
    "maxSlopeDeg": 20
@@ -63,6 +70,7 @@
   {
    "name": "ゴールデンコース",
    "nameEn": "Golden",
+   "nameZhTW": "金色雪道",
    "level": "advanced",
    "lengthM": 1200,
    "maxSlopeDeg": 30,
@@ -74,6 +82,7 @@
   {
    "name": "深雪ベテランコース",
    "nameEn": "Deep Snow Veteran",
+   "nameZhTW": "深雪老手雪道",
    "level": "advanced",
    "lengthM": 1300,
    "maxSlopeDeg": 36

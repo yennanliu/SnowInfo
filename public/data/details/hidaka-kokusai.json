@@ -6,6 +6,7 @@
   {
    "name": "デートコース",
    "nameEn": "Date",
+   "nameZhTW": "約會雪道",
    "level": "beginner",
    "lengthM": 330,
    "maxSlopeDeg": 17,
@@ -18,6 +19,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "beginner",
    "lengthM": 760,
    "maxSlopeDeg": 22,
@@ -30,6 +32,7 @@
   {
    "name": "林間コース",
    "nameEn": "Forest",
+   "nameZhTW": "林間雪道",
    "level": "intermediate",
    "lengthM": 1900,
    "maxSlopeDeg": 20,
@@ -42,6 +45,7 @@
   {
    "name": "ツアーコース",
    "nameEn": "Tour",
+   "nameZhTW": "巡遊雪道",
    "level": "intermediate",
    "lengthM": 630,
    "maxSlopeDeg": 31,
@@ -54,6 +58,7 @@
   {
    "name": "ジャイアントコース（中級）",
    "nameEn": "Giant (intermediate)",
+   "nameZhTW": "巨人雪道（中級）",
    "level": "intermediate",
    "lengthM": 520,
    "maxSlopeDeg": 27,
@@ -66,6 +71,7 @@
   {
    "name": "宮様スロープ",
    "nameEn": "Miyasama Slope",
+   "nameZhTW": "宮樣雪坡",
    "lengthM": 1170,
    "maxSlopeDeg": 22,
    "avgSlopeDeg": 13,
@@ -77,6 +83,7 @@
   {
    "name": "チャレンジコース",
    "nameEn": "Challenge",
+   "nameZhTW": "挑戰雪道",
    "lengthM": 660,
    "maxSlopeDeg": 31,
    "avgSlopeDeg": 11,
@@ -88,6 +95,7 @@
   {
    "name": "パノラマコース",
    "nameEn": "Panorama",
+   "nameZhTW": "全景雪道",
    "level": "advanced",
    "lengthM": 470,
    "maxSlopeDeg": 35,
@@ -100,6 +108,7 @@
   {
    "name": "ジャイアントコース（上級）",
    "nameEn": "Giant (advanced)",
+   "nameZhTW": "巨人雪道（高級）",
    "level": "advanced",
    "lengthM": 450,
    "maxSlopeDeg": 35,
@@ -112,6 +121,7 @@
   {
    "name": "スノーボード練習コース（上級）",
    "nameEn": "Snowboard practice (advanced)",
+   "nameZhTW": "單板練習雪道（高級）",
    "level": "advanced",
    "lengthM": 460,
    "maxSlopeDeg": 39,

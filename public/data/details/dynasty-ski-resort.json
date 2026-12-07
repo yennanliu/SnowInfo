@@ -6,6 +6,7 @@
   {
    "name": "第1ゲレンデ",
    "nameEn": "Slope 1",
+   "nameZhTW": "第1滑雪區",
    "level": "beginner",
    "lengthM": 300,
    "maxSlopeDeg": 10,
@@ -17,6 +18,7 @@
   {
    "name": "第2ゲレンデ",
    "nameEn": "Slope 2",
+   "nameZhTW": "第2滑雪區",
    "level": "intermediate",
    "lengthM": 500,
    "maxSlopeDeg": 19,
@@ -28,6 +30,7 @@
   {
    "name": "第3ゲレンデ",
    "nameEn": "Slope 3",
+   "nameZhTW": "第3滑雪區",
    "level": "intermediate",
    "lengthM": 500,
    "maxSlopeDeg": 19,
@@ -39,6 +42,7 @@
   {
    "name": "西林間コース",
    "nameEn": "West Forest Run",
+   "nameZhTW": "西林間雪道",
    "level": "beginner",
    "lengthM": 700,
    "maxSlopeDeg": 19,

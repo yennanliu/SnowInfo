@@ -14,6 +14,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "beginner",
    "lengthM": 650,
    "maxSlopeDeg": 12,
@@ -26,6 +27,7 @@
   {
    "name": "ホワイトラバーコース",
    "nameEn": "White Rubber",
+   "nameZhTW": "White Rubber 雪道",
    "level": "beginner",
    "lengthM": 650,
    "maxSlopeDeg": 11,
@@ -38,6 +40,7 @@
   {
    "name": "バンビコース",
    "nameEn": "Bambi",
+   "nameZhTW": "小鹿雪道",
    "level": "intermediate",
    "lengthM": 650,
    "maxSlopeDeg": 21,
@@ -50,6 +53,7 @@
   {
    "name": "エバーコース",
    "nameEn": "Ever",
+   "nameZhTW": "Ever 雪道",
    "level": "intermediate",
    "lengthM": 650,
    "maxSlopeDeg": 21,
@@ -62,6 +66,7 @@
   {
    "name": "エリートコース",
    "nameEn": "Elite",
+   "nameZhTW": "菁英雪道",
    "level": "advanced",
    "lengthM": 600,
    "maxSlopeDeg": 26,
@@ -74,6 +79,7 @@
   {
    "name": "フォレストコース",
    "nameEn": "Forest",
+   "nameZhTW": "森林雪道",
    "level": "advanced",
    "lengthM": 750,
    "maxSlopeDeg": 26,
@@ -86,6 +92,7 @@
   {
    "name": "タイガーコース",
    "nameEn": "Tiger",
+   "nameZhTW": "老虎雪道",
    "level": "expert",
    "lengthM": 300,
    "maxSlopeDeg": 29,
@@ -98,6 +105,7 @@
   {
    "name": "レインボーコース",
    "nameEn": "Rainbow",
+   "nameZhTW": "彩虹雪道",
    "level": "beginner",
    "lengthM": 2000,
    "maxSlopeDeg": 13,
@@ -110,6 +118,7 @@
   {
    "name": "ダイナミックコース",
    "nameEn": "Dynamic",
+   "nameZhTW": "動感雪道",
    "level": "advanced",
    "lengthM": 650,
    "maxSlopeDeg": 25,
@@ -122,6 +131,7 @@
   {
    "name": "スカイコース",
    "nameEn": "Sky",
+   "nameZhTW": "天空雪道",
    "level": "advanced",
    "lengthM": 500,
    "maxSlopeDeg": 27,
@@ -134,6 +144,7 @@
   {
    "name": "ジャイアントコース",
    "nameEn": "Giant",
+   "nameZhTW": "巨人雪道",
    "level": "advanced",
    "lengthM": 1200,
    "maxSlopeDeg": 26,
@@ -146,6 +157,7 @@
   {
    "name": "イーストヴィヴァルディコース",
    "nameEn": "East Vivaldi",
+   "nameZhTW": "東韋瓦第雪道",
    "level": "intermediate",
    "lengthM": 2300,
    "maxSlopeDeg": 24,
@@ -158,6 +170,7 @@
   {
    "name": "イージートレイル",
    "nameEn": "Easy Trail",
+   "nameZhTW": "輕鬆小徑",
    "level": "beginner",
    "lengthM": 750,
    "maxSlopeDeg": 8,
@@ -170,6 +183,7 @@
   {
    "name": "フーボルコース",
    "nameEn": "Fuvol",
+   "nameZhTW": "Fuvol 雪道",
    "level": "beginner",
    "lengthM": 1200,
    "maxSlopeDeg": 16,
@@ -182,6 +196,7 @@
   {
    "name": "イーストティンヌコース",
    "nameEn": "East Tinnu",
+   "nameZhTW": "East Tinnu 雪道",
    "level": "intermediate",
    "lengthM": 2500,
    "maxSlopeDeg": 19,
@@ -194,6 +209,7 @@
   {
    "name": "スーパーイーストコース",
    "nameEn": "Super East",
+   "nameZhTW": "超級東雪道",
    "level": "expert",
    "lengthM": 500,
    "maxSlopeDeg": 40,
@@ -206,6 +222,7 @@
   {
    "name": "アクロスAコース",
    "nameEn": "Across A",
+   "nameZhTW": "橫越A雪道",
    "level": "advanced",
    "lengthM": 300,
    "maxSlopeDeg": 33,
@@ -218,6 +235,7 @@
   {
    "name": "アクロスBコース",
    "nameEn": "Across B",
+   "nameZhTW": "橫越B雪道",
    "level": "advanced",
    "lengthM": 200,
    "maxSlopeDeg": 33,
@@ -230,6 +248,7 @@
   {
    "name": "連絡コース",
    "nameEn": "Connecting",
+   "nameZhTW": "連絡雪道",
    "level": "beginner",
    "lengthM": 200,
    "maxSlopeDeg": 8,
@@ -242,6 +261,7 @@
   {
    "name": "ふりこ沢コース",
    "nameEn": "Furiko Sawa",
+   "nameZhTW": "振子澤雪道",
    "level": "beginner",
    "lengthM": 2100,
    "maxSlopeDeg": 10,
@@ -254,6 +274,7 @@
   {
    "name": "イゾラグランコース",
    "nameEn": "Isola Grand",
+   "nameZhTW": "Isola Grand 雪道",
    "level": "intermediate",
    "lengthM": 3500,
    "maxSlopeDeg": 20,
@@ -266,6 +287,7 @@
   {
    "name": "イゾラAコース",
    "nameEn": "Isola A",
+   "nameZhTW": "Isola A 雪道",
    "level": "expert",
    "lengthM": 1000,
    "maxSlopeDeg": 27,
@@ -278,6 +300,7 @@
   {
    "name": "イゾラBコース",
    "nameEn": "Isola B",
+   "nameZhTW": "Isola B 雪道",
    "level": "advanced",
    "lengthM": 800,
    "maxSlopeDeg": 25,
@@ -290,6 +313,7 @@
   {
    "name": "イゾラCコース",
    "nameEn": "Isola C",
+   "nameZhTW": "Isola C 雪道",
    "level": "intermediate",
    "lengthM": 550,
    "maxSlopeDeg": 25,
@@ -298,6 +322,7 @@
   {
    "name": "イゾラDコース",
    "nameEn": "Isola D",
+   "nameZhTW": "Isola D 雪道",
    "level": "intermediate",
    "lengthM": 800,
    "maxSlopeDeg": 21,
@@ -310,6 +335,7 @@
   {
    "name": "イゾラDバイパスコース",
    "nameEn": "Isola D Bypass",
+   "nameZhTW": "Isola D 迂迴雪道",
    "level": "beginner",
    "lengthM": 380,
    "maxSlopeDeg": 14,
@@ -318,6 +344,7 @@
   {
    "name": "イゾラサミットバイパスコース",
    "nameEn": "Isola Summit Bypass",
+   "nameZhTW": "Isola 山頂迂迴雪道",
    "level": "beginner",
    "lengthM": 350,
    "maxSlopeDeg": 10,
@@ -326,6 +353,7 @@
   {
    "name": "イゾラグランバイパスコース",
    "nameEn": "Isola Grand Bypass",
+   "nameZhTW": "Isola Grand 迂迴雪道",
    "level": "beginner",
    "lengthM": 690,
    "maxSlopeDeg": 16,
@@ -334,6 +362,7 @@
   {
    "name": "スチームボートAコース",
    "nameEn": "Steamboat A",
+   "nameZhTW": "蒸汽船A雪道",
    "level": "intermediate",
    "lengthM": 2200,
    "maxSlopeDeg": 26,
@@ -346,6 +375,7 @@
   {
    "name": "スチームボートBコース",
    "nameEn": "Steamboat B",
+   "nameZhTW": "蒸汽船B雪道",
    "level": "intermediate",
    "lengthM": 2100,
    "maxSlopeDeg": 26,
@@ -358,6 +388,7 @@
   {
    "name": "ルスツ No.1コース",
    "nameEn": "Rusutsu No.1",
+   "nameZhTW": "留壽都 No.1 雪道",
    "level": "expert",
    "lengthM": 380,
    "maxSlopeDeg": 35,
@@ -370,6 +401,7 @@
   {
    "name": "ヘブンリーキャニオンコース",
    "nameEn": "Heavenly Canyon",
+   "nameZhTW": "天堂峽谷雪道",
    "level": "advanced",
    "lengthM": 1850,
    "maxSlopeDeg": 29,
@@ -382,6 +414,7 @@
   {
    "name": "ヘブンリースピリットコース",
    "nameEn": "Heavenly Spirit",
+   "nameZhTW": "天堂之魂雪道",
    "level": "advanced",
    "lengthM": 550,
    "maxSlopeDeg": 22,
@@ -394,6 +427,7 @@
   {
    "name": "ヘブンリービューコース",
    "nameEn": "Heavenly View",
+   "nameZhTW": "天堂景觀雪道",
    "level": "intermediate",
    "lengthM": 2700,
    "maxSlopeDeg": 16,
@@ -406,6 +440,7 @@
   {
    "name": "ヘブンリーリッジAコース",
    "nameEn": "Heavenly Ridge A",
+   "nameZhTW": "天堂山脊A雪道",
    "level": "advanced",
    "lengthM": 1250,
    "maxSlopeDeg": 30,
@@ -418,6 +453,7 @@
   {
    "name": "ヘブンリーリッジBコース",
    "nameEn": "Heavenly Ridge B",
+   "nameZhTW": "天堂山脊B雪道",
    "level": "intermediate",
    "lengthM": 1000,
    "maxSlopeDeg": 20,
@@ -426,6 +462,7 @@
   {
    "name": "ヘブンリートレイルコース",
    "nameEn": "Heavenly Trail",
+   "nameZhTW": "天堂小徑雪道",
    "level": "intermediate",
    "lengthM": 350,
    "maxSlopeDeg": 18,

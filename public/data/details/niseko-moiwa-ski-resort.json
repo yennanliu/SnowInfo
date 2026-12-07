@@ -6,6 +6,7 @@
   {
    "name": "Giant Run",
    "nameEn": "Giant Run",
+   "nameZhTW": "巨人雪道",
    "level": "advanced",
    "lengthM": 600,
    "feature": {
@@ -16,6 +17,7 @@
   {
    "name": "Expert Run",
    "nameEn": "Expert Run",
+   "nameZhTW": "高手雪道",
    "level": "advanced",
    "lengthM": 800,
    "feature": {
@@ -26,6 +28,7 @@
   {
    "name": "Shirakaba Slope (A)",
    "nameEn": "Shirakaba Slope (A)",
+   "nameZhTW": "白樺雪坡 (A)",
    "level": "advanced",
    "lengthM": 500,
    "feature": {
@@ -36,6 +39,7 @@
   {
    "name": "Shirakaba Slope (B)",
    "nameEn": "Shirakaba Slope (B)",
+   "nameZhTW": "白樺雪坡 (B)",
    "level": "advanced",
    "lengthM": 500,
    "feature": {
@@ -46,6 +50,7 @@
   {
    "name": "Forest Run",
    "nameEn": "Forest Run",
+   "nameZhTW": "森林雪道",
    "level": "intermediate",
    "lengthM": 600,
    "feature": {
@@ -56,6 +61,7 @@
   {
    "name": "Sky Slope",
    "nameEn": "Sky Slope",
+   "nameZhTW": "天空雪坡",
    "level": "intermediate",
    "lengthM": 2000,
    "feature": {
@@ -66,6 +72,7 @@
   {
    "name": "Main Burn",
    "nameEn": "Main Burn",
+   "nameZhTW": "主雪道",
    "level": "intermediate",
    "lengthM": 1200,
    "feature": {
@@ -76,6 +83,7 @@
   {
    "name": "Fairy Tale",
    "nameEn": "Fairy Tale",
+   "nameZhTW": "童話雪道",
    "level": "beginner",
    "lengthM": 400,
    "feature": {
@@ -86,6 +94,7 @@
   {
    "name": "Sky Slope",
    "nameEn": "Sky Slope (novice)",
+   "nameZhTW": "天空雪坡",
    "level": "beginner",
    "lengthM": 2000,
    "feature": {

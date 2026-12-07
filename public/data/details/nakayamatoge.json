@@ -14,6 +14,7 @@
   {
    "name": "シルバーコース",
    "nameEn": "Silver",
+   "nameZhTW": "銀色雪道",
    "level": "intermediate",
    "lengthM": 700,
    "maxSlopeDeg": 24,
@@ -25,6 +26,7 @@
   {
    "name": "ダウンヒルコース",
    "nameEn": "Downhill",
+   "nameZhTW": "滑降雪道",
    "level": "advanced",
    "lengthM": 850,
    "maxSlopeDeg": 22,

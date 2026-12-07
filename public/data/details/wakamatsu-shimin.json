@@ -6,6 +6,7 @@
   {
    "name": "Aコース",
    "nameEn": "A course",
+   "nameZhTW": "A 雪道",
    "level": "intermediate",
    "lengthM": 1080,
    "maxSlopeDeg": 20,
@@ -14,6 +15,7 @@
   {
    "name": "Bコース",
    "nameEn": "B course",
+   "nameZhTW": "B 雪道",
    "level": "advanced",
    "lengthM": 693,
    "maxSlopeDeg": 23,
@@ -26,6 +28,7 @@
   {
    "name": "Cコース",
    "nameEn": "C course",
+   "nameZhTW": "C 雪道",
    "level": "intermediate",
    "lengthM": 900,
    "maxSlopeDeg": 20,
@@ -34,6 +37,7 @@
   {
    "name": "スーパーAロープトウ",
    "nameEn": "Super A rope tow",
+   "nameZhTW": "超級A拖繩",
    "level": "beginner",
    "lengthM": 210
   }

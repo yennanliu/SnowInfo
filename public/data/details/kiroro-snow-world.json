@@ -42,6 +42,7 @@
   {
    "name": "コース1",
    "nameEn": "Course 1",
+   "nameZhTW": "雪道1",
    "level": "intermediate",
    "lengthM": 4050,
    "maxSlopeDeg": 23.9,
@@ -50,6 +51,7 @@
   {
    "name": "コース2",
    "nameEn": "Course 2",
+   "nameZhTW": "雪道2",
    "level": "advanced",
    "lengthM": 3500,
    "maxSlopeDeg": 34.6,
@@ -58,6 +60,7 @@
   {
    "name": "コース3",
    "nameEn": "Course 3",
+   "nameZhTW": "雪道3",
    "level": "advanced",
    "lengthM": 3800,
    "maxSlopeDeg": 34.6,
@@ -66,6 +69,7 @@
   {
    "name": "コース4",
    "nameEn": "Course 4",
+   "nameZhTW": "雪道4",
    "level": "advanced",
    "lengthM": 1250,
    "maxSlopeDeg": 27.2,
@@ -74,6 +78,7 @@
   {
    "name": "コース5",
    "nameEn": "Course 5",
+   "nameZhTW": "雪道5",
    "level": "advanced",
    "lengthM": 1150,
    "maxSlopeDeg": 33.7,
@@ -82,6 +87,7 @@
   {
    "name": "コース6",
    "nameEn": "Course 6",
+   "nameZhTW": "雪道6",
    "level": "advanced",
    "lengthM": 1100,
    "maxSlopeDeg": 36.8,
@@ -90,6 +96,7 @@
   {
    "name": "コース7",
    "nameEn": "Course 7",
+   "nameZhTW": "雪道7",
    "level": "intermediate",
    "lengthM": 2500,
    "maxSlopeDeg": 16,
@@ -98,6 +105,7 @@
   {
    "name": "コース8",
    "nameEn": "Course 8",
+   "nameZhTW": "雪道8",
    "level": "beginner",
    "lengthM": 710,
    "maxSlopeDeg": 10.3,
@@ -106,6 +114,7 @@
   {
    "name": "コース9",
    "nameEn": "Course 9",
+   "nameZhTW": "雪道9",
    "level": "beginner",
    "lengthM": 650,
    "maxSlopeDeg": 14.6,
@@ -114,6 +123,7 @@
   {
    "name": "コース10",
    "nameEn": "Course 10",
+   "nameZhTW": "雪道10",
    "level": "beginner",
    "lengthM": 1900,
    "maxSlopeDeg": 15.3,
@@ -122,6 +132,7 @@
   {
    "name": "コース11",
    "nameEn": "Course 11",
+   "nameZhTW": "雪道11",
    "level": "intermediate",
    "lengthM": 1000,
    "maxSlopeDeg": 25.4,
@@ -130,6 +141,7 @@
   {
    "name": "コース12",
    "nameEn": "Course 12",
+   "nameZhTW": "雪道12",
    "level": "advanced",
    "lengthM": 1100,
    "maxSlopeDeg": 23.2,
@@ -138,6 +150,7 @@
   {
    "name": "コース13",
    "nameEn": "Course 13",
+   "nameZhTW": "雪道13",
    "level": "intermediate",
    "lengthM": 1150,
    "maxSlopeDeg": 23.2,
@@ -146,6 +159,7 @@
   {
    "name": "コース14",
    "nameEn": "Course 14",
+   "nameZhTW": "雪道14",
    "level": "intermediate",
    "lengthM": 1950,
    "maxSlopeDeg": 25.7,
@@ -154,6 +168,7 @@
   {
    "name": "コース15",
    "nameEn": "Course 15",
+   "nameZhTW": "雪道15",
    "level": "intermediate",
    "lengthM": 2050,
    "maxSlopeDeg": 25.4,
@@ -162,6 +177,7 @@
   {
    "name": "コース16",
    "nameEn": "Course 16",
+   "nameZhTW": "雪道16",
    "level": "beginner",
    "lengthM": 500,
    "maxSlopeDeg": 14,
@@ -170,6 +186,7 @@
   {
    "name": "コース17",
    "nameEn": "Course 17",
+   "nameZhTW": "雪道17",
    "level": "advanced",
    "lengthM": 400,
    "maxSlopeDeg": 27.5,
@@ -178,6 +195,7 @@
   {
    "name": "コース18",
    "nameEn": "Course 18",
+   "nameZhTW": "雪道18",
    "level": "intermediate",
    "lengthM": 1150,
    "maxSlopeDeg": 23.4,
@@ -186,6 +204,7 @@
   {
    "name": "コース19",
    "nameEn": "Course 19",
+   "nameZhTW": "雪道19",
    "level": "intermediate",
    "lengthM": 1250,
    "maxSlopeDeg": 21.3,
@@ -194,6 +213,7 @@
   {
    "name": "コース20",
    "nameEn": "Course 20",
+   "nameZhTW": "雪道20",
    "level": "advanced",
    "lengthM": 1450,
    "maxSlopeDeg": 26.6,
@@ -202,6 +222,7 @@
   {
    "name": "コース21",
    "nameEn": "Course 21",
+   "nameZhTW": "雪道21",
    "level": "beginner",
    "lengthM": 250,
    "maxSlopeDeg": 6.6,
@@ -210,6 +231,7 @@
   {
    "name": "コース22",
    "nameEn": "Course 22",
+   "nameZhTW": "雪道22",
    "level": "advanced",
    "lengthM": 600,
    "maxSlopeDeg": 25,
@@ -218,6 +240,7 @@
   {
    "name": "コース23",
    "nameEn": "Course 23",
+   "nameZhTW": "雪道23",
    "level": "beginner",
    "lengthM": 900,
    "maxSlopeDeg": 7,

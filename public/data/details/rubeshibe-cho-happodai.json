@@ -6,6 +6,7 @@
   {
    "name": "ファミリーＡコース",
    "nameEn": "Family A",
+   "nameZhTW": "家庭A雪道",
    "lengthM": 500,
    "maxSlopeDeg": 18,
    "avgSlopeDeg": 12
@@ -13,6 +14,7 @@
   {
    "name": "ファミリーＢコース",
    "nameEn": "Family B",
+   "nameZhTW": "家庭B雪道",
    "lengthM": 550,
    "maxSlopeDeg": 23,
    "avgSlopeDeg": 11
@@ -20,6 +22,7 @@
   {
    "name": "初心者コース",
    "nameEn": "Beginner",
+   "nameZhTW": "初學者雪道",
    "level": "beginner",
    "lengthM": 1000,
    "maxSlopeDeg": 12,

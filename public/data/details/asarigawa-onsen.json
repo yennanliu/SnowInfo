@@ -6,6 +6,7 @@
   {
    "name": "グリーンBコース",
    "nameEn": "Green B",
+   "nameZhTW": "綠色B雪道",
    "level": "beginner",
    "lengthM": 1100,
    "maxSlopeDeg": 24,
@@ -18,6 +19,7 @@
   {
    "name": "イエローBコース",
    "nameEn": "Yellow B",
+   "nameZhTW": "黃色B雪道",
    "level": "beginner",
    "lengthM": 500,
    "maxSlopeDeg": 19,
@@ -30,6 +32,7 @@
   {
    "name": "初心者ゾーン",
    "nameEn": "Beginner zone",
+   "nameZhTW": "初學者區",
    "level": "beginner",
    "feature": {
     "en": "Beginner area served by a snow escalator",
@@ -39,6 +42,7 @@
   {
    "name": "パープルコース",
    "nameEn": "Purple",
+   "nameZhTW": "紫色雪道",
    "level": "intermediate",
    "lengthM": 1100,
    "maxSlopeDeg": 24,
@@ -51,6 +55,7 @@
   {
    "name": "レッドAコース",
    "nameEn": "Red A",
+   "nameZhTW": "紅色A雪道",
    "level": "intermediate",
    "lengthM": 800,
    "maxSlopeDeg": 23,
@@ -63,6 +68,7 @@
   {
    "name": "イエローAコース",
    "nameEn": "Yellow A",
+   "nameZhTW": "黃色A雪道",
    "level": "intermediate",
    "lengthM": 500,
    "maxSlopeDeg": 19,
@@ -75,6 +81,7 @@
   {
    "name": "ブルーコース",
    "nameEn": "Blue",
+   "nameZhTW": "藍色雪道",
    "level": "advanced",
    "lengthM": 1500,
    "maxSlopeDeg": 29,
@@ -87,6 +94,7 @@
   {
    "name": "グリーンAコース",
    "nameEn": "Green A",
+   "nameZhTW": "綠色A雪道",
    "level": "expert",
    "lengthM": 450,
    "maxSlopeDeg": 30,
@@ -99,6 +107,7 @@
   {
    "name": "レッドBコース",
    "nameEn": "Red B",
+   "nameZhTW": "紅色B雪道",
    "level": "expert",
    "feature": {
     "en": "Ungroomed natural terrain with powder",
@@ -108,6 +117,7 @@
   {
    "name": "オレンジコース",
    "nameEn": "Orange",
+   "nameZhTW": "橘色雪道",
    "level": "expert",
    "maxSlopeDeg": 35,
    "feature": {
@@ -118,6 +128,7 @@
   {
    "name": "ツリーランゾーン",
    "nameEn": "Tree run zone",
+   "nameZhTW": "樹林滑行區",
    "level": "expert",
    "feature": {
     "en": "Tree-run powder zones; helmet required",

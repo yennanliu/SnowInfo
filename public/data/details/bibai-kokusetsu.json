@@ -6,6 +6,7 @@
   {
    "name": "東コース",
    "nameEn": "East",
+   "nameZhTW": "東雪道",
    "level": "beginner",
    "lengthM": 1780,
    "maxSlopeDeg": 22,
@@ -14,6 +15,7 @@
   {
    "name": "パノラマコース",
    "nameEn": "Panorama",
+   "nameZhTW": "全景雪道",
    "level": "advanced",
    "lengthM": 840,
    "maxSlopeDeg": 23,
@@ -22,6 +24,7 @@
   {
    "name": "パラダイスコース",
    "nameEn": "Paradise",
+   "nameZhTW": "天堂雪道",
    "level": "advanced",
    "lengthM": 480,
    "maxSlopeDeg": 24,
@@ -30,6 +33,7 @@
   {
    "name": "西コース",
    "nameEn": "West",
+   "nameZhTW": "西雪道",
    "level": "intermediate",
    "lengthM": 1100,
    "maxSlopeDeg": 20,
@@ -38,6 +42,7 @@
   {
    "name": "林間コース",
    "nameEn": "Forest",
+   "nameZhTW": "林間雪道",
    "level": "advanced",
    "lengthM": 580,
    "maxSlopeDeg": 24,
@@ -46,6 +51,7 @@
   {
    "name": "熊の坂",
    "nameEn": "Kuma-no-saka",
+   "nameZhTW": "熊之坂",
    "level": "advanced"
   }
  ],

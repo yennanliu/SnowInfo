@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import {
   ACCESS_KINDS, COURSE_LEVELS, courseSummary, currentSeason, formatLength, formatYen,
-  type Access, type AccessKind, type Course, type LiveCam, type Localized, type Tickets,
+  type Access, type AccessKind, type Bus, type Course, type LiveCam, type Localized, type Tickets,
 } from '../data/details';
 import { hostOf } from '../format';
 import { t, type Lang } from '../i18n';
@@ -49,7 +49,16 @@ export function Courses({ courses, lang, source }: CoursesProps) {
   const shown = all ? courses : courses.slice(0, COLLAPSED);
   const has = (k: keyof Course) => courses.some((c) => c[k] !== undefined);
   const levels = [...COURSE_LEVELS, 'unknown' as const].filter((l) => sum.byLevel[l] > 0);
-  const name = (c: Course) => (lang === 'en' ? c.nameEn ?? c.name : c.name);
+  const name = (c: Course) => {
+    if (lang === 'en') return <span lang={c.nameEn ? 'en' : 'ja'}>{c.nameEn ?? c.name}</span>;
+    if (!c.nameZhTW) return <span lang="ja">{c.name}</span>;
+    return (
+      <>
+        {c.nameZhTW}
+        <span class="courses__orig" lang="ja">{c.name}</span>
+      </>
+    );
+  };
   const facts = [
     t(lang, 'detail.coursesCount', { n: sum.count }),
     sum.longestM && t(lang, 'detail.coursesLongest', { len: formatLength(sum.longestM) }),
@@ -85,7 +94,7 @@ export function Courses({ courses, lang, source }: CoursesProps) {
           <tbody>
             {shown.map((c, i) => (
               <tr key={`${c.name}-${i}`}>
-                <th scope="row" lang={lang === 'en' && c.nameEn ? 'en' : 'ja'}>{name(c)}</th>
+                <th scope="row">{name(c)}</th>
                 <td>
                   <span class={`level lv--${c.level ?? 'unknown'}`}>{t(lang, `level.${c.level ?? 'unknown'}`)}</span>
                 </td>
@@ -195,6 +204,72 @@ export function TicketPrices({ tickets, lang, today }: TicketsProps) {
       <p>
         <a class="button button--primary" href={tickets.source} target="_blank" rel="noopener">
           {t(lang, 'tickets.official')} <span aria-hidden="true">↗</span>
+        </a>
+      </p>
+    </section>
+  );
+}
+
+/** "about 1 h 30 min" */
+export function formatMinutes(lang: Lang, minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = Math.round(minutes % 60);
+  if (!h) return t(lang, 'bus.min', { m });
+  return m ? t(lang, 'bus.hMin', { h, m }) : t(lang, 'bus.h', { h });
+}
+
+interface BusProps {
+  bus: Bus;
+  lang: Lang;
+  /** Today in JST, YYYY-MM-DD, to tell whether the timetable is this season's. */
+  today: string;
+}
+
+export function BusRoutes({ bus, lang, today }: BusProps) {
+  const season = bus.season;
+  const pretty = (x: string) => x.replace('-', '–');
+  const fare = (free: boolean | undefined, n: number | undefined) =>
+    free ? t(lang, 'bus.free') : n !== undefined ? formatYen(n) : '—';
+  return (
+    <section class="panel">
+      <h2>{t(lang, 'detail.bus')}</h2>
+      {season && <p class="tickets__season">{t(lang, 'bus.season', { season: pretty(season) })}</p>}
+      {season && season < currentSeason(today) && (
+        <p class="card__note">{t(lang, 'bus.oldSeason', { season: pretty(season) })}</p>
+      )}
+      <div class="table-scroll" tabIndex={0} role="region" aria-label={t(lang, 'detail.bus')}>
+        <table class="bus">
+          <thead>
+            <tr>
+              <th scope="col">{t(lang, 'bus.from')}</th>
+              <th scope="col">{t(lang, 'bus.operator')}</th>
+              <th scope="col" class="num">{t(lang, 'bus.time')}</th>
+              <th scope="col" class="num">{t(lang, 'tickets.adult')}</th>
+              <th scope="col" class="num">{t(lang, 'tickets.child')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {bus.routes.map((r, i) => (
+              <tr key={i}>
+                <th scope="row">
+                  {text(r.from, lang)}
+                  {r.to && <span class="bus__sub">{t(lang, 'bus.to', { stop: text(r.to, lang) })}</span>}
+                  {r.reservation && <span class="bus__tag">{t(lang, 'bus.reservation')}</span>}
+                  {r.note && <span class="bus__sub">{text(r.note, lang)}</span>}
+                </th>
+                <td><External href={r.url}>{text(r.operator, lang)}<span aria-hidden="true">↗</span></External></td>
+                <td class="num">{r.minutes ? formatMinutes(lang, r.minutes) : '—'}</td>
+                <td class="num">{fare(r.free, r.adult)}</td>
+                <td class="num">{fare(r.free, r.child)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">{t(lang, 'bus.note')}</p>
+      <p>
+        <a class="button" href={bus.source} target="_blank" rel="noopener">
+          {t(lang, 'bus.official')} <span aria-hidden="true">↗</span>
         </a>
       </p>
     </section>

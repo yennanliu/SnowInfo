@@ -14,6 +14,7 @@
   {
    "name": "うさぎ平コース",
    "nameEn": "Usagidaira",
+   "nameZhTW": "兔平雪道",
    "level": "advanced",
    "lengthM": 840,
    "maxSlopeDeg": 35,
@@ -26,6 +27,7 @@
   {
    "name": "ダイナミックコース",
    "nameEn": "Dynamic",
+   "nameZhTW": "動感雪道",
    "level": "advanced",
    "lengthM": 290,
    "maxSlopeDeg": 37,
@@ -38,6 +40,7 @@
   {
    "name": "クリスタルコース",
    "nameEn": "Crystal",
+   "nameZhTW": "水晶雪道",
    "level": "intermediate",
    "lengthM": 470,
    "maxSlopeDeg": 28,
@@ -50,6 +53,7 @@
   {
    "name": "パノラマコース",
    "nameEn": "Panorama",
+   "nameZhTW": "全景雪道",
    "level": "intermediate",
    "lengthM": 800,
    "maxSlopeDeg": 24,
@@ -62,6 +66,7 @@
   {
    "name": "ファミリーゲレンデ",
    "nameEn": "Family",
+   "nameZhTW": "家庭滑雪區",
    "level": "beginner",
    "lengthM": 400,
    "maxSlopeDeg": 13,
@@ -74,6 +79,7 @@
   {
    "name": "フレンドリーゲレンデ",
    "nameEn": "Friendly",
+   "nameZhTW": "友善滑雪區",
    "level": "beginner",
    "lengthM": 300,
    "maxSlopeDeg": 12,
@@ -86,6 +92,7 @@
   {
    "name": "連絡路コース",
    "nameEn": "Connecting Route",
+   "nameZhTW": "連絡路雪道",
    "level": "beginner",
    "lengthM": 980,
    "maxSlopeDeg": 13,
@@ -98,6 +105,7 @@
   {
    "name": "観光道路コース",
    "nameEn": "Sightseeing Road",
+   "nameZhTW": "觀光道路雪道",
    "level": "beginner",
    "lengthM": 2620,
    "maxSlopeDeg": 7,
@@ -110,6 +118,7 @@
   {
    "name": "からまつコース",
    "nameEn": "Karamatsu",
+   "nameZhTW": "落葉松雪道",
    "level": "advanced",
    "lengthM": 800,
    "maxSlopeDeg": 38,
@@ -122,6 +131,7 @@
   {
    "name": "林間コース",
    "nameEn": "Forest",
+   "nameZhTW": "林間雪道",
    "level": "intermediate",
    "lengthM": 516,
    "maxSlopeDeg": 18,

@@ -14,6 +14,7 @@
   {
    "name": "ホワイトコースA・B",
    "nameEn": "White A/B",
+   "nameZhTW": "白色雪道A・B",
    "level": "beginner",
    "lengthM": 600,
    "feature": {
@@ -24,6 +25,7 @@
   {
    "name": "チャンピオンコース",
    "nameEn": "Champion",
+   "nameZhTW": "冠軍雪道",
    "level": "intermediate",
    "lengthM": 700,
    "feature": {
@@ -34,6 +36,7 @@
   {
    "name": "セントラルコース",
    "nameEn": "Central",
+   "nameZhTW": "中央雪道",
    "level": "intermediate",
    "lengthM": 700,
    "feature": {
@@ -44,6 +47,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "intermediate",
    "lengthM": 850,
    "feature": {
@@ -54,6 +58,7 @@
   {
    "name": "ユートピアコース",
    "nameEn": "Utopia",
+   "nameZhTW": "烏托邦雪道",
    "level": "intermediate",
    "lengthM": 500,
    "feature": {

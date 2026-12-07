@@ -13,55 +13,68 @@
  "courses": [
   {
    "name": "一般ゲレンデ第1",
-   "nameEn": "General Slope 1"
+   "nameEn": "General Slope 1",
+   "nameZhTW": "一般滑雪區第1"
   },
   {
    "name": "一般ゲレンデ第2",
-   "nameEn": "General Slope 2"
+   "nameEn": "General Slope 2",
+   "nameZhTW": "一般滑雪區第2"
   },
   {
    "name": "林間コース",
-   "nameEn": "Forest"
+   "nameEn": "Forest",
+   "nameZhTW": "林間雪道"
   },
   {
    "name": "ジャイアント第1",
-   "nameEn": "Giant 1"
+   "nameEn": "Giant 1",
+   "nameZhTW": "巨人第1"
   },
   {
    "name": "ジャイアント第2",
-   "nameEn": "Giant 2"
+   "nameEn": "Giant 2",
+   "nameZhTW": "巨人第2"
   },
   {
    "name": "イースタンコース",
-   "nameEn": "Eastern"
+   "nameEn": "Eastern",
+   "nameZhTW": "東方雪道"
   },
   {
    "name": "チャレンジコース",
-   "nameEn": "Challenge"
+   "nameEn": "Challenge",
+   "nameZhTW": "挑戰雪道"
   },
   {
    "name": "壁",
-   "nameEn": "The Wall"
+   "nameEn": "The Wall",
+   "nameZhTW": "壁"
   },
   {
    "name": "樹氷コース",
-   "nameEn": "Rime Ice"
+   "nameEn": "Rime Ice",
+   "nameZhTW": "樹冰雪道"
   },
   {
    "name": "ツリーラン エリアⅠ",
-   "nameEn": "Tree Run Area I"
+   "nameEn": "Tree Run Area I",
+   "nameZhTW": "樹林滑行區Ⅰ"
   },
   {
    "name": "ツリーラン エリアⅡ",
-   "nameEn": "Tree Run Area II"
+   "nameEn": "Tree Run Area II",
+   "nameZhTW": "樹林滑行區Ⅱ"
   },
   {
    "name": "ツリーラン エリアⅢ",
-   "nameEn": "Tree Run Area III"
+   "nameEn": "Tree Run Area III",
+   "nameZhTW": "樹林滑行區Ⅲ"
   },
   {
    "name": "ツリーラン フリーエリア",
-   "nameEn": "Tree Run Free Area"
+   "nameEn": "Tree Run Free Area",
+   "nameZhTW": "樹林滑行自由區"
   }
  ],
  "coursesSource": "https://www.nayoro.co.jp/piyashiri/",

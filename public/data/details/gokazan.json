@@ -6,6 +6,7 @@
   {
    "name": "パノラマコース",
    "nameEn": "Panorama",
+   "nameZhTW": "全景雪道",
    "level": "beginner",
    "lengthM": 1000,
    "maxSlopeDeg": 18,
@@ -18,6 +19,7 @@
   {
    "name": "シルバーコース",
    "nameEn": "Silver",
+   "nameZhTW": "銀色雪道",
    "level": "intermediate",
    "lengthM": 600,
    "maxSlopeDeg": 22,
@@ -30,6 +32,7 @@
   {
    "name": "ゴールデンコース",
    "nameEn": "Golden",
+   "nameZhTW": "金色雪道",
    "level": "advanced",
    "lengthM": 500,
    "maxSlopeDeg": 24,
@@ -42,6 +45,7 @@
   {
    "name": "オホーツクコース",
    "nameEn": "Okhotsk",
+   "nameZhTW": "鄂霍次克雪道",
    "level": "advanced",
    "lengthM": 600,
    "maxSlopeDeg": 27,

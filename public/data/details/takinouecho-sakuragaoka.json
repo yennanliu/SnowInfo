@@ -6,6 +6,7 @@
   {
    "name": "ダイナミックコース",
    "nameEn": "Dynamic",
+   "nameZhTW": "動感雪道",
    "lengthM": 500,
    "maxSlopeDeg": 35,
    "avgSlopeDeg": 20
@@ -13,6 +14,7 @@
   {
    "name": "渓谷コース",
    "nameEn": "Valley",
+   "nameZhTW": "溪谷雪道",
    "lengthM": 600,
    "maxSlopeDeg": 33,
    "avgSlopeDeg": 15
@@ -20,6 +22,7 @@
   {
    "name": "林間コース",
    "nameEn": "Forest",
+   "nameZhTW": "林間雪道",
    "lengthM": 600,
    "maxSlopeDeg": 27,
    "avgSlopeDeg": 17
@@ -27,6 +30,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "lengthM": 250,
    "maxSlopeDeg": 12,
    "avgSlopeDeg": 11

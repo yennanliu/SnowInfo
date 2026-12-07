@@ -636,18 +636,27 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 .lv--expert.level::before { border-radius: 2px; transform: rotate(45deg); }
 
 .table-scroll { overflow-x: auto; margin: 4px 0 6px; border: 1px solid var(--border); border-radius: 12px; }
-.courses, .tickets { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.courses th, .courses td, .tickets th, .tickets td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-.courses thead th, .tickets thead th {
+.courses, .tickets, .bus { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.courses th, .courses td, .tickets th, .tickets td, .bus th, .bus td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.courses thead th, .tickets thead th, .bus thead th {
   position: sticky; top: 0; background: var(--surface-2); color: var(--muted);
   font-size: 0.75rem; font-weight: 600; white-space: nowrap;
 }
-.courses tbody tr:last-child > *, .tickets tbody tr:last-child > * { border-bottom: 0; }
-.courses tbody tr:hover, .tickets tbody tr:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.courses tbody tr:last-child > *, .tickets tbody tr:last-child > *, .bus tbody tr:last-child > * { border-bottom: 0; }
+.courses tbody tr:hover, .tickets tbody tr:hover, .bus tbody tr:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
 .courses tbody th { font-weight: 600; white-space: nowrap; }
-.courses .num, .tickets .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.courses .num, .tickets .num, .bus .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .courses__feature { color: var(--muted); min-width: 14rem; }
 .tickets tbody th { font-weight: 500; }
+.courses__orig { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+.bus tbody th { font-weight: 600; min-width: 10rem; }
+.bus td.num:nth-child(n + 4) { font-weight: 700; }
+.bus td a { white-space: nowrap; }
+.bus__sub { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+.bus__tag {
+  display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent);
+}
 .tickets td.num { font-weight: 700; }
 .tickets__season { font-weight: 600; }
 

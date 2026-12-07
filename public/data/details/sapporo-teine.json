@@ -6,6 +6,7 @@
   {
    "name": "シティビュークルーズ",
    "nameEn": "City View Cruise (HZ-1)",
+   "nameZhTW": "市景巡遊",
    "level": "intermediate",
    "lengthM": 1200,
    "maxSlopeDeg": 21,
@@ -18,6 +19,7 @@
   {
    "name": "シティビューパノラマ",
    "nameEn": "City View Panorama (HZ-2)",
+   "nameZhTW": "市景全景",
    "level": "intermediate",
    "lengthM": 1200,
    "maxSlopeDeg": 30,
@@ -30,6 +32,7 @@
   {
    "name": "女子大回転",
    "nameEn": "Women's Giant Slalom (HZ-3)",
+   "nameZhTW": "女子大迴轉",
    "level": "advanced",
    "lengthM": 2000,
    "maxSlopeDeg": 34,
@@ -42,6 +45,7 @@
   {
    "name": "北かべ",
    "nameEn": "Kitakabe (HZ-4)",
+   "nameZhTW": "北壁",
    "level": "expert",
    "lengthM": 1500,
    "maxSlopeDeg": 36,
@@ -54,6 +58,7 @@
   {
    "name": "ナチュラル",
    "nameEn": "Natural (HZ-5)",
+   "nameZhTW": "自然",
    "level": "beginner",
    "lengthM": 4000,
    "maxSlopeDeg": 12,
@@ -66,6 +71,7 @@
   {
    "name": "男女回転",
    "nameEn": "Slalom (HZ-6)",
+   "nameZhTW": "男女迴轉",
    "level": "advanced",
    "lengthM": 700,
    "maxSlopeDeg": 34,
@@ -78,6 +84,7 @@
   {
    "name": "パラダイス",
    "nameEn": "Paradise (HZ-7)",
+   "nameZhTW": "天堂",
    "level": "beginner",
    "lengthM": 600,
    "maxSlopeDeg": 24,
@@ -90,6 +97,7 @@
   {
    "name": "レインボー",
    "nameEn": "Rainbow (OZ-1)",
+   "nameZhTW": "彩虹",
    "level": "beginner",
    "lengthM": 1700,
    "maxSlopeDeg": 11,
@@ -102,6 +110,7 @@
   {
    "name": "白樺サンシャイン",
    "nameEn": "Shirakaba Sunshine (OZ-2)",
+   "nameZhTW": "白樺陽光",
    "level": "beginner",
    "lengthM": 520,
    "maxSlopeDeg": 20,
@@ -114,6 +123,7 @@
   {
    "name": "白樺サントラップ",
    "nameEn": "Shirakaba Suntrap (OZ-3)",
+   "nameZhTW": "白樺暖陽",
    "level": "beginner",
    "lengthM": 520,
    "maxSlopeDeg": 21,
@@ -126,6 +136,7 @@
   {
    "name": "白樺サンライズ",
    "nameEn": "Shirakaba Sunrise (OZ-4)",
+   "nameZhTW": "白樺日出",
    "level": "intermediate",
    "lengthM": 300,
    "maxSlopeDeg": 20,
@@ -138,6 +149,7 @@
   {
    "name": "白樺サンダンス",
    "nameEn": "Shirakaba Sundance (OZ-5)",
+   "nameZhTW": "白樺太陽舞",
    "level": "beginner",
    "lengthM": 350,
    "maxSlopeDeg": 15,
@@ -150,6 +162,7 @@
   {
    "name": "聖火台オーシャンダイブ",
    "nameEn": "Seikadai Ocean Dive (OZ-6)",
+   "nameZhTW": "聖火台海洋潛水",
    "level": "advanced",
    "lengthM": 520,
    "maxSlopeDeg": 38,
@@ -162,6 +175,7 @@
   {
    "name": "聖火台オーシャンクルーズ",
    "nameEn": "Seikadai Ocean Cruise (OZ-7)",
+   "nameZhTW": "聖火台海洋巡航",
    "level": "intermediate",
    "lengthM": 520,
    "maxSlopeDeg": 23,
@@ -174,6 +188,7 @@
   {
    "name": "聖火台オーシャンストリーム",
    "nameEn": "Seikadai Ocean Stream (OZ-8)",
+   "nameZhTW": "聖火台海流",
    "level": "beginner",
    "lengthM": 800,
    "maxSlopeDeg": 15,

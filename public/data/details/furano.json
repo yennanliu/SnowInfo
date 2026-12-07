@@ -6,6 +6,7 @@
   {
    "name": "D1コース",
    "nameEn": "D1",
+   "nameZhTW": "D1 雪道",
    "level": "beginner",
    "lengthM": 795,
    "maxSlopeDeg": 26,
@@ -18,6 +19,7 @@
   {
    "name": "D2コース",
    "nameEn": "D2",
+   "nameZhTW": "D2 雪道",
    "level": "beginner",
    "lengthM": 510,
    "maxSlopeDeg": 23,
@@ -30,6 +32,7 @@
   {
    "name": "B1コース",
    "nameEn": "B1",
+   "nameZhTW": "B1 雪道",
    "level": "beginner",
    "lengthM": 1410,
    "maxSlopeDeg": 25,
@@ -42,6 +45,7 @@
   {
    "name": "B2コース",
    "nameEn": "B2",
+   "nameZhTW": "B2 雪道",
    "level": "beginner",
    "lengthM": 660,
    "maxSlopeDeg": 18,
@@ -54,6 +58,7 @@
   {
    "name": "C1コース",
    "nameEn": "C1",
+   "nameZhTW": "C1 雪道",
    "level": "beginner",
    "lengthM": 700,
    "maxSlopeDeg": 19,
@@ -66,6 +71,7 @@
   {
    "name": "E2コース",
    "nameEn": "E2",
+   "nameZhTW": "E2 雪道",
    "level": "intermediate",
    "lengthM": 620,
    "maxSlopeDeg": 31,
@@ -78,6 +84,7 @@
   {
    "name": "D3コース",
    "nameEn": "D3",
+   "nameZhTW": "D3 雪道",
    "level": "intermediate",
    "lengthM": 530,
    "maxSlopeDeg": 22,
@@ -90,6 +97,7 @@
   {
    "name": "A2コース",
    "nameEn": "A2",
+   "nameZhTW": "A2 雪道",
    "level": "intermediate",
    "lengthM": 1750,
    "maxSlopeDeg": 22,
@@ -102,6 +110,7 @@
   {
    "name": "A1コース",
    "nameEn": "A1",
+   "nameZhTW": "A1 雪道",
    "level": "intermediate",
    "lengthM": 850,
    "maxSlopeDeg": 21,
@@ -114,6 +123,7 @@
   {
    "name": "C2コース",
    "nameEn": "C2",
+   "nameZhTW": "C2 雪道",
    "level": "intermediate",
    "lengthM": 570,
    "maxSlopeDeg": 20,
@@ -126,6 +136,7 @@
   {
    "name": "H1コース",
    "nameEn": "H1",
+   "nameZhTW": "H1 雪道",
    "level": "intermediate",
    "lengthM": 1500,
    "maxSlopeDeg": 25,
@@ -138,6 +149,7 @@
   {
    "name": "E1コース",
    "nameEn": "E1",
+   "nameZhTW": "E1 雪道",
    "level": "advanced",
    "lengthM": 430,
    "maxSlopeDeg": 25,
@@ -150,6 +162,7 @@
   {
    "name": "A4コース",
    "nameEn": "A4",
+   "nameZhTW": "A4 雪道",
    "level": "advanced",
    "lengthM": 500,
    "maxSlopeDeg": 29,
@@ -162,6 +175,7 @@
   {
    "name": "A3コース",
    "nameEn": "A3",
+   "nameZhTW": "A3 雪道",
    "level": "advanced",
    "lengthM": 1770,
    "maxSlopeDeg": 30,
@@ -174,6 +188,7 @@
   {
    "name": "G1コース",
    "nameEn": "G1",
+   "nameZhTW": "G1 雪道",
    "level": "beginner",
    "lengthM": 1080,
    "maxSlopeDeg": 28,
@@ -186,6 +201,7 @@
   {
    "name": "F1コース",
    "nameEn": "F1",
+   "nameZhTW": "F1 雪道",
    "level": "beginner",
    "lengthM": 1900,
    "maxSlopeDeg": 17,
@@ -198,6 +214,7 @@
   {
    "name": "F4コース",
    "nameEn": "F4",
+   "nameZhTW": "F4 雪道",
    "level": "beginner",
    "lengthM": 890,
    "maxSlopeDeg": 18,
@@ -210,6 +227,7 @@
   {
    "name": "F5コース",
    "nameEn": "F5",
+   "nameZhTW": "F5 雪道",
    "level": "beginner",
    "lengthM": 1020,
    "maxSlopeDeg": 18,
@@ -222,6 +240,7 @@
   {
    "name": "F6コース",
    "nameEn": "F6",
+   "nameZhTW": "F6 雪道",
    "level": "beginner",
    "lengthM": 1170,
    "maxSlopeDeg": 19,
@@ -234,6 +253,7 @@
   {
    "name": "F7コース",
    "nameEn": "F7",
+   "nameZhTW": "F7 雪道",
    "level": "beginner",
    "lengthM": 690,
    "maxSlopeDeg": 18,
@@ -246,6 +266,7 @@
   {
    "name": "G2コース",
    "nameEn": "G2",
+   "nameZhTW": "G2 雪道",
    "level": "intermediate",
    "lengthM": 410,
    "maxSlopeDeg": 25,
@@ -258,6 +279,7 @@
   {
    "name": "F2コース",
    "nameEn": "F2",
+   "nameZhTW": "F2 雪道",
    "level": "intermediate",
    "lengthM": 880,
    "maxSlopeDeg": 23,
@@ -270,6 +292,7 @@
   {
    "name": "K1コース",
    "nameEn": "K1",
+   "nameZhTW": "K1 雪道",
    "level": "intermediate",
    "lengthM": 1320,
    "maxSlopeDeg": 29,
@@ -282,6 +305,7 @@
   {
    "name": "G3コース",
    "nameEn": "G3",
+   "nameZhTW": "G3 雪道",
    "level": "intermediate",
    "lengthM": 660,
    "maxSlopeDeg": 26,
@@ -294,6 +318,7 @@
   {
    "name": "K2コース",
    "nameEn": "K2",
+   "nameZhTW": "K2 雪道",
    "level": "advanced",
    "lengthM": 280,
    "maxSlopeDeg": 34,
@@ -306,6 +331,7 @@
   {
    "name": "K4コース",
    "nameEn": "K4",
+   "nameZhTW": "K4 雪道",
    "level": "advanced",
    "lengthM": 360,
    "maxSlopeDeg": 25,
@@ -318,6 +344,7 @@
   {
    "name": "K3コース",
    "nameEn": "K3",
+   "nameZhTW": "K3 雪道",
    "level": "advanced",
    "lengthM": 340,
    "maxSlopeDeg": 27,
@@ -330,6 +357,7 @@
   {
    "name": "プレミアムゾーン",
    "nameEn": "Premium Zone",
+   "nameZhTW": "頂級區",
    "level": "advanced",
    "lengthM": 830,
    "maxSlopeDeg": 34,

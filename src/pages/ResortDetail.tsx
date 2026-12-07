@@ -1,7 +1,7 @@
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { markersFor } from '../components/mapMarkers';
-import { Courses, GettingThere, LiveCams, TicketPrices } from '../components/ResortExtras';
+import { BusRoutes, Courses, GettingThere, LiveCams, TicketPrices } from '../components/ResortExtras';
 import { ResortMap } from '../components/ResortMap';
 import { SnowChart } from '../components/SnowChart';
 import { SnowDepthMeter } from '../components/SnowDepthMeter';
@@ -209,6 +209,9 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
         ) : (
           osmCourses.length > 0 && <Courses courses={osmCourses} lang={lang} />
         )}
+
+        {/* Wide table, so it sits in the main column rather than beside "Getting there". */}
+        {details?.bus && <BusRoutes bus={details.bus} lang={lang} today={today} />}
 
         {hasAbout && (
           <section class="panel">

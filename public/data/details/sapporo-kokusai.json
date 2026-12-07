@@ -28,6 +28,7 @@
   {
    "name": "林間コース",
    "nameEn": "Forest",
+   "nameZhTW": "林間雪道",
    "level": "beginner",
    "lengthM": 1200,
    "maxSlopeDeg": 12,
@@ -40,6 +41,7 @@
   {
    "name": "メルヘンコース",
    "nameEn": "Märchen",
+   "nameZhTW": "童話雪道",
    "level": "beginner",
    "lengthM": 2400,
    "maxSlopeDeg": 12,
@@ -52,6 +54,7 @@
   {
    "name": "ウッディコース",
    "nameEn": "Woody",
+   "nameZhTW": "樹林雪道",
    "level": "intermediate",
    "lengthM": 1200,
    "maxSlopeDeg": 16,
@@ -64,6 +67,7 @@
   {
    "name": "スイングコース",
    "nameEn": "Swing",
+   "nameZhTW": "搖擺雪道",
    "level": "intermediate",
    "lengthM": 2000,
    "maxSlopeDeg": 28,
@@ -76,6 +80,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "intermediate",
    "lengthM": 1600,
    "maxSlopeDeg": 20,
@@ -88,6 +93,7 @@
   {
    "name": "エコーコース",
    "nameEn": "Echo",
+   "nameZhTW": "回聲雪道",
    "level": "advanced",
    "lengthM": 1000,
    "maxSlopeDeg": 22,
@@ -100,6 +106,7 @@
   {
    "name": "ダウンヒルコース",
    "nameEn": "Downhill",
+   "nameZhTW": "滑降雪道",
    "level": "advanced",
    "lengthM": 2200,
    "maxSlopeDeg": 30,
@@ -112,6 +119,7 @@
   {
    "name": "初心者・そりコース",
    "nameEn": "Beginner & sled area",
+   "nameZhTW": "初學者・雪橇雪道",
    "level": "beginner",
    "feature": {
     "en": "Free sledding area",

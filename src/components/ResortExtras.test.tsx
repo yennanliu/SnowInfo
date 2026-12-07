@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/preact';
-import { Courses, GettingThere, LiveCams, TicketPrices } from './ResortExtras';
-import type { Course, Tickets } from '../data/details';
+import { BusRoutes, Courses, GettingThere, LiveCams, TicketPrices } from './ResortExtras';
+import type { Bus, Course, Tickets } from '../data/details';
 
 const L = (en: string, zhTW = `${en}中`) => ({ en, zhTW });
 
@@ -29,7 +29,16 @@ describe('Courses', () => {
     expect(screen.getByRole('link', { name: 'x.jp' }).getAttribute('href')).toBe('https://x.jp/courses');
   });
 
-  it('uses the Japanese name and Chinese notes in zh-TW', () => {
+  it('uses the Chinese name in zh-TW, with the original below it', () => {
+    const zh: Course[] = [{ name: 'パノラマコース', nameZhTW: '全景雪道', level: 'beginner' }, { name: '林間' }];
+    render(<Courses courses={zh} lang="zh-TW" />);
+    const header = screen.getByRole('rowheader', { name: /全景雪道/ });
+    expect(header.textContent).toBe('全景雪道パノラマコース');
+    expect(within(header).getByText('パノラマコース').getAttribute('lang')).toBe('ja');
+    expect(screen.getByRole('rowheader', { name: '林間' })).toBeTruthy();
+  });
+
+  it('falls back to the Japanese name and shows Chinese notes in zh-TW', () => {
     render(<Courses courses={courses} lang="zh-TW" source="https://x.jp/courses" />);
     expect(screen.getByRole('rowheader', { name: 'D1コース' })).toBeTruthy();
     expect(screen.getByText('平緩')).toBeTruthy();
@@ -102,5 +111,37 @@ describe('TicketPrices', () => {
     const noSeason: Tickets = { rows: tickets.rows, source: tickets.source };
     render(<TicketPrices tickets={noSeason} lang="zh-TW" today="2026-12-07" />);
     expect(screen.getByText('官網未註明這是哪一季的票價。')).toBeTruthy();
+  });
+});
+
+describe('BusRoutes', () => {
+  const bus: Bus = {
+    season: '2026-27',
+    source: 'https://x.jp/access',
+    routes: [
+      { operator: L('Chuo Bus', '中央巴士'), from: L('New Chitose Airport', '新千歲機場'), to: L('Hirafu', '比羅夫'), minutes: 180, adult: 2600, child: 1300, reservation: true, url: 'https://bus.jp/a' },
+      { operator: L('Resort', '雪場'), from: L('Kutchan Station', '俱知安站'), free: true, note: L('Hourly', '每小時一班'), url: 'https://x.jp/shuttle' },
+    ],
+  };
+
+  it('shows one row per route with where to board, time and fares', () => {
+    render(<BusRoutes bus={bus} lang="en" today="2026-12-07" />);
+    expect(screen.getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['From', 'Operator', 'Time', 'Adult', 'Child']);
+    const row = screen.getByRole('row', { name: /New Chitose Airport/ });
+    expect(within(row).getAllByRole('cell').map((c) => c.textContent)).toEqual(['Chuo Bus↗', 'about 3 h', '¥2,600', '¥1,300']);
+    expect(within(row).getByText(/to Hirafu/)).toBeTruthy();
+    expect(within(row).getByText('Reservation needed')).toBeTruthy();
+    expect(within(row).getByRole('link', { name: /Chuo Bus/ }).getAttribute('href')).toBe('https://bus.jp/a');
+    const free = screen.getByRole('row', { name: /Kutchan/ });
+    expect(within(free).getAllByRole('cell').map((c) => c.textContent)).toEqual(['Resort↗', '—', 'Free', 'Free']);
+    expect(screen.getByText('2026–27 season')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Official access page/ }).getAttribute('href')).toBe('https://x.jp/access');
+  });
+
+  it('speaks Chinese in zh-TW and warns about an old season', () => {
+    render(<BusRoutes bus={{ ...bus, season: '2025-26' }} lang="zh-TW" today="2026-12-07" />);
+    expect(screen.getByRole('row', { name: /新千歲機場/ })).toBeTruthy();
+    expect(screen.getByText('每小時一班')).toBeTruthy();
+    expect(screen.getByText(/2025–26 雪季/, { selector: '.card__note' })).toBeTruthy();
   });
 });

@@ -63,6 +63,64 @@ describe('parseDetails', () => {
   });
 });
 
+describe('parseDetails: course names in Chinese', () => {
+  it('keeps a zh-TW course name', () => {
+    const { details, errors } = parseDetails({ ...good, courses: [{ name: 'パノラマコース', nameZhTW: '全景雪道' }] });
+    expect(errors).toEqual([]);
+    expect(details?.courses[0]?.nameZhTW).toBe('全景雪道');
+  });
+
+  it('reports an empty zh-TW name', () => {
+    expect(parseDetails({ ...good, courses: [{ name: 'A', nameZhTW: ' ' }] }).errors).toEqual(['courses[0].nameZhTW must be text']);
+  });
+});
+
+describe('parseDetails: buses', () => {
+  const route = {
+    operator: L('Chuo Bus'), from: L('New Chitose Airport'), to: L('Hirafu'),
+    minutes: 180, adult: 2600, child: 1300, url: 'https://bus.example.jp/route',
+  };
+  const bus = {
+    season: '2026-27',
+    routes: [route, { operator: L('Resort'), from: L('Kutchan Station'), free: true, url: 'https://example.jp/shuttle' }],
+    source: 'https://example.jp/access',
+  };
+
+  it('accepts routes with fares and free shuttles', () => {
+    const { details, errors } = parseDetails({ ...good, bus });
+    expect(errors).toEqual([]);
+    expect(details?.bus?.routes).toHaveLength(2);
+    expect(details?.bus?.routes[1]?.free).toBe(true);
+    expect(details?.bus?.season).toBe('2026-27');
+  });
+
+  it('counts as something to show on its own', () => {
+    const { details } = parseDetails({ id: 'x', checkedAt: '2026-12-07', bus });
+    expect(details && hasDetails(details)).toBe(true);
+  });
+
+  it('reports bad routes and keeps the good ones', () => {
+    const { details, errors } = parseDetails({
+      ...good,
+      bus: {
+        source: 'https://example.jp/access',
+        routes: [route, { ...route, adult: 99.5 }, { ...route, url: 'ftp://x' }, { ...route, from: 'Sapporo' }, { ...route, minutes: -3 }],
+      },
+    });
+    expect(errors).toEqual([
+      'bus.routes[1].adult must be whole yen',
+      'bus.routes[2] needs operator and from {en, zhTW} and an http(s) url',
+      'bus.routes[3] needs operator and from {en, zhTW} and an http(s) url',
+      'bus.routes[4].minutes must be a number from 0 to 600',
+    ]);
+    expect(details?.bus?.routes).toHaveLength(1);
+  });
+
+  it('needs a source url', () => {
+    expect(parseDetails({ ...good, bus: { routes: [route] } }).errors).toEqual(['bus needs routes and a source url']);
+  });
+});
+
 describe('loadDetails', () => {
   const respond = (body: unknown, ok = true) => () => Promise.resolve({ ok, json: () => Promise.resolve(body) } as Response);
 

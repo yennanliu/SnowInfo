@@ -14,6 +14,7 @@
   {
    "name": "羊蹄サンセット",
    "nameEn": "Yotei Sunset",
+   "nameZhTW": "羊蹄夕陽",
    "level": "intermediate",
    "lengthM": 1238,
    "maxSlopeDeg": 29,
@@ -25,6 +26,7 @@
   {
    "name": "パラレルコース",
    "nameEn": "Parallel",
+   "nameZhTW": "平行雪道",
    "level": "intermediate",
    "lengthM": 575,
    "maxSlopeDeg": 20,
@@ -36,6 +38,7 @@
   {
    "name": "マンゴーサラダ",
    "nameEn": "Mango Salad",
+   "nameZhTW": "芒果沙拉",
    "level": "beginner",
    "lengthM": 800,
    "maxSlopeDeg": 8,
@@ -47,6 +50,7 @@
   {
    "name": "接続コース",
    "nameEn": "Connector",
+   "nameZhTW": "連接雪道",
    "level": "intermediate",
    "lengthM": 257,
    "maxSlopeDeg": 24,
@@ -58,6 +62,7 @@
   {
    "name": "ステアウェイ・トゥ・ヘブン",
    "nameEn": "Stairway to Heaven",
+   "nameZhTW": "天堂階梯",
    "level": "intermediate",
    "lengthM": 1200,
    "maxSlopeDeg": 26,
@@ -69,6 +74,7 @@
   {
    "name": "シルバードリーム",
    "nameEn": "Silver Dream",
+   "nameZhTW": "銀色夢想",
    "level": "intermediate",
    "lengthM": 2700,
    "maxSlopeDeg": 20,
@@ -80,6 +86,7 @@
   {
    "name": "クリスタルガーデン",
    "nameEn": "Crystal Garden",
+   "nameZhTW": "水晶花園",
    "level": "intermediate",
    "lengthM": 1047,
    "maxSlopeDeg": 17,
@@ -91,6 +98,7 @@
   {
    "name": "レジェンド・オブ・シンヤ",
    "nameEn": "Legend of Shinya",
+   "nameZhTW": "Legend of Shinya",
    "level": "advanced",
    "lengthM": 896,
    "maxSlopeDeg": 30,
@@ -102,6 +110,7 @@
   {
    "name": "コリーズフォリー",
    "nameEn": "Colly's Folly",
+   "nameZhTW": "Colly's Folly",
    "level": "intermediate",
    "lengthM": 550,
    "maxSlopeDeg": 22,
@@ -113,6 +122,7 @@
   {
    "name": "ジューシーフルーツ",
    "nameEn": "Juicy Fruit",
+   "nameZhTW": "多汁水果",
    "level": "beginner",
    "lengthM": 800,
    "maxSlopeDeg": 12,
@@ -124,6 +134,7 @@
   {
    "name": "ストンピンググラウンド",
    "nameEn": "Stomping Ground",
+   "nameZhTW": "Stomping Ground",
    "level": "intermediate",
    "lengthM": 624,
    "maxSlopeDeg": 25,
@@ -135,6 +146,7 @@
   {
    "name": "連絡コース",
    "nameEn": "Link",
+   "nameZhTW": "連絡雪道",
    "level": "beginner",
    "lengthM": 281,
    "maxSlopeDeg": 10,

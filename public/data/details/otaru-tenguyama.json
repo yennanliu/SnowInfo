@@ -6,6 +6,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "beginner",
    "lengthM": 400,
    "maxSlopeDeg": 16,
@@ -18,6 +19,7 @@
   {
    "name": "ロングラインコース",
    "nameEn": "Long Line",
+   "nameZhTW": "長線雪道",
    "level": "intermediate",
    "lengthM": 1247,
    "maxSlopeDeg": 23,
@@ -30,6 +32,7 @@
   {
    "name": "バンビコース",
    "nameEn": "Bambi",
+   "nameZhTW": "小鹿雪道",
    "level": "intermediate",
    "lengthM": 270,
    "maxSlopeDeg": 22,
@@ -42,6 +45,7 @@
   {
    "name": "旧コース",
    "nameEn": "Old Course",
+   "nameZhTW": "舊線雪道",
    "level": "advanced",
    "lengthM": 947,
    "maxSlopeDeg": 38,
@@ -54,6 +58,7 @@
   {
    "name": "新コース",
    "nameEn": "New Course",
+   "nameZhTW": "新線雪道",
    "level": "advanced",
    "lengthM": 963,
    "maxSlopeDeg": 40,

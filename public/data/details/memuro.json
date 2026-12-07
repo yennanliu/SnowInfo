@@ -6,26 +6,31 @@
   {
    "name": "Aコース",
    "nameEn": "Course A",
+   "nameZhTW": "A 雪道",
    "level": "advanced"
   },
   {
    "name": "Bコース",
    "nameEn": "Course B",
+   "nameZhTW": "B 雪道",
    "level": "advanced"
   },
   {
    "name": "Cコース",
    "nameEn": "Course C",
+   "nameZhTW": "C 雪道",
    "level": "intermediate"
   },
   {
    "name": "ツアーコース",
    "nameEn": "Tour",
+   "nameZhTW": "巡遊雪道",
    "level": "intermediate"
   },
   {
    "name": "初心者及びソリコース",
    "nameEn": "Beginner & sled area",
+   "nameZhTW": "初學者及雪橇雪道",
    "level": "beginner",
    "feature": {
     "en": "Free area, no lift needed",

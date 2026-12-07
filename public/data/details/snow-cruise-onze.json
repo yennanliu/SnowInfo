@@ -6,6 +6,7 @@
   {
    "name": "ディアコース",
    "nameEn": "Deer",
+   "nameZhTW": "鹿雪道",
    "level": "intermediate",
    "lengthM": 200,
    "maxSlopeDeg": 15,
@@ -18,6 +19,7 @@
   {
    "name": "パノラマコース",
    "nameEn": "Panorama",
+   "nameZhTW": "全景雪道",
    "level": "intermediate",
    "lengthM": 500,
    "maxSlopeDeg": 24,
@@ -30,6 +32,7 @@
   {
    "name": "フォレストコース",
    "nameEn": "Forest",
+   "nameZhTW": "森林雪道",
    "level": "intermediate",
    "lengthM": 150,
    "maxSlopeDeg": 20,
@@ -42,6 +45,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "beginner",
    "lengthM": 500,
    "maxSlopeDeg": 10,
@@ -54,6 +58,7 @@
   {
    "name": "ツインズコース",
    "nameEn": "Twins",
+   "nameZhTW": "雙子雪道",
    "level": "intermediate",
    "lengthM": 300,
    "maxSlopeDeg": 20,
@@ -66,6 +71,7 @@
   {
    "name": "サンシャインコース",
    "nameEn": "Sunshine",
+   "nameZhTW": "陽光雪道",
    "level": "intermediate",
    "lengthM": 500,
    "maxSlopeDeg": 24,
@@ -78,6 +84,7 @@
   {
    "name": "ダウンヒルコース",
    "nameEn": "Downhill",
+   "nameZhTW": "滑降雪道",
    "level": "advanced",
    "lengthM": 700,
    "maxSlopeDeg": 30,
@@ -90,6 +97,7 @@
   {
    "name": "ダイビングコース",
    "nameEn": "Diving",
+   "nameZhTW": "俯衝雪道",
    "level": "advanced",
    "lengthM": 300,
    "maxSlopeDeg": 30,
@@ -102,6 +110,7 @@
   {
    "name": "初心者エリアEZ6",
    "nameEn": "EZ6 beginner area",
+   "nameZhTW": "初學者區EZ6",
    "level": "beginner",
    "lengthM": 60,
    "maxSlopeDeg": 6,
@@ -113,6 +122,7 @@
   {
    "name": "オウルコース",
    "nameEn": "Owl",
+   "nameZhTW": "貓頭鷹雪道",
    "level": "intermediate",
    "lengthM": 140,
    "maxSlopeDeg": 10,

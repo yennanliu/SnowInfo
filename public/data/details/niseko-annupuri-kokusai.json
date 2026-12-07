@@ -6,6 +6,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "beginner",
    "lengthM": 580,
    "maxSlopeDeg": 11,
@@ -18,6 +19,7 @@
   {
    "name": "パラダイスコース",
    "nameEn": "Paradise",
+   "nameZhTW": "天堂雪道",
    "level": "beginner",
    "lengthM": 560,
    "maxSlopeDeg": 12,
@@ -30,6 +32,7 @@
   {
    "name": "ジュニアコース",
    "nameEn": "Junior",
+   "nameZhTW": "青少年雪道",
    "level": "beginner",
    "lengthM": 960,
    "maxSlopeDeg": 13,
@@ -42,6 +45,7 @@
   {
    "name": "ユートピアコース",
    "nameEn": "Utopia",
+   "nameZhTW": "烏托邦雪道",
    "level": "intermediate",
    "lengthM": 600,
    "maxSlopeDeg": 22,
@@ -50,6 +54,7 @@
   {
    "name": "パノラマコース",
    "nameEn": "Panorama",
+   "nameZhTW": "全景雪道",
    "level": "intermediate",
    "lengthM": 475,
    "maxSlopeDeg": 24,
@@ -58,6 +63,7 @@
   {
    "name": "シルバーコース",
    "nameEn": "Silver",
+   "nameZhTW": "銀色雪道",
    "level": "intermediate",
    "lengthM": 150,
    "maxSlopeDeg": 22,
@@ -66,6 +72,7 @@
   {
    "name": "S字コース",
    "nameEn": "S-curve",
+   "nameZhTW": "S字雪道",
    "level": "intermediate",
    "lengthM": 700,
    "maxSlopeDeg": 20,
@@ -74,6 +81,7 @@
   {
    "name": "白樺コース",
    "nameEn": "Birch",
+   "nameZhTW": "白樺雪道",
    "level": "intermediate",
    "lengthM": 800,
    "maxSlopeDeg": 20,
@@ -82,6 +90,7 @@
   {
    "name": "ダイナミックコース",
    "nameEn": "Dynamic",
+   "nameZhTW": "動感雪道",
    "level": "intermediate",
    "lengthM": 390,
    "maxSlopeDeg": 33,
@@ -94,6 +103,7 @@
   {
    "name": "チャンピオンコース",
    "nameEn": "Champion",
+   "nameZhTW": "冠軍雪道",
    "level": "advanced",
    "lengthM": 565,
    "maxSlopeDeg": 25,
@@ -102,6 +112,7 @@
   {
    "name": "メルヘンコース",
    "nameEn": "Marchen",
+   "nameZhTW": "童話雪道",
    "level": "advanced",
    "lengthM": 277,
    "maxSlopeDeg": 28,
@@ -110,6 +121,7 @@
   {
    "name": "チャレンジコース",
    "nameEn": "Challenge",
+   "nameZhTW": "挑戰雪道",
    "level": "advanced",
    "lengthM": 250,
    "maxSlopeDeg": 33,
@@ -118,6 +130,7 @@
   {
    "name": "深雪林間コース",
    "nameEn": "Deep-snow forest",
+   "nameZhTW": "深雪林間雪道",
    "level": "advanced",
    "lengthM": 400,
    "maxSlopeDeg": 34,

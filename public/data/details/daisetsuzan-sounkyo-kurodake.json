@@ -5,15 +5,18 @@
  "courses": [
   {
    "name": "路線下コース",
-   "nameEn": "Under-the-line"
+   "nameEn": "Under-the-line",
+   "nameZhTW": "纜車下雪道"
   },
   {
    "name": "林間コース",
-   "nameEn": "Forest"
+   "nameEn": "Forest",
+   "nameZhTW": "林間雪道"
   },
   {
    "name": "雪庇コース",
-   "nameEn": "Cornice"
+   "nameEn": "Cornice",
+   "nameZhTW": "雪簷雪道"
   }
  ],
  "coursesSource": "https://www.rinyu.co.jp/kurodake/ski_slope/",

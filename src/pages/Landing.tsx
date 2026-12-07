@@ -6,7 +6,7 @@ import { ResortMap } from '../components/ResortMap';
 import { DEFAULT_FILTERS, filterViews, filtersToQuery, FRESH_SNOW_CM, profileCounts, statusCounts, type Filters, type ProfileCounts } from '../filters';
 import { ProfileFilters } from '../components/ProfileFilters';
 import { formatUpdated, t, type Lang } from '../i18n';
-import { listHref } from '../router';
+import { AI_PATH, listHref } from '../router';
 import { deepestSnow, openSummary } from '../stats';
 import { REGIONS, SNOW_STATUSES, type Region, type SnowStatus } from '../types';
 import type { LoadState, WeatherState } from './ResortList';
@@ -211,6 +211,14 @@ export function Landing({ state, weather, lang }: Props) {
           />
         </section>
       )}
+
+      <section class="landing__section ai-teaser">
+        <div>
+          <h2>{t(lang, 'landing.aiTitle')}</h2>
+          <p class="muted">{t(lang, 'landing.aiText')}</p>
+        </div>
+        <a class="button button--primary" href={AI_PATH}>{t(lang, 'landing.aiButton')}</a>
+      </section>
 
       {regions.length > 0 && (
         <section class="landing__section">

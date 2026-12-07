@@ -5,6 +5,7 @@ describe('parseRoute', () => {
     expect(parseRoute('')).toEqual({ name: 'home' });
     expect(parseRoute('#/')).toEqual({ name: 'home' });
     expect(parseRoute('#/resorts')).toEqual({ name: 'list' });
+    expect(parseRoute('#/ai')).toEqual({ name: 'ai' });
     expect(parseRoute('#/resorts?q=niseko')).toEqual({ name: 'list' });
     // Links shared before the landing page existed keep opening the filtered list.
     expect(parseRoute('#/?q=niseko')).toEqual({ name: 'list' });

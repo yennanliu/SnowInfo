@@ -82,7 +82,7 @@ hand from official news. Valid for 7 days after `updatedAt`.
   special price.
 - **Bus from a base**: routes whose `from` names the base (for example
   "Sapporo", "Chitose/Airport"). Regular fares come before tour packages.
-- **Day cost**: day pass, plus the bus fare twice when a regular fare is known.
+- **Day cost**: day pass, plus the bus fare twice when a regular fare is known. Sorting by cost puts resorts whose cost includes a bus first, because a pass-only cost leaves travel out.
   Tour packages are not added. Rental, food and lockers are not included.
 - **Distance**: a straight line. Roads are often 1.3 to 1.5 times longer, and
   mountain roads more.

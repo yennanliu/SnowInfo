@@ -10,6 +10,8 @@
 - 排出每日行程；
 - 說明每項資訊有多新、多可靠。
 
+網站上的 **[AI 規劃](https://yennj12.js.org/SnowInfo/#/ai)** 頁面介紹技能的功能，包括在瀏覽器中執行技能小工具的即時示範、對話流程範例、各助理的安裝方式與下載連結。
+
 技能採用開放的 [Agent Skills](https://agentskills.io) 格式，就是一個資料夾：
 
 ```
@@ -25,7 +27,7 @@
 | 助理 | 做法 |
 | --- | --- |
 | **Claude Code** | 在本專案中開啟即可：`.claude/skills/snowinfo-trip-planner` 已連到技能。在其他地方使用時，把資料夾複製到 `~/.claude/skills/`。 |
-| **Claude App（claude.ai、桌面版）** | 執行 `npm run skill:zip`，再到「設定 → 功能 → 技能」上傳 `dist/snowinfo-trip-planner.zip`。App 無法執行小工具，Claude 會改為直接讀取網站上的 JSON 檔。 |
+| **Claude App（claude.ai、桌面版）** | 下載 [snowinfo-trip-planner.zip](https://yennj12.js.org/SnowInfo/snowinfo-trip-planner.zip)（或執行 `npm run skill:zip`），再到「設定 → 功能 → 技能」上傳。App 無法執行小工具，Claude 會改為直接讀取網站上的 JSON 檔。 |
 | **Codex CLI** | 在本專案中開啟即可，Codex 會讀取 `.agents/skills/`。在其他地方使用時，把資料夾複製到 `~/.agents/skills/`。輸入 `$snowinfo-trip-planner` 或 `/skills` 呼叫。 |
 | **Gemini CLI** | 在本專案中開啟即可，Gemini 會讀取 `.agents/skills/`。在其他地方使用時，把資料夾複製到 `~/.gemini/skills/`，或執行 `gemini skills link .agents/skills/snowinfo-trip-planner`。用 `/skills list` 確認。 |
 | **其他聊天 App**（ChatGPT、Gemini App） | 把 `SKILL.md` 與兩個 `references` 檔案貼進自訂指示（例如 GPT 或 Gem），並開啟網頁瀏覽，讓助理能讀取資料。 |
@@ -70,5 +72,6 @@ SnowInfo 沒有住宿、機票、火車或租借裝備的資料，助理會即�
 
 ## 維護
 
+- 網站的 AI 頁面直接匯入同一個小工具（`src/components/SkillDemo.tsx`），因此示範結果與助理執行的一致。建置時會產生下載檔 `dist/snowinfo-trip-planner.zip`（`scripts/build-skill-zip.ts`）。
 - 小工具與網站採用相同的營業狀態規則。`scripts/snowinfo.test.mjs` 會比對兩者，規則不一致時測試就會失敗。這個測試包含在 `npm test` 中。
 - 資料新增欄位時，請更新 `references/data.md`；如果行程規劃用得到，也請更新小工具。

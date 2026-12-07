@@ -10,6 +10,8 @@ The **snowinfo-trip-planner** skill lets AI assistants answer ski-trip questions
 - write a day-by-day plan;
 - show, for each fact, how current and reliable it is.
 
+On the website, **[AI planner](https://yennj12.js.org/SnowInfo/#/ai)** shows what the skill does. It has a live demo that runs the skill's helper on the site's data, the steps of an example session, setup steps for each assistant, and a download.
+
 It is one folder in the open [Agent Skills](https://agentskills.io) format:
 
 ```
@@ -25,7 +27,7 @@ It is one folder in the open [Agent Skills](https://agentskills.io) format:
 | Assistant | How |
 | --- | --- |
 | **Claude Code** | Open this repository: `.claude/skills/snowinfo-trip-planner` links to the skill. Elsewhere, copy the folder to `~/.claude/skills/`. |
-| **Claude app (claude.ai, desktop)** | Run `npm run skill:zip`, then upload `dist/snowinfo-trip-planner.zip` under Settings → Capabilities → Skills. The app cannot run the helper, so Claude reads the JSON files from the website instead. |
+| **Claude app (claude.ai, desktop)** | Download [snowinfo-trip-planner.zip](https://yennj12.js.org/SnowInfo/snowinfo-trip-planner.zip) (or run `npm run skill:zip`), then upload it under Settings → Capabilities → Skills. The app cannot run the helper, so Claude reads the JSON files from the website instead. |
 | **Codex CLI** | Open this repository: Codex reads `.agents/skills/`. Elsewhere, copy the folder to `~/.agents/skills/`. Type `$snowinfo-trip-planner` or `/skills` to call it. |
 | **Gemini CLI** | Open this repository: Gemini reads `.agents/skills/`. Elsewhere, copy the folder to `~/.gemini/skills/`, or run `gemini skills link .agents/skills/snowinfo-trip-planner`. Check with `/skills list`. |
 | **Other chat apps** (ChatGPT, Gemini app) | Paste `SKILL.md` and the two `references` files as custom instructions, such as a GPT or a Gem, and turn on web browsing so the assistant can fetch the data. |
@@ -70,5 +72,6 @@ The skill tells the assistant to end each plan with a "How sure is this" table. 
 
 ## Maintaining it
 
+- The website's AI page imports the same helper (`src/components/SkillDemo.tsx`), so the demo always matches what assistants run. The build writes the download to `dist/snowinfo-trip-planner.zip` (`scripts/build-skill-zip.ts`).
 - The helper follows the website's status rules. The test `scripts/snowinfo.test.mjs` compares the two and fails if they drift apart. It runs with `npm test`.
 - When the data gains a field, add it to `references/data.md`, and to the helper if plans need it.

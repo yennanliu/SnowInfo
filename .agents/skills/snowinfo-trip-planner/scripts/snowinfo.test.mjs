@@ -126,7 +126,8 @@ describe('find', () => {
 
   it('works out distance, bus and day cost from a base', async () => {
     const res = await find(load, { today: '2026-12-15', from: 'sapporo', sort: 'cost' });
-    expect(res.resorts.map((r) => r.id)).toEqual(['far', 'near', 'bare']);
+    // near's ¥8,000 includes the bus; far's ¥5,000 is the pass alone, so it ranks after.
+    expect(res.resorts.map((r) => r.id)).toEqual(['near', 'far', 'bare']);
     const near = res.resorts.find((r) => r.id === 'near');
     expect(near).toMatchObject({ bus: { adult: 1000, reservation: true }, dayCost: { total: 8000 } });
     expect((await find(load, { today: '2026-12-15', from: 'sapporo', maxKm: 50 })).resorts.map((r) => r.id)).toEqual(['near', 'bare']);
@@ -159,5 +160,19 @@ describe('parseArgs', () => {
     expect(parseArgs(['find', '--level', 'firstTimer,carving', '--max-km', '40', '--open'])).toMatchObject({ _: ['find'], level: ['firstTimer', 'carving'], maxKm: 40, open: true });
     expect(() => parseArgs(['find', '--level', 'pro'])).toThrow(/Unknown level/);
     expect(() => parseArgs(['find', '--date', 'next week'])).toThrow(/YYYY-MM-DD/);
+  });
+});
+
+describe('makeLoader', () => {
+  it('treats a 404 or an HTML page as a missing file', async () => {
+    const { makeLoader } = await import('./snowinfo.mjs');
+    const fetchFn = async (url) =>
+      url.endsWith('resorts.json') ? new Response('[]', { headers: { 'content-type': 'application/json' } })
+        : url.includes('details/a') ? new Response('<!doctype html>', { headers: { 'content-type': 'text/html' } })
+          : new Response('', { status: 404 });
+    const load = makeLoader('https://x.example/data/', fetchFn);
+    expect(await load.resorts()).toEqual([]);
+    expect(await load.details('a')).toBeNull();
+    expect(await load.details('b')).toBeNull();
   });
 });

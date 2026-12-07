@@ -20,8 +20,8 @@
     "e2e": "playwright test",
     "og-image": "tsx scripts/og/render.ts",
     "normals": "tsx scripts/update-normals.ts",
-    "skill:zip": "mkdir -p dist && cd .agents/skills && rm -f ../../dist/snowinfo-trip-planner.zip && zip -rq ../../dist/snowinfo-trip-planner.zip snowinfo-trip-planner -x '*.test.mjs'",
-    "postbuild": "tsx scripts/build-share-pages.ts"
+    "skill:zip": "tsx scripts/build-skill-zip.ts",
+    "postbuild": "tsx scripts/build-share-pages.ts && tsx scripts/build-skill-zip.ts"
   },
   "dependencies": {
     "maplibre-gl": "^6.21.0",

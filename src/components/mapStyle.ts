@@ -44,15 +44,20 @@ export function localize(style: StyleSpecification, lang: Lang): StyleSpecificat
   return { ...style, layers };
 }
 
-export type PisteCollection = FeatureCollection<LineString, { kind: 'run' | 'lift'; difficulty: string; label: string }>;
+/** `idx` is the run's index in PisteData.runs (-1 for lifts), so a run can be highlighted. */
+export type PisteCollection = FeatureCollection<LineString, { kind: 'run' | 'lift'; difficulty: string; label: string; idx: number }>;
+
+/** Layer filter for the highlighted runs. */
+export const highlightFilter = (runs: number[]): ExpressionSpecification =>
+  ['all', ['==', ['get', 'kind'], 'run'], ['in', ['get', 'idx'], ['literal', runs]]];
 
 export function pisteGeoJSON(data: PisteData, runLabel: (r: Run) => string, liftLabel: (l: Lift) => string): PisteCollection {
   const line = (points: [number, number][]): LineString => ({ type: 'LineString', coordinates: points.map(([lat, lon]) => [lon, lat]) });
   return {
     type: 'FeatureCollection',
     features: [
-      ...data.runs.map((r) => ({ type: 'Feature' as const, properties: { kind: 'run' as const, difficulty: r.difficulty, label: runLabel(r) }, geometry: line(r.line) })),
-      ...data.lifts.map((l) => ({ type: 'Feature' as const, properties: { kind: 'lift' as const, difficulty: '', label: liftLabel(l) }, geometry: line(l.line) })),
+      ...data.runs.map((r, idx) => ({ type: 'Feature' as const, properties: { kind: 'run' as const, difficulty: r.difficulty, label: runLabel(r), idx }, geometry: line(r.line) })),
+      ...data.lifts.map((l) => ({ type: 'Feature' as const, properties: { kind: 'lift' as const, difficulty: '', label: liftLabel(l), idx: -1 }, geometry: line(l.line) })),
     ],
   };
 }
@@ -65,6 +70,8 @@ function pisteLayers(): LayerSpecification[] {
   const isRun: ExpressionSpecification = ['==', ['get', 'kind'], 'run'];
   const lineLayout = { 'line-cap': 'round', 'line-join': 'round' } as const;
   return [
+    // A glow under the chosen course; ResortMap sets its filter.
+    { id: 'runs-highlight', type: 'line', source: 'pistes', filter: highlightFilter([]), layout: lineLayout, paint: { 'line-color': '#facc15', 'line-opacity': 0.95, 'line-width': ['+', byDifficulty((s) => s.weight, 3), 12], 'line-blur': 1.5 } },
     { id: 'runs-casing', type: 'line', source: 'pistes', filter: isRun, layout: lineLayout, paint: { 'line-color': '#ffffff', 'line-opacity': 0.85, 'line-width': ['+', byDifficulty((s) => s.weight, 3), 2.5] } },
     { id: 'runs', type: 'line', source: 'pistes', filter: ['all', isRun, ['!=', ['get', 'difficulty'], 'freeride']], layout: lineLayout, paint: { 'line-color': byDifficulty((s) => s.color, '#6b7280'), 'line-width': byDifficulty((s) => s.weight, 3) } },
     { id: 'runs-freeride', type: 'line', source: 'pistes', filter: ['all', isRun, ['==', ['get', 'difficulty'], 'freeride']], paint: { 'line-color': RUN_STYLE.freeride.color, 'line-width': RUN_STYLE.freeride.weight, 'line-dasharray': [2, 1.6] } },

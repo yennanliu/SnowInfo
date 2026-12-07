@@ -4,7 +4,7 @@
  * One file per resort in public/data/details/<id>.json; any part may be missing.
  */
 
-import { distanceM, type Difficulty, type PisteData } from './pistes';
+import { distanceM, type Difficulty, type PisteData, type Run } from './pistes';
 
 export interface Localized {
   en: string;
@@ -332,4 +332,26 @@ export function courseSummary(courses: Course[]): CourseSummary {
   const longestM = max(courses.map((c) => c.lengthM));
   const steepestDeg = max(courses.map((c) => c.maxSlopeDeg));
   return { count: courses.length, ...(longestM ? { longestM } : {}), ...(steepestDeg ? { steepestDeg } : {}), byLevel };
+}
+
+/**
+ * A name reduced for matching: full/half width and case folded, hiragana as
+ * katakana, and without spaces, punctuation, long-vowel marks, bracketed codes
+ * such as "(HZ-1)", or words like コース and "course".
+ */
+export function matchKey(name: string): string {
+  return name
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60))
+    .replace(/[(（[［][^)）\]］]*[)）\]］]/g, '')
+    .replace(/コース|ゲレンデ|スロープ|course|run|slope/g, '')
+    .replace(/[\s・ー\-_.,'’!?~〜]/g, '');
+}
+
+/** Indexes of the OpenStreetMap runs that are this course, by name; often several pieces of one run. */
+export function runsForCourse(course: Pick<Course, 'name' | 'nameEn'>, runs: Run[]): number[] {
+  const keys = new Set([course.name, course.nameEn].filter((n): n is string => Boolean(n)).map(matchKey).filter(Boolean));
+  if (!keys.size) return [];
+  return runs.flatMap((r, i) => (r.name && keys.has(matchKey(r.name)) ? [i] : []));
 }

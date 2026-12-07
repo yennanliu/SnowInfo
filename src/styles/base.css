@@ -724,3 +724,17 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 .forecast thead th { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 .forecast .num { text-align: right; font-variant-numeric: tabular-nums; }
 .links--wx { columns: 2 14rem; }
+
+/* Courses that can be shown on the map */
+.courses__hint { margin: 8px 0; font-size: 0.85rem; }
+.course-pick {
+  display: inline-flex; align-items: flex-start; gap: 6px; padding: 2px 6px; margin: -2px -6px; border: 0; border-radius: 6px;
+  background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+}
+.course-pick:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.course-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.course-pick__pin { color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+.course-pick[aria-pressed='true'] .course-pick__pin { color: #ca8a04; }
+.courses tbody tr.courses__row--picked { background: color-mix(in srgb, #facc15 18%, transparent); }
+.map-showing { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 8px; padding: 6px 12px; border-radius: 10px;
+  background: color-mix(in srgb, #facc15 18%, var(--surface)); border: 1px solid color-mix(in srgb, #ca8a04 40%, transparent); font-size: 0.9rem; }

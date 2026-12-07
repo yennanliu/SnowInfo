@@ -1,4 +1,5 @@
-import { coursesFromRuns, courseSummary, currentSeason, formatLength, formatYen, hasDetails, loadDetails, parseDetails } from './details';
+import { coursesFromRuns, runsForCourse, courseSummary, currentSeason, formatLength, formatYen, hasDetails, loadDetails, parseDetails } from './details';
+import type { Run } from './pistes';
 
 const L = (en: string) => ({ en, zhTW: `${en}（中）` });
 const good = {
@@ -184,5 +185,29 @@ describe('courseSummary', () => {
         { name: 'd' },
       ]),
     ).toEqual({ count: 4, longestM: 2400, steepestDeg: 38, byLevel: { beginner: 2, intermediate: 0, advanced: 0, expert: 1, unknown: 1 } });
+  });
+});
+
+describe('runsForCourse', () => {
+  const run = (name?: string): Run => ({ ...(name ? { name } : {}), difficulty: 'easy', line: [[43, 142], [43.01, 142.01]] });
+  const runs = [run('D1'), run('シティビュークルーズ'), run('ストロべリーA'), run(undefined), run('パノラマ'), run('第2パノラマ'), run('ﾊﾟﾉﾗﾏ')];
+
+  it('matches by name, ignoring "コース", width, case and kana style', () => {
+    expect(runsForCourse({ name: 'D1コース' }, runs)).toEqual([0]);
+    expect(runsForCourse({ name: 'シティビュークルーズ', nameEn: 'City View Cruise (HZ-1)' }, runs)).toEqual([1]);
+    expect(runsForCourse({ name: 'ストロベリーＡコース' }, runs)).toEqual([2]);
+  });
+
+  it('finds every piece of a run, but not runs that only share part of a name', () => {
+    expect(runsForCourse({ name: 'パノラマコース' }, runs)).toEqual([4, 6]);
+  });
+
+  it('matches the English name too', () => {
+    expect(runsForCourse({ name: '別名', nameEn: 'D1' }, runs)).toEqual([0]);
+  });
+
+  it('finds nothing for unnamed or unknown courses', () => {
+    expect(runsForCourse({ name: '北壁' }, runs)).toEqual([]);
+    expect(runsForCourse({ name: 'コース' }, runs)).toEqual([]);
   });
 });

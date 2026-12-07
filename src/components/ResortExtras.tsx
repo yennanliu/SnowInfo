@@ -41,14 +41,21 @@ interface CoursesProps {
   lang: Lang;
   /** Official page the list came from; none means it was built from OpenStreetMap. */
   source?: string | undefined;
+  /** Courses that are drawn on the map and can be shown there. */
+  canPick?: (c: Course) => boolean;
+  /** Show (or, for the picked course, stop showing) a course on the map. */
+  onPick?: (c: Course | null) => void;
+  picked?: Course | null;
 }
 
-export function Courses({ courses, lang, source }: CoursesProps) {
+export function Courses({ courses, lang, source, canPick, onPick, picked = null }: CoursesProps) {
   const [all, setAll] = useState(false);
   const sum = courseSummary(courses);
   const shown = all ? courses : courses.slice(0, COLLAPSED);
   const has = (k: keyof Course) => courses.some((c) => c[k] !== undefined);
   const levels = [...COURSE_LEVELS, 'unknown' as const].filter((l) => sum.byLevel[l] > 0);
+  const pickable = (c: Course) => Boolean(onPick && canPick?.(c));
+  const anyPickable = courses.some(pickable);
   const name = (c: Course) => {
     if (lang === 'en') return <span lang={c.nameEn ? 'en' : 'ja'}>{c.nameEn ?? c.name}</span>;
     if (!c.nameZhTW) return <span lang="ja">{c.name}</span>;
@@ -79,6 +86,7 @@ export function Courses({ courses, lang, source }: CoursesProps) {
           <li key={l}><span class={`level-dot lv--${l}`} aria-hidden="true" />{`${t(lang, `level.${l}`)} ${sum.byLevel[l]}`}</li>
         ))}
       </ul>
+      {anyPickable && <p class="muted courses__hint">{t(lang, 'detail.coursesPick')}</p>}
       <div class="table-scroll" tabIndex={0} role="region" aria-label={t(lang, 'detail.courses')}>
         <table class="courses">
           <thead>
@@ -93,8 +101,25 @@ export function Courses({ courses, lang, source }: CoursesProps) {
           </thead>
           <tbody>
             {shown.map((c, i) => (
-              <tr key={`${c.name}-${i}`}>
-                <th scope="row">{name(c)}</th>
+              <tr key={`${c.name}-${i}`} class={picked === c ? 'courses__row--picked' : undefined}>
+                <th scope="row">
+                  {pickable(c) ? (
+                    <button
+                      type="button"
+                      class="course-pick"
+                      aria-pressed={picked === c}
+                      title={t(lang, 'detail.coursesShowOnMap')}
+                      onClick={() => onPick!(picked === c ? null : c)}
+                    >
+                      <span class="course-pick__pin" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg>
+                      </span>
+                      <span>{name(c)}</span>
+                    </button>
+                  ) : (
+                    name(c)
+                  )}
+                </th>
                 <td>
                   <span class={`level lv--${c.level ?? 'unknown'}`}>{t(lang, `level.${c.level ?? 'unknown'}`)}</span>
                 </td>

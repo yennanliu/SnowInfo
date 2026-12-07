@@ -45,6 +45,27 @@ describe('Courses', () => {
     expect(screen.getByText('專家級 1')).toBeTruthy();
   });
 
+  it('lets a course drawn on the map be picked, and picked again to clear', () => {
+    const onPick = vi.fn();
+    const { rerender } = render(
+      <Courses courses={courses} lang="en" canPick={(c) => c.name !== '林間'} onPick={onPick} />,
+    );
+    expect(screen.getByText('Tap a course with a pin to see it on the map.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: '林間' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'D1' }));
+    expect(onPick).toHaveBeenLastCalledWith(courses[0]);
+    rerender(<Courses courses={courses} lang="en" canPick={(c) => c.name !== '林間'} onPick={onPick} picked={courses[0]!} />);
+    expect(screen.getByRole('button', { name: 'D1' }).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: 'D1' }));
+    expect(onPick).toHaveBeenLastCalledWith(null);
+  });
+
+  it('has no pick buttons without a map', () => {
+    render(<Courses courses={courses} lang="en" />);
+    expect(screen.queryByText(/Tap a course/)).toBeNull();
+    expect(screen.queryAllByRole('button', { name: 'D1' })).toHaveLength(0);
+  });
+
   it('leaves out columns no course has', () => {
     render(<Courses courses={[{ name: 'A', level: 'advanced' }]} lang="en" />);
     expect(screen.getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Course', 'Level']);

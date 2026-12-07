@@ -1,5 +1,5 @@
 import { Fragment } from 'preact';
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { markersFor } from '../components/mapMarkers';
 import { BusRoutes, Courses, GettingThere, LiveCams, TicketPrices } from '../components/ResortExtras';
 import { ResortMap } from '../components/ResortMap';
@@ -9,7 +9,7 @@ import { StatusBadge } from '../components/StatusBadge';
 import { WeatherOutlook, type OutlookState } from '../components/WeatherOutlook';
 import { loadOutlook, type OutlookDeps } from '../data/outlook';
 import { daysBetween } from '../date';
-import { coursesFromRuns, loadDetails, type ResortDetails } from '../data/details';
+import { coursesFromRuns, loadDetails, runsForCourse, type Course, type ResortDetails } from '../data/details';
 import { LEGEND, legendKey, loadPistes, type Lift, type PisteData, type Run } from '../data/pistes';
 import type { ResortView } from '../filters';
 import { aboutFacts, hostOf, seasonSummary } from '../format';
@@ -41,6 +41,9 @@ function browserStorage(): Storage | null {
 }
 
 const defaultOutlookDeps = (): OutlookDeps => ({ fetchFn: (u) => fetch(u), storage: browserStorage(), now: () => new Date() });
+
+/** The course name a reader of this language sees first. */
+const courseName = (c: Course, lang: Lang) => (lang === 'en' ? c.nameEn ?? c.name : c.nameZhTW ?? c.name);
 
 function countdown(resort: Resort, today: string, lang: Lang): string | null {
   const s = resort.season;
@@ -101,6 +104,16 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
       current = false;
     };
   }, [id, lat, lon, today, outlookDeps]);
+  // A course picked in the table, glowing on the map.
+  const [picked, setPicked] = useState<Course | null>(null);
+  useEffect(() => setPicked(null), [id]);
+  const highlight = useMemo(() => (picked && pisteData ? runsForCourse(picked, pisteData.runs) : []), [picked, pisteData]);
+  const mapRef = useRef<HTMLDivElement>(null);
+  const pick = (c: Course | null) => {
+    setPicked(c);
+    if (c) mapRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+  };
+  const canPick = (c: Course) => Boolean(pisteData && runsForCourse(c, pisteData.runs).length);
   const osmCourses = useMemo(() => (pisteData ? coursesFromRuns(pisteData) : []), [pisteData]);
   const back = <a href={backHref} class="back-link">{t(lang, 'detail.back')}</a>;
   if (!view) {
@@ -224,10 +237,18 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
             </p>
           )}
           {tm && <h3 class="panel__sub">{t(lang, 'detail.runsMap')}</h3>}
+          <div ref={mapRef}>
+          {picked && highlight.length > 0 && (
+            <p class="map-showing" role="status">
+              <span>{t(lang, 'detail.mapShowing', { name: courseName(picked, lang) })}</span>
+              <button type="button" class="link-button" onClick={() => setPicked(null)}>{t(lang, 'detail.mapShowAll')}</button>
+            </p>
+          )}
           <ResortMap
             markers={markers}
             pistes
             pisteData={pisteData}
+            highlight={highlight}
             runLabel={runLabel}
             liftLabel={liftLabel}
             layerNames={{ standard: t(lang, 'map.standard'), photo: t(lang, 'map.photo'), terrain: t(lang, 'map.terrain') }}
@@ -238,6 +259,7 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
             label={t(lang, 'detail.trailMap')}
             lang={lang}
           />
+          </div>
           {pisteData && (
             <ul class="legend" aria-label={t(lang, 'detail.runsMap')}>
               {LEGEND.map((k) => (
@@ -249,9 +271,9 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
         </section>
 
         {details?.courses.length ? (
-          <Courses courses={details.courses} lang={lang} source={details.coursesSource} />
+          <Courses courses={details.courses} lang={lang} source={details.coursesSource} canPick={canPick} onPick={pick} picked={picked} />
         ) : (
-          osmCourses.length > 0 && <Courses courses={osmCourses} lang={lang} />
+          osmCourses.length > 0 && <Courses courses={osmCourses} lang={lang} canPick={canPick} onPick={pick} picked={picked} />
         )}
 
         {/* Wide table, so it sits in the main column rather than beside "Getting there". */}

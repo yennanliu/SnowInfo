@@ -10,7 +10,12 @@ export const CSV_COLUMNS = [
   'municipality_en', 'municipality_ja', 'lat', 'lon', 'season_2026_27',
   'season_note', 'listed_on', 'navitime_url', 'snowjapan_url',
   'official_url', 'trail_map_image', 'trail_map_pdf', 'trail_map_page',
-  'notes', 'checked_at',
+  'intro_en', 'intro_zh_tw', 'elevation_base_m', 'elevation_top_m', 'runs', 'lifts',
+  'longest_run_km', 'facts_source', 'notes', 'checked_at',
+] as const;
+
+const FACT_COLUMNS = [
+  'intro_en', 'intro_zh_tw', 'elevation_base_m', 'elevation_top_m', 'runs', 'lifts', 'longest_run_km',
 ] as const;
 
 const REQUIRED = [
@@ -61,7 +66,30 @@ export function rowToResort(r: Row): Resort {
     if (get(r, 'trail_map_image')) resort.trailMap.imageUrl = get(r, 'trail_map_image');
     if (get(r, 'trail_map_pdf')) resort.trailMap.pdfUrl = get(r, 'trail_map_pdf');
   }
+  addFacts(resort, r);
   return resort;
+}
+
+function addFacts(resort: Resort, r: Row) {
+  const num = (col: string) => (get(r, col) ? Number(get(r, col)) : undefined);
+  if (get(r, 'intro_en') && get(r, 'intro_zh_tw')) resort.intro = { en: get(r, 'intro_en'), zhTW: get(r, 'intro_zh_tw') };
+  const base = num('elevation_base_m');
+  const top = num('elevation_top_m');
+  if (base !== undefined || top !== undefined) {
+    resort.elevation = {};
+    if (base !== undefined) resort.elevation.base = base;
+    if (top !== undefined) resort.elevation.top = top;
+  }
+  const stats: NonNullable<Resort['stats']> = {};
+  const runs = num('runs');
+  const lifts = num('lifts');
+  const longest = num('longest_run_km');
+  if (runs !== undefined) stats.runs = runs;
+  if (lifts !== undefined) stats.lifts = lifts;
+  if (longest !== undefined) stats.longestRunKm = longest;
+  if (Object.keys(stats).length) resort.stats = stats;
+  const source = get(r, 'facts_source').split(/\s+/).filter(Boolean);
+  if (source.length) resort.factsSource = source;
 }
 
 /** Returns a list of human-readable problems; empty when the rows are valid. */
@@ -129,6 +157,26 @@ export function validateRows(rows: Row[], header: readonly string[]): string[] {
     for (const col of ['navitime_url', 'snowjapan_url', 'official_url', 'trail_map_image', 'trail_map_pdf', 'trail_map_page']) {
       const v = get(r, col);
       if (v && !v.startsWith('https://')) fail(`${col} must start with https://`);
+    }
+    if (Boolean(get(r, 'intro_en')) !== Boolean(get(r, 'intro_zh_tw'))) {
+      fail('intro_en and intro_zh_tw must both be set or both empty');
+    }
+    for (const col of ['runs', 'lifts', 'elevation_base_m', 'elevation_top_m']) {
+      const v = get(r, col);
+      if (v && !/^\d+$/.test(v)) fail(`${col} must be a whole number`);
+    }
+    const longest = get(r, 'longest_run_km');
+    if (longest && !(Number(longest) > 0 && Number(longest) < 20)) fail('longest_run_km must be a number of km');
+    const base = Number(get(r, 'elevation_base_m'));
+    const top = Number(get(r, 'elevation_top_m'));
+    if (get(r, 'elevation_base_m') && get(r, 'elevation_top_m') && top <= base) {
+      fail('elevation_top_m must be above elevation_base_m');
+    }
+    if (FACT_COLUMNS.some((c) => get(r, c)) && !get(r, 'facts_source')) {
+      fail('facts_source is required when an intro or stats are set');
+    }
+    for (const url of get(r, 'facts_source').split(/\s+/).filter(Boolean)) {
+      if (!/^https?:\/\//.test(url)) fail(`facts_source "${url}" is not a URL`);
     }
     if ((get(r, 'trail_map_image') || get(r, 'trail_map_pdf')) && !get(r, 'trail_map_page')) {
       fail('trail_map_page is required when trail_map_image or trail_map_pdf is set');

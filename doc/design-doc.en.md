@@ -158,10 +158,11 @@ interface Resort {
   prefecture: string;               // 'Hokkaido'
   subRegion?: string;               // 'Shiribeshi', 'Kamikawa', ...
   location: { lat: number; lon: number };
-  elevation?: { base: number; top: number };   // metres
-  stats?: { runs: number; lifts: number; longestRunKm?: number };
+  elevation?: { base?: number; top?: number };   // metres
+  stats?: { runs?: number; lifts?: number; longestRunKm?: number };
   season: { plannedOpen: string; plannedClose: string };  // ISO dates
-  intro: { en: string; zhTW: string };
+  intro?: { en: string; zhTW: string };
+  factsSource?: string[];          // official pages the intro and stats come from
   trailMap?: { imageUrl?: string; pdfUrl?: string; officialPage: string };
   website: string;
   listedOn: ('navitime' | 'snowjapan-hokkaido')[];   // why it is in scope
@@ -236,7 +237,7 @@ On wide screens (1024 px and up) the season and links sit in a right-hand column
 | Season | Planned opening and closing dates, days until opening or closing |
 | Snow now | Estimated snow depth, 7-day snowfall, 3-day forecast snowfall, temperature; a meter of depth against the ~30 cm needed to open; a daily snowfall chart (7 past days, today, 3 forecast days); last-fetched time |
 | Trail map | Official trail map image (tap to zoom) or a link to the official PDF; below it, a Leaflet map of runs (coloured by difficulty: green beginner, red intermediate, black advanced) and lifts from OpenStreetMap, saved per resort by `npm run pistes`, with a legend and a map/terrain switch; resorts without saved runs fall back to the OpenSnowMap overlay. On touch screens one finger scrolls the page until the map is tapped |
-| About | Short intro, elevation (base to top), runs, lifts, longest run, when known |
+| About | Short intro, base and summit elevation, vertical, runs, lifts, longest run, each only when known; links to the official pages they come from |
 | Links | Official website, source of the data, date last checked |
 
 ### Phones and tablets

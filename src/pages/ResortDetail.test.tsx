@@ -137,14 +137,19 @@ describe('ResortDetail', () => {
         intro: { en: 'Big mountain, dry powder.', zhTW: '大山與乾粉雪。' },
         elevation: { base: 235, top: 1209 },
         stats: { runs: 28, lifts: 10 },
+        factsSource: ['https://www.furano.jp/winter/', 'https://www.princehotels.co.jp/ski/furano/'],
         trailMap: { imageUrl: 'https://www.furano.jp/map.jpg', officialPage: 'https://www.furano.jp/map' },
       },
     };
     render(<ResortDetail weather={ready} view={rich} lang="en" today="2026-12-07" backHref="#/" />);
     expect(screen.getByRole('img', { name: 'Furano Ski Area trail map' }).getAttribute('src')).toBe('https://www.furano.jp/map.jpg');
     expect(screen.getByText('Big mountain, dry powder.')).toBeTruthy();
-    expect(screen.getByText('235–1209 m')).toBeTruthy();
-    expect(screen.getByText('28')).toBeTruthy();
+    expect(screen.getByText('Base').nextElementSibling?.textContent).toBe('235 m');
+    expect(screen.getByText('Summit').nextElementSibling?.textContent).toBe('1,209 m');
+    expect(screen.getByText('Runs').nextElementSibling?.textContent).toBe('28');
+    expect(screen.queryByText('Longest run')).toBeNull();
+    expect(screen.getByRole('link', { name: 'princehotels.co.jp' }).getAttribute('href'))
+      .toBe('https://www.princehotels.co.jp/ski/furano/');
   });
 
   it('shows the official course map first, credited to its site, then the runs map', () => {

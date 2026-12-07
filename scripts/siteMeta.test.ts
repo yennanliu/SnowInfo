@@ -2,13 +2,13 @@
 // The link-preview tags in index.html must point at the deployed site and an image that exists.
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { SITE_TITLE } from '../src/pages/ResortDetail';
+import { SITE_TITLE, SITE_URL } from '../src/site';
 
 const root = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const html = readFileSync(root('index.html'), 'utf-8');
 const meta = (attr: 'property' | 'name', key: string) =>
   html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1];
-const SITE = 'https://yennj12.js.org/SnowInfo/';
+const SITE = SITE_URL;
 
 describe('index.html site meta', () => {
   it.each(['og:title', 'og:description', 'og:site_name', 'og:image:alt'])('has %s', (key) => {

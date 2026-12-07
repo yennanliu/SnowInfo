@@ -26,8 +26,8 @@
   },
   {
    "name": "ホワイトラバーコース",
-   "nameEn": "White Rubber",
-   "nameZhTW": "White Rubber 雪道",
+   "nameEn": "White Lover",
+   "nameZhTW": "白色戀人雪道",
    "level": "beginner",
    "lengthM": 650,
    "maxSlopeDeg": 11,
@@ -52,8 +52,8 @@
   },
   {
    "name": "エバーコース",
-   "nameEn": "Ever",
-   "nameZhTW": "Ever 雪道",
+   "nameEn": "Eva",
+   "nameZhTW": "Eva 雪道",
    "level": "intermediate",
    "lengthM": 650,
    "maxSlopeDeg": 21,
@@ -182,8 +182,8 @@
   },
   {
    "name": "フーボルコース",
-   "nameEn": "Fuvol",
-   "nameZhTW": "Fuvol 雪道",
+   "nameEn": "Fuboru",
+   "nameZhTW": "Fuboru 雪道",
    "level": "beginner",
    "lengthM": 1200,
    "maxSlopeDeg": 16,
@@ -195,8 +195,8 @@
   },
   {
    "name": "イーストティンヌコース",
-   "nameEn": "East Tinnu",
-   "nameZhTW": "East Tinnu 雪道",
+   "nameEn": "East Tignes",
+   "nameZhTW": "East Tignes 雪道",
    "level": "intermediate",
    "lengthM": 2500,
    "maxSlopeDeg": 19,
@@ -247,7 +247,7 @@
   },
   {
    "name": "連絡コース",
-   "nameEn": "Connecting",
+   "nameEn": "Joint",
    "nameZhTW": "連絡雪道",
    "level": "beginner",
    "lengthM": 200,
@@ -614,7 +614,8 @@
      "en": "Reservation required; daily, Dec 1, 2026 to Mar 30, 2027",
      "zhTW": "需預約；2026年12月1日至2027年3月30日每日運行"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/101chitose_rusutsu_niseko.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/101chitose_rusutsu_niseko.html",
+    "fareType": "package"
    },
    {
     "operator": {
@@ -636,7 +637,8 @@
      "en": "Reservation required; daily, Dec 2, 2026 to Mar 31, 2027",
      "zhTW": "需預約；2026年12月2日至2027年3月31日每日運行"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_rusutsu_niseko.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_rusutsu_niseko.html",
+    "fareType": "package"
    },
    {
     "operator": {

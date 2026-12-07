@@ -1,6 +1,6 @@
 import type { StyleSpecification } from 'maplibre-gl';
 import { FREE_TILES } from './basemaps';
-import { buildStyle, labelField, localize, pisteGeoJSON, VECTOR_STYLES } from './mapStyle';
+import { buildStyle, highlightFilter, labelField, localize, pisteGeoJSON, VECTOR_STYLES } from './mapStyle';
 
 const vector: StyleSpecification = {
   version: 8,
@@ -40,8 +40,8 @@ describe('pisteGeoJSON', () => {
       (l) => `lift ${l.type}`,
     );
     expect(fc.features).toEqual([
-      { type: 'Feature', properties: { kind: 'run', difficulty: 'easy', label: 'run A' }, geometry: { type: 'LineString', coordinates: [[142, 43], [142.1, 43.1]] } },
-      { type: 'Feature', properties: { kind: 'lift', difficulty: '', label: 'lift gondola' }, geometry: { type: 'LineString', coordinates: [[142, 43], [142.2, 43.2]] } },
+      { type: 'Feature', properties: { kind: 'run', difficulty: 'easy', label: 'run A', idx: 0 }, geometry: { type: 'LineString', coordinates: [[142, 43], [142.1, 43.1]] } },
+      { type: 'Feature', properties: { kind: 'lift', difficulty: '', label: 'lift gondola', idx: -1 }, geometry: { type: 'LineString', coordinates: [[142, 43], [142.2, 43.2]] } },
     ]);
   });
 });
@@ -55,7 +55,7 @@ describe('buildStyle', () => {
     expect(fetchStyle).toHaveBeenCalledWith(VECTOR_STYLES.dark);
     const ids = style.layers.map((l) => l.id);
     expect(ids.slice(0, 2)).toEqual(['background', 'water']);
-    expect(ids.slice(-4)).toEqual(['runs-casing', 'runs', 'runs-freeride', 'lifts']);
+    expect(ids.slice(-5)).toEqual(['runs-highlight', 'runs-casing', 'runs', 'runs-freeride', 'lifts']);
     expect(style.sources.pistes).toEqual({ type: 'geojson', data: empty });
   });
 
@@ -95,5 +95,11 @@ describe('buildStyle fallback', () => {
     );
     expect(style.sources.base).toMatchObject({ type: 'raster', tiles: [FREE_TILES.standard.url] });
     expect(style.layers.map((l) => l.id)).not.toContain('hillshade');
+  });
+});
+
+describe('highlightFilter', () => {
+  it('picks runs by index', () => {
+    expect(highlightFilter([2, 5])).toEqual(['all', ['==', ['get', 'kind'], 'run'], ['in', ['get', 'idx'], ['literal', [2, 5]]]]);
   });
 });

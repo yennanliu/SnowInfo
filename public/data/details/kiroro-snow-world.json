@@ -360,7 +360,8 @@
      "en": "Kiroro Sapporo Liner; daily, Dec 10, 2026 to Apr 11, 2027",
      "zhTW": "Kiroro札幌線；2026年12月10日至2027年4月11日每日運行"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_kiroro.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_kiroro.html",
+    "fareType": "package"
    },
    {
     "operator": {
@@ -382,7 +383,8 @@
      "en": "Non-stop; daily, Dec 1, 2026 to Mar 14, 2027",
      "zhTW": "直達；2026年12月1日至2027年3月14日每日運行"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/otaru_kiroro.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/otaru_kiroro.html",
+    "fareType": "package"
    },
    {
     "operator": {
@@ -402,7 +404,8 @@
      "en": "¥2,600-3,200 adult by trip; Dec 21, 2026 to Feb 26, 2027",
      "zhTW": "成人2,600-3,200日圓（依班次）；2026年12月21日至2027年2月26日"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/niseko_kiroro.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/niseko_kiroro.html",
+    "fareType": "package"
    }
   ],
   "source": "https://www.kiroro.co.jp/ja/access-winter/"

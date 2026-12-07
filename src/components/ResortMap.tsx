@@ -9,7 +9,7 @@ import { SNOW_STATUSES } from '../types';
 import { useDarkTheme } from '../useDarkTheme';
 import { chooseBasemaps, googleCopyright, GOOGLE_KEY, type Basemap } from './basemaps';
 import { flagHtml, type MarkerData } from './mapMarkers';
-import { buildStyle, pisteGeoJSON, type BaseKind } from './mapStyle';
+import { buildStyle, highlightFilter, pisteGeoJSON, type BaseKind } from './mapStyle';
 
 type MapLibre = typeof import('maplibre-gl');
 export type Bounds = [[number, number], [number, number]];
@@ -21,6 +21,8 @@ interface Props {
   pistes?: boolean;
   pisteData?: PisteData | null;
   runLabel?: (r: Run) => string;
+  /** Indexes of runs in `pisteData` to highlight and zoom to, e.g. a course picked in the table. */
+  highlight?: number[];
   liftLabel?: (l: Lift) => string;
   /** Names for the base-map switch. Without them there is no switch. */
   layerNames?: { standard: string; photo: string; terrain: string };
@@ -83,7 +85,7 @@ const flagSize = (zoom: number) => (zoom < 7 ? 'small' : zoom < 9 ? 'medium' : '
 
 export function ResortMap({
   markers, pistes = false, pisteData = null, runLabel, liftLabel, layerNames, threeD, tapToMove,
-  center, zoom = 5, bounds, fitToMarkers = false, viewKey = '', label, legend, lang, class: className,
+  highlight, center, zoom = 5, bounds, fitToMarkers = false, viewKey = '', label, legend, lang, class: className,
 }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState<{ ml: MapLibre; map: MapLibreMap } | null>(null);
@@ -239,6 +241,25 @@ export function ResortMap({
     }
     return () => added.forEach((x) => x.remove());
   }, [ready, markers]);
+
+  // The chosen course: glow it and zoom to it; with none, show all the runs again.
+  const highlightKey = (highlight ?? []).join(',');
+  useEffect(() => {
+    if (!ready || !pisteData || styleTick === 0) return;
+    const { map } = ready;
+    const runs = highlight ?? [];
+    try {
+      if (map.getLayer('runs-highlight')) map.setFilter('runs-highlight', highlightFilter(runs));
+    } catch {
+      // The style is being replaced; its 'style.load' runs this again.
+    }
+    const points = runs.flatMap((i) => pisteData.runs[i]?.line ?? []);
+    if (!points.length) return;
+    const lats = points.map((p) => p[0]);
+    const lons = points.map((p) => p[1]);
+    const b: Bounds = [[Math.min(...lats), Math.min(...lons)], [Math.max(...lats), Math.max(...lons)]];
+    map.fitBounds(lngLatBounds(b), { padding: 60, maxZoom: 16, duration: 700 });
+  }, [ready, pisteData, styleTick, highlightKey]);
 
   // Zoom to the drawn runs when they arrive.
   useEffect(() => {

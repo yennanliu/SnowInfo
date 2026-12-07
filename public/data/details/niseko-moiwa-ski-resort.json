@@ -213,7 +213,8 @@
      "en": "Then about 3 min by taxi (15 min on foot)",
      "zhTW": "再搭計程車約3分鐘（步行約15分鐘）"
     },
-    "url": "https://niseko-moiwa.jp/about-moiwa/"
+    "url": "https://niseko-moiwa.jp/about-moiwa/",
+    "fareType": "package"
    }
   ],
   "source": "https://niseko-moiwa.jp/about-moiwa/"

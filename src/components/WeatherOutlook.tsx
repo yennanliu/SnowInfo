@@ -4,11 +4,18 @@ import { HISTORY_SEASONS } from '../data/outlook';
 import { compass, WX_ICON, wxKind } from '../data/weatherCodes';
 import { formatDateFor, t, type Lang } from '../i18n';
 
+/**
+ * JMA map pages open at a spot when given this hash (the format the pages write
+ * themselves when you pan, checked in December 2026).
+ */
+const jmaMap = (page: 'snow' | 'nowc', at: { lat: number; lon: number }, elements: string) =>
+  `https://www.jma.go.jp/bosai/${page}/#lat:${at.lat.toFixed(6)}/lon:${at.lon.toFixed(6)}/zoom:10/colordepth:normal/elements:${elements}`;
+
 /** Official and model weather pages for a spot. */
 export function weatherLinks(at: { lat: number; lon: number }): { key: string; href: string }[] {
   return [
-    { key: 'outlook.jmaSnow', href: 'https://www.jma.go.jp/bosai/snow/' },
-    { key: 'outlook.jmaRadar', href: 'https://www.jma.go.jp/bosai/nowc/' },
+    { key: 'outlook.jmaSnow', href: jmaMap('snow', at, 'snowd') },
+    { key: 'outlook.jmaRadar', href: jmaMap('nowc', at, 'hrpns&slmcs') },
     { key: 'outlook.jmaForecast', href: 'https://www.jma.go.jp/bosai/forecast/' },
     { key: 'outlook.jmaPortal', href: 'https://www.jma.go.jp/jma/kishou/know/bosai/snow_portal.html' },
     { key: 'outlook.windy', href: `https://www.windy.com/?${at.lat.toFixed(3)},${at.lon.toFixed(3)},10` },

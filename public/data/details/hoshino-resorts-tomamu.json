@@ -18,7 +18,7 @@
   },
   {
    "name": "グローリー",
-   "nameEn": "Glory",
+   "nameEn": "The Glory",
    "nameZhTW": "榮耀",
    "level": "expert",
    "lengthM": 520,
@@ -148,8 +148,8 @@
   },
   {
    "name": "ナスターコース",
-   "nameEn": "Nastar",
-   "nameZhTW": "NASTAR 雪道",
+   "nameEn": "Knaster",
+   "nameZhTW": "Knaster 雪道",
    "level": "intermediate",
    "lengthM": 850,
    "maxSlopeDeg": 25,
@@ -161,7 +161,7 @@
   },
   {
    "name": "クネクネフォレスト",
-   "nameEn": "Kunekune Forest",
+   "nameEn": "Twisting Forest",
    "nameZhTW": "蜿蜒森林",
    "level": "beginner",
    "lengthM": 1400,
@@ -330,7 +330,7 @@
   {
    "name": "バードウォッチャー（アカゲラの森）",
    "nameEn": "Bird Watcher",
-   "nameZhTW": "賞鳥者（赤啄木鳥之森）",
+   "nameZhTW": "Bird Watcher（啄木鳥之森）",
    "level": "intermediate",
    "lengthM": 160,
    "maxSlopeDeg": 15,
@@ -342,7 +342,7 @@
   },
   {
    "name": "ホタルストリート",
-   "nameEn": "Hotaru Street",
+   "nameEn": "Hotalu Street",
    "nameZhTW": "螢火蟲街",
    "level": "beginner",
    "lengthM": 250,
@@ -490,7 +490,8 @@
      "en": "Daily Dec 1 2026 – Mar 31 2027",
      "zhTW": "2026/12/1至2027/3/31每日運行"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/chitose_tomamu.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/chitose_tomamu.html",
+    "fareType": "package"
    },
    {
     "operator": {
@@ -512,7 +513,8 @@
      "en": "Daily Dec 1 2026 – Mar 31 2027",
      "zhTW": "2026/12/1至2027/3/31每日運行"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_tomamu.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_tomamu.html",
+    "fareType": "package"
    },
    {
     "operator": {
@@ -534,7 +536,8 @@
      "en": "Mon, Wed, Fri, Sun; Jan 1 – Mar 1 2027",
      "zhTW": "週一、三、五、日運行；2027/1/1至3/1"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/obohiroairport_tomamu.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/obohiroairport_tomamu.html",
+    "fareType": "package"
    },
    {
     "operator": {

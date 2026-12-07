@@ -182,7 +182,8 @@
      "en": "Reservation required; daily, Dec 1, 2026 to Mar 30, 2027",
      "zhTW": "需預約；2026年12月1日至2027年3月30日每日運行"
     },
-    "url": "https://www.access-n.jp/winter2026/skibus/detail/101chitose_rusutsu_niseko.html"
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/101chitose_rusutsu_niseko.html",
+    "fareType": "package"
    },
    {
     "operator": {

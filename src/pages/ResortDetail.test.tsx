@@ -1,9 +1,20 @@
-import { render, screen, waitFor } from '@testing-library/preact';
-import { ResortDetail, SITE_TITLE } from './ResortDetail';
+import { fireEvent, render, screen, waitFor } from '@testing-library/preact';
+import { ResortDetail } from './ResortDetail';
+import { SITE_TITLE } from '../site';
 import { makeResort } from '../test/fixtures';
 import type { ResortView } from '../filters';
 
-vi.mock('../components/ResortMap', () => ({ ResortMap: () => <div data-testid="map" /> }));
+vi.mock('../components/ResortMap', () => ({
+  ResortMap: ({ highlight }: { highlight?: number[] }) => <div data-testid="map" data-highlight={(highlight ?? []).join(',')} />,
+}));
+// loadPistes runs for real unless a test swaps in its own runs.
+const pistes = vi.hoisted(() => ({ loadPistes: vi.fn(), real: { fn: null as null | ((...a: unknown[]) => unknown) } }));
+vi.mock('../data/pistes', async (importOriginal) => {
+  const mod = await importOriginal<typeof import('../data/pistes')>();
+  pistes.real.fn = mod.loadPistes as never;
+  pistes.loadPistes.mockImplementation((...a: unknown[]) => pistes.real.fn!(...a));
+  return { ...mod, loadPistes: pistes.loadPistes };
+});
 
 const resort = makeResort({
   name: { ja: '富良野スキー場', en: 'Furano Ski Area', zhTW: '富良野滑雪場' },
@@ -262,7 +273,7 @@ describe('ResortDetail weather outlook', () => {
     expect(next.textContent).toContain('28 cm');
     expect(next.textContent).toContain('No normal to compare');
     expect(screen.getByRole('img', { name: 'Daily snowfall, last 14 days and next 14' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: /JMA snow depth/ }).getAttribute('href')).toBe('https://www.jma.go.jp/bosai/snow/');
+    expect(screen.getByRole('link', { name: /JMA snow depth/ }).getAttribute('href')).toMatch(/^https:\/\/www\.jma\.go\.jp\/bosai\/snow\/#lat:/);
     expect(screen.getByRole('link', { name: /Windy/ }).getAttribute('href')).toContain('windy.com');
   });
 
@@ -271,5 +282,35 @@ describe('ResortDetail weather outlook', () => {
     render(<ResortDetail weather={ready} view={view} lang="zh-TW" today="2026-12-07" backHref="#/" outlookDeps={deps(fetchFn)} />);
     expect(await screen.findByText('目前無法載入預報。')).toBeTruthy();
     expect(screen.getByRole('link', { name: /日本氣象廳 雨雪雷達/ })).toBeTruthy();
+  });
+});
+
+describe('ResortDetail course on the map', () => {
+  afterEach(() => {
+    pistes.loadPistes.mockImplementation((...a: unknown[]) => pistes.real.fn!(...a));
+  });
+
+  it('highlights the runs of a picked course and clears them again', async () => {
+    const line: [number, number][] = [[43.3, 142.3], [43.31, 142.31]];
+    pistes.loadPistes.mockImplementation(() =>
+      Promise.resolve({ runs: [{ name: 'Panorama', difficulty: 'easy', line }, { name: 'North Wall', difficulty: 'expert', line }, { name: 'パノラマ', difficulty: 'easy', line }, { name: 'Panorama', difficulty: 'easy', line }], lifts: [] }) as never,
+    );
+    render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/" />);
+    const map = screen.getByTestId('map');
+    fireEvent.click(await screen.findByRole('button', { name: /^Panorama/ }));
+    // Both pieces named Panorama; the Japanese-named run is a different course.
+    expect(map.getAttribute('data-highlight')).toBe('0,3');
+    expect(screen.getByText('Showing Panorama')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Show all runs' }));
+    expect(map.getAttribute('data-highlight')).toBe('');
+  });
+
+  it('says who the resort suits, from the runs drawn on the map', async () => {
+    const line: [number, number][] = [[43.3, 142.3], [43.31, 142.31]];
+    pistes.loadPistes.mockImplementation(() =>
+      Promise.resolve({ runs: [{ name: 'A', difficulty: 'easy', line }, { name: 'B', difficulty: 'easy', line }, { name: 'C', difficulty: 'novice', line }], lifts: [] }) as never,
+    );
+    render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/" />);
+    expect(await screen.findByText('Best for: First day on snow, Snowplough turns')).toBeTruthy();
   });
 });

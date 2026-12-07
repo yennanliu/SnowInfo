@@ -40,6 +40,10 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
   );
   const markers = useMemo(() => markersFor(shown, lang), [shown, lang]);
   const legend = useMemo(() => statusLegend(markers, lang), [markers, lang]);
+  const layerNames = useMemo(
+    () => ({ standard: t(lang, 'map.standard'), photo: t(lang, 'map.photo'), terrain: t(lang, 'map.terrain') }),
+    [lang],
+  );
   const summary = useMemo(() => openSummary(views, filters), [views, filters]);
   const checked = useMemo(() => lastChecked(views), [views]);
   // Place filters zoom the map to their results; with none, it shows all of Japan.
@@ -118,6 +122,7 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
             <ResortMap
               markers={markers}
               legend={legend}
+              layerNames={layerNames}
               bounds={JAPAN_BOUNDS}
               fitToMarkers={fitToMarkers}
               viewKey={placeKey}
@@ -138,6 +143,7 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
             <ResortMap
               markers={markers}
               legend={legend}
+              layerNames={layerNames}
               bounds={JAPAN_BOUNDS}
               fitToMarkers={fitToMarkers}
               viewKey={placeKey}

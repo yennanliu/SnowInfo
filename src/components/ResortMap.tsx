@@ -18,7 +18,7 @@ interface Props {
   runLabel?: (r: Run) => string;
   liftLabel?: (l: Lift) => string;
   /** Names for the base-layer switch (standard / terrain). Without them there is no switch. */
-  layerNames?: { standard: string; terrain: string };
+  layerNames?: { standard: string; photo: string; terrain: string };
   /** On touch screens, let one finger scroll the page until the map is tapped. */
   tapToMove?: string;
   /** Fixed view. */
@@ -113,15 +113,26 @@ export function ResortMap({
       else map.setView(JAPAN, 5);
       const created = map;
       // Google needs a session first; the map, flags and runs show while it loads.
-      void chooseBasemaps({ key: GOOGLE_KEY, lang, terrain: Boolean(layerNames), fetchFn: (u, init) => fetch(u, init) }).then((maps) => {
+      void chooseBasemaps({ key: GOOGLE_KEY, lang, layers: Boolean(layerNames), fetchFn: (u, init) => fetch(u, init) }).then((maps) => {
         if (cancelled) return;
         const tiles = (b: Basemap) =>
-          L.tileLayer(b.url, { attribution: b.attribution, maxZoom: b.maxZoom, ...(b.subdomains ? { subdomains: b.subdomains } : {}) });
+          L.tileLayer(b.url, {
+            attribution: b.attribution,
+            maxZoom: b.maxZoom,
+            ...(b.subdomains ? { subdomains: b.subdomains } : {}),
+            ...(b.minNativeZoom !== undefined ? { minNativeZoom: b.minNativeZoom } : {}),
+            ...(b.maxNativeZoom !== undefined ? { maxNativeZoom: b.maxNativeZoom } : {}),
+          });
         const standard = tiles(maps.standard).addTo(created);
         standard.bringToBack();
         const terrain = maps.terrain ? tiles(maps.terrain) : null;
-        if (layerNames && terrain) {
-          L.control.layers({ [layerNames.standard]: standard, [layerNames.terrain]: terrain }, {}, { position: 'topright' }).addTo(created);
+        const photo = maps.photo ? tiles(maps.photo) : null;
+        if (layerNames && terrain && photo) {
+          L.control.layers(
+            { [layerNames.standard]: standard, [layerNames.photo]: photo, [layerNames.terrain]: terrain },
+            {},
+            { position: 'topright' },
+          ).addTo(created);
         }
         const google = maps.standard.google;
         if (google) {

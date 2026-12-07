@@ -172,7 +172,7 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
             pisteData={pisteData}
             runLabel={runLabel}
             liftLabel={liftLabel}
-            layerNames={{ standard: t(lang, 'map.standard'), terrain: t(lang, 'map.terrain') }}
+            layerNames={{ standard: t(lang, 'map.standard'), photo: t(lang, 'map.photo'), terrain: t(lang, 'map.terrain') }}
             tapToMove={t(lang, 'map.tapToMove')}
             center={[resort.location.lat, resort.location.lon]}
             zoom={14}

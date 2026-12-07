@@ -1,0 +1,128 @@
+{
+ "id": "nukabira-gensenkyo",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "ダイナミックコース",
+   "nameEn": "Dynamic",
+   "lengthM": 800,
+   "maxSlopeDeg": 33,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Ungroomed natural half-pipe",
+    "zhTW": "未壓雪的天然半管地形"
+   }
+  },
+  {
+   "name": "チャレンジコース",
+   "nameEn": "Challenge",
+   "lengthM": 900,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 14
+  },
+  {
+   "name": "第1高速コース",
+   "nameEn": "No. 1 High-speed",
+   "lengthM": 1560,
+   "maxSlopeDeg": 27,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Mix of gentle and steep sections",
+    "zhTW": "緩坡與陡坡交錯"
+   }
+  },
+  {
+   "name": "ワイドコース",
+   "nameEn": "Wide",
+   "lengthM": 850,
+   "maxSlopeDeg": 21,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Wide single-face slope, FIS/SAJ certified",
+    "zhTW": "寬闊單一斜面，FIS/SAJ認證"
+   }
+  },
+  {
+   "name": "サーキットコース",
+   "nameEn": "Circuit",
+   "lengthM": 1000,
+   "maxSlopeDeg": 23,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Ridge run, FIS/SAJ certified",
+    "zhTW": "沿稜線的雪道，FIS/SAJ認證"
+   }
+  },
+  {
+   "name": "道路コース",
+   "nameEn": "Road",
+   "level": "beginner",
+   "feature": {
+    "en": "Forest trail suited to beginners",
+    "zhTW": "適合初學者的林間雪道"
+   }
+  },
+  {
+   "name": "連絡コース",
+   "nameEn": "Connector",
+   "feature": {
+    "en": "Links the lifts",
+    "zhTW": "連接各吊椅"
+   }
+  }
+ ],
+ "coursesSource": "https://www.kamishihoro.jp/place/00000005",
+ "access": {
+  "source": "https://ichida54.wixsite.com/nukabiraskijyo",
+  "car": {
+   "en": "About 55 km from Otofuke-Obihiro IC via Routes 241/273 toward Mikuni Pass.",
+   "zhTW": "從音更帶廣交流道經國道241/273號往三國峠方向約55公里。"
+  },
+  "transit": {
+   "en": "About 100 min by bus from JR Obihiro Station.",
+   "zhTW": "從JR帶廣站搭巴士約100分鐘。"
+  },
+  "parking": {
+   "en": "Free parking for 500 cars.",
+   "zhTW": "免費停車場，可停500輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4500,
+    "child": 2000,
+    "senior": 4000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4000,
+    "senior": 3500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 800
+   }
+  ],
+  "source": "https://ichida54.wixsite.com/nukabiraskijyo",
+  "season": "2025-26",
+  "notes": {
+   "en": "Junior high students pay ¥3,000 for a 1-day pass. Age ranges for senior and child are not stated. Cash only.",
+   "zhTW": "國中生一日券3,000日圓。長者及兒童年齡範圍未註明。僅收現金。"
+  }
+ }
+}

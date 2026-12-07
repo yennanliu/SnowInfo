@@ -1,0 +1,421 @@
+{
+ "id": "hoshino-resorts-tomamu",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "ドラゴンリッジ",
+   "nameEn": "Dragon Ridge",
+   "level": "intermediate",
+   "lengthM": 840,
+   "maxSlopeDeg": 32,
+   "avgSlopeDeg": 20,
+   "feature": {
+    "en": "Groomed ridge run for confident skiers",
+    "zhTW": "沿山脊的壓雪雪道，適合中高級者"
+   }
+  },
+  {
+   "name": "グローリー",
+   "nameEn": "Glory",
+   "level": "expert",
+   "lengthM": 520,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 20,
+   "feature": {
+    "en": "Ungroomed run branching off the ridge",
+    "zhTW": "由山脊分出的非壓雪雪道"
+   }
+  },
+  {
+   "name": "ショートストーリー",
+   "nameEn": "Short Story",
+   "level": "intermediate",
+   "lengthM": 150,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Short, fast powder zone",
+    "zhTW": "短而快的粉雪區"
+   }
+  },
+  {
+   "name": "ノーグラビティ",
+   "nameEn": "No Gravity",
+   "level": "advanced",
+   "lengthM": 770,
+   "maxSlopeDeg": 35,
+   "avgSlopeDeg": 26,
+   "feature": {
+    "en": "35-degree pitch almost to the bottom",
+    "zhTW": "35度陡坡幾乎延續到底"
+   }
+  },
+  {
+   "name": "ノーススター",
+   "nameEn": "North Star",
+   "level": "expert",
+   "lengthM": 500,
+   "maxSlopeDeg": 30,
+   "avgSlopeDeg": 22,
+   "feature": {
+    "en": "Tree-lined ungroomed run",
+    "zhTW": "林間非壓雪雪道"
+   }
+  },
+  {
+   "name": "シルキーウェイ",
+   "nameEn": "Silky Way",
+   "level": "intermediate",
+   "lengthM": 510,
+   "maxSlopeDeg": 28,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Steepest intermediate run, with bumps",
+    "zhTW": "最陡的中級雪道，有蘑菇"
+   }
+  },
+  {
+   "name": "ナチュラルテレイン",
+   "nameEn": "Natural Terrain",
+   "level": "intermediate",
+   "lengthM": 480,
+   "maxSlopeDeg": 21,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Natural terrain to play on",
+    "zhTW": "可利用地形玩樂的區域"
+   }
+  },
+  {
+   "name": "パノラマリッジ",
+   "nameEn": "Panorama Ridge",
+   "level": "intermediate",
+   "lengthM": 790,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Views of the Daisetsu range",
+    "zhTW": "可眺望大雪山"
+   }
+  },
+  {
+   "name": "プラチナベル",
+   "nameEn": "Platinum Bell",
+   "level": "beginner",
+   "lengthM": 650,
+   "maxSlopeDeg": 16,
+   "avgSlopeDeg": 4,
+   "feature": {
+    "en": "Wider branch of Silver Bell",
+    "zhTW": "比銀鈴更寬的支線"
+   }
+  },
+  {
+   "name": "シルバーベル",
+   "nameEn": "Silver Bell",
+   "level": "beginner",
+   "lengthM": 3300,
+   "maxSlopeDeg": 10,
+   "avgSlopeDeg": 4,
+   "feature": {
+    "en": "Cruiser over 3 km long",
+    "zhTW": "超過3公里的長距離滑行"
+   }
+  },
+  {
+   "name": "アスペンバーン",
+   "nameEn": "Aspen Bahn",
+   "level": "intermediate",
+   "lengthM": 370,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Varied pitch, good for practice",
+    "zhTW": "坡度有變化，適合練習"
+   }
+  },
+  {
+   "name": "ナスターコース",
+   "nameEn": "Nastar",
+   "level": "intermediate",
+   "lengthM": 850,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Even face suited to gates",
+    "zhTW": "適合設旗門的整面雪坡"
+   }
+  },
+  {
+   "name": "クネクネフォレスト",
+   "nameEn": "Kunekune Forest",
+   "level": "beginner",
+   "lengthM": 1400,
+   "maxSlopeDeg": 13,
+   "avgSlopeDeg": 8,
+   "feature": {
+    "en": "Beginner run from the Tomamu Express",
+    "zhTW": "由Tomamu Express纜車可達的初級雪道"
+   }
+  },
+  {
+   "name": "エキシビジョン",
+   "nameEn": "Exhibition",
+   "level": "intermediate",
+   "lengthM": 1500,
+   "maxSlopeDeg": 28,
+   "avgSlopeDeg": 18,
+   "feature": {
+    "en": "Largest open groomed slope, for long turns",
+    "zhTW": "全場最大的開放壓雪坡"
+   }
+  },
+  {
+   "name": "ハイウェイコースター",
+   "nameEn": "Highway Coaster",
+   "level": "intermediate",
+   "lengthM": 1450,
+   "maxSlopeDeg": 28,
+   "avgSlopeDeg": 18,
+   "feature": {
+    "en": "Ungroomed run off the Tomamu Express",
+    "zhTW": "由Tomamu Express可達的非壓雪雪道"
+   }
+  },
+  {
+   "name": "ビギナーズチョイス",
+   "nameEn": "Beginner's Choice",
+   "level": "beginner",
+   "lengthM": 900,
+   "maxSlopeDeg": 7,
+   "avgSlopeDeg": 5,
+   "feature": {
+    "en": "Loops around Adventure Mountain",
+    "zhTW": "環繞冒險山的初級雪道"
+   }
+  },
+  {
+   "name": "森の迷路",
+   "nameEn": "Forest Maze",
+   "level": "beginner",
+   "lengthM": 250,
+   "maxSlopeDeg": 9,
+   "avgSlopeDeg": 4,
+   "feature": {
+    "en": "Short trail through the trees",
+    "zhTW": "穿越樹林的小徑"
+   }
+  },
+  {
+   "name": "グランプリZ",
+   "nameEn": "Grand Prix Z",
+   "level": "advanced",
+   "lengthM": 450,
+   "maxSlopeDeg": 26,
+   "avgSlopeDeg": 21,
+   "feature": {
+    "en": "Reopened former race run",
+    "zhTW": "重新開放的舊賽道"
+   }
+  },
+  {
+   "name": "ジェミニ",
+   "nameEn": "Gemini",
+   "level": "intermediate",
+   "lengthM": 540,
+   "maxSlopeDeg": 23,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Step-up run for improvers",
+    "zhTW": "初中級進階用雪道"
+   }
+  },
+  {
+   "name": "ヴィーナス",
+   "nameEn": "Venus",
+   "level": "intermediate",
+   "lengthM": 540,
+   "maxSlopeDeg": 23,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Ungroomed area with beginner bumps",
+    "zhTW": "非壓雪區，設有初學者蘑菇"
+   }
+  },
+  {
+   "name": "ロードトゥゴンドラ",
+   "nameEn": "Road to Gondola",
+   "level": "beginner",
+   "lengthM": 520,
+   "maxSlopeDeg": 10,
+   "avgSlopeDeg": 8,
+   "feature": {
+    "en": "Link from Tower to the Unkai Gondola area",
+    "zhTW": "連接Tower區與雲海纜車區"
+   }
+  },
+  {
+   "name": "ムーンシャイン",
+   "nameEn": "Moonshine",
+   "level": "intermediate",
+   "lengthM": 130,
+   "maxSlopeDeg": 26,
+   "avgSlopeDeg": 18,
+   "feature": {
+    "en": "Steepest groomed night run",
+    "zhTW": "夜間壓雪區最陡處"
+   }
+  },
+  {
+   "name": "サンシャイン",
+   "nameEn": "Sunshine",
+   "level": "beginner",
+   "lengthM": 1600,
+   "maxSlopeDeg": 13,
+   "feature": {
+    "en": "Long, easy run linking to Grand Prix Z",
+    "zhTW": "長而平緩，可接Grand Prix Z"
+   }
+  },
+  {
+   "name": "ハローニポコース",
+   "nameEn": "Hello Nipo",
+   "level": "beginner",
+   "lengthM": 710,
+   "maxSlopeDeg": 9,
+   "avgSlopeDeg": 7,
+   "feature": {
+    "en": "Family slope by the Nipo chair",
+    "zhTW": "Nipo纜椅旁的家庭雪道"
+   }
+  },
+  {
+   "name": "フリーウェイ",
+   "nameEn": "Freeway",
+   "level": "intermediate",
+   "lengthM": 400,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 16,
+   "feature": {
+    "en": "Popular bump lane",
+    "zhTW": "人氣蘑菇道"
+   }
+  },
+  {
+   "name": "バードウォッチャー（アカゲラの森）",
+   "nameEn": "Bird Watcher",
+   "level": "intermediate",
+   "lengthM": 160,
+   "maxSlopeDeg": 15,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Run through preserved woods",
+    "zhTW": "保留樹木的自然雪道"
+   }
+  },
+  {
+   "name": "ホタルストリート",
+   "nameEn": "Hotaru Street",
+   "level": "beginner",
+   "lengthM": 250,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 7,
+   "feature": {
+    "en": "Ski-in ski-out shopping street",
+    "zhTW": "可直接滑進滑出的商店街"
+   }
+  },
+  {
+   "name": "フェアリーウッズ",
+   "nameEn": "Fairy Woods",
+   "level": "beginner",
+   "lengthM": 710,
+   "maxSlopeDeg": 15,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "New run from the Nipo chair",
+    "zhTW": "Nipo纜椅可達的新雪道"
+   }
+  },
+  {
+   "name": "パインロード",
+   "nameEn": "Pine Road",
+   "level": "beginner",
+   "lengthM": 220,
+   "maxSlopeDeg": 9,
+   "avgSlopeDeg": 6,
+   "feature": {
+    "en": "Narrow path through pines",
+    "zhTW": "松林間小徑"
+   }
+  }
+ ],
+ "coursesSource": "https://www.snowtomamu.jp/winter/ski/ski-slope/",
+ "access": {
+  "source": "https://www.snowtomamu.jp/winter/access/",
+  "transit": {
+   "en": "Limited express to JR Tomamu Station (all seats reserved); a free shuttle meets trains, about 5 min to The Tower.",
+   "zhTW": "搭特急至JR Tomamu站（全車對號座），有免費接駁巴士接送，至The Tower約5分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 9500,
+    "child": 7500,
+    "senior": 9000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 7500,
+    "child": 5700,
+    "senior": 7000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "After 15 (15:00-18:00)",
+     "zhTW": "15點後券（15:00-18:00）"
+    },
+    "adult": 5500,
+    "child": 4000,
+    "senior": 5000
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Early-season 1-day (Dec 1-20)",
+     "zhTW": "初雪季一日券（12/1-20）"
+    },
+    "adult": 5000,
+    "child": 2500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 98000,
+    "child": 68000,
+    "senior": 93000
+   }
+  ],
+  "source": "https://www.snowtomamu.jp/winter/ski/ticket/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Counter prices. Online 1-day ¥9,200 adult / ¥7,200 child. Adult 12-59, child 7-11, senior 60+; 6 and under free. Season pass early-bird ¥76,000 (adult, Oct-Nov); youth 12-17 ¥72,000.",
+   "zhTW": "櫃台價格。網路一日券大人9,200日圓、兒童7,200日圓。大人12-59歲，兒童7-11歲，長者60歲以上；6歲以下免費。季票早鳥（10-11月）大人76,000日圓；青少年（12-17歲）72,000日圓。"
+  }
+ }
+}

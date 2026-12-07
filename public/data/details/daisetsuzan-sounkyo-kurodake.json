@@ -1,0 +1,85 @@
+{
+ "id": "daisetsuzan-sounkyo-kurodake",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "路線下コース",
+   "nameEn": "Under-the-line"
+  },
+  {
+   "name": "林間コース",
+   "nameEn": "Forest"
+  },
+  {
+   "name": "雪庇コース",
+   "nameEn": "Cornice"
+  }
+ ],
+ "coursesSource": "https://www.rinyu.co.jp/kurodake/ski_slope/",
+ "access": {
+  "source": "https://www.rinyu.co.jp/kurodake/facility/",
+  "car": {
+   "en": "About 2.5-3 h from Sapporo via the Dō-Ō/Asahikawa-Monbetsu expressways to Kamikawa-Sounkyo IC; about 1.5 h from Asahikawa via Route 39.",
+   "zhTW": "從札幌經高速公路至上川層雲峽交流道約2.5至3小時；從旭川經國道39號約1.5小時。"
+  },
+  "transit": {
+   "en": "JR Sekihoku Line to Kamikawa Station, then Dohoku Bus to Sounkyo (about 30 min) and a 5-min walk.",
+   "zhTW": "搭JR石北本線至上川站，轉道北巴士至層雲峽（約30分鐘），再步行5分鐘。"
+  },
+  "airport": {
+   "en": "About 1.5 h by car from Asahikawa Airport.",
+   "zhTW": "距旭川機場開車約1.5小時。"
+  },
+  "parking": {
+   "en": "Parking at the Sounkyo base station, including spaces for buses.",
+   "zhTW": "層雲峽站設有停車場（含大型巴士車位）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Ski area 1-day ticket (ropeway + lift)",
+     "zhTW": "滑雪場一日券（纜車＋吊椅）"
+    },
+    "adult": 5200,
+    "child": 2600
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Ski lift single ride",
+     "zhTW": "吊椅單次券"
+    },
+    "adult": 800,
+    "child": 400
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Ropeway round trip",
+     "zhTW": "纜車來回票"
+    },
+    "adult": 3000,
+    "child": 1500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Ropeway one way",
+     "zhTW": "纜車單程票"
+    },
+    "adult": 1800,
+    "child": 900
+   }
+  ],
+  "source": "https://www.rinyu.co.jp/kurodake/about/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = junior high and up; child = elementary school; preschoolers free. Winter lift is for skiers and snowboarders only. Ski season about 1 Dec-5 May.",
+   "zhTW": "大人為國中生以上；兒童為小學生；學齡前免費。冬季吊椅僅限攜帶雪具者搭乘。雪季約12月1日至5月5日。"
+  }
+ }
+}

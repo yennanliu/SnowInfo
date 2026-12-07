@@ -45,7 +45,7 @@ export function areaQuery(points: { lat: number; lon: number }[], margin: number
 }
 
 /** Metres between two points (haversine). */
-function distanceM(a: LatLon, b: LatLon): number {
+export function distanceM(a: LatLon, b: LatLon): number {
   const rad = Math.PI / 180;
   const dLat = (b[0] - a[0]) * rad;
   const dLon = (b[1] - a[1]) * rad;

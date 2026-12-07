@@ -1,0 +1,99 @@
+{
+ "id": "hakugindai",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "上級者コース",
+   "nameEn": "Advanced course",
+   "level": "advanced",
+   "lengthM": 500,
+   "maxSlopeDeg": 28,
+   "feature": {
+    "en": "Steep run of 26-28 degrees",
+    "zhTW": "坡度26至28度的陡坡"
+   }
+  },
+  {
+   "name": "初・中級者コース",
+   "nameEn": "Beginner/intermediate course",
+   "level": "intermediate",
+   "lengthM": 800,
+   "maxSlopeDeg": 20,
+   "feature": {
+    "en": "Longer run of 17-20 degrees",
+    "zhTW": "坡度17至20度的較長雪道"
+   }
+  }
+ ],
+ "coursesSource": "https://makubetsu-ski.com/hakugindai/",
+ "tickets": {
+  "rows": [
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 1200,
+    "child": 700,
+    "senior": 700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 1600,
+    "child": 900,
+    "senior": 900
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 200,
+    "child": 120,
+    "senior": 120
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "13-ride ticket",
+     "zhTW": "13次回數券"
+    },
+    "adult": 2000,
+    "child": 1200,
+    "senior": 1200
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "30-day pass",
+     "zhTW": "30日券"
+    },
+    "adult": 12000,
+    "child": 7200,
+    "senior": 7200
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 30000,
+    "child": 18000,
+    "senior": 18000
+   }
+  ],
+  "source": "https://makubetsu-ski.com/hakugindai/page-31/",
+  "notes": {
+   "en": "Adult = high school and older; child = junior high and younger; senior = 60+. No day pass is listed. The page does not state which season the prices are for.",
+   "zhTW": "成人為高中生以上；兒童為國中生以下；長者為60歲以上。未列出一日券。官網未註明票價適用季度。"
+  }
+ }
+}

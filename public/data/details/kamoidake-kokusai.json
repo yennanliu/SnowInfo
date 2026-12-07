@@ -1,0 +1,34 @@
+{
+ "id": "kamoidake-kokusai",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "バンビコース",
+   "nameEn": "Bambi",
+   "lengthM": 600,
+   "maxSlopeDeg": 18
+  },
+  {
+   "name": "第1ゲレンデ",
+   "nameEn": "Slope 1",
+   "lengthM": 1400,
+   "maxSlopeDeg": 27
+  },
+  {
+   "name": "大会コース",
+   "nameEn": "Race course",
+   "lengthM": 1200,
+   "maxSlopeDeg": 29
+  },
+  {
+   "name": "トレーニングバーン",
+   "nameEn": "Training slope"
+  },
+  {
+   "name": "第2ゲレンデ",
+   "nameEn": "Slope 2"
+  }
+ ],
+ "coursesSource": "https://www.kamoidake.co.jp/"
+}

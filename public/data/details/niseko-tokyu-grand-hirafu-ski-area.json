@@ -1,0 +1,93 @@
+{
+ "id": "niseko-tokyu-grand-hirafu-ski-area",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Ace Gondola summit and base cameras, King Gondola base camera",
+    "zhTW": "Ace纜車山頂及山麓、King纜車山麓攝影機"
+   },
+   "url": "https://www.grand-hirafu.jp/livecam/"
+  }
+ ],
+ "courses": [],
+ "access": {
+  "source": "https://www.grand-hirafu.jp/snow/access/",
+  "car": {
+   "en": "About 1 h 45 min from Sapporo by expressway, or about 2 h by general road over Nakayama Pass.",
+   "zhTW": "從札幌走高速公路約1小時45分鐘，經中山峠走一般道路約2小時。"
+  },
+  "transit": {
+   "en": "JR from New Chitose Airport via Sapporo and Otaru to Kutchan (about 3 h 30 min in total including the last leg), then about 15 min by taxi or 20 min by bus. Direct airport and Sapporo buses run in ski season; free Hirafu loop bus.",
+   "zhTW": "從新千歲機場搭JR經札幌、小樽至俱知安（含最後一段共約3小時30分鐘），再搭計程車約15分鐘或巴士約20分鐘。雪季有機場及札幌直達巴士；比羅夫區有免費循環巴士。"
+  },
+  "airport": {
+   "en": "About 2 h 10 min by car from New Chitose Airport via Route 276.",
+   "zhTW": "從新千歲機場經國道276號開車約2小時10分鐘。"
+  },
+  "parking": {
+   "en": "Three car parks: Hirafu No. 1 (Ace Gondola), Gondola Parking (King Gondola) and Lot A.",
+   "zhTW": "設有三處停車場：比羅夫第1停車場（Ace纜車）、纜車停車場（King纜車）及A停車場。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass, Grand Hirafu & HANAZONO",
+     "zhTW": "一日券（比羅夫＆HANAZONO）"
+    },
+    "adult": 11600,
+    "child": 7000,
+    "senior": 9900
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass, Niseko United all-mountain",
+     "zhTW": "一日券（二世谷聯合全山）"
+    },
+    "adult": 12600,
+    "child": 7600,
+    "senior": 10700
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon 4-hour pass (from 12:00)",
+     "zhTW": "午後4小時券（12:00起）"
+    },
+    "adult": 8300,
+    "child": 5000,
+    "senior": 7100
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-19:00)",
+     "zhTW": "夜間券（16:00-19:00）"
+    },
+    "adult": 6400,
+    "child": 3800,
+    "senior": 5400
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass, Grand Hirafu & HANAZONO",
+     "zhTW": "季票（比羅夫＆HANAZONO）"
+    },
+    "adult": 181700,
+    "child": 109000,
+    "senior": 154400
+   }
+  ],
+  "source": "https://www.grand-hirafu.jp/snow/tickets/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular-season ticket-window prices; buying online is about 5% cheaper. Peak season (24 Dec-28 Feb) 1-day pass is ¥12,500; early and spring seasons are cheaper. Adult 16-64, child 4-12, senior 65+ (junior high 13-15 pay the senior price); 3 and under free.",
+   "zhTW": "為常規季窗口價格，線上購買約便宜5%。旺季（12/24至2/28）一日券為12,500日圓；早季與春季較便宜。成人16至64歲，兒童4至12歲，長者65歲以上（國中生13至15歲同長者價）；3歲以下免費。"
+  }
+ }
+}

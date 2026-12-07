@@ -1,0 +1,205 @@
+{
+ "id": "niseko-annupuri-kokusai",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "level": "beginner",
+   "lengthM": 580,
+   "maxSlopeDeg": 11,
+   "avgSlopeDeg": 6,
+   "feature": {
+    "en": "Gentle run with night skiing",
+    "zhTW": "平緩雪道，有夜間滑雪"
+   }
+  },
+  {
+   "name": "パラダイスコース",
+   "nameEn": "Paradise",
+   "level": "beginner",
+   "lengthM": 560,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Easy run with night skiing",
+    "zhTW": "初級雪道，有夜間滑雪"
+   }
+  },
+  {
+   "name": "ジュニアコース",
+   "nameEn": "Junior",
+   "level": "beginner",
+   "lengthM": 960,
+   "maxSlopeDeg": 13,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "Longer easy run with night skiing",
+    "zhTW": "較長的初級雪道，有夜間滑雪"
+   }
+  },
+  {
+   "name": "ユートピアコース",
+   "nameEn": "Utopia",
+   "level": "intermediate",
+   "lengthM": 600,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 15
+  },
+  {
+   "name": "パノラマコース",
+   "nameEn": "Panorama",
+   "level": "intermediate",
+   "lengthM": 475,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 19
+  },
+  {
+   "name": "シルバーコース",
+   "nameEn": "Silver",
+   "level": "intermediate",
+   "lengthM": 150,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 20
+  },
+  {
+   "name": "S字コース",
+   "nameEn": "S-curve",
+   "level": "intermediate",
+   "lengthM": 700,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 14
+  },
+  {
+   "name": "白樺コース",
+   "nameEn": "Birch",
+   "level": "intermediate",
+   "lengthM": 800,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 16
+  },
+  {
+   "name": "ダイナミックコース",
+   "nameEn": "Dynamic",
+   "level": "intermediate",
+   "lengthM": 390,
+   "maxSlopeDeg": 33,
+   "avgSlopeDeg": 19,
+   "feature": {
+    "en": "Steep pitch with night skiing",
+    "zhTW": "陡坡段，有夜間滑雪"
+   }
+  },
+  {
+   "name": "チャンピオンコース",
+   "nameEn": "Champion",
+   "level": "advanced",
+   "lengthM": 565,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 21
+  },
+  {
+   "name": "メルヘンコース",
+   "nameEn": "Marchen",
+   "level": "advanced",
+   "lengthM": 277,
+   "maxSlopeDeg": 28,
+   "avgSlopeDeg": 18
+  },
+  {
+   "name": "チャレンジコース",
+   "nameEn": "Challenge",
+   "level": "advanced",
+   "lengthM": 250,
+   "maxSlopeDeg": 33,
+   "avgSlopeDeg": 21
+  },
+  {
+   "name": "深雪林間コース",
+   "nameEn": "Deep-snow forest",
+   "level": "advanced",
+   "lengthM": 400,
+   "maxSlopeDeg": 34,
+   "avgSlopeDeg": 24
+  }
+ ],
+ "coursesSource": "https://annupuri.info/gelande/",
+ "access": {
+  "source": "https://annupuri.info/",
+  "car": {
+   "en": "About 2 h (110 km) from Sapporo via Route 230; about 1 h 30 min from Otaru via Route 5.",
+   "zhTW": "從札幌經國道230號開車約2小時（110公里）；從小樽經國道5號約1小時30分鐘。"
+  },
+  "transit": {
+   "en": "About 10 min by bus or taxi from JR Niseko Station; Chuo Bus from Sapporo takes about 3 h.",
+   "zhTW": "從JR二世谷站搭巴士或計程車約10分鐘；從札幌搭中央巴士約3小時。"
+  },
+  "airport": {
+   "en": "About 2 h by car or 3 h by bus from New Chitose Airport.",
+   "zhTW": "從新千歲機場開車約2小時，搭巴士約3小時。"
+  },
+  "parking": {
+   "en": "Free parking for 800 cars.",
+   "zhTW": "免費停車場，可停800輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7500,
+    "child": 4700,
+    "senior": 5700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 6500,
+    "child": 4100,
+    "senior": 4900
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:30-19:30)",
+     "zhTW": "夜間券（16:30-19:30）"
+    },
+    "adult": 3700
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "2日券"
+    },
+    "adult": 14000,
+    "child": 8800,
+    "senior": 10600
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single lift ride",
+     "zhTW": "吊椅單次券"
+    },
+    "adult": 670,
+    "child": 510,
+    "senior": 610
+   }
+  ],
+  "source": "https://annupuri.info/lift-tickets/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular-season prices (12-23 Dec, 1-22 Mar). Peak season (24 Dec-28 Feb) is higher: 1-day ¥7,800, 5-hour ¥6,700. Adult 16-64; senior 65+ (junior high 13-15 pays the same); child 4-12; 3 and under free.",
+   "zhTW": "以上為一般季價格（12月12-23日、3月1-22日）。旺季（12月24日-2月28日）較貴：一日券7,800日圓、5小時券6,700日圓。大人16-64歲；長者65歲以上（國中生13-15歲同價）；兒童4-12歲；3歲以下免費。"
+  }
+ }
+}

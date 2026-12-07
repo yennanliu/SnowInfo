@@ -1,0 +1,62 @@
+{
+ "id": "shibetsu-choei-kanayama",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2800,
+    "child": 1800,
+    "senior": 2200
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 1500,
+    "child": 1000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 170,
+    "child": 110
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 1760,
+    "child": 1100
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 13800,
+    "child": 6800,
+    "senior": 12100
+   }
+  ],
+  "source": "https://www.shibetsutown.jp/administration/?content=261",
+  "notes": {
+   "en": "Child = junior high and younger; senior = 65+ (ID required). Two single chairlifts. Season not stated.",
+   "zhTW": "兒童為國中生以下；長者為65歲以上（需出示證件）。設有兩座單人吊椅。未註明適用季度。"
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "kaminokuni-chomin",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "初心者コース",
+   "nameEn": "Beginner course",
+   "level": "beginner",
+   "lengthM": 100,
+   "feature": {
+    "en": "Served by a rope tow",
+    "zhTW": "設有拖繩"
+   }
+  },
+  {
+   "name": "中・上級者コース",
+   "nameEn": "Intermediate/advanced course",
+   "level": "advanced",
+   "lengthM": 200,
+   "feature": {
+    "en": "Served by two T-bar lifts",
+    "zhTW": "設有兩座T型拖牽纜車"
+   }
+  }
+ ],
+ "coursesSource": "https://www.town.kaminokuni.lg.jp/hotnews/detail/00000301.html",
+ "access": {
+  "source": "https://www.town.kaminokuni.lg.jp/hotnews/detail/00000301.html",
+  "car": {
+   "en": "About 30 min (24 km) by car from Kikonai Station or from Esashi Town Office.",
+   "zhTW": "從木古內站或江差町役場開車約30分鐘（24公里）。"
+  },
+  "parking": {
+   "en": "Parking available.",
+   "zhTW": "設有停車場。"
+  }
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "id": "haginoyama-shimin",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "Aコース",
+   "nameEn": "A Course",
+   "level": "advanced"
+  },
+  {
+   "name": "Bコース",
+   "nameEn": "B Course",
+   "level": "advanced"
+  },
+  {
+   "name": "Cコース",
+   "nameEn": "C Course",
+   "level": "intermediate"
+  },
+  {
+   "name": "Dコース",
+   "nameEn": "D Course",
+   "level": "intermediate"
+  },
+  {
+   "name": "Eコース",
+   "nameEn": "E Course",
+   "level": "intermediate"
+  },
+  {
+   "name": "ジャイアントコース",
+   "nameEn": "Giant",
+   "level": "advanced"
+  },
+  {
+   "name": "ダイナミックコース",
+   "nameEn": "Dynamic",
+   "level": "advanced"
+  }
+ ],
+ "coursesSource": "https://haginoyama.com/mountain.html",
+ "access": {
+  "source": "https://www.city.iwamizawa.hokkaido.jp/soshiki/kankobussanshinkoka/asobu/2350.html",
+  "car": {
+   "en": "About 5 min from Iwamizawa IC on the Do-o Expressway via the Mikasa-Kuriyama prefectural road.",
+   "zhTW": "從道央自動車道岩見澤交流道經道道三笠栗山線開車約5分鐘。"
+  },
+  "parking": {
+   "en": "Free parking for 1,500 cars.",
+   "zhTW": "免費停車場，可停1,500輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "hours",
+    "label": {
+     "en": "8-hour pass",
+     "zhTW": "8小時券"
+    },
+    "adult": 3800,
+    "child": 3800,
+    "senior": 3600
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "6-hour pass",
+     "zhTW": "6小時券"
+    },
+    "adult": 3300,
+    "child": 3300,
+    "senior": 3100
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 2800,
+    "child": 2800,
+    "senior": 2600
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 2000,
+    "child": 2000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 280,
+    "child": 240
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride book",
+     "zhTW": "11次回數券"
+    },
+    "adult": 2800,
+    "child": 2400,
+    "senior": 2600
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (day only)",
+     "zhTW": "季票（不含夜間）"
+    },
+    "adult": 38000,
+    "child": 33000,
+    "senior": 36000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "All-season pass (incl. night)",
+     "zhTW": "全季票（含夜間）"
+    },
+    "adult": 42000,
+    "child": 38000
+   }
+  ],
+  "source": "https://haginoyama.com/docs/pdf2/1794292548059.pdf",
+  "season": "2026-27",
+  "notes": {
+   "en": "Hour and night passes are one price for all ages. Senior = 60+ with ID. Night-only season pass ¥25,000.",
+   "zhTW": "時數券與夜間券不分年齡同價。長者為60歲以上，需出示證件。夜間季票25,000日圓。"
+  }
+ }
+}

@@ -1,0 +1,381 @@
+{
+ "id": "kamui-ski-links",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Today's slopes (summit view)",
+    "zhTW": "今日雪場（山頂畫面）"
+   },
+   "url": "https://www.kamui-skilinks.com/today/"
+  }
+ ],
+ "courses": [
+  {
+   "name": "ちびっこ",
+   "nameEn": "Kids Garden",
+   "level": "beginner",
+   "lengthM": 100,
+   "maxSlopeDeg": 8,
+   "feature": {
+    "en": "Small slope for young kids; sledding allowed",
+    "zhTW": "幼童專用小坡，可玩雪橇"
+   }
+  },
+  {
+   "name": "レッスン",
+   "nameEn": "First Timer",
+   "level": "beginner",
+   "lengthM": 900,
+   "maxSlopeDeg": 15,
+   "feature": {
+    "en": "Wide beginner run at the base",
+    "zhTW": "山麓寬闊的初學者雪道"
+   }
+  },
+  {
+   "name": "センター",
+   "nameEn": "Center",
+   "level": "beginner",
+   "lengthM": 800,
+   "maxSlopeDeg": 18,
+   "feature": {
+    "en": "Wide beginner run at the base",
+    "zhTW": "山麓寬闊的初學者雪道"
+   }
+  },
+  {
+   "name": "ファミリー",
+   "nameEn": "Family",
+   "level": "beginner",
+   "lengthM": 900,
+   "maxSlopeDeg": 18,
+   "feature": {
+    "en": "Wide beginner run down to the centre house",
+    "zhTW": "通往中心小屋的寬闊初學者雪道"
+   }
+  },
+  {
+   "name": "初心者コース",
+   "nameEn": "Next Step",
+   "level": "beginner",
+   "lengthM": 4000,
+   "maxSlopeDeg": 18,
+   "feature": {
+    "en": "4 km beginner run from summit to base",
+    "zhTW": "從山頂到山麓長4公里的初學者雪道"
+   }
+  },
+  {
+   "name": "Jr.チャレンジ大岩",
+   "nameEn": "The Rock",
+   "lengthM": 300,
+   "maxSlopeDeg": 15,
+   "feature": {
+    "en": "Narrow ungroomed run past a big rock and over a stream",
+    "zhTW": "經過大岩石與小溪橋的狹窄未壓雪道"
+   }
+  },
+  {
+   "name": "白樺１",
+   "nameEn": "Shirakaba 1",
+   "lengthM": 800,
+   "maxSlopeDeg": 20,
+   "feature": {
+    "en": "FIS/SAJ-certified race course",
+    "zhTW": "FIS/SAJ認證競賽雪道"
+   }
+  },
+  {
+   "name": "バンク",
+   "nameEn": "Roller Coaster",
+   "lengthM": 700,
+   "maxSlopeDeg": 18,
+   "feature": {
+    "en": "Popular banked ungroomed run",
+    "zhTW": "人氣傾斜彎道未壓雪道"
+   }
+  },
+  {
+   "name": "ゴールド１",
+   "nameEn": "Gold 1",
+   "lengthM": 900,
+   "maxSlopeDeg": 18,
+   "feature": {
+    "en": "Lower part of the main Gold run",
+    "zhTW": "主雪道Gold的下段"
+   }
+  },
+  {
+   "name": "ゴールド３",
+   "nameEn": "Gold 3",
+   "lengthM": 900,
+   "maxSlopeDeg": 22,
+   "feature": {
+    "en": "Upper Gold with views and firm snow",
+    "zhTW": "Gold上段，景色佳、雪質紮實"
+   }
+  },
+  {
+   "name": "Jr.チャレンジ森道",
+   "nameEn": "Challenge Forest",
+   "lengthM": 400,
+   "maxSlopeDeg": 20,
+   "feature": {
+    "en": "Entry-level powder run through the forest",
+    "zhTW": "林間入門粉雪道"
+   }
+  },
+  {
+   "name": "ゴールド２",
+   "nameEn": "Gold 2",
+   "lengthM": 1200,
+   "maxSlopeDeg": 30,
+   "feature": {
+    "en": "Steep, wide middle section of Gold, good for carving",
+    "zhTW": "Gold中段，陡而寬，適合刻滑"
+   }
+  },
+  {
+   "name": "白樺２",
+   "nameEn": "Shirakaba 2",
+   "lengthM": 1000,
+   "maxSlopeDeg": 28,
+   "feature": {
+    "en": "Ungroomed race course with steep sections",
+    "zhTW": "有陡坡的未壓雪競賽雪道"
+   }
+  },
+  {
+   "name": "ロイヤル中級",
+   "nameEn": "Royal Intermediate",
+   "level": "intermediate",
+   "lengthM": 700,
+   "maxSlopeDeg": 28,
+   "feature": {
+    "en": "Ungroomed deep-snow run near the summit",
+    "zhTW": "山頂附近的未壓雪深雪道"
+   }
+  },
+  {
+   "name": "連絡",
+   "nameEn": "Link",
+   "lengthM": 1100,
+   "maxSlopeDeg": 26,
+   "feature": {
+    "en": "Connector from the summit to Lift 5",
+    "zhTW": "連接山頂與第5吊椅"
+   }
+  },
+  {
+   "name": "スラロームバーン",
+   "nameEn": "Slalom",
+   "lengthM": 1100,
+   "maxSlopeDeg": 28,
+   "feature": {
+    "en": "Northernmost groomed slope with good snow",
+    "zhTW": "最北側的壓雪坡，雪質佳"
+   }
+  },
+  {
+   "name": "林道",
+   "nameEn": "Logging Road",
+   "lengthM": 1300,
+   "maxSlopeDeg": 26,
+   "feature": {
+    "en": "North-facing forest road; gateway to off-piste runs",
+    "zhTW": "面北林道，通往非壓雪區"
+   }
+  },
+  {
+   "name": "ロイヤル上級",
+   "nameEn": "Royal Advanced",
+   "level": "advanced",
+   "lengthM": 800,
+   "maxSlopeDeg": 28,
+   "feature": {
+    "en": "Ungroomed deep-snow run near the summit",
+    "zhTW": "山頂附近的未壓雪深雪道"
+   }
+  },
+  {
+   "name": "シルキー",
+   "nameEn": "Silky",
+   "lengthM": 800,
+   "maxSlopeDeg": 30,
+   "feature": {
+    "en": "Mogul run near the summit",
+    "zhTW": "山頂附近的雪包道"
+   }
+  },
+  {
+   "name": "ダイナミック",
+   "nameEn": "Dynamic",
+   "lengthM": 1100,
+   "maxSlopeDeg": 35,
+   "feature": {
+    "en": "Steepest groomed run; hosts national events",
+    "zhTW": "最陡的壓雪道，曾舉辦全國賽事"
+   }
+  },
+  {
+   "name": "ディープパウダー",
+   "nameEn": "Deep Powder",
+   "lengthM": 800,
+   "maxSlopeDeg": 32,
+   "feature": {
+    "en": "Seasonal forest powder area",
+    "zhTW": "季節性林間粉雪區"
+   }
+  },
+  {
+   "name": "フレッシュパウダー",
+   "nameEn": "Fresh Powder",
+   "level": "advanced",
+   "lengthM": 600,
+   "maxSlopeDeg": 30,
+   "feature": {
+    "en": "Advanced-only forest powder area",
+    "zhTW": "限高級者的林間粉雪區"
+   }
+  },
+  {
+   "name": "ツリーラン",
+   "nameEn": "Treerun",
+   "level": "advanced",
+   "lengthM": 1200,
+   "maxSlopeDeg": 30,
+   "feature": {
+    "en": "Advanced-only off-piste tree run",
+    "zhTW": "限高級者的非壓雪樹林滑行"
+   }
+  },
+  {
+   "name": "バンプス",
+   "nameEn": "Bumps",
+   "level": "advanced",
+   "lengthM": 1100,
+   "maxSlopeDeg": 30,
+   "feature": {
+    "en": "Advanced-only off-piste run with bumps",
+    "zhTW": "限高級者的非壓雪雪包道"
+   }
+  },
+  {
+   "name": "トド松",
+   "nameEn": "Todomatsu",
+   "lengthM": 800,
+   "maxSlopeDeg": 30,
+   "feature": {
+    "en": "Off-piste run through fir trees",
+    "zhTW": "穿越冷杉林的非壓雪道"
+   }
+  },
+  {
+   "name": "ロイヤルパウダー",
+   "nameEn": "Royalpowder",
+   "lengthM": 400,
+   "maxSlopeDeg": 35,
+   "feature": {
+    "en": "Tree run beside the gondola",
+    "zhTW": "吊車旁的樹林滑行道"
+   }
+  }
+ ],
+ "coursesSource": "https://www.kamui-skilinks.com/courses/",
+ "access": {
+  "source": "https://www.kamui-skilinks.com/access/",
+  "transit": {
+   "en": "JR Limited Express Kamui from Sapporo to Asahikawa (about 1 hr 25 min), then about 30 min by taxi. City bus route 455 from Asahikawa Station (¥1,000 one way) on operating days.",
+   "zhTW": "從札幌搭JR特急神威號至旭川站（約1小時25分鐘），再搭計程車約30分鐘。營業日有旭川站出發的455路市區巴士（單程1,000日圓）。"
+  },
+  "airport": {
+   "en": "Reserved shuttle from Asahikawa Airport, ¥3,500 one way (book by 17:00 the day before). Reserved shuttles also run from Sapporo and Furano.",
+   "zhTW": "旭川機場有預約制接駁車，單程3,500日圓（需於前一天17:00前預約）。札幌與富良野也有預約制接駁車。"
+  },
+  "parking": {
+   "en": "Free parking for 2,000 cars.",
+   "zhTW": "免費停車場，可停2,000輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5300,
+    "child": 1800,
+    "senior": 4500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4600,
+    "child": 1600,
+    "senior": 4100
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Lift single ride",
+     "zhTW": "吊椅單次券"
+    },
+    "adult": 500,
+    "child": 200,
+    "senior": 500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Gondola single ride",
+     "zhTW": "吊車單次券"
+    },
+    "adult": 1400,
+    "child": 400,
+    "senior": 1400
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "12-point ticket",
+     "zhTW": "12點券"
+    },
+    "adult": 4300,
+    "child": 1400,
+    "senior": 3800
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "20-hour ticket (valid all season)",
+     "zhTW": "20小時券（全季有效）"
+    },
+    "adult": 20000,
+    "child": 7200,
+    "senior": 18000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 68000,
+    "child": 24000,
+    "senior": 60000
+   }
+  ],
+  "source": "https://www.kamui-skilinks.com/ticket/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = 12 and under or elementary school; senior = 65+ with ID. Preschoolers free (¥500 refundable card). Season pass presale in November was cheaper.",
+   "zhTW": "兒童為12歲以下或國小生；長者為65歲以上，需證件。學齡前兒童免費（需500日圓可退押金卡）。11月預購季票較便宜。"
+  }
+ }
+}

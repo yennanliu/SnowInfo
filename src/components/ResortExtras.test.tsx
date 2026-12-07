@@ -1,0 +1,106 @@
+import { fireEvent, render, screen, within } from '@testing-library/preact';
+import { Courses, GettingThere, LiveCams, TicketPrices } from './ResortExtras';
+import type { Course, Tickets } from '../data/details';
+
+const L = (en: string, zhTW = `${en}中`) => ({ en, zhTW });
+
+describe('LiveCams', () => {
+  it('links each camera page in a new tab', () => {
+    render(<LiveCams cams={[{ label: L('Summit', '山頂'), url: 'https://x.jp/cam' }]} lang="zh-TW" />);
+    const link = screen.getByRole('link', { name: /山頂/ });
+    expect(link.getAttribute('href')).toBe('https://x.jp/cam');
+    expect(link.getAttribute('target')).toBe('_blank');
+  });
+});
+
+describe('Courses', () => {
+  const courses: Course[] = [
+    { name: 'D1コース', nameEn: 'D1', level: 'beginner', lengthM: 795, maxSlopeDeg: 26, avgSlopeDeg: 12, feature: L('Gentle', '平緩') },
+    { name: '北壁', level: 'expert', lengthM: 2400, maxSlopeDeg: 38 },
+    { name: '林間' },
+  ];
+
+  it('shows a summary and one row per course with level, length and slope', () => {
+    render(<Courses courses={courses} lang="en" source="https://x.jp/courses" />);
+    expect(screen.getByText('3 courses · longest 2.4 km · steepest 38°')).toBeTruthy();
+    const row = screen.getByRole('row', { name: /D1/ });
+    expect(within(row).getAllByRole('cell').map((c) => c.textContent)).toEqual(['Beginner', '795 m', '26°', '12°', 'Gentle']);
+    expect(within(screen.getByRole('row', { name: /林間/ })).getAllByRole('cell')[0]?.textContent).toBe('Not stated');
+    expect(screen.getByRole('link', { name: 'x.jp' }).getAttribute('href')).toBe('https://x.jp/courses');
+  });
+
+  it('uses the Japanese name and Chinese notes in zh-TW', () => {
+    render(<Courses courses={courses} lang="zh-TW" source="https://x.jp/courses" />);
+    expect(screen.getByRole('rowheader', { name: 'D1コース' })).toBeTruthy();
+    expect(screen.getByText('平緩')).toBeTruthy();
+    expect(screen.getByText('專家級 1')).toBeTruthy();
+  });
+
+  it('leaves out columns no course has', () => {
+    render(<Courses courses={[{ name: 'A', level: 'advanced' }]} lang="en" />);
+    expect(screen.getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Course', 'Level']);
+    expect(screen.getByText(/OpenStreetMap/)).toBeTruthy();
+  });
+
+  it('folds long lists', () => {
+    const many = Array.from({ length: 14 }, (_, i) => ({ name: `C${i}` }));
+    render(<Courses courses={many} lang="en" />);
+    expect(screen.getAllByRole('row')).toHaveLength(11);
+    fireEvent.click(screen.getByRole('button', { name: 'Show all 14 courses' }));
+    expect(screen.getAllByRole('row')).toHaveLength(15);
+  });
+});
+
+describe('GettingThere', () => {
+  it('shows each way to get there, a directions link and the source', () => {
+    render(
+      <GettingThere
+        access={{ car: L('2 h from Sapporo'), airport: L('Bus from New Chitose'), source: 'https://x.jp/access' }}
+        lang="en"
+        at={{ lat: 43.3, lon: 142.4 }}
+      />,
+    );
+    expect(screen.getByText('2 h from Sapporo')).toBeTruthy();
+    expect(screen.getByText('From the airport')).toBeTruthy();
+    expect(screen.queryByText('Train & bus')).toBeNull();
+    expect(screen.getByRole('link', { name: /Directions in Google Maps/ }).getAttribute('href')).toBe(
+      'https://www.google.com/maps/dir/?api=1&destination=43.3,142.4',
+    );
+    expect(screen.getByRole('link', { name: 'x.jp' })).toBeTruthy();
+  });
+
+  it('still offers directions without access notes', () => {
+    render(<GettingThere access={undefined} lang="en" at={{ lat: 1, lon: 2 }} />);
+    expect(screen.getByRole('link', { name: /Directions/ })).toBeTruthy();
+  });
+});
+
+describe('TicketPrices', () => {
+  const tickets: Tickets = {
+    season: '2026-27',
+    rows: [
+      { type: 'day', label: L('1-day pass'), adult: 6800, child: 3400 },
+      { type: 'night', label: L('Night'), adult: 2500 },
+    ],
+    notes: L('Child = elementary'),
+    source: 'https://x.jp/tickets',
+  };
+
+  it('shows a price table with only the age columns used, and the official link', () => {
+    render(<TicketPrices tickets={tickets} lang="en" today="2026-12-07" />);
+    expect(screen.getByText('2026–27 season prices')).toBeTruthy();
+    expect(screen.getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Ticket', 'Adult', 'Child']);
+    expect(within(screen.getByRole('row', { name: /Night/ })).getAllByRole('cell').map((c) => c.textContent)).toEqual(['¥2,500', '—']);
+    expect(screen.getByText('Child = elementary')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Official ticket page/ }).getAttribute('href')).toBe('https://x.jp/tickets');
+  });
+
+  it('warns about last season’s prices or a missing season', () => {
+    const { unmount } = render(<TicketPrices tickets={{ ...tickets, season: '2025-26' }} lang="en" today="2026-12-07" />);
+    expect(screen.getByText('These are 2025–26 prices; this season’s may differ.')).toBeTruthy();
+    unmount();
+    const noSeason: Tickets = { rows: tickets.rows, source: tickets.source };
+    render(<TicketPrices tickets={noSeason} lang="zh-TW" today="2026-12-07" />);
+    expect(screen.getByText('官網未註明這是哪一季的票價。')).toBeTruthy();
+  });
+});

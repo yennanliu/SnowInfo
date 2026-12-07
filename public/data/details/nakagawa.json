@@ -1,0 +1,54 @@
+{
+ "id": "nakagawa",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.town.nakagawa.hokkaido.jp/section/kyouikuiinkai/b02d3l0000002by4.html",
+  "car": {
+   "en": "About 3 min by car from JR Teshio-Nakagawa Station.",
+   "zhTW": "從JR天鹽中川站開車約3分鐘。"
+  },
+  "transit": {
+   "en": "About 10 min walk from JR Teshio-Nakagawa Station.",
+   "zhTW": "從JR天鹽中川站步行約10分鐘。"
+  },
+  "parking": {
+   "en": "Parking for 20 cars.",
+   "zhTW": "停車場可停20輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 400
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 40
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 4000
+   }
+  ],
+  "source": "https://www.town.nakagawa.hokkaido.jp/section/kyouikuiinkai/b02d3l0000002by4.html",
+  "notes": {
+   "en": "Junior high school students and younger ski free. Season passes are sold at the town board of education. The page does not state the season year.",
+   "zhTW": "國中生以下免費。季票於町教育委員會販售。頁面未註明適用雪季。"
+  }
+ }
+}

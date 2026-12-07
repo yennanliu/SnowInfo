@@ -1,0 +1,86 @@
+{
+ "id": "sapporo-bankei",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.bankei.co.jp/access",
+  "car": {
+   "en": "About 20 min (8.5 km) by taxi from Sapporo Station, about 10 min (4 km) from Maruyama Koen Station.",
+   "zhTW": "從札幌站搭計程車約20分鐘（8.5公里），從圓山公園站約10分鐘（4公里）。"
+  },
+  "transit": {
+   "en": "Buses from Maruyama Koen, Hassamu-Minami and Makomanai subway stations.",
+   "zhTW": "從地鐵圓山公園站、發寒南站及真駒內站有巴士前往。"
+  },
+  "parking": {
+   "en": "Free parking.",
+   "zhTW": "免費停車場。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7500,
+    "child": 6000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 6600,
+    "child": 4800,
+    "senior": 4600
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (from 16:00)",
+     "zhTW": "夜間券（16:00起）"
+    },
+    "adult": 2500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500,
+    "child": 450,
+    "senior": 500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "12-ride ticket",
+     "zhTW": "12次回數券"
+    },
+    "adult": 5700,
+    "child": 5500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 83600,
+    "child": 25300
+   }
+  ],
+  "source": "https://www.bankei.co.jp/liftprice",
+  "season": "2026-27",
+  "notes": {
+   "en": "General prices; Hokkaido residents with ID pay less (e.g. 1-day ¥6,300 adult). Child = junior high and younger; senior = 65+. Night pass is one price for all ages.",
+   "zhTW": "為一般票價；北海道居民出示證件可享優惠（如成人一日券6,300日圓）。兒童為國中生以下；長者為65歲以上。夜間券不分年齡同價。"
+  }
+ }
+}

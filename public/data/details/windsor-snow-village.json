@@ -1,0 +1,33 @@
+{
+ "id": "windsor-snow-village",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 9350,
+    "child": 8250
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 935,
+    "child": 825
+   }
+  ],
+  "source": "https://www.windsor-hotels.co.jp/ja/activity/",
+  "notes": {
+   "en": "Child age not defined. Season not stated on the page; the 2026-27 season opens 19 Dec 2026, lifts 9:00-16:00.",
+   "zhTW": "未定義兒童年齡。官網未註明票價適用季度；2026-27雪季於2026年12月19日開始，纜車9:00至16:00。"
+  }
+ }
+}

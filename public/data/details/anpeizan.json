@@ -1,0 +1,83 @@
+{
+ "id": "anpeizan",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "初級者コース",
+   "nameEn": "Beginner course",
+   "level": "beginner"
+  },
+  {
+   "name": "林間コース",
+   "nameEn": "Forest course"
+  },
+  {
+   "name": "中級者コース",
+   "nameEn": "Intermediate course",
+   "level": "intermediate"
+  },
+  {
+   "name": "上級者コース",
+   "nameEn": "Advanced course",
+   "level": "advanced"
+  }
+ ],
+ "coursesSource": "https://www.town.abira.lg.jp/midokoro/shisetsu/sport/149",
+ "access": {
+  "source": "https://www.town.abira.lg.jp/midokoro/shisetsu/sport/149",
+  "car": {
+   "en": "About 1 hour from Sapporo and about 35 min from Tomakomai.",
+   "zhTW": "從札幌開車約1小時，從苫小牧約35分鐘。"
+  },
+  "airport": {
+   "en": "About 25 min by car from New Chitose Airport.",
+   "zhTW": "距新千歲機場開車約25分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Day pass (9:00-16:00)",
+     "zhTW": "日間券（9:00-16:00）"
+    },
+    "adult": 1700,
+    "child": 900
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 130,
+    "child": 70
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 1300,
+    "child": 700
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (daytime)",
+     "zhTW": "日間季票"
+    },
+    "adult": 20000,
+    "child": 13000
+   }
+  ],
+  "source": "https://www.town.abira.lg.jp/midokoro/shisetsu/sport/149",
+  "notes": {
+   "en": "Season year not stated. Child = kindergarten to junior high. High school students pay ¥1,500 for a day pass and ¥18,000 for a season pass. Free sled course. Abira town residents ride free.",
+   "zhTW": "頁面未標示適用季度。兒童為幼稚園至國中生；高中生日間券1,500日圓、季票18,000日圓。設有免費雪橇區。安平町居民搭乘纜車免費。"
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "id": "pippu",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "カッパコース",
+   "nameEn": "Kappa",
+   "level": "beginner",
+   "lengthM": 600,
+   "maxSlopeDeg": 16,
+   "feature": {
+    "en": "Open for night skiing",
+    "zhTW": "夜間滑雪開放"
+   }
+  },
+  {
+   "name": "ビギナーコース",
+   "nameEn": "Beginner",
+   "level": "beginner",
+   "lengthM": 400,
+   "maxSlopeDeg": 8
+  },
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "level": "beginner",
+   "lengthM": 2000,
+   "maxSlopeDeg": 20
+  },
+  {
+   "name": "ストロベリーコース",
+   "nameEn": "Strawberry",
+   "level": "beginner",
+   "lengthM": 2200,
+   "maxSlopeDeg": 20
+  },
+  {
+   "name": "シルバーコース",
+   "nameEn": "Silver",
+   "level": "intermediate",
+   "lengthM": 700,
+   "maxSlopeDeg": 25,
+   "feature": {
+    "en": "Open for night skiing",
+    "zhTW": "夜間滑雪開放"
+   }
+  },
+  {
+   "name": "ダイナミックコース",
+   "nameEn": "Dynamic",
+   "level": "intermediate",
+   "lengthM": 1800,
+   "maxSlopeDeg": 25
+  },
+  {
+   "name": "ダイヤモンドコース",
+   "nameEn": "Diamond",
+   "level": "intermediate",
+   "lengthM": 1500,
+   "maxSlopeDeg": 20
+  },
+  {
+   "name": "ゴールデンコース",
+   "nameEn": "Golden",
+   "level": "advanced",
+   "lengthM": 1200,
+   "maxSlopeDeg": 30,
+   "feature": {
+    "en": "Open for night skiing",
+    "zhTW": "夜間滑雪開放"
+   }
+  },
+  {
+   "name": "深雪ベテランコース",
+   "nameEn": "Deep Snow Veteran",
+   "level": "advanced",
+   "lengthM": 1300,
+   "maxSlopeDeg": 36
+  }
+ ],
+ "coursesSource": "https://www.town.pippu.hokkaido.jp/ski/map.html",
+ "access": {
+  "source": "https://www.town.pippu.hokkaido.jp/ski/access.html",
+  "car": {
+   "en": "About 3 min (2 km) from Pippu-kita IC on the Asahikawa-Mombetsu Expressway; about 35 min (26 km) from Asahikawa via Route 40; about 2 hours (155 km) from Sapporo via the Do-o Expressway.",
+   "zhTW": "從旭川紋別自動車道比布北交流道開車約3分鐘（2公里）；從旭川經國道40號約35分鐘（26公里）；從札幌經道央自動車道約2小時（155公里）。"
+  },
+  "transit": {
+   "en": "Free shuttle bus from JR Pippu Station runs daily during the season (JR Pippu is 15-30 min from Asahikawa). Paid Dohoku Bus from Asahikawa Station, about 1 hour.",
+   "zhTW": "雪季期間每天有從JR比布站出發的免費接駁巴士（旭川到比布站搭JR約15-30分鐘）。也可從旭川站前搭付費的道北巴士，約1小時。"
+  },
+  "airport": {
+   "en": "About 50 min (36 km) by car from Asahikawa Airport.",
+   "zhTW": "距旭川機場開車約50分鐘（36公里）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (with bath ticket)",
+     "zhTW": "一日券（附泡湯券）"
+    },
+    "adult": 3800,
+    "child": 2800,
+    "senior": 2800
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 3000,
+    "child": 2300
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (with bath ticket)",
+     "zhTW": "夜間券（附泡湯券）"
+    },
+    "adult": 1200,
+    "child": 1000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 400,
+    "child": 300
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "12-ride book",
+     "zhTW": "12次回數券"
+    },
+    "adult": 3600,
+    "child": 2700
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Family pack day pass (1 adult + 1 child)",
+     "zhTW": "家庭一日套票（大人1+兒童1）"
+    },
+    "adult": 4500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (family deal)",
+     "zhTW": "季票（家庭優惠）"
+    },
+    "adult": 45000
+   }
+  ],
+  "source": "https://www.town.pippu.hokkaido.jp/ski/lift.html",
+  "season": "2025-26",
+  "notes": {
+   "en": "Child = elementary school and under; adult = junior high to 64; senior = 65+. Buying an adult season pass gives free season passes to the buyer's children of elementary age and under. ¥200 off with Hokkaido Ski Season Net.",
+   "zhTW": "兒童為國小以下；大人為國中生至64歲；長者為65歲以上。購買大人季票，同戶國小以下子女可免費獲得季票。持北海道滑雪季網卡可折200日圓。"
+  }
+ }
+}

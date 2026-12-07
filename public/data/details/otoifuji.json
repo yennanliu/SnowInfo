@@ -1,0 +1,81 @@
+{
+ "id": "otoifuji",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.vill.otoineppu.hokkaido.jp/kakuka/sangyoushinkou/syoukougyou/skizyou.html",
+  "car": {
+   "en": "Via Route 40: about 2 h 30 min from Asahikawa, about 2 h from Wakkanai, about 4 h from Sapporo (expressway).",
+   "zhTW": "經國道40號：從旭川約2小時30分鐘、從稚內約2小時、從札幌約4小時（利用高速公路）。"
+  },
+  "transit": {
+   "en": "JR to Otoineppu Station (about 1 h 40 min from Asahikawa), then about 15 min on foot. Dohoku Bus from Asahikawa takes about 2 h 40 min.",
+   "zhTW": "搭JR至音威子府站（從旭川約1小時40分鐘），再步行約15分鐘。從旭川搭道北巴士約2小時40分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2500,
+    "child": 2000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning or afternoon pass",
+     "zhTW": "上午或下午券"
+    },
+    "adult": 1300,
+    "child": 700
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 700,
+    "child": 500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 160,
+    "child": 130
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 1600,
+    "child": 1300
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 17000,
+    "child": 10300
+   }
+  ],
+  "source": "https://www.vill.otoineppu.hokkaido.jp/kakuka/sangyoushinkou/syoukougyou/skizyou.html",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary and junior high school; preschoolers free. Season pass is ¥12,200 for junior high students and ¥10,300 for elementary. Closed Mondays.",
+   "zhTW": "兒童為國小及國中生；學齡前免費。季票國中生12,200日圓、小學生10,300日圓。週一公休。"
+  }
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "id": "hakodate-nanae-snow-park",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "小沼コース",
+   "nameEn": "Konuma",
+   "level": "beginner",
+   "lengthM": 1000,
+   "maxSlopeDeg": 11,
+   "avgSlopeDeg": 6,
+   "feature": {
+    "en": "Wide, easy run for families and first-timers",
+    "zhTW": "寬闊平緩，適合家庭與初學者"
+   }
+  },
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "level": "beginner",
+   "lengthM": 2000,
+   "maxSlopeDeg": 15,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Long, wide and gentle practice run",
+    "zhTW": "長而寬的平緩練習雪道"
+   }
+  },
+  {
+   "name": "大沼コース",
+   "nameEn": "Onuma",
+   "level": "beginner",
+   "lengthM": 1000,
+   "maxSlopeDeg": 11,
+   "avgSlopeDeg": 6,
+   "feature": {
+    "en": "Run heading down toward Mt. Komagatake",
+    "zhTW": "朝駒岳方向滑下的雪道"
+   }
+  },
+  {
+   "name": "からまつコース",
+   "nameEn": "Karamatsu",
+   "level": "beginner",
+   "lengthM": 2000,
+   "maxSlopeDeg": 10,
+   "avgSlopeDeg": 8,
+   "feature": {
+    "en": "Gentle forest run with small rolls",
+    "zhTW": "平緩的林間雪道，略有起伏"
+   }
+  },
+  {
+   "name": "しらかばコース",
+   "nameEn": "Shirakaba",
+   "level": "beginner",
+   "lengthM": 2000,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Views of Mt. Komagatake; Peak Cafe at the top",
+    "zhTW": "可眺望駒岳，頂端設有PEAK CAFE"
+   }
+  },
+  {
+   "name": "チャンピオンコース",
+   "nameEn": "Champion",
+   "level": "intermediate",
+   "lengthM": 800,
+   "maxSlopeDeg": 29,
+   "avgSlopeDeg": 16,
+   "feature": {
+    "en": "Ungroomed powder and varied terrain",
+    "zhTW": "非壓雪粉雪，地形多變"
+   }
+  },
+  {
+   "name": "チャレンジコース",
+   "nameEn": "Challenge",
+   "level": "intermediate",
+   "lengthM": 2000,
+   "maxSlopeDeg": 26,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Well-groomed run; watch your speed",
+    "zhTW": "整備良好，注意控制速度"
+   }
+  },
+  {
+   "name": "とどまつコース",
+   "nameEn": "Todomatsu",
+   "level": "advanced",
+   "lengthM": 1000,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Advanced run keeping the natural terrain",
+    "zhTW": "保留自然起伏的高級雪道"
+   }
+  }
+ ],
+ "coursesSource": "https://hakodate-nanae.jp/gelande/",
+ "access": {
+  "source": "https://hakodate-nanae.jp/",
+  "car": {
+   "en": "About 50 min from central Hakodate; about 15 min from Onuma-koen IC.",
+   "zhTW": "從函館市區開車約50分鐘；距大沼公園IC約15分鐘。"
+  },
+  "transit": {
+   "en": "Free winter shuttle bus from Shin-Hakodate-Hokuto Station (Hokkaido Shinkansen), and from Onuma and Onuma-koen stations.",
+   "zhTW": "冬季有免費接駁巴士，從新函館北斗站（北海道新幹線）及大沼站、大沼公園站發車。"
+  },
+  "airport": {
+   "en": "About 1 hour by car from Hakodate Airport.",
+   "zhTW": "距函館機場開車約1小時。"
+  },
+  "parking": {
+   "en": "Free parking for 2,000 cars, open 24 hours.",
+   "zhTW": "免費停車場，可停2,000輛，24小時開放。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Lift & gondola 1-day pass (9:00-17:00)",
+     "zhTW": "纜車＋吊車一日券（9:00-17:00）"
+    },
+    "adult": 5800,
+    "senior": 4600
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "1-day free pass (day + night)",
+     "zhTW": "1DAY FREE PASS（含夜間）"
+    },
+    "adult": 7300,
+    "senior": 5800
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 5300,
+    "senior": 4200
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (17:00-21:00)",
+     "zhTW": "夜間券（17:00-21:00）"
+    },
+    "adult": 3500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 800
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 66000,
+    "senior": 58000
+   }
+  ],
+  "source": "https://hakodate-nanae.jp/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult 16-59; senior (60+) and junior high students pay the senior price. Elementary school and younger ride free. Gondola uphill ¥2,000, round trip ¥2,500.",
+   "zhTW": "成人16-59歲；長者（60歲以上）與國中生適用長者價。小學生以下免費搭乘。吊車單程2,000日圓、來回2,500日圓。"
+  }
+ }
+}

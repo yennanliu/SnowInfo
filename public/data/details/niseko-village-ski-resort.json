@@ -1,0 +1,95 @@
+{
+ "id": "niseko-village-ski-resort",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.niseko-village.com/ja/nisekovillage/access/",
+  "car": {
+   "en": "About 1 hr 50 min from New Chitose Airport (110 km, Route 276) or from Sapporo (97 km, Route 230). 15 min from Niseko Station, 30 min from Kutchan Station.",
+   "zhTW": "從新千歲機場（110公里，國道276號）或札幌（97公里，國道230號）開車約1小時50分鐘；距二世谷站15分鐘、俱知安站30分鐘。"
+  },
+  "transit": {
+   "en": "Free Niseko Village Shuttle from JR Kutchan Station, about 25 min one way (hotel guests have priority).",
+   "zhTW": "JR俱知安站有免費Niseko Village接駁巴士，單程約25分鐘（住宿旅客優先）。"
+  },
+  "airport": {
+   "en": "Winter airport buses from New Chitose take about 2 hr 35 min.",
+   "zhTW": "冬季從新千歲機場搭巴士約2小時35分鐘。"
+  },
+  "parking": {
+   "en": "Free parking.",
+   "zhTW": "免費停車場。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 10200,
+    "child": 6200,
+    "senior": 8700
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass",
+     "zhTW": "下午券"
+    },
+    "adult": 8700,
+    "child": 5300,
+    "senior": 7400
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 3400,
+    "child": 2100,
+    "senior": 2900
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 19700,
+    "child": 11900,
+    "senior": 16800
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (peak)",
+     "zhTW": "一日券（高峰期）"
+    },
+    "adult": 10700,
+    "child": 6500,
+    "senior": 9100
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Annupuri + Village 1-day",
+     "zhTW": "安努普利＋村共通一日券"
+    },
+    "adult": 11100,
+    "child": 6700,
+    "senior": 9500
+   }
+  ],
+  "source": "https://www.niseko-village.com/ja/white/lift-passes/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular-period prices (Dec 12-23 and Mar 1-22). Peak (Dec 24-Feb 28) is ¥500 more for a 1-day; early/spring 1-day is ¥7,200. Child = elementary; senior 65+ and junior high pay the senior price. Ages 0-3 free.",
+   "zhTW": "一般期價格（12/12-23、3/1-22）。高峰期（12/24-2/28）一日券貴500日圓；初雪/春季一日券7,200日圓。兒童為小學生；65歲以上長者及國中生適用長者價。0-3歲免費。"
+  }
+ }
+}

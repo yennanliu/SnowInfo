@@ -1,0 +1,79 @@
+{
+ "id": "ashimoi-kanko-takaho",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2000,
+    "child": 1000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 1200,
+    "child": 600
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 1000,
+    "child": 500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 200,
+    "child": 100
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "1-month pass",
+     "zhTW": "一個月券"
+    },
+    "adult": 10000,
+    "child": 5000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 18000,
+    "child": 9000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Night season pass",
+     "zhTW": "夜間季票"
+    },
+    "adult": 10000,
+    "child": 5000
+   }
+  ],
+  "source": "https://www.town.numata.hokkaido.jp/section/kyouiku/ujj7s30000001mvv.html",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult price from high school age. All passes, including season passes, are valid for night skiing. Season passes can be applied for in advance at the Board of Education. Season: 19 Dec 2026 to 7 Mar 2027.",
+   "zhTW": "高中生以上適用成人票價。所有票券（含季票）皆可用於夜間滑雪。季票可事先向教育委員會申請。營業期間：2026年12月19日至2027年3月7日。"
+  }
+ }
+}

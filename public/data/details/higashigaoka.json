@@ -1,0 +1,67 @@
+{
+ "id": "higashigaoka",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.town.horonobe.lg.jp/www4/section/edu/le009f0000001go7.html",
+  "car": {
+   "en": "About 140 km from Shibetsu-Kembuchi IC.",
+   "zhTW": "距士別劍淵交流道約140公里。"
+  },
+  "transit": {
+   "en": "About a 10-min walk from JR Horonobe Station.",
+   "zhTW": "從JR幌延站步行約10分鐘。"
+  },
+  "parking": {
+   "en": "Free parking for 50 cars.",
+   "zhTW": "免費停車場，可停50輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 520,
+    "child": 250
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 60,
+    "child": 30
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 600,
+    "child": 300
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 4790,
+    "child": 2390
+   }
+  ],
+  "source": "https://www.town.horonobe.lg.jp/www4/section/edu/le009f0000001go7.html",
+  "season": "2025-26",
+  "notes": {
+   "en": "Adult = high school and up; child = junior high and under. Day and season passes are half price because there is no night skiing. 3 runs, longest 325 m, max slope 22°.",
+   "zhTW": "大人為高中生以上；兒童為國中生以下。因無夜間營業，一日券及季票半價。共3條雪道，最長325公尺，最大坡度22度。"
+  }
+ }
+}

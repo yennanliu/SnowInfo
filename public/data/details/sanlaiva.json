@@ -1,0 +1,140 @@
+{
+ "id": "sanlaiva",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slope cameras (2, still images)",
+    "zhTW": "雪場攝影機（2台，定時更新影像）"
+   },
+   "url": "https://sanlaiva.com/live-camera"
+  }
+ ],
+ "courses": [
+  {
+   "name": "ホワイトコースA・B",
+   "nameEn": "White A/B",
+   "level": "beginner",
+   "lengthM": 600,
+   "feature": {
+    "en": "Beginner runs",
+    "zhTW": "初級雪道"
+   }
+  },
+  {
+   "name": "チャンピオンコース",
+   "nameEn": "Champion",
+   "level": "intermediate",
+   "lengthM": 700,
+   "feature": {
+    "en": "Beginner-intermediate run",
+    "zhTW": "初中級雪道"
+   }
+  },
+  {
+   "name": "セントラルコース",
+   "nameEn": "Central",
+   "level": "intermediate",
+   "lengthM": 700,
+   "feature": {
+    "en": "Intermediate run",
+    "zhTW": "中級雪道"
+   }
+  },
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "level": "intermediate",
+   "lengthM": 850,
+   "feature": {
+    "en": "Longest open run, beginner-intermediate",
+    "zhTW": "開放中最長的初中級雪道"
+   }
+  },
+  {
+   "name": "ユートピアコース",
+   "nameEn": "Utopia",
+   "level": "intermediate",
+   "lengthM": 500,
+   "feature": {
+    "en": "Short intermediate run",
+    "zhTW": "較短的中級雪道"
+   }
+  }
+ ],
+ "coursesSource": "https://sanlaiva.com/gerende",
+ "access": {
+  "source": "https://sanlaiva.com/access",
+  "car": {
+   "en": "About 20 min from Noboribetsu Station; about 90 min from Sapporo Station by expressway.",
+   "zhTW": "從登別站開車約20分鐘；從札幌站走高速公路約90分鐘。"
+  },
+  "transit": {
+   "en": "By bus from Noboribetsu Station, changing at Noboribetsu Onsen.",
+   "zhTW": "從登別站搭巴士，於登別溫泉轉乘。"
+  },
+  "airport": {
+   "en": "About 60 min by car from New Chitose Airport by expressway.",
+   "zhTW": "從新千歲機場走高速公路開車約60分鐘。"
+  },
+  "parking": {
+   "en": "Free parking for 600 cars.",
+   "zhTW": "免費停車場，可停600輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 3800,
+    "child": 1500,
+    "senior": 2800
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 2800,
+    "child": 1200
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次券"
+    },
+    "adult": 3000,
+    "child": 2000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 300,
+    "child": 200
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 30000,
+    "child": 12000
+   }
+  ],
+  "source": "https://sanlaiva.com/price",
+  "notes": {
+   "en": "Adult 19+; child 4-18; senior 65+ (75+: day ¥2,200). Age 3 and under free. ¥500 refundable IC deposit. Season year not stated on the price page. Dynamic and Panorama courses are closed.",
+   "zhTW": "成人19歲以上；兒童4-18歲；長者65歲以上（75歲以上一日券2,200日圓）。3歲以下免費。另需500日圓IC押金（可退）。價目頁未註明適用雪季。Dynamic與Panorama雪道停用中。"
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "id": "wakkanai-komadori",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "みはらしコース",
+   "nameEn": "Miharashi",
+   "level": "intermediate",
+   "lengthM": 300,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Beginner-intermediate slope on the ring-road side",
+    "zhTW": "環狀線側的初中級雪道"
+   }
+  },
+  {
+   "name": "スノーファンタジーコース",
+   "nameEn": "Snow Fantasy",
+   "level": "intermediate",
+   "lengthM": 300,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "Beginner-intermediate central slope",
+    "zhTW": "中央初中級雪道"
+   }
+  },
+  {
+   "name": "レフティモンスターコース",
+   "nameEn": "Lefty Monster",
+   "level": "advanced",
+   "lengthM": 400,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Advanced slope on the hospital side",
+    "zhTW": "醫院側的高級雪道"
+   }
+  }
+ ],
+ "coursesSource": "https://w-shinko.co.jp/komadori-ski/gelande",
+ "access": {
+  "source": "https://w-shinko.co.jp/komadori-ski/access",
+  "car": {
+   "en": "In Wakkanai town. Mid-slope lot: turn west off Route 40 at Hagimi 4-chome. Base lot: turn south off Route 40 at Daikoku 4-chome and follow the signs.",
+   "zhTW": "位於稚內市區。山腰停車場：從國道40號萩見4丁目路口西轉；山麓停車場：從國道40號大黑4丁目路口南轉，依指標前往。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (10:00-17:00)",
+     "zhTW": "一日券（10:00-17:00）"
+    },
+    "adult": 1000,
+    "child": 500
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (18:00-21:00)",
+     "zhTW": "夜間券（18:00-21:00）"
+    },
+    "adult": 600,
+    "child": 300
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride book",
+     "zhTW": "11次回數券"
+    },
+    "adult": 1000,
+    "child": 500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 12000,
+    "child": 6000
+   }
+  ],
+  "source": "https://www.city.wakkanai.hokkaido.jp/kyoiku/kakusyushisetsu/komadoriski.html",
+  "season": "2025-26",
+  "notes": {
+   "en": "Adult price covers general, university and high school; child = elementary and junior high. Season pass: high school ¥8,000; night season pass ¥6,000 adult. Preschoolers free with a guardian; discounts for 65+.",
+   "zhTW": "大人價適用一般、大學生與高中生；兒童為國中小學生。高中生季票8,000日圓；大人夜間季票6,000日圓。學齡前兒童由監護人陪同免費；65歲以上有優惠。"
+  }
+ }
+}

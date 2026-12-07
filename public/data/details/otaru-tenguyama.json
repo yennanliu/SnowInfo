@@ -1,0 +1,125 @@
+{
+ "id": "otaru-tenguyama",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "level": "beginner",
+   "lengthM": 400,
+   "maxSlopeDeg": 16,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Gentle open summit slope",
+    "zhTW": "山頂開闊的緩坡"
+   }
+  },
+  {
+   "name": "ロングラインコース",
+   "nameEn": "Long Line",
+   "level": "intermediate",
+   "lengthM": 1247,
+   "maxSlopeDeg": 23,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Longest run, summit to base, with city views",
+    "zhTW": "最長雪道，由山頂到山腳，可眺望市景"
+   }
+  },
+  {
+   "name": "バンビコース",
+   "nameEn": "Bambi",
+   "level": "intermediate",
+   "lengthM": 270,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 19,
+   "feature": {
+    "en": "Short run by the ropeway base station",
+    "zhTW": "纜車山麓站旁的短雪道"
+   }
+  },
+  {
+   "name": "旧コース",
+   "nameEn": "Old Course",
+   "level": "advanced",
+   "lengthM": 947,
+   "maxSlopeDeg": 38,
+   "avgSlopeDeg": 17,
+   "feature": {
+    "en": "Main race run with ungroomed sections",
+    "zhTW": "主要比賽雪道，部分非壓雪"
+   }
+  },
+  {
+   "name": "新コース",
+   "nameEn": "New Course",
+   "level": "advanced",
+   "lengthM": 963,
+   "maxSlopeDeg": 40,
+   "avgSlopeDeg": 19,
+   "feature": {
+    "en": "Mostly ungroomed, popular in powder",
+    "zhTW": "大多非壓雪，粉雪時熱門"
+   }
+  }
+ ],
+ "coursesSource": "https://tenguyama.ckk.chuo-bus.co.jp/winter/",
+ "access": {
+  "source": "https://tenguyama.ckk.chuo-bus.co.jp/access/",
+  "car": {
+   "en": "About 15 min from Otaru IC; about 55 min from Sapporo-Minami IC.",
+   "zhTW": "從小樽IC開車約15分鐘；從札幌南IC約55分鐘。"
+  },
+  "transit": {
+   "en": "Chuo Bus route 9 from Otaru Station (stop 4), about 17 min, ¥240, 2-3 buses an hour.",
+   "zhTW": "從小樽站前4號站牌搭中央巴士9號線，約17分鐘，240日圓，每小時2-3班。"
+  },
+  "airport": {
+   "en": "About 1 hr 25 min by car from New Chitose Airport via the expressway.",
+   "zhTW": "從新千歲機場經高速公路開車約1小時25分鐘。"
+  },
+  "parking": {
+   "en": "Free parking for 100 cars.",
+   "zhTW": "免費停車場，可停100輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (chairlift)",
+     "zhTW": "纜椅一日券"
+    },
+    "adult": 3500,
+    "senior": 3000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride (chairlift)",
+     "zhTW": "纜椅單次券"
+    },
+    "adult": 500,
+    "senior": 300
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (chairlift)",
+     "zhTW": "纜椅季票"
+    },
+    "adult": 30000,
+    "child": 20000,
+    "senior": 23000
+   }
+  ],
+  "source": "https://tenguyama.ckk.chuo-bus.co.jp/hours-and-fees/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Chairlift prices; the ropeway is charged separately. Adult price covers junior high and high school students. Senior = 60+. No child day pass is listed.",
+   "zhTW": "為纜椅價格，空中纜車另計。大人價含國高中生；長者為60歲以上。未列兒童一日券。"
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "id": "dynasty-ski-resort",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "第1ゲレンデ",
+   "nameEn": "Slope 1",
+   "level": "beginner",
+   "lengthM": 300,
+   "maxSlopeDeg": 10,
+   "feature": {
+    "en": "Starter slope for kids and beginners",
+    "zhTW": "兒童與初學者入門雪道"
+   }
+  },
+  {
+   "name": "第2ゲレンデ",
+   "nameEn": "Slope 2",
+   "level": "intermediate",
+   "lengthM": 500,
+   "maxSlopeDeg": 19,
+   "feature": {
+    "en": "Main slope, open for night skiing",
+    "zhTW": "主雪道，夜間滑雪開放"
+   }
+  },
+  {
+   "name": "第3ゲレンデ",
+   "nameEn": "Slope 3",
+   "level": "intermediate",
+   "lengthM": 500,
+   "maxSlopeDeg": 19,
+   "feature": {
+    "en": "Soft fresh snow after snowfall",
+    "zhTW": "降雪後新雪鬆軟"
+   }
+  },
+  {
+   "name": "西林間コース",
+   "nameEn": "West Forest Run",
+   "level": "beginner",
+   "lengthM": 700,
+   "maxSlopeDeg": 19,
+   "feature": {
+    "en": "Tree-lined run through pine and birch",
+    "zhTW": "穿越松樹與白樺林的林間雪道"
+   }
+  }
+ ],
+ "coursesSource": "https://www.dynasty-resort.jp/course/",
+ "access": {
+  "source": "https://www.dynasty-resort.jp/access/",
+  "car": {
+   "en": "About 40 min (23 km) from JR Sapporo Station; about 10 min (6 km) from Kitahiroshima IC on the Do-o Expressway via Route 36 and Route 790.",
+   "zhTW": "從JR札幌站開車約40分鐘（23公里）；從道央自動車道北廣島交流道經國道36號、道道790號約10分鐘（6公里）。"
+  },
+  "transit": {
+   "en": "About 20 min by taxi from JR Kitahiroshima Station, or 16 min from JR Kami-Nopporo Station.",
+   "zhTW": "從JR北廣島站搭計程車約20分鐘，或從JR上野幌站約16分鐘。"
+  },
+  "airport": {
+   "en": "About 35 min (30 km) by car from New Chitose Airport via the expressway.",
+   "zhTW": "距新千歲機場走高速公路開車約35分鐘（30公里）。"
+  },
+  "parking": {
+   "en": "Free parking for 1,000 cars.",
+   "zhTW": "免費停車場，可停1,000輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "hours",
+    "label": {
+     "en": "8-hour pass",
+     "zhTW": "8小時券"
+    },
+    "adult": 3000,
+    "child": 2200
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 2600,
+    "child": 1900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "2-hour pass",
+     "zhTW": "2小時券"
+    },
+    "adult": 2000,
+    "child": 1700
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 1900,
+    "child": 1600
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 500,
+    "child": 400
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 26000,
+    "child": 10000,
+    "senior": 20000
+   }
+  ],
+  "source": "https://www.dynasty-resort.jp/lift/",
+  "notes": {
+   "en": "Adult = junior high and up; child = elementary and under; senior = 60+ (proof of age). Seniors: weekday morning pass ¥1,700. Cash only. The price page does not state the season year.",
+   "zhTW": "大人為國中生以上；兒童為國小以下；長者為60歲以上（需年齡證明）。長者平日上午券1,700日圓。僅收現金。票價頁未註明適用雪季。"
+  }
+ }
+}

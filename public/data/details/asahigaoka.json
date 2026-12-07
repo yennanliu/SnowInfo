@@ -1,0 +1,68 @@
+{
+ "id": "asahigaoka",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.town.kutchan.hokkaido.jp/culture-sports/sports-shisetsu/asahigaoka-ski/",
+  "parking": {
+   "en": "Parking for about 100 cars.",
+   "zhTW": "停車場約可停100輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 1500,
+    "child": 800
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (17:00-21:00)",
+     "zhTW": "夜間券（17:00-21:00）"
+    },
+    "adult": 1000,
+    "child": 500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 100,
+    "child": 50
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride book",
+     "zhTW": "11次回數券"
+    },
+    "adult": 1000,
+    "child": 500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 14000,
+    "child": 7000
+   }
+  ],
+  "source": "https://www.town.kutchan.hokkaido.jp/culture-sports/sports-shisetsu/asahigaoka-ski/",
+  "season": "2025-26",
+  "notes": {
+   "en": "Child = junior high school and under. Children living in Kutchan ride free.",
+   "zhTW": "兒童為國中生以下。倶知安町內居住的國中生以下免費。"
+  }
+ }
+}

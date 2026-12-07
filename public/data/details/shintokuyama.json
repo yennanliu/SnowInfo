@@ -1,0 +1,59 @@
+{
+ "id": "shintokuyama",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.shintoku-town.jp/bunka-sports/sports/sports_shisetsu/shintokuyama/",
+  "transit": {
+   "en": "7 min walk from JR Shintoku Station.",
+   "zhTW": "從JR新得站步行約7分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2000,
+    "child": 900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 1200,
+    "child": 600
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 260,
+    "child": 120
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 20000,
+    "child": 5500
+   }
+  ],
+  "source": "https://www.shintoku-town.jp/bunka-sports/sports/sports_shisetsu/shintokuyama/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = junior high and younger. Season pass price may vary with the opening date. Season: 26 Dec 2026 to 7 Mar 2027 (planned).",
+   "zhTW": "兒童為國中生以下。季票價格可能依開幕日調整。雪季預定為2026年12月26日至2027年3月7日。"
+  }
+ }
+}

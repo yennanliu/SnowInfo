@@ -1,0 +1,72 @@
+{
+ "id": "katsurazawa-kokusetsu",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.city.mikasa.hokkaido.jp/sightseeing/detail/00013071.html",
+  "parking": {
+   "en": "Free parking for about 180 cars.",
+   "zhTW": "免費停車場，約可停180輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2410,
+    "child": 1360,
+    "senior": 1360
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 1570,
+    "child": 1050,
+    "senior": 1050
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次券"
+    },
+    "adult": 2410,
+    "child": 1360,
+    "senior": 1360
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 240,
+    "child": 130,
+    "senior": 130
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 15000,
+    "child": 10000,
+    "senior": 10000
+   }
+  ],
+  "source": "https://www.city.mikasa.hokkaido.jp/sightseeing/detail/00013069.html",
+  "notes": {
+   "en": "Adult = high school and older; child = elementary school; senior = 60+ (ID needed). Junior high: day ¥1,780, 3-hour ¥1,260, season ¥10,000. Cash only. Season year not stated on the page.",
+   "zhTW": "成人為高中生以上；兒童為小學生；長者為60歲以上（需證件）。國中生：一日券1,780日圓、3小時券1,260日圓、季票10,000日圓。僅收現金。頁面未註明適用雪季。"
+  }
+ }
+}

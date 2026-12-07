@@ -1,0 +1,84 @@
+{
+ "id": "eniwa-shimin",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.city.eniwa.hokkaido.jp/soshikikarasagasu/hokenhukushibu/kenkosportska/supotsu/2/7966.html",
+  "transit": {
+   "en": "Free shuttle bus for students and their chaperones on set days in January and February.",
+   "zhTW": "1至2月指定日有供學生及陪同者搭乘的免費接駁巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2300,
+    "child": 1700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 1800,
+    "child": 1400
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 500,
+    "child": 500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 150,
+    "child": 120
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 1500,
+    "child": 1200
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "Senior 3-hour pass",
+     "zhTW": "長者3小時券"
+    },
+    "senior": 1000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Parent and child pair (1 adult + 1 child)",
+     "zhTW": "親子票（1大1小）"
+    },
+    "adult": 2500
+   }
+  ],
+  "source": "https://www.city.eniwa.hokkaido.jp/material/files/group/29/R07ryokin.pdf",
+  "season": "2025-26",
+  "notes": {
+   "en": "Adult = junior high and older; child = elementary school; preschoolers free. Pair ticket for 1 adult + 2 children is ¥3,000. Senior age not stated.",
+   "zhTW": "成人為國中生以上；兒童為小學生；學齡前免費。親子票1大2小為3,000日圓。長者年齡未註明。"
+  }
+ }
+}

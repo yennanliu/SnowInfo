@@ -1,0 +1,267 @@
+{
+ "id": "sapporo-teine",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "シティビュークルーズ",
+   "nameEn": "City View Cruise (HZ-1)",
+   "level": "intermediate",
+   "lengthM": 1200,
+   "maxSlopeDeg": 21,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Rolling run with views of Sapporo; snow lasts into spring",
+    "zhTW": "起伏雪道可眺望札幌市區，春季雪況佳"
+   }
+  },
+  {
+   "name": "シティビューパノラマ",
+   "nameEn": "City View Panorama (HZ-2)",
+   "level": "intermediate",
+   "lengthM": 1200,
+   "maxSlopeDeg": 30,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Straight, fairly steep run beside Panorama Lift 2",
+    "zhTW": "沿第2全景吊椅的筆直陡坡"
+   }
+  },
+  {
+   "name": "女子大回転",
+   "nameEn": "Women's Giant Slalom (HZ-3)",
+   "level": "advanced",
+   "lengthM": 2000,
+   "maxSlopeDeg": 34,
+   "avgSlopeDeg": 16,
+   "feature": {
+    "en": "FIS-certified 1972 Olympic course with a steep lower part",
+    "zhTW": "1972年冬奧FIS認證雪道，下段陡峭"
+   }
+  },
+  {
+   "name": "北かべ",
+   "nameEn": "Kitakabe (HZ-4)",
+   "level": "expert",
+   "lengthM": 1500,
+   "maxSlopeDeg": 36,
+   "avgSlopeDeg": 20,
+   "feature": {
+    "en": "Natural, steep, uneven tree-lined terrain",
+    "zhTW": "天然陡峭且不平整的林間地形"
+   }
+  },
+  {
+   "name": "ナチュラル",
+   "nameEn": "Natural (HZ-5)",
+   "level": "beginner",
+   "lengthM": 4000,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 8,
+   "feature": {
+    "en": "4 km forest run from the summit, good for kids",
+    "zhTW": "從山頂出發4公里林間雪道，適合兒童"
+   }
+  },
+  {
+   "name": "男女回転",
+   "nameEn": "Slalom (HZ-6)",
+   "level": "advanced",
+   "lengthM": 700,
+   "maxSlopeDeg": 34,
+   "avgSlopeDeg": 21,
+   "feature": {
+    "en": "1972 Olympic slalom course, steep throughout",
+    "zhTW": "1972年冬奧迴轉賽道，全段陡峭"
+   }
+  },
+  {
+   "name": "パラダイス",
+   "nameEn": "Paradise (HZ-7)",
+   "level": "beginner",
+   "lengthM": 600,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Gentle slope with a permanent terrain park",
+    "zhTW": "平緩坡，設有常設地形公園"
+   }
+  },
+  {
+   "name": "レインボー",
+   "nameEn": "Rainbow (OZ-1)",
+   "level": "beginner",
+   "lengthM": 1700,
+   "maxSlopeDeg": 11,
+   "avgSlopeDeg": 5,
+   "feature": {
+    "en": "Gentle link between the Highland and Olympia zones",
+    "zhTW": "連接高地區與奧林匹亞區的平緩雪道"
+   }
+  },
+  {
+   "name": "白樺サンシャイン",
+   "nameEn": "Shirakaba Sunshine (OZ-2)",
+   "level": "beginner",
+   "lengthM": 520,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Wide main slope of the Olympia zone; night skiing",
+    "zhTW": "奧林匹亞區寬闊主坡，夜間開放"
+   }
+  },
+  {
+   "name": "白樺サントラップ",
+   "nameEn": "Shirakaba Suntrap (OZ-3)",
+   "level": "beginner",
+   "lengthM": 520,
+   "maxSlopeDeg": 21,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Gentle rolling slope",
+    "zhTW": "起伏平緩的雪道"
+   }
+  },
+  {
+   "name": "白樺サンライズ",
+   "nameEn": "Shirakaba Sunrise (OZ-4)",
+   "level": "intermediate",
+   "lengthM": 300,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 14,
+   "feature": {
+    "en": "Short run by the Ferris wheel; night skiing",
+    "zhTW": "摩天輪旁的短程雪道，夜間開放"
+   }
+  },
+  {
+   "name": "白樺サンダンス",
+   "nameEn": "Shirakaba Sundance (OZ-5)",
+   "level": "beginner",
+   "lengthM": 350,
+   "maxSlopeDeg": 15,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "Easy run for beginners and kids",
+    "zhTW": "適合初學者與兒童"
+   }
+  },
+  {
+   "name": "聖火台オーシャンダイブ",
+   "nameEn": "Seikadai Ocean Dive (OZ-6)",
+   "level": "advanced",
+   "lengthM": 520,
+   "maxSlopeDeg": 38,
+   "avgSlopeDeg": 20,
+   "feature": {
+    "en": "Steep mogul slope overlooking Ishikari Bay",
+    "zhTW": "俯瞰石狩灣的陡峭雪包道"
+   }
+  },
+  {
+   "name": "聖火台オーシャンクルーズ",
+   "nameEn": "Seikadai Ocean Cruise (OZ-7)",
+   "level": "intermediate",
+   "lengthM": 520,
+   "maxSlopeDeg": 23,
+   "avgSlopeDeg": 20,
+   "feature": {
+    "en": "Smooth slope for intermediate practice",
+    "zhTW": "適合中級練習的順暢雪道"
+   }
+  },
+  {
+   "name": "聖火台オーシャンストリーム",
+   "nameEn": "Seikadai Ocean Stream (OZ-8)",
+   "level": "beginner",
+   "lengthM": 800,
+   "maxSlopeDeg": 15,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "Gentle slope for beginners and kids",
+    "zhTW": "適合初學者與兒童的平緩坡"
+   }
+  }
+ ],
+ "coursesSource": "https://sapporo-teine.com/snow/course?id=Map",
+ "access": {
+  "source": "https://sapporo-teine.com/snow/access/by-car",
+  "car": {
+   "en": "About 40 min from central Sapporo and 30 min from Otaru; from Teine IC on the Sasson Expressway about 7 min to the Olympia/Shirakaba area and 13 min to the Highland area.",
+   "zhTW": "從札幌市中心開車約40分鐘，從小樽約30分鐘；從札樽自動車道手稻交流道至奧林匹亞區約7分鐘、高地區約13分鐘。"
+  },
+  "transit": {
+   "en": "JR to Teine Station (11 min from Sapporo), then JR Hokkaido Bus from the south exit: 16 min to Olympia, 28 min to Highland (adult ¥1,000).",
+   "zhTW": "搭JR至手稻站（從札幌約11分鐘），再從南口搭JR北海道巴士：至奧林匹亞約16分鐘、至高地約28分鐘（大人1,000日圓）。"
+  },
+  "airport": {
+   "en": "About 60 min by car from New Chitose Airport, or JR to Teine Station (about 51 min) then bus.",
+   "zhTW": "距新千歲機場開車約60分鐘，或搭JR至手稻站（約51分鐘）再轉巴士。"
+  },
+  "parking": {
+   "en": "Free parking for 2,800 cars.",
+   "zhTW": "免費停車場，可停2,800輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 9800,
+    "child": 6500,
+    "senior": 8500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 7600,
+    "child": 5100,
+    "senior": 6600
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-20:00)",
+     "zhTW": "夜間券（16:00-20:00）"
+    },
+    "adult": 3900,
+    "child": 2800,
+    "senior": 3900
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "12-point ticket",
+     "zhTW": "12點券"
+    },
+    "adult": 7500,
+    "child": 4900,
+    "senior": 7500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "25-hour pass (online only)",
+     "zhTW": "25小時券（僅限網購）"
+    },
+    "adult": 28500,
+    "child": 17500,
+    "senior": 24500
+   }
+  ],
+  "source": "https://sapporo-teine.com/snow/lift-time",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular-season window prices (Dec 19 - Mar 7); online advance purchase about ¥1,000 cheaper. Early season and spring are cheaper. Adult = 19-64; junior high/high school (13-18) pay the senior price; senior = 65+; child = 4-12; 3 and under free.",
+   "zhTW": "以上為一般期間（12/19-3/7）窗口價；網路預購約便宜1,000日圓。初雪期與春雪期較便宜。大人為19-64歲；國高中生（13-18歲）適用長者價；長者為65歲以上；兒童為4-12歲；3歲以下免費。"
+  }
+ }
+}

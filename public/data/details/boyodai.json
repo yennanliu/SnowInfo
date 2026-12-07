@@ -1,0 +1,79 @@
+{
+ "id": "boyodai",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2500,
+    "child": 1900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 1700,
+    "child": 1300
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 1000,
+    "child": 750
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次券"
+    },
+    "adult": 1700,
+    "child": 1300
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 170,
+    "child": 130
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "30-day pass",
+     "zhTW": "30日券"
+    },
+    "adult": 11000,
+    "child": 6000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 20000,
+    "child": 11000
+   }
+  ],
+  "source": "https://www.town.obira.hokkaido.jp/kanko/detail/00001389.html",
+  "season": "2025-26",
+  "notes": {
+   "en": "Adult = high school and older; child = junior high and younger; preschoolers free. One pair lift (500 m). Night pass valid from 17:00.",
+   "zhTW": "成人為高中生以上；兒童為國中生以下；學齡前兒童免費。一條雙人纜車（500公尺）。夜間券17:00起適用。"
+  }
+ }
+}

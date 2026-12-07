@@ -1,0 +1,143 @@
+{
+ "id": "nayoro-piyashiri",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slope live camera",
+    "zhTW": "雪場即時攝影機"
+   },
+   "url": "https://www.nayoro.co.jp/piyashiri/livecam/"
+  }
+ ],
+ "courses": [
+  {
+   "name": "一般ゲレンデ第1",
+   "nameEn": "General Slope 1"
+  },
+  {
+   "name": "一般ゲレンデ第2",
+   "nameEn": "General Slope 2"
+  },
+  {
+   "name": "林間コース",
+   "nameEn": "Forest"
+  },
+  {
+   "name": "ジャイアント第1",
+   "nameEn": "Giant 1"
+  },
+  {
+   "name": "ジャイアント第2",
+   "nameEn": "Giant 2"
+  },
+  {
+   "name": "イースタンコース",
+   "nameEn": "Eastern"
+  },
+  {
+   "name": "チャレンジコース",
+   "nameEn": "Challenge"
+  },
+  {
+   "name": "壁",
+   "nameEn": "The Wall"
+  },
+  {
+   "name": "樹氷コース",
+   "nameEn": "Rime Ice"
+  },
+  {
+   "name": "ツリーラン エリアⅠ",
+   "nameEn": "Tree Run Area I"
+  },
+  {
+   "name": "ツリーラン エリアⅡ",
+   "nameEn": "Tree Run Area II"
+  },
+  {
+   "name": "ツリーラン エリアⅢ",
+   "nameEn": "Tree Run Area III"
+  },
+  {
+   "name": "ツリーラン フリーエリア",
+   "nameEn": "Tree Run Free Area"
+  }
+ ],
+ "coursesSource": "https://www.nayoro.co.jp/piyashiri/",
+ "access": {
+  "source": "https://www.nayoro.co.jp/piyashiri/",
+  "car": {
+   "en": "About 15 min from central Nayoro; about 2 hours from Asahikawa.",
+   "zhTW": "從名寄市區開車約15分鐘；從旭川約2小時。"
+  },
+  "transit": {
+   "en": "Bus from central Nayoro to Piyashiri, about 25-40 min.",
+   "zhTW": "從名寄市區搭往Piyashiri的巴士約25-40分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (9:00-16:30)",
+     "zhTW": "一日券（9:00-16:30）"
+    },
+    "adult": 4300,
+    "senior": 2900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 3700,
+    "senior": 2600
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "1-hour pass",
+     "zhTW": "1小時券"
+    },
+    "adult": 2000,
+    "senior": 1500
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:30-20:30)",
+     "zhTW": "夜間券（16:30-20:30）"
+    },
+    "adult": 1300,
+    "senior": 900
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 400,
+    "senior": 300
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 39500,
+    "senior": 28500
+   }
+  ],
+  "source": "https://www.nayoro.co.jp/piyashiri/season/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = high school and older; senior = 60+. Junior high and younger ride free (¥500 IC card deposit). Web 1-day ¥3,800. Nayoro residents get a discount.",
+   "zhTW": "大人為高中生以上；長者為60歲以上。國中生以下免費搭乘（IC卡押金500日圓）。網路一日券3,800日圓。名寄市民享優惠。"
+  }
+ }
+}

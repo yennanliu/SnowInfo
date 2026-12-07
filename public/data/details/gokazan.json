@@ -1,0 +1,110 @@
+{
+ "id": "gokazan",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "パノラマコース",
+   "nameEn": "Panorama",
+   "level": "beginner",
+   "lengthM": 1000,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Longest run; no night skiing",
+    "zhTW": "最長雪道；無夜間滑雪"
+   }
+  },
+  {
+   "name": "シルバーコース",
+   "nameEn": "Silver",
+   "level": "intermediate",
+   "lengthM": 600,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Lit for night skiing",
+    "zhTW": "設有夜間照明"
+   }
+  },
+  {
+   "name": "ゴールデンコース",
+   "nameEn": "Golden",
+   "level": "advanced",
+   "lengthM": 500,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 18,
+   "feature": {
+    "en": "Lit for night skiing",
+    "zhTW": "設有夜間照明"
+   }
+  },
+  {
+   "name": "オホーツクコース",
+   "nameEn": "Okhotsk",
+   "level": "advanced",
+   "lengthM": 600,
+   "maxSlopeDeg": 27,
+   "avgSlopeDeg": 20,
+   "feature": {
+    "en": "Steepest run; lit for night skiing",
+    "zhTW": "最陡雪道；設有夜間照明"
+   }
+  }
+ ],
+ "coursesSource": "https://www.town.yubetsu.lg.jp/administration/culture/detail.html?content=271",
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (10:00-16:00)",
+     "zhTW": "一日券（10:00-16:00）"
+    },
+    "adult": 1500,
+    "child": 750
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-21:00)",
+     "zhTW": "夜間券（16:00-21:00）"
+    },
+    "adult": 750,
+    "child": 300
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 100,
+    "child": 50
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 1000,
+    "child": 500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 15000,
+    "child": 5000
+   }
+  ],
+  "source": "https://www.town.yubetsu.lg.jp/administration/culture/detail.html?content=271",
+  "notes": {
+   "en": "Adult = high school and older; child = junior high and younger. Preschoolers may ride from the school year they turn 5, with an accompanying adult. The page does not state which season the prices are for.",
+   "zhTW": "成人為高中生以上；兒童為國中生以下。學齡前兒童滿5歲當學年起可在成人陪同下搭乘纜車。官網未註明票價適用季度。"
+  }
+ }
+}

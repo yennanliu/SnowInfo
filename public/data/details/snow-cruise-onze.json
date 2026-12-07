@@ -1,0 +1,196 @@
+{
+ "id": "snow-cruise-onze",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "ディアコース",
+   "nameEn": "Deer",
+   "level": "intermediate",
+   "lengthM": 200,
+   "maxSlopeDeg": 15,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Summit forest trail",
+    "zhTW": "山頂林間雪道"
+   }
+  },
+  {
+   "name": "パノラマコース",
+   "nameEn": "Panorama",
+   "level": "intermediate",
+   "lengthM": 500,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Views over Ishikari Bay",
+    "zhTW": "可眺望石狩灣"
+   }
+  },
+  {
+   "name": "フォレストコース",
+   "nameEn": "Forest",
+   "level": "intermediate",
+   "lengthM": 150,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Wide detour, open at night",
+    "zhTW": "寬闊的迂迴道，夜間開放"
+   }
+  },
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "level": "beginner",
+   "lengthM": 500,
+   "maxSlopeDeg": 10,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "Gentle family slope",
+    "zhTW": "平緩的家庭雪道"
+   }
+  },
+  {
+   "name": "ツインズコース",
+   "nameEn": "Twins",
+   "level": "intermediate",
+   "lengthM": 300,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 18,
+   "feature": {
+    "en": "Short technical tree run",
+    "zhTW": "短而具技巧性的林間雪道"
+   }
+  },
+  {
+   "name": "サンシャインコース",
+   "nameEn": "Sunshine",
+   "level": "intermediate",
+   "lengthM": 500,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Wide, steeper at the bottom",
+    "zhTW": "寬闊，下段較陡"
+   }
+  },
+  {
+   "name": "ダウンヒルコース",
+   "nameEn": "Downhill",
+   "level": "advanced",
+   "lengthM": 700,
+   "maxSlopeDeg": 30,
+   "avgSlopeDeg": 18,
+   "feature": {
+    "en": "Fast 30-degree top section",
+    "zhTW": "上段約30度高速陡坡"
+   }
+  },
+  {
+   "name": "ダイビングコース",
+   "nameEn": "Diving",
+   "level": "advanced",
+   "lengthM": 300,
+   "maxSlopeDeg": 30,
+   "avgSlopeDeg": 28,
+   "feature": {
+    "en": "Steep ungroomed bumps",
+    "zhTW": "非壓雪陡坡蘑菇"
+   }
+  },
+  {
+   "name": "初心者エリアEZ6",
+   "nameEn": "EZ6 beginner area",
+   "level": "beginner",
+   "lengthM": 60,
+   "maxSlopeDeg": 6,
+   "feature": {
+    "en": "New learning and sledding area",
+    "zhTW": "新設練習與雪橇區"
+   }
+  },
+  {
+   "name": "オウルコース",
+   "nameEn": "Owl",
+   "level": "intermediate",
+   "lengthM": 140,
+   "maxSlopeDeg": 10,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "Gentle start, joins Sunshine",
+    "zhTW": "起段平緩，接Sunshine"
+   }
+  }
+ ],
+ "coursesSource": "https://onze.jp/course/",
+ "access": {
+  "source": "https://onze.jp/access/",
+  "car": {
+   "en": "About 40 min from Sapporo or Otaru; about 10 min from Zenibako IC.",
+   "zhTW": "從札幌或小樽市區開車約40分鐘；從錢函IC約10分鐘。"
+  },
+  "transit": {
+   "en": "Free shuttle bus to and from Zenibako.",
+   "zhTW": "有往返錢函的免費接駁巴士。"
+  },
+  "airport": {
+   "en": "About 1 hour by car from New Chitose Airport via the expressway.",
+   "zhTW": "從新千歲機場經高速公路開車約1小時。"
+  },
+  "parking": {
+   "en": "Free parking (three lots).",
+   "zhTW": "免費停車場（3處）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5600
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "6-hour pass",
+     "zhTW": "6小時券"
+    },
+    "adult": 5000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 800
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 54000
+   }
+  ],
+  "source": "https://onze.jp/ticket/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular-season adult prices; the page lists lower prices for other groups without labelling them. Child = elementary; senior = 55+. Preschoolers free with a guardian.",
+   "zhTW": "一般季大人價格；頁面另列其他較低價格但未標示對象。兒童為小學生；長者為55歲以上。學齡前兒童由監護人陪同免費。"
+  }
+ }
+}

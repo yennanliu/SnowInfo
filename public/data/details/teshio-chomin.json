@@ -1,0 +1,68 @@
+{
+ "id": "teshio-chomin",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.teshiotown.hokkaido.jp/?page_id=636",
+  "car": {
+   "en": "About 10 min by car from Michi-no-Eki Teshio.",
+   "zhTW": "從道之驛天鹽開車約10分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass",
+     "zhTW": "半日券"
+    },
+    "adult": 600,
+    "child": 300
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 400,
+    "child": 200
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次券"
+    },
+    "adult": 600,
+    "child": 300
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 60,
+    "child": 30
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 5800,
+    "child": 2900
+   }
+  ],
+  "source": "https://www.teshiotown.hokkaido.jp/?page_id=636",
+  "season": "2025-26",
+  "notes": {
+   "en": "Child = junior high and younger.",
+   "zhTW": "兒童為國中生以下。"
+  }
+ }
+}

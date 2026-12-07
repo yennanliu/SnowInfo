@@ -1,0 +1,23 @@
+{
+ "id": "okushiri-sakuragaoka",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 2200
+   }
+  ],
+  "source": "https://www.town.okushiri.lg.jp/hotnews/detail/00003676.html",
+  "notes": {
+   "en": "Only season passes are sold (at the lift building). High school ¥1,100; junior high and younger free. Season year not stated; page last updated Feb 2023.",
+   "zhTW": "僅販售季票（於纜車管理棟購買）。高中生1,100日圓；國中生以下免費。頁面未註明適用雪季，最後更新為2023年2月。"
+  }
+ }
+}

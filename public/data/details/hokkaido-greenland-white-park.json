@@ -1,0 +1,98 @@
+{
+ "id": "hokkaido-greenland-white-park",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://h-greenland.com/ski/",
+  "car": {
+   "en": "About 28 min from Sapporo and 1 hr 27 min from Asahikawa by car.",
+   "zhTW": "從札幌開車約28分鐘，從旭川約1小時27分鐘。"
+  },
+  "transit": {
+   "en": "About 40 min from Sapporo by JR and bus.",
+   "zhTW": "從札幌搭JR加巴士約40分鐘。"
+  },
+  "airport": {
+   "en": "About 57 min by car from New Chitose Airport.",
+   "zhTW": "距新千歲機場開車約57分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (9:00-21:00)",
+     "zhTW": "一日券（9:00-21:00）"
+    },
+    "adult": 3300,
+    "child": 2900,
+    "senior": 2900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "6-hour pass",
+     "zhTW": "6小時券"
+    },
+    "adult": 2800,
+    "child": 2700,
+    "senior": 2700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 2400,
+    "child": 2300,
+    "senior": 2300
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-21:00)",
+     "zhTW": "夜間券（16:00-21:00）"
+    },
+    "adult": 1700
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 250,
+    "child": 210,
+    "senior": 210
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride book",
+     "zhTW": "11次回數券"
+    },
+    "adult": 2500,
+    "child": 2100,
+    "senior": 2100
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 25000,
+    "child": 22000,
+    "senior": 22000
+   }
+  ],
+  "source": "https://h-greenland.com/ski/?page_id=66",
+  "notes": {
+   "en": "Adult = junior high and up; child = elementary and under; senior (60+, with ID) pays the child price. Advance e-tickets and 7-Eleven presale are cheaper. The page does not state the season year.",
+   "zhTW": "大人為國中生以上；兒童為國小以下；長者（60歲以上，需證件）適用兒童價。預購電子票與7-11預售票較便宜。頁面未註明適用雪季。"
+  }
+ }
+}

@@ -1,0 +1,511 @@
+{
+ "id": "rusutsu-resort",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Mountain cams (West Mt., East Mt., Mt. Isola)",
+    "zhTW": "山區攝影機（西山、東山、Isola山）"
+   },
+   "url": "https://rusutsu.com/live-mountain-cams/"
+  }
+ ],
+ "courses": [
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "level": "beginner",
+   "lengthM": 650,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Wide, even slope in front of the hotel",
+    "zhTW": "飯店前寬闊均勻的雪道"
+   }
+  },
+  {
+   "name": "ホワイトラバーコース",
+   "nameEn": "White Rubber",
+   "level": "beginner",
+   "lengthM": 650,
+   "maxSlopeDeg": 11,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Wide practice slope",
+    "zhTW": "寬闊的練習雪道"
+   }
+  },
+  {
+   "name": "バンビコース",
+   "nameEn": "Bambi",
+   "level": "intermediate",
+   "lengthM": 650,
+   "maxSlopeDeg": 21,
+   "avgSlopeDeg": 18,
+   "feature": {
+    "en": "Ridge-top views; night skiing",
+    "zhTW": "稜線景觀，有夜間滑雪"
+   }
+  },
+  {
+   "name": "エバーコース",
+   "nameEn": "Ever",
+   "level": "intermediate",
+   "lengthM": 650,
+   "maxSlopeDeg": 21,
+   "avgSlopeDeg": 14,
+   "feature": {
+    "en": "Main West Mt. run; night skiing",
+    "zhTW": "西山主要雪道，有夜間滑雪"
+   }
+  },
+  {
+   "name": "エリートコース",
+   "nameEn": "Elite",
+   "level": "advanced",
+   "lengthM": 600,
+   "maxSlopeDeg": 26,
+   "avgSlopeDeg": 16,
+   "feature": {
+    "en": "Gentle forest top, steeper below",
+    "zhTW": "上段林間平緩，下段較陡"
+   }
+  },
+  {
+   "name": "フォレストコース",
+   "nameEn": "Forest",
+   "level": "advanced",
+   "lengthM": 750,
+   "maxSlopeDeg": 26,
+   "avgSlopeDeg": 16,
+   "feature": {
+    "en": "Ungroomed tree-lined run",
+    "zhTW": "未壓雪的林間雪道"
+   }
+  },
+  {
+   "name": "タイガーコース",
+   "nameEn": "Tiger",
+   "level": "expert",
+   "lengthM": 300,
+   "maxSlopeDeg": 29,
+   "avgSlopeDeg": 22,
+   "feature": {
+    "en": "Ungroomed, forms bumps",
+    "zhTW": "未壓雪，易形成雪包"
+   }
+  },
+  {
+   "name": "レインボーコース",
+   "nameEn": "Rainbow",
+   "level": "beginner",
+   "lengthM": 2000,
+   "maxSlopeDeg": 13,
+   "avgSlopeDeg": 8,
+   "feature": {
+    "en": "Long scenic detour; night skiing",
+    "zhTW": "長距離景觀雪道，有夜間滑雪"
+   }
+  },
+  {
+   "name": "ダイナミックコース",
+   "nameEn": "Dynamic",
+   "level": "advanced",
+   "lengthM": 650,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 17,
+   "feature": {
+    "en": "Groomed for fast carving; night skiing",
+    "zhTW": "壓雪整齊適合高速刻滑，有夜間滑雪"
+   }
+  },
+  {
+   "name": "スカイコース",
+   "nameEn": "Sky",
+   "level": "advanced",
+   "lengthM": 500,
+   "maxSlopeDeg": 27,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Ungroomed powder and bumps; night skiing",
+    "zhTW": "未壓雪粉雪與雪包，有夜間滑雪"
+   }
+  },
+  {
+   "name": "ジャイアントコース",
+   "nameEn": "Giant",
+   "level": "advanced",
+   "lengthM": 1200,
+   "maxSlopeDeg": 26,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Steep groomed run from the summit",
+    "zhTW": "從山頂而下的陡峭壓雪雪道"
+   }
+  },
+  {
+   "name": "イーストヴィヴァルディコース",
+   "nameEn": "East Vivaldi",
+   "level": "intermediate",
+   "lengthM": 2300,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Long run, steeper at the top",
+    "zhTW": "長雪道，上段較陡"
+   }
+  },
+  {
+   "name": "イージートレイル",
+   "nameEn": "Easy Trail",
+   "level": "beginner",
+   "lengthM": 750,
+   "maxSlopeDeg": 8,
+   "avgSlopeDeg": 7,
+   "feature": {
+    "en": "Gentlest run at the resort",
+    "zhTW": "全區最平緩的雪道"
+   }
+  },
+  {
+   "name": "フーボルコース",
+   "nameEn": "Fuvol",
+   "level": "beginner",
+   "lengthM": 1200,
+   "maxSlopeDeg": 16,
+   "avgSlopeDeg": 8,
+   "feature": {
+    "en": "Wide gentle forest run",
+    "zhTW": "寬闊平緩的林間雪道"
+   }
+  },
+  {
+   "name": "イーストティンヌコース",
+   "nameEn": "East Tinnu",
+   "level": "intermediate",
+   "lengthM": 2500,
+   "maxSlopeDeg": 19,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Ridge views; park features lower down",
+    "zhTW": "稜線景觀，下段有地形公園設施"
+   }
+  },
+  {
+   "name": "スーパーイーストコース",
+   "nameEn": "Super East",
+   "level": "expert",
+   "lengthM": 500,
+   "maxSlopeDeg": 40,
+   "avgSlopeDeg": 32,
+   "feature": {
+    "en": "Steepest run; large bumps",
+    "zhTW": "全區最陡，大型雪包"
+   }
+  },
+  {
+   "name": "アクロスAコース",
+   "nameEn": "Across A",
+   "level": "advanced",
+   "lengthM": 300,
+   "maxSlopeDeg": 33,
+   "avgSlopeDeg": 29,
+   "feature": {
+    "en": "Short ungroomed link to Mt. Isola",
+    "zhTW": "通往Isola山的短程未壓雪雪道"
+   }
+  },
+  {
+   "name": "アクロスBコース",
+   "nameEn": "Across B",
+   "level": "advanced",
+   "lengthM": 200,
+   "maxSlopeDeg": 33,
+   "avgSlopeDeg": 22,
+   "feature": {
+    "en": "Ungroomed shortcut to Mt. Isola",
+    "zhTW": "通往Isola山的未壓雪捷徑"
+   }
+  },
+  {
+   "name": "連絡コース",
+   "nameEn": "Connecting",
+   "level": "beginner",
+   "lengthM": 200,
+   "maxSlopeDeg": 8,
+   "avgSlopeDeg": 7,
+   "feature": {
+    "en": "Easy link to Mt. Isola",
+    "zhTW": "通往Isola山的平緩連絡道"
+   }
+  },
+  {
+   "name": "ふりこ沢コース",
+   "nameEn": "Furiko Sawa",
+   "level": "beginner",
+   "lengthM": 2100,
+   "maxSlopeDeg": 10,
+   "avgSlopeDeg": 7,
+   "feature": {
+    "en": "Long gentle route between East Mt. and Mt. Isola",
+    "zhTW": "東山與Isola山之間的長距離緩坡"
+   }
+  },
+  {
+   "name": "イゾラグランコース",
+   "nameEn": "Isola Grand",
+   "level": "intermediate",
+   "lengthM": 3500,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Longest run at the resort",
+    "zhTW": "全區最長雪道"
+   }
+  },
+  {
+   "name": "イゾラAコース",
+   "nameEn": "Isola A",
+   "level": "expert",
+   "lengthM": 1000,
+   "maxSlopeDeg": 27,
+   "avgSlopeDeg": 24,
+   "feature": {
+    "en": "Ungroomed bumps and powder",
+    "zhTW": "未壓雪雪包與粉雪"
+   }
+  },
+  {
+   "name": "イゾラBコース",
+   "nameEn": "Isola B",
+   "level": "advanced",
+   "lengthM": 800,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 22,
+   "feature": {
+    "en": "Ungroomed with deep bumps",
+    "zhTW": "未壓雪，深雪包"
+   }
+  },
+  {
+   "name": "イゾラCコース",
+   "nameEn": "Isola C",
+   "level": "intermediate",
+   "lengthM": 550,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 17
+  },
+  {
+   "name": "イゾラDコース",
+   "nameEn": "Isola D",
+   "level": "intermediate",
+   "lengthM": 800,
+   "maxSlopeDeg": 21,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Wide groomed run with Mt. Shiribetsu views",
+    "zhTW": "寬闊壓雪雪道，可眺望尻別岳"
+   }
+  },
+  {
+   "name": "イゾラDバイパスコース",
+   "nameEn": "Isola D Bypass",
+   "level": "beginner",
+   "lengthM": 380,
+   "maxSlopeDeg": 14,
+   "avgSlopeDeg": 12
+  },
+  {
+   "name": "イゾラサミットバイパスコース",
+   "nameEn": "Isola Summit Bypass",
+   "level": "beginner",
+   "lengthM": 350,
+   "maxSlopeDeg": 10,
+   "avgSlopeDeg": 6
+  },
+  {
+   "name": "イゾラグランバイパスコース",
+   "nameEn": "Isola Grand Bypass",
+   "level": "beginner",
+   "lengthM": 690,
+   "maxSlopeDeg": 16,
+   "avgSlopeDeg": 10
+  },
+  {
+   "name": "スチームボートAコース",
+   "nameEn": "Steamboat A",
+   "level": "intermediate",
+   "lengthM": 2200,
+   "maxSlopeDeg": 26,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Quiet ridge run through forest",
+    "zhTW": "林間安靜的稜線雪道"
+   }
+  },
+  {
+   "name": "スチームボートBコース",
+   "nameEn": "Steamboat B",
+   "level": "intermediate",
+   "lengthM": 2100,
+   "maxSlopeDeg": 26,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Wide run with steady pitch",
+    "zhTW": "坡度穩定的寬闊雪道"
+   }
+  },
+  {
+   "name": "ルスツ No.1コース",
+   "nameEn": "Rusutsu No.1",
+   "level": "expert",
+   "lengthM": 380,
+   "maxSlopeDeg": 35,
+   "avgSlopeDeg": 22,
+   "feature": {
+    "en": "Hardest run; deep bumps",
+    "zhTW": "全區最難，深雪包"
+   }
+  },
+  {
+   "name": "ヘブンリーキャニオンコース",
+   "nameEn": "Heavenly Canyon",
+   "level": "advanced",
+   "lengthM": 1850,
+   "maxSlopeDeg": 29,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Ungroomed gully, popular for powder",
+    "zhTW": "未壓雪溝槽地形，粉雪熱門"
+   }
+  },
+  {
+   "name": "ヘブンリースピリットコース",
+   "nameEn": "Heavenly Spirit",
+   "level": "advanced",
+   "lengthM": 550,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 19,
+   "feature": {
+    "en": "Ungroomed dry powder",
+    "zhTW": "未壓雪乾粉雪"
+   }
+  },
+  {
+   "name": "ヘブンリービューコース",
+   "nameEn": "Heavenly View",
+   "level": "intermediate",
+   "lengthM": 2700,
+   "maxSlopeDeg": 16,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "Views of Lake Toya and Mt. Komagatake",
+    "zhTW": "可眺望洞爺湖與駒岳"
+   }
+  },
+  {
+   "name": "ヘブンリーリッジAコース",
+   "nameEn": "Heavenly Ridge A",
+   "level": "advanced",
+   "lengthM": 1250,
+   "maxSlopeDeg": 30,
+   "avgSlopeDeg": 14,
+   "feature": {
+    "en": "Groomed, good for carving",
+    "zhTW": "壓雪整齊，適合刻滑"
+   }
+  },
+  {
+   "name": "ヘブンリーリッジBコース",
+   "nameEn": "Heavenly Ridge B",
+   "level": "intermediate",
+   "lengthM": 1000,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 12
+  },
+  {
+   "name": "ヘブンリートレイルコース",
+   "nameEn": "Heavenly Trail",
+   "level": "intermediate",
+   "lengthM": 350,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 15
+  }
+ ],
+ "coursesSource": "https://rusutsu.com/trail-map/",
+ "access": {
+  "source": "https://rusutsu.com/by-car/",
+  "car": {
+   "en": "About 90 min from Sapporo via Route 230; about 30 min from Niseko or Toya Onsen.",
+   "zhTW": "從札幌經國道230號開車約90分鐘；從二世谷或洞爺湖溫泉約30分鐘。"
+  },
+  "airport": {
+   "en": "About 90 min by car from New Chitose Airport; shuttle buses also run.",
+   "zhTW": "從新千歲機場開車約90分鐘，另有接駁巴士。"
+  },
+  "parking": {
+   "en": "Free parking in winter for day visitors and hotel guests.",
+   "zhTW": "冬季停車免費（含當日來回及住宿旅客）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 16700,
+    "child": 8300,
+    "senior": 12500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 14500,
+    "child": 6200,
+    "senior": 10300
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 4000,
+    "child": 1400,
+    "senior": 2700
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "2日券"
+    },
+    "adult": 26000,
+    "child": 12400,
+    "senior": 19200
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "25-hour pass",
+     "zhTW": "25小時券"
+    },
+    "adult": 39000,
+    "child": 19500,
+    "senior": 32500
+   }
+  ],
+  "source": "https://rusutsu.com/winter-lift-tickets/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular-season window prices (19 Dec-14 Mar); online prices are lower (1-day ¥13,200). Early season and spring 1-day passes cost ¥7,900-10,500. Adult 19-64; senior 65+; youth 13-18 pays the senior price; child 4-12; 3 and under free.",
+   "zhTW": "以上為一般季（12月19日-3月14日）窗口價格；線上購買較便宜（一日券13,200日圓）。初滑季及春季一日券為7,900-10,500日圓。大人19-64歲；長者65歲以上；13-18歲與長者同價；兒童4-12歲；3歲以下免費。"
+  }
+ }
+}

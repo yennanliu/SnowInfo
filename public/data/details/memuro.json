@@ -1,0 +1,110 @@
+{
+ "id": "memuro",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "Aコース",
+   "nameEn": "Course A",
+   "level": "advanced"
+  },
+  {
+   "name": "Bコース",
+   "nameEn": "Course B",
+   "level": "advanced"
+  },
+  {
+   "name": "Cコース",
+   "nameEn": "Course C",
+   "level": "intermediate"
+  },
+  {
+   "name": "ツアーコース",
+   "nameEn": "Tour",
+   "level": "intermediate"
+  },
+  {
+   "name": "初心者及びソリコース",
+   "nameEn": "Beginner & sled area",
+   "level": "beginner",
+   "feature": {
+    "en": "Free area, no lift needed",
+    "zhTW": "免費區域，無需搭纜車"
+   }
+  }
+ ],
+ "coursesSource": "https://www.memuro.net/administration/soshiki/miryoku/shin-arashiyama/2025-1112-1623-114.html",
+ "access": {
+  "source": "https://www.memuro.net/administration/soshiki/miryoku/shin-arashiyama/2025-1112-1623-114.html",
+  "transit": {
+   "en": "No shuttle bus service.",
+   "zhTW": "無接駁巴士服務。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 3100,
+    "child": 1900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 2100,
+    "child": 1400
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "25-hour pass",
+     "zhTW": "25小時券"
+    },
+    "adult": 13000,
+    "child": 8500,
+    "senior": 8500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 250,
+    "child": 200
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "12-ride ticket",
+     "zhTW": "12次回數券"
+    },
+    "adult": 2300,
+    "child": 1600
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 26000,
+    "child": 18000,
+    "senior": 18000
+   }
+  ],
+  "source": "https://www.memuro.net/administration/soshiki/miryoku/shin-arashiyama/2025-1112-1623-114.html",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary to high school; senior = 65+. ¥500 IC card deposit.",
+   "zhTW": "兒童為小學生至高中生；長者為65歲以上。IC卡押金500日圓。"
+  }
+ }
+}

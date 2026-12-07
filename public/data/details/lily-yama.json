@@ -1,0 +1,69 @@
+{
+ "id": "lily-yama",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Day pass (9:00-17:00)",
+     "zhTW": "日間券（9:00-17:00）"
+    },
+    "adult": 2600,
+    "child": 1300
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 1800,
+    "child": 1000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "2-hour pass",
+     "zhTW": "2小時券"
+    },
+    "adult": 1200,
+    "child": 600
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次券"
+    },
+    "adult": 1800,
+    "child": 1000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 200,
+    "child": 100
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 21000,
+    "child": 12000
+   }
+  ],
+  "source": "https://www.town.bihoro.hokkaido.jp/page/1009.html",
+  "notes": {
+   "en": "Adult = high school (15) and older; child = junior high and younger. Family slope 450 m (max 20°, avg 13°) with one pair lift. No ski rental. Season year not stated.",
+   "zhTW": "成人為高中生（15歲）以上；兒童為國中生以下。家庭雪道450公尺（最大20度、平均13度），一條雙人纜車。無雪具租借。頁面未註明適用雪季。"
+  }
+ }
+}

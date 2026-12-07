@@ -1,0 +1,17 @@
+{
+ "id": "shikaoi-cho-undo-koen",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "ゲレンデ",
+   "nameEn": "Main slope",
+   "lengthM": 300,
+   "feature": {
+    "en": "Small lit slope with a simple lift and sledding area",
+    "zhTW": "設有簡易纜車與雪橇區的小型夜間照明雪道"
+   }
+  }
+ ],
+ "coursesSource": "https://www.town.shikaoi.lg.jp/ski/"
+}

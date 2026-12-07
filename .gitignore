@@ -3,3 +3,5 @@ dist/
 .worktrees/
 # Generated from data/resort-list.csv by `npm run data`
 public/data/resorts.json
+test-results/
+playwright-report/

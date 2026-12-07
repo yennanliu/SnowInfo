@@ -5,6 +5,7 @@ import { BusRoutes, Courses, GettingThere, LiveCams, TicketPrices } from '../com
 import { ResortMap } from '../components/ResortMap';
 import { SnowChart } from '../components/SnowChart';
 import { SnowDepthMeter } from '../components/SnowDepthMeter';
+import { LevelWeather } from '../components/LevelWeather';
 import { ShareButton } from '../components/ShareButton';
 import { SkillFitView } from '../components/SkillFitView';
 import { StatusBadge } from '../components/StatusBadge';
@@ -183,6 +184,9 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
               )}
             </dl>
             <SnowDepthMeter depthCm={conditions.snowDepthCm} lang={lang} />
+            {conditions.base && conditions.summit && (
+              <LevelWeather base={conditions.base} summit={conditions.summit} lang={lang} />
+            )}
             {conditions.daily.length > 0 && (
               <>
                 <h3 class="panel__sub">{t(lang, 'detail.dailySnow')}</h3>

@@ -33,6 +33,12 @@ to build `resorts.json`, then pass `--data public/data` to the helper.
 days), `forecast3dCm` (next 3 days), `tempC` and `daily` (7 past days, today, 3
 forecast days; `kind` is `past`, `today` or `forecast`). Source: Open-Meteo.
 
+About 80 resorts with enough vertical also have `base` and `summit`: the same
+figures (`snowDepthCm`, `snowfall7dCm`, `forecast3dCm`, `tempC`) at the lowest
+and highest lift station, at their height (`elevationM`). The main figures are
+for the resort's map point, often in a lower grid cell; quote the summit for
+snow up top and the base for the bottom. All are model estimates.
+
 ### `details/<id>.json`: facts read from the official site (about 90 resorts)
 
 - `checkedAt`: when the site was read.

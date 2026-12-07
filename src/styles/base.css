@@ -890,3 +890,11 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
   .audit-list__item { grid-template-columns: 3.2em 1fr; }
   .audit-list__why { grid-column: 2; }
 }
+
+/* Base and summit weather */
+.levels { margin: 12px 0; }
+.levels__table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.levels__table caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+.levels__table th, .levels__table td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+.levels__table th[scope='row'] { text-align: left; font-weight: 400; color: var(--muted); }
+.levels__note { font-size: 0.85rem; margin: 6px 0 0; }

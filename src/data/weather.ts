@@ -1,4 +1,5 @@
-import type { Conditions, DailySnow, Resort } from '../types';
+import type { Conditions, DailySnow, LevelConditions, Resort } from '../types';
+import type { ResortLevels } from './levels';
 import { SNAPSHOT_PATH, snapshotUsable, type Snapshot } from './snapshot';
 
 export const CHUNK_SIZE = 100;
@@ -29,10 +30,13 @@ export function chunk<T>(items: T[], size: number): T[][] {
   return out;
 }
 
-export function buildForecastUrl(points: { lat: number; lon: number }[]): string {
+export function buildForecastUrl(points: { lat: number; lon: number; elevation?: number }[]): string {
   const params = new URLSearchParams({
     latitude: points.map((p) => p.lat).join(','),
     longitude: points.map((p) => p.lon).join(','),
+    ...(points.some((p) => p.elevation !== undefined)
+      ? { elevation: points.map((p) => (p.elevation === undefined ? 'nan' : String(p.elevation))).join(',') }
+      : {}),
     hourly: 'snow_depth',
     daily: 'snowfall_sum',
     current: 'temperature_2m',
@@ -73,6 +77,42 @@ export function parseLocation(data: OpenMeteoLocation, now: Date): Conditions {
   };
 }
 
+async function fetchLocations(points: { lat: number; lon: number; elevation?: number }[], fetchFn: WeatherDeps['fetchFn']): Promise<OpenMeteoLocation[]> {
+  const res = await fetchFn(buildForecastUrl(points));
+  if (!res.ok) throw new Error(`Open-Meteo request failed (HTTP ${res.status})`);
+  const body = (await res.json()) as OpenMeteoLocation | OpenMeteoLocation[];
+  return Array.isArray(body) ? body : [body];
+}
+
+/**
+ * Weather at each resort's lowest and highest lift station, at their height:
+ * two requests per chunk of resorts (all bases, then all summits).
+ */
+export async function fetchLevelConditions(
+  resorts: { id: string; levels: ResortLevels }[],
+  deps: WeatherDeps,
+): Promise<Record<string, { base: LevelConditions; summit: LevelConditions }>> {
+  const now = deps.now();
+  const out: Record<string, { base: LevelConditions; summit: LevelConditions }> = {};
+  for (const group of chunk(resorts, CHUNK_SIZE)) {
+    const [bases, summits] = [
+      await fetchLocations(group.map((r) => ({ lat: r.levels.base.lat, lon: r.levels.base.lon, elevation: r.levels.base.m })), deps.fetchFn),
+      await fetchLocations(group.map((r) => ({ lat: r.levels.summit.lat, lon: r.levels.summit.lon, elevation: r.levels.summit.m })), deps.fetchFn),
+    ];
+    group.forEach((r, i) => {
+      const b = bases[i];
+      const s = summits[i];
+      if (!b || !s) return;
+      const level = (loc: OpenMeteoLocation, m: number): LevelConditions => {
+        const c = parseLocation(loc, now);
+        return { elevationM: m, snowDepthCm: c.snowDepthCm, snowfall7dCm: c.snowfall7dCm, forecast3dCm: c.forecast3dCm, tempC: c.tempC };
+      };
+      out[r.id] = { base: level(b, r.levels.base.m), summit: level(s, r.levels.summit.m) };
+    });
+  }
+  return out;
+}
+
 interface CacheEntry {
   savedAt: number;
   ids: string;
@@ -107,10 +147,7 @@ export async function fetchConditions(resorts: Located[], deps: WeatherDeps): Pr
 
   const result: ConditionsById = {};
   for (const group of chunk(resorts, CHUNK_SIZE)) {
-    const res = await deps.fetchFn(buildForecastUrl(group.map((r) => r.location)));
-    if (!res.ok) throw new Error(`Open-Meteo request failed (HTTP ${res.status})`);
-    const body = (await res.json()) as OpenMeteoLocation | OpenMeteoLocation[];
-    const locations = Array.isArray(body) ? body : [body];
+    const locations = await fetchLocations(group.map((r) => r.location), deps.fetchFn);
     group.forEach((r, i) => {
       const loc = locations[i];
       if (loc) result[r.id] = parseLocation(loc, now);

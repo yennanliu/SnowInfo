@@ -280,7 +280,7 @@ export async function resort(load, id, opts = {}) {
     statusToday: computeStatus(r, c, override, today),
     onDate: opts.date ? seasonOn(r, opts.date) : null,
     typicalOnDate: opts.date ? typicalOn(normals, opts.date) : null,
-    snowNow: c ? { ...c, daily: undefined, fetchedAt: cond.fetchedAt, note: 'Open-Meteo model estimate at the resort coordinates, not a measurement' } : null,
+    snowNow: c ? { ...c, daily: undefined, fetchedAt: cond.fetchedAt, note: 'Open-Meteo model estimate at the resort coordinates, not a measurement. base and summit, when present, are estimates at the height of the lowest and highest lift stations: use the summit for the snow up top.' } : null,
     forecastDaily: c?.daily ?? [],
     elevation: r.elevation ?? null, stats: r.stats ?? null, profile: r.profile ?? null,
     from: from ? { name: from.name, straightKm: Math.round(distanceKm(from, r.location)), buses: busesFrom(details, from) } : null,

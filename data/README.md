@@ -129,13 +129,21 @@ The latest snapshot for every resort, also served with the site at `/data/condit
     "<resort id>": {
       "snowDepthCm": 20, "snowfall7dCm": 18.1, "forecast3dCm": 7.8, "tempC": -1.5,
       "fetchedAt": "…",
-      "daily": [{ "date": "2026-12-07", "cm": 0.4, "kind": "today" }]
+      "daily": [{ "date": "2026-12-07", "cm": 0.4, "kind": "today" }],
+      "base":   { "elevationM": 351,  "snowDepthCm": 40, "snowfall7dCm": 12.5, "forecast3dCm": 4,   "tempC": -3.2 },
+      "summit": { "elevationM": 1023, "snowDepthCm": 95, "snowfall7dCm": 30,   "forecast3dCm": 9.5, "tempC": -10.4 }
     }
   }
 }
 ```
 
 `daily` holds 7 past days, today, then 3 forecast days. `kind` is `past`, `today` or `forecast`.
+
+`base` and `summit` are only there for resorts in `levels.json` (below): the same figures at the lowest and highest lift station, with Open-Meteo told their height. The top-level figures are for the resort's map point, whose model grid cell is often lower than the slopes. The resort page shows both levels side by side.
+
+### public/data/levels.json
+
+The base and summit point of each resort with at least 80 m of vertical (about 80 resorts): the lowest and highest end of its lifts in `public/data/pistes/` (or of its runs, when OpenStreetMap has no lifts), with heights from the Open-Meteo elevation model (90 m DEM). The weather job uses the official base and top heights from `resort-list.csv` instead, where they are filled in, because the DEM smooths peaks. Rerun `npm run levels` after `npm run pistes`. `scripts/levels.data.test.ts` checks the file in CI.
 
 ### data/history/YYYY-MM.csv
 

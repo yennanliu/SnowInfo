@@ -1,6 +1,7 @@
 /**
  * Fetches current weather for every resort from Open-Meteo and saves it in the repo:
- * - public/data/conditions.json: the latest snapshot (also served with the site)
+ * - public/data/conditions.json: the latest snapshot (also served with the site), with
+ *   the weather at the base and summit lift stations from public/data/levels.json
  * - data/history/YYYY-MM.csv: one row per resort per day (Japan time)
  * Run by .github/workflows/update-weather.yml every 3 hours; `npm run weather` locally.
  */
@@ -9,7 +10,8 @@ import { fileURLToPath } from 'node:url';
 import { rowToResort, validateRows } from '../src/data/resortList';
 import { historyRows, mergeHistory, type Snapshot } from '../src/data/snapshot';
 import { todayInJapan } from '../src/data/status';
-import { fetchConditions } from '../src/data/weather';
+import { LEVELS_PATH, levelPoints, parseLevelsFile, type ResortLevels } from '../src/data/levels';
+import { fetchConditions, fetchLevelConditions } from '../src/data/weather';
 import type { StatusOverride } from '../src/types';
 import { loadResortList } from './loadResortList';
 
@@ -32,6 +34,19 @@ const missing = resorts.filter((r) => !conditions[r.id]).map((r) => r.id);
 if (missing.length) {
   console.error(`No weather for: ${missing.join(', ')}`);
   process.exit(1);
+}
+
+// Base and summit: a failure here only costs the extra detail, never the run.
+const levelsFile = parseLevelsFile(existsSync(path(LEVELS_PATH)) ? JSON.parse(readFileSync(path(LEVELS_PATH), 'utf-8')) : null);
+const withLevels = resorts.flatMap((r) => {
+  const levels: ResortLevels | null = levelPoints(r, levelsFile);
+  return levels ? [{ id: r.id, levels }] : [];
+});
+try {
+  const levels = await fetchLevelConditions(withLevels, { fetchFn: (u) => fetch(u), storage: null, now: () => now });
+  for (const [id, l] of Object.entries(levels)) Object.assign(conditions[id]!, l);
+} catch (e) {
+  console.warn(`No base and summit weather this time: ${(e as Error).message}`);
 }
 
 // Sorted by id, one resort per line, so diffs stay readable.

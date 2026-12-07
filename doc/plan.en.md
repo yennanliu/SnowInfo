@@ -24,7 +24,7 @@ SnowInfo launches in 6 weeks (target: week of 2027-01-18) with every resort on N
 4. **Merge.** Match NAVITIME's Hokkaido entries to SnowJapan rows by Japanese name; keep one row with both sources in `listedOn`.
 5. **Assign ids.** A lowercase romaji slug per resort, such as `niseko-grand-hirafu`, unique across the file.
 
-The list lives in [`data/resort-list.csv`](../data/resort-list.csv); columns and update rules are in [`data/README.md`](../data/README.md), and `python3 scripts/check_resort_list.py` validates it.
+The list lives in [`data/resort-list.csv`](../data/resort-list.csv); columns and update rules are in [`data/README.md`](../data/README.md), and `npm run validate-data` validates it.
 
 ## Data fields: required vs. optional
 

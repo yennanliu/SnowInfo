@@ -2,7 +2,7 @@
 
 ## resort-list.csv
 
-The master list of resorts in scope for SnowInfo v1: every resort on NAVITIME's ski page plus every ski area in Hokkaido. One row per resort. `public/data/resorts.json` (the app's data) is built from these rows plus details from official sites.
+The master list of resorts in scope for SnowInfo v1: every resort on NAVITIME's ski page plus every ski area in Hokkaido. One row per resort. `npm run data` turns it into `public/data/resorts.json`, the file the app loads; that file is generated, never edited by hand.
 
 Status as of 2026-12-07:
 
@@ -34,7 +34,7 @@ Of the 126 Hokkaido rows, 112 have a planned season, 12 are unconfirmed, and 2 a
 ### How to maintain it
 
 1. Edit the CSV in a pull request. Keep rows sorted by `id` and set `checked_at` to today on every row you touch.
-2. Run `python3 scripts/check_resort_list.py`. It must print `OK` before merging.
+2. Run `npm run validate-data`. It must print `OK` before merging; CI runs the same check on every pull request.
 3. **Adding a NAVITIME resort:** if the resort is already here (match on `name_ja` + `municipality_ja`), add `navitime` to `listed_on` and fill `navitime_url` and `name_zh_tw`. Otherwise add a new row.
 4. **A resort stops operating:** set `season_2026_27` to `not_operating` and keep the row, so its id stays stable.
 5. **Each pre-season (October):** add a `season_YYYY_YY` column for the new season, re-check every row against SnowJapan's "ski areas not operating" news and official sites, and update `checked_at`.

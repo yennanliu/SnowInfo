@@ -19,6 +19,7 @@
   }
  },
  "tickets": {
+  "season": "2025-26",
   "rows": [
    {
     "type": "day",

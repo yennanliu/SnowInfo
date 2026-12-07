@@ -298,6 +298,65 @@ test.describe('AI planner page', () => {
   }
 });
 
+test('shows the weather at the base and summit from the saved snapshot', async ({ page, apis, consoleErrors }) => {
+  void apis;
+  await page.route('**/data/conditions.json', async (route) => {
+    const snap = (await (await route.fetch()).json()) as { fetchedAt: string; conditions: Record<string, Record<string, unknown>> };
+    snap.fetchedAt = '2027-01-10T00:00:00Z';
+    const level = (elevationM: number, snowDepthCm: number, tempC: number) => ({ elevationM, snowDepthCm, snowfall7dCm: 20, forecast3dCm: 5, tempC });
+    snap.conditions.furano = { ...snap.conditions.furano, base: level(235, 40, -4), summit: level(1074, 110, -12) };
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(snap) });
+  });
+  await page.goto('./#/resort/furano');
+  const table = page.getByRole('table', { name: 'Base and summit' });
+  await expect(table.getByRole('columnheader')).toHaveText(['Base 235 m', 'Summit 1,074 m']);
+  await expect(table.getByRole('row', { name: /Snow depth/ })).toContainText('110 cm');
+  // The snapshot was used: no live fetch of every resort's snow depth.
+  expect(apis.openMeteoCalls.filter((u) => u.includes('hourly=snow_depth'))).toEqual([]);
+  const results = await new AxeBuilder({ page }).include('.levels').analyze();
+  expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});
+
+test.describe('compare page', () => {
+  test('picks resorts from the list, compares them and keeps the link', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./#/resorts?q=furano');
+    await page.getByRole('button', { name: /Compare: Furano Ski Area/ }).click();
+    await page.goto('./#/resort/sapporo-teine');
+    await page.getByRole('button', { name: /Compare: Sapporo Teine/ }).click();
+    await page.getByRole('link', { name: 'Compare 2 resorts →' }).click();
+    await expect(page).toHaveURL(/#\/compare\?ids=furano,sapporo-teine$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Compare resorts');
+    const table = page.locator('.compare__table');
+    await expect(table.getByRole('columnheader')).toHaveCount(2);
+    await expect(table.getByRole('row', { name: /Adult day pass/ })).toContainText('¥');
+    await page.reload();
+    await expect(table.getByRole('columnheader')).toHaveCount(2);
+    await table.getByRole('button', { name: 'Remove: Furano Ski Area' }).click();
+    await expect(page).toHaveURL(/#\/compare\?ids=sapporo-teine$/);
+    // A link naming a resort that doesn't exist drops it.
+    await page.goto('./#/compare?ids=furano,no-such-resort');
+    await expect(page).toHaveURL(/#\/compare\?ids=furano$/);
+    await expect(table.getByRole('columnheader')).toHaveCount(1);
+    const { scroll, client } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+    expect(scroll).toBeLessThanOrEqual(client);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`no serious axe violations on the compare page (${colorScheme})`, async ({ page, apis }) => {
+      void apis;
+      await page.emulateMedia({ colorScheme });
+      await page.goto('./#/compare?ids=furano,sapporo-teine,kiroro');
+      await expect(page.locator('.compare__table')).toBeVisible();
+      const results = await new AxeBuilder({ page }).analyze();
+      const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+    });
+  }
+});
+
 test.describe('accessibility', () => {
   for (const [path, colorScheme] of [
     ['./', 'light'], ['./#/resorts', 'light'], ['./#/resort/furano', 'light'],

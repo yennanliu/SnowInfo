@@ -10,3 +10,6 @@ playwright-report/
 .env*.local
 workspace
 trip-plans/
+
+# AI eval answers (node evals/run.mjs)
+evals/results/

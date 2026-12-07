@@ -2,6 +2,7 @@ import type { ResortView } from '../filters';
 import { seasonSummary } from '../format';
 import { displayName, placeName, t, type Lang } from '../i18n';
 import { resortHref } from '../router';
+import { CompareButton } from './CompareButton';
 import { SnowDepthMeter } from './SnowDepthMeter';
 import { StatusBadge } from './StatusBadge';
 
@@ -29,6 +30,7 @@ export function ResortCard({ view, lang, level = 2 }: { view: ResortView; lang: 
       )}
       {conditions && <SnowDepthMeter depthCm={conditions.snowDepthCm} lang={lang} compact />}
       <p class="card__season">{seasonSummary(resort, lang)}</p>
+      <CompareButton id={resort.id} name={name.primary} lang={lang} />
     </article>
   );
 }

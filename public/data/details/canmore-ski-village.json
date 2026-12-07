@@ -125,6 +125,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -198,7 +199,6 @@
    }
   ],
   "source": "https://www.canmore-ski.jp/price/",
-  "season": "2025-26",
   "notes": {
    "en": "Adult = junior high and older; child = elementary and younger; senior = 65+. Hour passes are valid at night. Season passes were cheaper when bought early (¥25,000 by 30 Sep, ¥30,000 by 30 Nov for adults).",
    "zhTW": "成人為國中生以上；兒童為小學生以下；長者為65歲以上。小時券可用於夜間。季票提早購買較便宜（成人9月30日前25,000日圓、11月30日前30,000日圓）。"

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
+import { compareIdsFromQuery } from './data/compare';
 import { hashPath, hashQuery } from './url';
 
-export type Route = { name: 'home' } | { name: 'list' } | { name: 'ai' } | { name: 'resort'; id: string } | { name: 'not_found' };
+export type Route = { name: 'home' } | { name: 'list' } | { name: 'ai' } | { name: 'compare'; ids: string[] } | { name: 'resort'; id: string } | { name: 'not_found' };
 
 export function parseRoute(hash: string): Route {
   const path = hashPath(hash);
@@ -9,6 +10,7 @@ export function parseRoute(hash: string): Route {
   if (path === '/') return hashQuery(hash) ? { name: 'list' } : { name: 'home' };
   if (path === '/resorts') return { name: 'list' };
   if (path === '/ai') return { name: 'ai' };
+  if (path === '/compare') return { name: 'compare', ids: compareIdsFromQuery(hashQuery(hash)) };
   const m = /^\/resort\/([^/]+)$/.exec(path);
   if (m?.[1]) return { name: 'resort', id: decodeURIComponent(m[1]) };
   return { name: 'not_found' };

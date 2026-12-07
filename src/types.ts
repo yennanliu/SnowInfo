@@ -58,6 +58,16 @@ export interface DailySnow {
   kind: 'past' | 'today' | 'forecast';
 }
 
+/** Weather at one height on the slopes: the lowest or highest lift station. */
+export interface LevelConditions {
+  /** Height the model was asked for, in metres. */
+  elevationM: number;
+  snowDepthCm: number;
+  snowfall7dCm: number;
+  forecast3dCm: number;
+  tempC: number;
+}
+
 export interface Conditions {
   /** Estimated snow depth now, in cm. */
   snowDepthCm: number;
@@ -71,6 +81,9 @@ export interface Conditions {
   tempC: number;
   /** ISO timestamp of when the data was fetched. */
   fetchedAt: string;
+  /** At the base and summit lift stations, for resorts with enough vertical (saved by the weather job). */
+  base?: LevelConditions;
+  summit?: LevelConditions;
 }
 
 export const SNOW_STATUSES = [

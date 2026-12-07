@@ -104,6 +104,7 @@ Live cameras, courses, getting there, buses and lift ticket prices, read from ea
 - Bus routes come from the resort's or the operator's own page. `from` is where you board and `to` the stop at the resort; `minutes` is the one-way ride; `adult` and `child` are the fares per person as published (whole yen), left out when the page doesn't state them, never worked out; `free` marks free shuttles and `reservation` services that must be booked. `fareType: "package"` marks prices sold as a tour package (旅行代金), such as Hokkaido Resort Liner and Hokkaido Access Network buses; their booking pages sell each direction separately (片道), so these too are one-way. First pass: 72 routes for 27 Hokkaido resorts, December 2026; several timetables were still 2025-26. Re-checked the same month: Resort Liner and Access Network fares (one-way package prices), Asahidake (fares unchanged on the 1 Dec 2026 table; child fares added), Bankei (2026-27 winter timetable). Still unconfirmed: Nayoro Piyashiri (only a 2025-26 timetable), Sounkyo and Pippu (Dohoku Bus site unreachable), Fus (no fares published), Takino's new winter nonstop bus (fare not yet published).
 - `src/data/details.ts` (`parseDetails`) checks the files, and `scripts/details.data.test.ts` runs it on every file in CI.
 - First pass: Hokkaido, read in December 2026; 90 resorts have something to show. Some sites still showed 2025-26 prices or no season. A few values look doubtful and are worth checking against the site before relying on them, for example Rusutsu's day pass price and Sahoro's N courses, which are all marked advanced.
+- **Season check.** `npm run season-check` lists the ticket and bus data not marked for the current season, with each official page to re-read. CI runs it on every build and puts the list in the run's summary; it never fails the build (`--strict` makes it fail). Set `season` only when the page itself shows the season (a season heading, a dated price list, or a 2026-27 opening notice next to the prices); a page that shows no season gets none, and one that still says last season keeps last season's label. Re-checked 7 December 2026 for the 54 resorts that were not marked 2026-27: no prices had changed; 15 parts were newly marked 2026-27 (tickets 10, buses 5) and 9 existing 2026-27 ticket labels confirmed; the rest still show last season or no season. Afterwards: tickets 44 of 78 resorts current, buses 19 of 27. Found then, to check: Fu's sells a new web-only FLEX15 pass, Saroma has a season pass not in the file, Nakayama Pass lists only spring skiing for 2026-27, Horotachi's own site no longer resolves, and Higashigaoka's page still says its lift is suspended.
 
 ## Weather data
 
@@ -129,13 +130,21 @@ The latest snapshot for every resort, also served with the site at `/data/condit
     "<resort id>": {
       "snowDepthCm": 20, "snowfall7dCm": 18.1, "forecast3dCm": 7.8, "tempC": -1.5,
       "fetchedAt": "…",
-      "daily": [{ "date": "2026-12-07", "cm": 0.4, "kind": "today" }]
+      "daily": [{ "date": "2026-12-07", "cm": 0.4, "kind": "today" }],
+      "base":   { "elevationM": 351,  "snowDepthCm": 40, "snowfall7dCm": 12.5, "forecast3dCm": 4,   "tempC": -3.2 },
+      "summit": { "elevationM": 1023, "snowDepthCm": 95, "snowfall7dCm": 30,   "forecast3dCm": 9.5, "tempC": -10.4 }
     }
   }
 }
 ```
 
 `daily` holds 7 past days, today, then 3 forecast days. `kind` is `past`, `today` or `forecast`.
+
+`base` and `summit` are only there for resorts in `levels.json` (below): the same figures at the lowest and highest lift station, with Open-Meteo told their height. The top-level figures are for the resort's map point, whose model grid cell is often lower than the slopes. The resort page shows both levels side by side.
+
+### public/data/levels.json
+
+The base and summit point of each resort with at least 80 m of vertical (about 80 resorts): the lowest and highest end of its lifts in `public/data/pistes/` (or of its runs, when OpenStreetMap has no lifts), with heights from the Open-Meteo elevation model (90 m DEM). The weather job uses the official base and top heights from `resort-list.csv` instead, where they are filled in, because the DEM smooths peaks. Rerun `npm run levels` after `npm run pistes`. `scripts/levels.data.test.ts` checks the file in CI.
 
 ### data/history/YYYY-MM.csv
 

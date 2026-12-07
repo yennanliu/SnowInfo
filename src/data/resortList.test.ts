@@ -110,6 +110,11 @@ describe('validateRows', () => {
     for (const re of expected) expect(errors.some((e) => re.test(e)), re.source).toBe(true);
   });
 
+  it('flags a season that closes on or before it opens', () => {
+    const errors = validateRows([row({ season_note: 'Late March 2027 until early March 2027' })], CSV_COLUMNS);
+    expect(errors).toEqual([expect.stringMatching(/line 2 \(furano\): season closes \(2027-03-05\) on or before it opens \(2027-03-25\)/)]);
+  });
+
   it('flags a planned resort whose season text cannot be parsed', () => {
     const errors = validateRows([row({ season_note: 'Sometime soon' })], CSV_COLUMNS);
     expect(errors).toEqual([expect.stringMatching(/line 2 \(furano\): planned season has no parseable dates/)]);

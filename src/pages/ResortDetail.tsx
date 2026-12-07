@@ -1,11 +1,12 @@
 import { Fragment } from 'preact';
-import { useMemo } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { markersFor } from '../components/mapMarkers';
 import { ResortMap } from '../components/ResortMap';
 import { SnowChart } from '../components/SnowChart';
 import { SnowDepthMeter } from '../components/SnowDepthMeter';
 import { StatusBadge } from '../components/StatusBadge';
 import { daysBetween } from '../date';
+import { LEGEND, legendKey, loadPistes, type Lift, type PisteData, type Run } from '../data/pistes';
 import type { ResortView } from '../filters';
 import { aboutFacts, hostOf, seasonSummary } from '../format';
 import { displayName, formatFullDate, placeName, t, type Lang } from '../i18n';
@@ -37,6 +38,16 @@ function countdown(resort: Resort, today: string, lang: Lang): string | null {
 
 export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
   const markers = useMemo(() => (view ? markersFor([view], lang) : []), [view, lang]);
+  const id = view?.resort.id;
+  const [pisteData, setPisteData] = useState<PisteData | null>(null);
+  useEffect(() => {
+    let current = true;
+    setPisteData(null);
+    if (id) void loadPistes(id).then((d) => current && setPisteData(d));
+    return () => {
+      current = false;
+    };
+  }, [id]);
   const back = <a href={backHref} class="back-link">{t(lang, 'detail.back')}</a>;
   if (!view) {
     return (
@@ -48,6 +59,12 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
   }
 
   const { resort, status, conditions } = view;
+  const runLabel = (r: Run) => {
+    const k = legendKey(r.difficulty);
+    const level = t(lang, k ? `piste.${k}` : 'piste.other');
+    return r.name ? `${r.name} · ${level}` : level;
+  };
+  const liftLabel = (l: Lift) => l.name ?? t(lang, 'piste.lift');
   const name = displayName(resort, lang);
   const others = [resort.name.en, resort.name.ja, resort.name.zhTW].filter(
     (n): n is string => Boolean(n) && n !== name.primary,
@@ -152,11 +169,23 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
           <ResortMap
             markers={markers}
             pistes
+            pisteData={pisteData}
+            runLabel={runLabel}
+            liftLabel={liftLabel}
+            layerNames={{ standard: t(lang, 'map.standard'), terrain: t(lang, 'map.terrain') }}
+            tapToMove={t(lang, 'map.tapToMove')}
             center={[resort.location.lat, resort.location.lon]}
             zoom={14}
             label={t(lang, 'detail.trailMap')}
           />
-          <p class="muted">{t(lang, 'detail.pisteNote')}</p>
+          {pisteData && (
+            <ul class="legend" aria-label={t(lang, 'detail.runsMap')}>
+              {LEGEND.map((k) => (
+                <li key={k}><span class={`legend__line legend__line--${k}`} aria-hidden="true" />{t(lang, `piste.${k}`)}</li>
+              ))}
+            </ul>
+          )}
+          <p class="muted">{t(lang, pisteData ? 'detail.pisteNoteOsm' : 'detail.pisteNote')}</p>
         </section>
 
         {hasAbout && (

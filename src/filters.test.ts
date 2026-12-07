@@ -1,4 +1,4 @@
-import { DEFAULT_FILTERS, filterViews, filtersToQuery, queryToFilters, sortViews, type ResortView } from './filters';
+import { DEFAULT_FILTERS, filterViews, filtersToQuery, queryToFilters, sortViews, townOptions, type ResortView } from './filters';
 import { makeResort } from './test/fixtures';
 
 const view = (id: string, over: Partial<ResortView> & { en?: string; zh?: string } = {}): ResortView => ({
@@ -59,6 +59,36 @@ describe('filterViews', () => {
     expect(ids('北海道')).toEqual(['niseko', 'furano']);
   });
 
+  it('filters by city or town', () => {
+    const towns = [
+      view('kamui', { resort: makeResort({ id: 'kamui', municipality: { en: 'Asahikawa City', ja: '旭川市' } }) }),
+      view('santa', { resort: makeResort({ id: 'santa', municipality: { en: 'Asahikawa City', ja: '旭川市' } }) }),
+      view('teine', { resort: makeResort({ id: 'teine', municipality: { en: 'Sapporo City', ja: '札幌市' } }) }),
+      view('tenguyama', { resort: makeResort({ id: 'tenguyama', municipality: { en: 'Otaru City', ja: '小樽市' } }) }),
+    ];
+    const ids = (t: string[]) => filterViews(towns, { ...DEFAULT_FILTERS, towns: t }).map((v) => v.resort.id);
+    expect(ids(['Asahikawa City'])).toEqual(['kamui', 'santa']);
+    expect(ids(['Sapporo City', 'Otaru City'])).toEqual(['teine', 'tenguyama']);
+  });
+
+  it('offers towns with resort counts, most resorts first, within the chosen region and prefecture', () => {
+    const towns = [
+      view('kamui', { resort: makeResort({ id: 'kamui', municipality: { en: 'Asahikawa City', ja: '旭川市' } }) }),
+      view('santa', { resort: makeResort({ id: 'santa', municipality: { en: 'Asahikawa City', ja: '旭川市' } }) }),
+      view('teine', { resort: makeResort({ id: 'teine', municipality: { en: 'Sapporo City', ja: '札幌市' } }) }),
+      view('zao', { resort: makeResort({ id: 'zao', region: 'tohoku', prefecture: 'Yamagata', municipality: { en: 'Yamagata City', ja: '山形市' } }) }),
+    ];
+    expect(townOptions(towns, DEFAULT_FILTERS, 'zh-TW')).toEqual([
+      { value: 'Asahikawa City', label: '旭川市', count: 2 },
+      // Ties in Traditional Chinese order (by stroke count): 山 before 札.
+      { value: 'Yamagata City', label: '山形市', count: 1 },
+      { value: 'Sapporo City', label: '札幌市', count: 1 },
+    ]);
+    expect(townOptions(towns, { ...DEFAULT_FILTERS, regions: ['tohoku'] }, 'en')).toEqual([
+      { value: 'Yamagata City', label: 'Yamagata City', count: 1 },
+    ]);
+  });
+
   it('filters by region, prefecture and status', () => {
     expect(filterViews(views, { ...DEFAULT_FILTERS, regions: ['tohoku'] }).map((v) => v.resort.id)).toEqual(['zao']);
     expect(filterViews(views, { ...DEFAULT_FILTERS, prefectures: ['Hokkaido'] })).toHaveLength(2);
@@ -100,7 +130,7 @@ describe('sortViews', () => {
 
 describe('query string sync', () => {
   it('round-trips filters through a query string', () => {
-    const f = { q: 'niseko', regions: ['hokkaido' as const], prefectures: ['Hokkaido'], statuses: ['open' as const, 'no_snow' as const], sort: 'snow' as const, view: 'map' as const };
+    const f = { q: 'niseko', regions: ['hokkaido' as const], prefectures: ['Hokkaido'], towns: ['Asahikawa City', 'Otaru City'], statuses: ['open' as const, 'no_snow' as const], sort: 'snow' as const, view: 'map' as const };
     expect(queryToFilters(filtersToQuery(f))).toEqual(f);
   });
 

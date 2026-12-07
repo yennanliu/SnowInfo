@@ -9,6 +9,11 @@ export const MAP_TILES = {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 18,
   },
+  terrain: {
+    url: 'https://tile.opentopomap.org/{z}/{x}/{y}.png',
+    attribution: 'Map data &copy; OpenStreetMap contributors, SRTM | Style &copy; <a href="https://opentopomap.org/">OpenTopoMap</a> (CC-BY-SA)',
+    maxZoom: 17,
+  },
   pistes: {
     url: 'https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png',
     attribution: 'Pistes &copy; <a href="https://www.opensnowmap.org/">OpenSnowMap</a> (ODbL)',
@@ -16,8 +21,8 @@ export const MAP_TILES = {
   },
 } as const;
 
-/** All of Japan, Hokkaido to Okinawa's main island. */
-export const JAPAN_BOUNDS: [[number, number], [number, number]] = [[26.2, 127.6], [45.6, 145.9]];
+/** Japan's main islands, Kyushu to Hokkaido, so the map opens centred on Japan. */
+export const JAPAN_BOUNDS: [[number, number], [number, number]] = [[31.0, 129.6], [45.5, 145.8]];
 
 export const markerColorVar = (status: SnowStatus) => `var(--st-${status})`;
 

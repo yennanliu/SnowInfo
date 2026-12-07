@@ -5,7 +5,14 @@ import { DEFAULT_FILTERS, type ResortView } from '../filters';
 import { makeResort } from '../test/fixtures';
 
 vi.mock('../components/ResortMap', () => ({
-  ResortMap: ({ bounds }: { bounds?: unknown }) => <div data-testid="map" data-bounds={bounds ? JSON.stringify(bounds) : undefined} />,
+  ResortMap: ({ bounds, fitToMarkers, viewKey }: { bounds?: unknown; fitToMarkers?: boolean; viewKey?: string }) => (
+    <div
+      data-testid="map"
+      data-bounds={bounds ? JSON.stringify(bounds) : undefined}
+      data-fit={fitToMarkers ? 'markers' : 'japan'}
+      data-viewkey={viewKey}
+    />
+  ),
 }));
 
 const view = (id: string, en: string, status: ResortView['status']['status'] = 'open'): ResortView => ({
@@ -95,6 +102,18 @@ describe('ResortList', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Furano' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Map' })).toBeNull();
     vi.unstubAllGlobals();
+  });
+
+  it('opens the phone map on all of Japan, and zooms to results only for a place filter', () => {
+    const views = [view('f', 'Furano')];
+    const { rerender } = render(<ResortList {...props} filters={{ ...DEFAULT_FILTERS, view: 'map' }} state={{ status: 'ready', views }} />);
+    const map = () => screen.getByTestId('map');
+    expect(map().dataset.bounds).toBe(JSON.stringify(JAPAN_BOUNDS));
+    expect(map().dataset.fit).toBe('japan');
+    rerender(<ResortList {...props} filters={{ ...DEFAULT_FILTERS, view: 'map', statuses: ['open'] }} state={{ status: 'ready', views }} />);
+    expect(map().dataset.fit).toBe('japan');
+    rerender(<ResortList {...props} filters={{ ...DEFAULT_FILTERS, view: 'map', towns: ['Furano City'] }} state={{ status: 'ready', views }} />);
+    expect(map().dataset.fit).toBe('markers');
   });
 
   it('warns when weather is unavailable', () => {

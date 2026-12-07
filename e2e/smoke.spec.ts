@@ -36,6 +36,16 @@ test.describe('resort list', () => {
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Jozankei Mikasa Ski Area']);
   });
 
+  test('filters by city or town', async ({ page, apis, isMobile }) => {
+    void apis;
+    await page.goto('./');
+    if (isMobile) await page.getByRole('button', { name: 'Filters', exact: true }).click();
+    await page.getByLabel('City / town').selectOption('Asahikawa City');
+    await expect(page).toHaveURL(/town=Asahikawa(\+|%20)City/);
+    await expect(page.getByText('3 resorts')).toBeVisible();
+    if (isMobile) await expect(page.getByRole('button', { name: 'Filters (1)' })).toBeVisible();
+  });
+
   test('status chips filter by status', async ({ page, apis }) => {
     void apis;
     await page.goto('./');
@@ -108,6 +118,14 @@ test.describe('resort detail', () => {
     await page.getByRole('link', { name: '← All resorts' }).click();
     await expect(page.getByRole('searchbox')).toHaveValue('furano');
     expect(consoleErrors).toEqual([]);
+  });
+
+  test('draws OpenStreetMap runs and lifts with a legend', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resort/kamui-ski-links');
+    await expect(page.getByRole('list', { name: 'Runs and lifts on the map' })).toContainText('Beginner');
+    await expect(page.locator('.detail .leaflet-container canvas')).toBeVisible();
+    await expect(page.getByText(/^Runs and lifts © OpenStreetMap contributors/)).toBeVisible();
   });
 
   test('unknown resort shows not found', async ({ page, apis }) => {

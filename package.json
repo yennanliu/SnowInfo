@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "validate-data": "tsx scripts/validate-data.ts",
     "pistes": "tsx scripts/fetch-pistes.ts",
+    "weather": "tsx scripts/update-weather.ts",
     "e2e": "playwright test"
   },
   "dependencies": {

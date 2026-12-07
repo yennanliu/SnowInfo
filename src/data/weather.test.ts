@@ -1,5 +1,5 @@
 import {
-  buildForecastUrl, CACHE_KEY, CACHE_TTL_MS, chunk, fetchConditions, parseLocation,
+  buildForecastUrl, CACHE_KEY, CACHE_TTL_MS, chunk, fetchConditions, loadConditions, parseLocation,
   type OpenMeteoLocation,
 } from './weather';
 
@@ -151,5 +151,39 @@ describe('fetchConditions', () => {
   it('throws when Open-Meteo fails', async () => {
     const fetchFn = vi.fn(async () => new Response('{"error":true,"reason":"limit"}', { status: 429 }));
     await expect(fetchConditions(resorts, { fetchFn, storage: null, now: () => NOW })).rejects.toThrow(/429/);
+  });
+});
+
+describe('loadConditions', () => {
+  const resorts = [{ id: 'a', location: { lat: 43, lon: 142 } }, { id: 'b', location: { lat: 43.1, lon: 142 } }];
+  const snapshot = (fetchedAt: string) => ({
+    fetchedAt,
+    source: 'open-meteo',
+    conditions: { a: parseLocation(location(), NOW), b: parseLocation(location(), NOW) },
+  });
+  const fetchWith = (snap: unknown) =>
+    vi.fn(async (url: string) => {
+      if (url === './data/conditions.json') {
+        return snap === null ? new Response('missing', { status: 404 }) : new Response(JSON.stringify(snap));
+      }
+      return new Response(JSON.stringify([location(), location()]));
+    });
+  const openMeteoCalls = (f: ReturnType<typeof fetchWith>) =>
+    f.mock.calls.filter(([u]) => u.startsWith('https://api.open-meteo.com/')).length;
+
+  it('uses the saved snapshot when it is fresh and covers every resort', async () => {
+    const fetchFn = fetchWith(snapshot('2026-12-06T23:00:00Z'));
+    const result = await loadConditions(resorts, { fetchFn, storage: null, now: () => NOW });
+    expect(Object.keys(result)).toEqual(['a', 'b']);
+    expect(openMeteoCalls(fetchFn)).toBe(0);
+  });
+
+  it('fetches live when the snapshot is old, missing or broken', async () => {
+    for (const snap of [snapshot('2026-12-06T12:00:00Z'), null, { nonsense: true }]) {
+      const fetchFn = fetchWith(snap);
+      const result = await loadConditions(resorts, { fetchFn, storage: null, now: () => NOW });
+      expect(Object.keys(result)).toEqual(['a', 'b']);
+      expect(openMeteoCalls(fetchFn)).toBe(1);
+    }
   });
 });

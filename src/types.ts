@@ -36,3 +36,36 @@ export interface Resort {
   notes?: string;
   checkedAt: string;
 }
+
+/** Weather-model conditions at the resort's coordinates (Open-Meteo). */
+export interface Conditions {
+  /** Estimated snow depth now, in cm. */
+  snowDepthCm: number;
+  /** Snowfall over the last 7 full days, in cm. */
+  snowfall7dCm: number;
+  /** Temperature now, in °C. */
+  tempC: number;
+  /** ISO timestamp of when the data was fetched. */
+  fetchedAt: string;
+}
+
+export const SNOW_STATUSES = [
+  'open', 'ready_to_open', 'base_building', 'no_snow', 'season_ended', 'off_season',
+] as const;
+export type SnowStatus = (typeof SNOW_STATUSES)[number];
+
+/** A status confirmed by hand from official resort news. */
+export interface StatusOverride {
+  resortId: string;
+  status: SnowStatus;
+  note?: { en: string; zhTW: string };
+  sourceUrl: string;
+  /** ISO date (YYYY-MM-DD). */
+  updatedAt: string;
+}
+
+export interface StatusResult {
+  status: SnowStatus;
+  source: 'official' | 'estimated';
+  note?: { en: string; zhTW: string };
+}

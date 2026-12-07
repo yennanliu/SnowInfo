@@ -1,0 +1,139 @@
+import {
+  buildForecastUrl, CACHE_KEY, CACHE_TTL_MS, chunk, fetchConditions, parseLocation,
+  type OpenMeteoLocation,
+} from './weather';
+
+function location(over: Partial<OpenMeteoLocation> = {}): OpenMeteoLocation {
+  return {
+    current: { time: '2026-12-07T09:30', temperature_2m: -4.2 },
+    hourly: {
+      time: ['2026-12-07T08:00', '2026-12-07T09:00', '2026-12-07T10:00'],
+      snow_depth: [0.4, 0.42, 0.5],
+    },
+    daily: {
+      time: ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07'],
+      snowfall_sum: [0.42, 1.68, 0.49, 15.47, 3.57, 2.8, 0, 9],
+    },
+    ...over,
+  };
+}
+
+const NOW = new Date('2026-12-07T00:30:00Z');
+
+describe('chunk', () => {
+  it('splits a list into chunks of at most n', () => {
+    expect(chunk([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
+    expect(chunk([], 2)).toEqual([]);
+  });
+});
+
+describe('buildForecastUrl', () => {
+  it('asks Open-Meteo for snow depth, 7 days of snowfall and the current temperature', () => {
+    const url = new URL(buildForecastUrl([{ lat: 43.33, lon: 142.35 }, { lat: 42.86, lon: 140.69 }]));
+    expect(url.origin + url.pathname).toBe('https://api.open-meteo.com/v1/forecast');
+    expect(url.searchParams.get('latitude')).toBe('43.33,42.86');
+    expect(url.searchParams.get('longitude')).toBe('142.35,140.69');
+    expect(url.searchParams.get('hourly')).toBe('snow_depth');
+    expect(url.searchParams.get('daily')).toBe('snowfall_sum');
+    expect(url.searchParams.get('current')).toBe('temperature_2m');
+    expect(url.searchParams.get('past_days')).toBe('7');
+    expect(url.searchParams.get('forecast_days')).toBe('1');
+    expect(url.searchParams.get('timezone')).toBe('Asia/Tokyo');
+  });
+});
+
+describe('parseLocation', () => {
+  it('takes the latest snow depth at or before now, in cm', () => {
+    expect(parseLocation(location(), NOW).snowDepthCm).toBe(42);
+  });
+
+  it('sums snowfall over the 7 full days before today, rounded to 0.1 cm', () => {
+    expect(parseLocation(location(), NOW).snowfall7dCm).toBe(24.4);
+  });
+
+  it('keeps the current temperature and the fetch time', () => {
+    const c = parseLocation(location(), NOW);
+    expect(c.tempC).toBe(-4.2);
+    expect(c.fetchedAt).toBe(NOW.toISOString());
+  });
+
+  it('skips missing values', () => {
+    const c = parseLocation(
+      location({ hourly: { time: ['2026-12-07T08:00', '2026-12-07T09:00'], snow_depth: [0.3, null] } }),
+      NOW,
+    );
+    expect(c.snowDepthCm).toBe(30);
+  });
+});
+
+describe('fetchConditions', () => {
+  const resorts = Array.from({ length: 150 }, (_, i) => ({
+    id: `r${i}`,
+    location: { lat: 43 + i / 1000, lon: 142 },
+  }));
+
+  function memoryStorage() {
+    const data = new Map<string, string>();
+    return {
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => void data.set(k, v),
+      data,
+    };
+  }
+
+  function okFetch() {
+    return vi.fn(async (url: string) => {
+      const n = new URL(url).searchParams.get('latitude')!.split(',').length;
+      const body = n === 1 ? location() : Array.from({ length: n }, () => location());
+      return new Response(JSON.stringify(body));
+    });
+  }
+
+  it('fetches in chunks of 100 and maps results back to resort ids', async () => {
+    const fetchFn = okFetch();
+    const result = await fetchConditions(resorts, { fetchFn, storage: null, now: () => NOW });
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+    expect(Object.keys(result)).toHaveLength(150);
+    expect(result.r149?.snowDepthCm).toBe(42);
+  });
+
+  it('handles a single-location response (an object, not an array)', async () => {
+    const result = await fetchConditions(resorts.slice(0, 1), { fetchFn: okFetch(), storage: null, now: () => NOW });
+    expect(result.r0?.snowDepthCm).toBe(42);
+  });
+
+  it('serves from cache for an hour, then refetches', async () => {
+    const storage = memoryStorage();
+    const fetchFn = okFetch();
+    let now = NOW;
+    const deps = { fetchFn, storage, now: () => now };
+    await fetchConditions(resorts, deps);
+    expect(storage.data.has(CACHE_KEY)).toBe(true);
+    await fetchConditions(resorts, deps);
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+    now = new Date(NOW.getTime() + CACHE_TTL_MS + 1);
+    await fetchConditions(resorts, deps);
+    expect(fetchFn).toHaveBeenCalledTimes(4);
+  });
+
+  it('ignores a cache built for a different set of resorts', async () => {
+    const storage = memoryStorage();
+    const fetchFn = okFetch();
+    await fetchConditions(resorts, { fetchFn, storage, now: () => NOW });
+    await fetchConditions(resorts.slice(0, 10), { fetchFn, storage, now: () => NOW });
+    expect(fetchFn).toHaveBeenCalledTimes(3);
+  });
+
+  it('ignores a corrupt cache entry', async () => {
+    const storage = memoryStorage();
+    storage.setItem(CACHE_KEY, '{not json');
+    const fetchFn = okFetch();
+    await fetchConditions(resorts.slice(0, 1), { fetchFn, storage, now: () => NOW });
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+
+  it('throws when Open-Meteo fails', async () => {
+    const fetchFn = vi.fn(async () => new Response('{"error":true,"reason":"limit"}', { status: 429 }));
+    await expect(fetchConditions(resorts, { fetchFn, storage: null, now: () => NOW })).rejects.toThrow(/429/);
+  });
+});

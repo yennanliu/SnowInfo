@@ -108,7 +108,7 @@ The static host only serves files; the browser loads them, pulls weather and map
 | Routing | Hash router (`#/`, `#/resort/:id`) | Works on any static host with no rewrite rules |
 | Map | Leaflet + OSM base tiles + OpenSnowMap piste overlay; marker clustering | Light, no API key; clustering keeps 200+ dots readable |
 | Styling | Plain CSS with custom properties, light and dark themes | No CSS framework to learn or ship |
-| i18n | One JSON dictionary per language (`en`, `zh-TW`) | Two languages do not need a library |
+| i18n | One typed dictionary per language (`en`, `zh-TW`) in `src/i18n.ts` | Two languages do not need a library; missing keys fail typecheck |
 | Tests | Vitest for status logic and data validation; Playwright smoke test | Status rules and data quality are the real risks |
 | Hosting | GitHub Pages or Cloudflare Pages | Free, deploy on push |
 
@@ -201,9 +201,11 @@ Small local ski areas often have no published elevation, run count or trail map,
 | 2 | Season ended | Today is after `plannedClose` | Grey |
 | 3 | Open | Today is between `plannedOpen` and `plannedClose`, and snow depth is at least 30 cm | Green |
 | 4 | Ready to open | Today is within 14 days before `plannedOpen` and snow depth is at least 30 cm | Teal |
-| 5 | Snowing / base building | Snow depth is 5 to 29 cm, or 7-day snowfall is at least 10 cm | Blue |
+| 5 | Snowing / base building | Snow depth is at least 5 cm, or 7-day snowfall is at least 10 cm (and rules 3–4 did not match) | Blue |
 | 6 | No snow yet | Within 45 days of `plannedOpen` and snow depth under 5 cm | Amber |
 | 7 | Off-season | Anything else | Grey |
+
+Resorts marked not operating this season are always Off-season. When weather is unavailable, the rules fall back to season dates: Open in season, Ready to open within 14 days before opening, otherwise Off-season or Season ended. When season dates are unconfirmed, only snow is used: Snowing / base building with snow, No snow yet in November–April, otherwise Off-season.
 
 The 5 cm, 30 cm, 14-day and 45-day thresholds live in one config object, so they can be tuned without touching the rules. Each threshold gets a unit test.
 

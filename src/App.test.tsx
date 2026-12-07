@@ -1,0 +1,56 @@
+import { render, screen, waitFor } from '@testing-library/preact';
+
+const badgeText = () => document.querySelector('.card .badge')?.textContent;
+import { App } from './App';
+import { sampleResort } from './test/fixtures';
+
+function mockFetch(weatherOk = true) {
+  return vi.fn(async (url: string) => {
+    if (url.endsWith('resorts.json')) return new Response(JSON.stringify([sampleResort]));
+    if (url.endsWith('status-overrides.json')) return new Response('[]');
+    if (url.startsWith('https://api.open-meteo.com/')) {
+      if (!weatherOk) return new Response('fail', { status: 503 });
+      return new Response(JSON.stringify({
+        current: { time: '2027-01-10T09:00', temperature_2m: -6 },
+        hourly: { time: ['2027-01-10T09:00'], snow_depth: [1.2] },
+        daily: { time: ['2027-01-09', '2027-01-10'], snowfall_sum: [12, 3] },
+      }));
+    }
+    return new Response('not found', { status: 404 });
+  });
+}
+
+describe('App', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    window.location.hash = '';
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2027-01-10T00:30:00Z'));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('loads resorts and weather, then shows the computed status', async () => {
+    vi.stubGlobal('fetch', mockFetch());
+    render(<App />);
+    await waitFor(() => expect(screen.getByText('Snow ~120 cm')).toBeTruthy());
+    expect(badgeText()).toBe('OpenEstimated');
+    expect(screen.getByText('1 resort')).toBeTruthy();
+  });
+
+  it('falls back to season dates when weather fails', async () => {
+    vi.stubGlobal('fetch', mockFetch(false));
+    render(<App />);
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/unavailable/));
+    expect(badgeText()).toBe('OpenEstimated');
+  });
+
+  it('restores filters from the URL', async () => {
+    window.location.hash = '#/?status=no_snow';
+    vi.stubGlobal('fetch', mockFetch());
+    render(<App />);
+    await waitFor(() => expect(screen.getByText('No resorts match these filters.')).toBeTruthy());
+  });
+});

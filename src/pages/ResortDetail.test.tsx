@@ -303,4 +303,13 @@ describe('ResortDetail course on the map', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Show all runs' }));
     expect(map.getAttribute('data-highlight')).toBe('');
   });
+
+  it('says who the resort suits, from the runs drawn on the map', async () => {
+    const line: [number, number][] = [[43.3, 142.3], [43.31, 142.31]];
+    pistes.loadPistes.mockImplementation(() =>
+      Promise.resolve({ runs: [{ name: 'A', difficulty: 'easy', line }, { name: 'B', difficulty: 'easy', line }, { name: 'C', difficulty: 'novice', line }], lifts: [] }) as never,
+    );
+    render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/" />);
+    expect(await screen.findByText('Best for: First day on snow, Snowplough turns')).toBeTruthy();
+  });
 });

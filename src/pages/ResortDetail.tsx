@@ -5,7 +5,9 @@ import { BusRoutes, Courses, GettingThere, LiveCams, TicketPrices } from '../com
 import { ResortMap } from '../components/ResortMap';
 import { SnowChart } from '../components/SnowChart';
 import { SnowDepthMeter } from '../components/SnowDepthMeter';
+import { SkillFitView } from '../components/SkillFitView';
 import { StatusBadge } from '../components/StatusBadge';
+import { skillFit } from '../data/skill';
 import { WeatherOutlook, type OutlookState } from '../components/WeatherOutlook';
 import { loadOutlook, type OutlookDeps } from '../data/outlook';
 import { daysBetween } from '../date';
@@ -143,7 +145,8 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
   const sources = (resort.factsSource ?? []).filter(
     (url, i, all) => all.findIndex((u) => hostOf(u) === hostOf(url)) === i,
   );
-  const hasAbout = Boolean(intro || facts.length);
+  const fit = skillFit(details?.courses.length ? details.courses : osmCourses);
+  const hasAbout = Boolean(intro || facts.length || fit);
   const countdownText = countdown(resort, today, lang);
 
   return (
@@ -283,6 +286,7 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
           <section class="panel">
             <h2>{t(lang, 'detail.about')}</h2>
             {intro && <p>{intro}</p>}
+            {fit && <SkillFitView fit={fit} lang={lang} />}
             {facts.length > 0 && (
               <dl class="stats">
                 {facts.map(([key, value]) => (

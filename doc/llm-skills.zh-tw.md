@@ -1,0 +1,74 @@
+# 用 AI 助理規劃滑雪行程（SnowInfo 技能）
+
+[English](llm-skills.en.md)
+
+**snowinfo-trip-planner** 技能讓 AI 助理根據 SnowInfo 的資料回答滑雪行程問題，支援 Claude、Codex 與 Gemini。助理可以：
+
+- 依程度、特色、雪況、價格與距離找雪場；
+- 從住宿地點算出巴士路線與一日花費；
+- 即時搜尋住宿；
+- 排出每日行程；
+- 說明每項資訊有多新、多可靠。
+
+技能採用開放的 [Agent Skills](https://agentskills.io) 格式，就是一個資料夾：
+
+```
+.agents/skills/snowinfo-trip-planner/
+  SKILL.md               助理的工作步驟
+  references/data.md     SnowInfo 的檔案、欄位與各項準確度
+  references/planning.md 選雪場、交通、住宿、費用與行程格式
+  scripts/snowinfo.mjs   查詢即時資料的小工具（Node 18 以上，免安裝）
+```
+
+## 使用方式
+
+| 助理 | 做法 |
+| --- | --- |
+| **Claude Code** | 在本專案中開啟即可：`.claude/skills/snowinfo-trip-planner` 已連到技能。在其他地方使用時，把資料夾複製到 `~/.claude/skills/`。 |
+| **Claude App（claude.ai、桌面版）** | 執行 `npm run skill:zip`，再到「設定 → 功能 → 技能」上傳 `dist/snowinfo-trip-planner.zip`。App 無法執行小工具，Claude 會改為直接讀取網站上的 JSON 檔。 |
+| **Codex CLI** | 在本專案中開啟即可，Codex 會讀取 `.agents/skills/`。在其他地方使用時，把資料夾複製到 `~/.agents/skills/`。輸入 `$snowinfo-trip-planner` 或 `/skills` 呼叫。 |
+| **Gemini CLI** | 在本專案中開啟即可，Gemini 會讀取 `.agents/skills/`。在其他地方使用時，把資料夾複製到 `~/.gemini/skills/`，或執行 `gemini skills link .agents/skills/snowinfo-trip-planner`。用 `/skills list` 確認。 |
+| **其他聊天 App**（ChatGPT、Gemini App） | 把 `SKILL.md` 與兩個 `references` 檔案貼進自訂指示（例如 GPT 或 Gem），並開啟網頁瀏覽，讓助理能讀取資料。 |
+
+接著直接提問，例如：
+
+- 「兩個初學者加一個滑得不錯的人，2027 年 2 月 10 到 14 日住札幌、沒有開車，去哪些雪場？大概要花多少？」
+- 「札幌出發、一日來回、預算一萬日圓以內、適合刻滑的雪場？」
+- 「手稻現在有開嗎？這個資訊有多可靠？」
+- 「一月下旬帶小孩在二世谷玩 5 天，幫我排行程並找離纜車近的住宿。」
+
+## 小工具
+
+可以自己執行，看看助理拿到哪些資料（不加參數執行可查看全部選項）：
+
+```bash
+cd .agents/skills/snowinfo-trip-planner
+node scripts/snowinfo.mjs find --from sapporo --level firstTimer --feature night --sort cost
+node scripts/snowinfo.mjs resort sapporo-teine --from sapporo --date 2027-02-10
+node scripts/snowinfo.mjs audit sapporo-teine
+node scripts/snowinfo.mjs audit --all
+```
+
+| 指令 | 內容 |
+| --- | --- |
+| `find` | 依程度、特色、距離、價格與雪季篩選雪場，可依雪深、新雪、距離、票價、花費或規模排序。每列包含今天的狀態、目前雪況、直線距離、從出發地最便宜的巴士、一日券，以及一日花費（一日券加來回巴士）。 |
+| `resort` | 單一雪場的完整資料。加上 `--date` 會顯示該日是否在雪季內，以及那一週的常年降雪（過去 10 季平均）。 |
+| `audit` | 每項資訊的可信度（高、中、低或缺少），附上原因與可查證的網頁。 |
+| `bases` | 可作為出發地的地點：札幌、新千歲、二世谷、富良野、旭川…，也可以輸入任意「緯度,經度」。 |
+
+預設讀取網站上的即時資料（`https://yennj12.js.org/SnowInfo/data/`）。在本專案中加上 `--data public/data` 可改用本機檔案，請先執行 `npm run data`。
+
+## 技能不知道的事
+
+SnowInfo 沒有住宿、機票、火車或租借裝備的資料，助理會即時搜尋，並且必須註明來源與日期。部分 SnowInfo 資料是推估值，技能也會這樣標示：
+
+- **營業狀態：**除非已依官方消息確認，否則是推估。
+- **積雪深度：**天氣模型的估計，不是實測。
+- **巴士與票價：**只代表讀取當季的資訊。
+
+技能要求助理在每份行程最後附上「資料可靠度」表。這些內容在 `references/data.md` 中有詳細說明。
+
+## 維護
+
+- 小工具與網站採用相同的營業狀態規則。`scripts/snowinfo.test.mjs` 會比對兩者，規則不一致時測試就會失敗。這個測試包含在 `npm test` 中。
+- 資料新增欄位時，請更新 `references/data.md`；如果行程規劃用得到，也請更新小工具。

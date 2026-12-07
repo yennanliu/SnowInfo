@@ -20,6 +20,7 @@
   references/data.md     SnowInfo 的檔案、欄位與各項準確度
   references/planning.md 選雪場、交通、住宿、費用與行程格式
   scripts/snowinfo.mjs   查詢即時資料的小工具（Node 18 以上，免安裝）
+  scripts/costs.mjs      加總行程費用（單價 × 數量，日圓換算成你的幣別）
 ```
 
 ## 使用方式
@@ -60,6 +61,17 @@ node scripts/snowinfo.mjs audit --all
 | `transfers` | 來自業者官網的機場交通票價：新千歲機場往返札幌的機場巴士與 JR。 |
 
 預設讀取網站上的即時資料（`https://yennj12.js.org/SnowInfo/data/`）。在本專案中加上 `--data public/data` 可改用本機檔案，請先執行 `npm run data`。
+
+### 可以直接照著訂的行程與費用
+
+如果你要的是「照著做就能訂好」的行程，助理會寫成一份訂購清單：每一項都列出訂購網頁、要選什麼（日期、巴士班次與上車點、票種、租借方案）、價格、截止時間和取消費，而且都會到業者官網核對。規則寫在 `references/planning.md` 的「Booking-ready plans」一節，也包含怎麼輸出 PDF。
+
+`scripts/costs.mjs` 會從一個小 JSON 檔加總費用：每項是單價 × 數量，日圓用你給的匯率換算：
+
+```bash
+node scripts/costs.mjs plan.json --lang zh-TW
+node scripts/costs.mjs plan.json --rate 0.205
+```
 
 ## 技能不知道的事
 

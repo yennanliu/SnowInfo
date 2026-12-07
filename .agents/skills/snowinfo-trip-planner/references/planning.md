@@ -96,3 +96,76 @@ Sources (SnowInfo pages + official links + search results with dates)
 
 Always add a weather backup: strong wind closes gondolas and top lifts, so
 suggest a resort with lower, sheltered runs or a non-ski day nearby.
+
+## Booking-ready plans
+
+When the user will book from the plan ("so I can just follow it", "give me
+the booking links"), turn the plan into a checklist they can work through in
+order. Each step names:
+
+- **the page to book on**: the operator's own booking page first (bus
+  company, resort web shop, rental reservation, hotel's official booking
+  engine), then one booking site with the dates already in the URL (for
+  example Booking.com `?checkin=2027-01-28&checkout=2027-02-03&group_adults=1`);
+- **what to pick**: date, departure (run number and time), boarding stop,
+  ticket type, rental plan;
+- **the price** and how it is paid;
+- **the deadline** (count it from the trip date, such as "10 days before,
+  18:00") and the **cancellation fees**.
+
+Start with one table of every website (flights, hotel, bus, lift tickets,
+rental, trains, snow report) and when to use it.
+
+**Check on the official pages**, not only in SnowInfo or search snippets:
+
+- **Buses**: read the operator's page for the pick-up stops and times. Some
+  timetables are only images: download the image and read it. Check what a
+  "set" or "pack" includes (one way or round trip, lift hours), how far ahead
+  booking opens and closes, and whether the pack can be booked online.
+- **Hotel**: prefer a hotel that is a pick-up stop of the ski bus, or a few
+  minutes' walk from it. Confirm its name and address on its official site.
+- **Rental**: SnowInfo has no rental data. Read the resort's rental page for
+  board + boots, wear, multi-day plans and the reservation link.
+- **Flights**: list the carriers that fly the route nonstop in that season,
+  with flight numbers and times both ways. Use two sources and the carriers'
+  sites, say where they disagree, and leave out a flight you cannot confirm.
+- **Links**: open every link (`curl -s -o /dev/null -w "%{http_code}" -L <url>`).
+  Fix anything that is 404 or goes to the wrong place. Many booking and airline
+  sites answer 202, 403 or 429 to scripts: that does not mean the link is wrong.
+
+**Availability**: room and seat availability needs a browser. Without one, say
+plainly that availability is not confirmed, and tell the user to book a
+free-cancellation rate first.
+
+**Costs**: write each item as unit price × quantity in a JSON plan and let
+`scripts/costs.mjs` do the arithmetic, so subtotals and totals add up:
+
+```bash
+node scripts/costs.mjs plan.json --lang zh-TW      # tables in Traditional Chinese
+node scripts/costs.mjs plan.json --rate 0.205      # try another exchange rate
+```
+
+```json
+{ "title": "Teine 4 days", "rate": 0.21, "currency": "NT$", "budget": 60000,
+  "items": [
+    { "cat": "Flight", "label": "TPE-CTS return", "home": 24000, "qty": 1, "src": "search 2026-12-07" },
+    { "cat": "Bus+lift", "label": "Bigruns bus + 7-hour lift set", "yen": 11000, "qty": 4, "src": "sapporo-teine.com/snow/plan/bus-pack" },
+    { "cat": "Hotel", "label": "Hotel near the bus stop", "yen": 13000, "qty": 6, "src": "search 2026-12-07" },
+    { "cat": "Rental", "label": "Snowboard + boots, 2-day plan", "yen": 17400, "qty": 2, "src": "resort rental page" }
+  ] }
+```
+
+`yen` prices are converted at `rate` (home currency per ¥1). `home` prices are
+already in the traveller's currency. Put the exchange rate, its source and date
+in the plan.
+
+**PDF**: if the user wants a PDF, write the plan as HTML with print CSS (A4
+page, a CJK font such as PingFang TC or Noto Sans TC, tables that do not split
+a row), then print it with headless Chrome. Links stay clickable:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+  --no-pdf-header-footer --print-to-pdf=plan.pdf "file://$PWD/plan.html"
+```
+
+Open the PDF and look at the pages before you hand it over.

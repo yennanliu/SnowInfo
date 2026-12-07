@@ -33,6 +33,8 @@ Of the 126 Hokkaido rows, 112 have a planned season, 12 are unconfirmed, and 2 a
 | `trail_map_image` | No | Direct link to the official course map image on the resort's own site (linked, never copied) |
 | `trail_map_pdf` | No | Direct link to the official course map PDF |
 | `trail_map_page` | With either of the above | Official page that shows the course map |
+
+Trail maps were searched for every resort in December 2026: 51 have an image and 4 more only a PDF or page. The rest, mostly small town hills, publish no map we could find. Images are checked to load with a foreign referer, since the site links to them. Sahoro's image is the resort's illustrated slope map without course names, and Rubeshibe Happodai's is the city's photo of the map signboard.
 | `intro_en`, `intro_zh_tw` | No, but both or neither | One or two sentences about the ski area, written by us from its official site |
 | `elevation_base_m`, `elevation_top_m` | No | Base and summit elevation in metres, whole numbers; summit must be above base |
 | `runs`, `lifts` | No | Number of courses and lifts (rope tows count as lifts), whole numbers |

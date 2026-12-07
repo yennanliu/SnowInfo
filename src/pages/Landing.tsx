@@ -3,7 +3,8 @@ import { DataLinks } from '../components/Overview';
 import { JAPAN_BOUNDS, markersFor, statusLegend } from '../components/mapMarkers';
 import { ResortCard } from '../components/ResortCard';
 import { ResortMap } from '../components/ResortMap';
-import { DEFAULT_FILTERS, filterViews, filtersToQuery, FRESH_SNOW_CM, statusCounts, type Filters } from '../filters';
+import { DEFAULT_FILTERS, filterViews, filtersToQuery, FRESH_SNOW_CM, profileCounts, statusCounts, type Filters, type ProfileCounts } from '../filters';
+import { ProfileFilters } from '../components/ProfileFilters';
 import { formatUpdated, t, type Lang } from '../i18n';
 import { listHref } from '../router';
 import { deepestSnow, openSummary } from '../stats';
@@ -22,6 +23,7 @@ interface MapFiltersProps {
   filters: Filters;
   onChange: (f: Filters) => void;
   counts: Record<SnowStatus, number>;
+  levelCounts: ProfileCounts;
   regions: { region: Region; count: number }[];
   shown: number;
   total: number;
@@ -29,7 +31,7 @@ interface MapFiltersProps {
 }
 
 /** Status chips, region and fresh snow for the landing map; the list page has the full filter bar. */
-function MapFilters({ filters, onChange, counts, regions, shown, total, lang }: MapFiltersProps) {
+function MapFilters({ filters, onChange, counts, levelCounts, regions, shown, total, lang }: MapFiltersProps) {
   const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch });
   const toggle = (s: SnowStatus) =>
     set({ statuses: filters.statuses.includes(s) ? filters.statuses.filter((x) => x !== s) : [...filters.statuses, s] });
@@ -78,6 +80,7 @@ function MapFilters({ filters, onChange, counts, regions, shown, total, lang }: 
           {t(lang, 'filters.fresh')}
         </button>
       </div>
+      <ProfileFilters filters={filters} onChange={onChange} counts={levelCounts} lang={lang} />
       <p class="map-filters__summary" aria-live="polite">
         <span>{t(lang, 'landing.mapShowing', { n: shown, total })}</span>
         {filtered && (
@@ -119,6 +122,7 @@ export function Landing({ state, weather, lang }: Props) {
   const [mapFilters, setMapFilters] = useState<Filters>(DEFAULT_FILTERS);
   const mapViews = useMemo(() => filterViews(views, mapFilters), [views, mapFilters]);
   const mapCounts = useMemo(() => statusCounts(views, mapFilters), [views, mapFilters]);
+  const mapLevelCounts = useMemo(() => profileCounts(views, mapFilters), [views, mapFilters]);
   const markers = useMemo(() => markersFor(mapViews, lang), [mapViews, lang]);
   const regions = useMemo(
     () => REGIONS.map((r) => ({ region: r, count: views.filter((v) => v.resort.region === r).length })).filter((r) => r.count > 0),
@@ -186,6 +190,7 @@ export function Landing({ state, weather, lang }: Props) {
             filters={mapFilters}
             onChange={setMapFilters}
             counts={mapCounts}
+            levelCounts={mapLevelCounts}
             regions={regions}
             shown={mapViews.length}
             total={views.length}

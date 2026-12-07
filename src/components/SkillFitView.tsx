@@ -11,13 +11,22 @@ export function bestForText(best: SkillStage[], lang: Lang): string {
   return best.map(name).join(lang === 'en' ? ', ' : '、');
 }
 
-/** Who the resort suits: a headline and one row per skill stage with a 3-step meter. */
+/**
+ * Who the resort suits: a headline that is always shown, and one row per skill
+ * stage with a 3-step meter, folded away until opened.
+ */
 export function SkillFitView({ fit, lang }: { fit: SkillFit; lang: Lang }) {
   const c = fit.counts;
   return (
-    <div class="skill">
-      <h3 class="panel__sub">{t(lang, 'skill.title')}</h3>
-      <p class="skill__best">{t(lang, 'skill.best', { who: bestForText(fit.best, lang) })}</p>
+    <details class="skill">
+      <summary class="skill__summary">
+        <span class="skill__title">{t(lang, 'skill.title')}</span>
+        <span class="skill__best">{t(lang, 'skill.best', { who: bestForText(fit.best, lang) })}</span>
+        <span class="skill__more" aria-hidden="true">
+          <span class="skill__open">{t(lang, 'skill.showDetail')}</span>
+          <span class="skill__close">{t(lang, 'skill.hideDetail')}</span>
+        </span>
+      </summary>
       <ul class="skill__list">
         {SKILL_STAGES.map((s) => {
           const f = fit.fit[s];
@@ -36,6 +45,6 @@ export function SkillFitView({ fit, lang }: { fit: SkillFit; lang: Lang }) {
         })}
       </ul>
       <p class="muted">{t(lang, 'skill.note', { b: c.beginner, i: c.intermediate, a: c.advanced, e: c.expert })}</p>
-    </div>
+    </details>
   );
 }

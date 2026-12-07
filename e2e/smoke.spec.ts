@@ -41,6 +41,33 @@ test.describe('resort list', () => {
     await expect(page.locator('.list-bar__count')).toHaveText('126 resorts');
   });
 
+  test('filters by level and features, saved in the URL', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resorts');
+    await page.getByText('Level & features').click();
+    const levels = page.getByRole('group', { name: 'Good for' });
+    const firstDay = levels.getByRole('button', { name: /^First day on snow/ });
+    const n = Number((await firstDay.locator('.chip__count').textContent()) ?? 'NaN');
+    expect(n).toBeGreaterThan(0);
+    await firstDay.click();
+    await expect(page).toHaveURL(/level=firstTimer/);
+    await expect(page.locator('.list-bar__count')).toHaveText(`${n} resorts`);
+    const night = page.getByRole('group', { name: 'Features' }).getByRole('button', { name: /^Night skiing/ });
+    await night.click();
+    await expect(page).toHaveURL(/feat=night/);
+    await page.reload();
+    await expect(page.getByRole('group', { name: 'Active filters' })).toContainText('Good for First day on snow');
+    await expect(page.getByRole('group', { name: 'Active filters' })).toContainText('Night skiing');
+  });
+
+  test('the list fits a phone screen without zooming out', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resorts');
+    await expect(page.locator('.list-bar__count')).toHaveText('126 resorts');
+    const { scroll, client } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+    expect(scroll).toBeLessThanOrEqual(client);
+  });
+
   test('search works in English, Japanese and Traditional Chinese', async ({ page, apis }) => {
     void apis;
     await page.goto('./#/resorts');

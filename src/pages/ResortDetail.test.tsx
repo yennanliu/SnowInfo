@@ -178,6 +178,20 @@ describe('ResortDetail', () => {
       .toBe('https://www.princehotels.co.jp/ski/furano/');
   });
 
+  it('points clearly to a PDF-only trail map, and says when there is none', () => {
+    const pdfOnly = {
+      ...view,
+      resort: { ...resort, trailMap: { pdfUrl: 'https://sapporo-teine.com/map.pdf', officialPage: 'https://sapporo-teine.com/snow/course' } },
+    };
+    const { unmount } = render(<ResortDetail weather={ready} view={pdfOnly} lang="zh-TW" today="2026-12-07" backHref="#/" />);
+    expect(screen.getByText('雪場在 sapporo-teine.com 以 PDF 提供雪道圖。')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /雪道圖（PDF）/ }).getAttribute('href')).toBe('https://sapporo-teine.com/map.pdf');
+    expect(screen.getByRole('link', { name: /官方雪道圖/ }).getAttribute('href')).toBe('https://sapporo-teine.com/snow/course');
+    unmount();
+    render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/" />);
+    expect(screen.getByText(/publishes no trail map we could find/)).toBeTruthy();
+  });
+
   it('shows the official course map first, credited to its site, then the runs map', () => {
     const withMap = {
       ...view,
@@ -312,5 +326,7 @@ describe('ResortDetail course on the map', () => {
     );
     render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/" />);
     expect(await screen.findByText('Best for: First day on snow, Snowplough turns')).toBeTruthy();
+    // Folded until asked for.
+    expect(screen.getByText('Who it suits').closest('details')?.open).toBe(false);
   });
 });

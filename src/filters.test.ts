@@ -1,4 +1,4 @@
-import { activeTokens, DEFAULT_FILTERS, filterViews, filtersToQuery, FRESH_SNOW_CM, queryToFilters, sortViews, statusCounts, townOptions, type ResortView } from './filters';
+import { activeTokens, DEFAULT_FILTERS, filterViews, filtersToQuery, FRESH_SNOW_CM, profileCounts, queryToFilters, sortViews, statusCounts, townOptions, type ResortView } from './filters';
 import { makeResort } from './test/fixtures';
 
 const view = (id: string, over: Partial<ResortView> & { en?: string; zh?: string } = {}): ResortView => ({
@@ -130,7 +130,7 @@ describe('sortViews', () => {
 
 describe('query string sync', () => {
   it('round-trips filters through a query string', () => {
-    const f = { q: 'niseko', regions: ['hokkaido' as const], prefectures: ['Hokkaido'], towns: ['Asahikawa City', 'Otaru City'], statuses: ['open' as const, 'no_snow' as const], fresh: true, sort: 'snow' as const, view: 'map' as const };
+    const f = { q: 'niseko', regions: ['hokkaido' as const], prefectures: ['Hokkaido'], towns: ['Asahikawa City', 'Otaru City'], statuses: ['open' as const, 'no_snow' as const], fresh: true, levels: ['firstTimer' as const, 'carving' as const], features: ['night' as const], sort: 'snow' as const, view: 'map' as const };
     expect(queryToFilters(filtersToQuery(f))).toEqual(f);
   });
 
@@ -139,7 +139,7 @@ describe('query string sync', () => {
   });
 
   it('drops unknown values', () => {
-    expect(queryToFilters('status=open,flying&region=mars&sort=random&view=3d')).toEqual({ ...DEFAULT_FILTERS, statuses: ['open'] });
+    expect(queryToFilters('status=open,flying&region=mars&sort=random&view=3d&level=pro&feat=spa')).toEqual({ ...DEFAULT_FILTERS, statuses: ['open'] });
   });
 });
 
@@ -182,5 +182,43 @@ describe('activeTokens', () => {
     const f = { ...DEFAULT_FILTERS, prefectures: ['Hokkaido'], towns: ['Asahikawa City'] };
     const tokens = activeTokens(f, 'zh-TW', [{ value: 'Asahikawa City', label: '旭川市', count: 3 }]);
     expect(tokens.map((x) => x.label)).toEqual(['北海道', '旭川市']);
+  });
+});
+
+describe('level and feature filters', () => {
+  const fit = (n: 0 | 1 | 2 | 3) => ({ firstTimer: n, snowplough: n, sTurns: n, carving: n, steeps: 3 - n as 0 | 1 | 2 | 3, expert: 0 as const });
+  const withProfile = (id: string, profile?: NonNullable<ResortView['resort']['profile']>) =>
+    view(id, { resort: makeResort({ id, ...(profile ? { profile } : {}) }) });
+  const views = [
+    withProfile('easy', { source: 'official', fit: fit(3), features: ['night', 'family'] }),
+    withProfile('steep', { source: 'osm', fit: fit(1), features: ['powder'] }),
+    withProfile('bare'),
+  ];
+  const ids = (f: Partial<typeof DEFAULT_FILTERS>) => filterViews(views, { ...DEFAULT_FILTERS, ...f }).map((v) => v.resort.id);
+
+  it('keeps resorts that suit every chosen level and have every chosen feature', () => {
+    expect(ids({})).toEqual(['easy', 'steep', 'bare']);
+    expect(ids({ levels: ['firstTimer'] })).toEqual(['easy']);
+    expect(ids({ levels: ['steeps'] })).toEqual(['steep']);
+    expect(ids({ levels: ['firstTimer', 'steeps'] })).toEqual([]);
+    expect(ids({ features: ['night', 'family'] })).toEqual(['easy']);
+    expect(ids({ levels: ['steeps'], features: ['powder'] })).toEqual(['steep']);
+  });
+
+  it('counts the resorts each level or feature chip would leave, given the chosen ones', () => {
+    const c = profileCounts(views, { ...DEFAULT_FILTERS, features: ['powder'] });
+    expect(c.levels.steeps).toBe(1);
+    expect(c.levels.firstTimer).toBe(0);
+    expect(c.features.powder).toBe(1);
+    expect(c.features.night).toBe(0); // none has both powder and night
+    expect(c.unprofiled).toBe(1);
+  });
+
+  it('shows chosen levels and features as tokens', () => {
+    const f = { ...DEFAULT_FILTERS, levels: ['carving' as const], features: ['night' as const] };
+    const tokens = activeTokens(f, 'zh-TW', []);
+    expect(tokens.map((x) => x.label)).toEqual(['適合刻滑', '夜間滑雪']);
+    expect(tokens[0]?.remove(f)).toEqual({ ...f, levels: [] });
+    expect(tokens[1]?.remove(f)).toEqual({ ...f, features: [] });
   });
 });

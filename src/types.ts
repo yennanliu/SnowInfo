@@ -35,6 +35,11 @@ export interface Resort {
   links: { navitime?: string; snowjapan?: string; official?: string };
   notes?: string;
   checkedAt: string;
+  /** Filled from official sites in data batches A and B; absent until then. */
+  intro?: { en: string; zhTW: string };
+  elevation?: { base: number; top: number };
+  stats?: { runs: number; lifts: number; longestRunKm?: number };
+  trailMap?: { imageUrl?: string; pdfUrl?: string; officialPage: string };
 }
 
 /** Weather-model conditions at the resort's coordinates (Open-Meteo). */

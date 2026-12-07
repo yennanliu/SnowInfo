@@ -1,6 +1,7 @@
 import type { ResortView } from '../filters';
 import { seasonSummary } from '../format';
 import { displayName, placeName, t, type Lang } from '../i18n';
+import { resortHref } from '../router';
 import { StatusBadge } from './StatusBadge';
 
 export function ResortCard({ view, lang }: { view: ResortView; lang: Lang }) {
@@ -8,7 +9,9 @@ export function ResortCard({ view, lang }: { view: ResortView; lang: Lang }) {
   const name = displayName(resort, lang);
   return (
     <article class="card">
-      <h2 class="card__name">{name.primary}</h2>
+      <h2 class="card__name">
+        <a href={resortHref(resort.id)}>{name.primary}</a>
+      </h2>
       <p class="card__secondary" lang={lang === 'en' ? 'ja' : 'en'}>{name.secondary}</p>
       <p class="card__place">{placeName(resort, lang)}</p>
       <StatusBadge result={status} lang={lang} />

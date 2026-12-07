@@ -1,0 +1,155 @@
+import { useMemo } from 'preact/hooks';
+import { markersFor } from '../components/mapMarkers';
+import { ResortMap } from '../components/ResortMap';
+import { StatusBadge } from '../components/StatusBadge';
+import { daysBetween } from '../date';
+import type { ResortView } from '../filters';
+import { seasonSummary } from '../format';
+import { displayName, formatFullDate, placeName, t, type Lang } from '../i18n';
+import type { Resort } from '../types';
+
+interface Props {
+  view: ResortView | undefined;
+  lang: Lang;
+  /** Today in JST, YYYY-MM-DD. */
+  today: string;
+  /** Link back to the list, keeping its filters. */
+  backHref: string;
+}
+
+function countdown(resort: Resort, today: string, lang: Lang): string | null {
+  const s = resort.season;
+  if (!s || resort.availability === 'not_operating' || today > s.plannedClose) return null;
+  if (today < s.plannedOpen) {
+    const n = daysBetween(today, s.plannedOpen);
+    return t(lang, 'detail.opensIn', { n });
+  }
+  if (today === s.plannedOpen) return t(lang, 'detail.opensToday');
+  const n = daysBetween(today, s.plannedClose);
+  return n === 0 ? t(lang, 'detail.closesToday') : t(lang, 'detail.closesIn', { n });
+}
+
+export function ResortDetail({ view, lang, today, backHref }: Props) {
+  const markers = useMemo(() => (view ? markersFor([view], lang) : []), [view, lang]);
+  const back = <a href={backHref} class="back-link">{t(lang, 'detail.back')}</a>;
+  if (!view) {
+    return (
+      <section class="detail">
+        {back}
+        <p class="empty">{t(lang, 'detail.notFound')}</p>
+      </section>
+    );
+  }
+
+  const { resort, status, conditions } = view;
+  const name = displayName(resort, lang);
+  const others = [resort.name.en, resort.name.ja, resort.name.zhTW].filter(
+    (n): n is string => Boolean(n) && n !== name.primary,
+  );
+  const tm = resort.trailMap;
+  const intro = resort.intro ? (lang === 'en' ? resort.intro.en : resort.intro.zhTW) : null;
+  const hasAbout = Boolean(intro || resort.elevation || resort.stats);
+  const countdownText = countdown(resort, today, lang);
+
+  return (
+    <article class="detail">
+      {back}
+      <header class="detail__hero">
+        <h1>{name.primary}</h1>
+        {others.map((n) => (
+          <p key={n} class="detail__alt">{n}</p>
+        ))}
+        <p class="muted">{placeName(resort, lang)}</p>
+        <StatusBadge result={status} lang={lang} />
+        {status.note && <p class="card__note">{lang === 'en' ? status.note.en : status.note.zhTW}</p>}
+      </header>
+
+      <section class="panel">
+        <h2>{t(lang, 'detail.season')}</h2>
+        <p class="detail__big">{seasonSummary(resort, lang)}</p>
+        {countdownText && <p>{countdownText}</p>}
+        {resort.seasonNote && (
+          <p class="muted">
+            {t(lang, 'detail.sourceText')} <span lang="en">{resort.seasonNote}</span>
+          </p>
+        )}
+      </section>
+
+      {conditions && (
+        <section class="panel">
+          <h2>{t(lang, 'detail.snowNow')}</h2>
+          <dl class="stats">
+            <div><dt>{t(lang, 'detail.snowDepth')}</dt><dd>{`${conditions.snowDepthCm} cm`}</dd></div>
+            <div><dt>{t(lang, 'detail.snowfall7d')}</dt><dd>{`${conditions.snowfall7dCm} cm`}</dd></div>
+            {Number.isFinite(conditions.tempC) && (
+              <div><dt>{t(lang, 'detail.temp')}</dt><dd>{`${conditions.tempC} °C`}</dd></div>
+            )}
+          </dl>
+          <p class="muted">
+            {t(lang, 'detail.fetched', { time: new Date(conditions.fetchedAt).toLocaleString(lang) })}
+          </p>
+        </section>
+      )}
+
+      <section class="panel">
+        <h2>{t(lang, 'detail.trailMap')}</h2>
+        {tm?.imageUrl && (
+          <a href={tm.imageUrl} target="_blank" rel="noopener">
+            <img
+              class="detail__trailmap"
+              src={tm.imageUrl}
+              alt={t(lang, 'detail.trailMapAlt', { name: name.primary })}
+              loading="lazy"
+            />
+          </a>
+        )}
+        {(tm?.pdfUrl || tm?.officialPage) && (
+          <p>
+            {tm.pdfUrl && <a href={tm.pdfUrl}>{t(lang, 'detail.pdfMap')}</a>}
+            {tm.pdfUrl && tm.officialPage && ' · '}
+            {tm.officialPage && <a href={tm.officialPage}>{t(lang, 'detail.officialMap')}</a>}
+          </p>
+        )}
+        <ResortMap
+          markers={markers}
+          pistes
+          center={[resort.location.lat, resort.location.lon]}
+          zoom={14}
+          label={t(lang, 'detail.trailMap')}
+        />
+        <p class="muted">{t(lang, 'detail.pisteNote')}</p>
+      </section>
+
+      {hasAbout && (
+        <section class="panel">
+          <h2>{t(lang, 'detail.about')}</h2>
+          {intro && <p>{intro}</p>}
+          <dl class="stats">
+            {resort.elevation && (
+              <div><dt>{t(lang, 'detail.elevation')}</dt><dd>{`${resort.elevation.base}–${resort.elevation.top} m`}</dd></div>
+            )}
+            {resort.stats && (
+              <>
+                <div><dt>{t(lang, 'detail.runs')}</dt><dd>{resort.stats.runs}</dd></div>
+                <div><dt>{t(lang, 'detail.lifts')}</dt><dd>{resort.stats.lifts}</dd></div>
+                {resort.stats.longestRunKm !== undefined && (
+                  <div><dt>{t(lang, 'detail.longest')}</dt><dd>{`${resort.stats.longestRunKm} km`}</dd></div>
+                )}
+              </>
+            )}
+          </dl>
+        </section>
+      )}
+
+      <section class="panel">
+        <h2>{t(lang, 'detail.links')}</h2>
+        <ul class="links">
+          {resort.links.official && <li><a href={resort.links.official}>{t(lang, 'detail.official')}</a></li>}
+          {resort.links.snowjapan && <li><a href={resort.links.snowjapan}>SnowJapan</a></li>}
+          {resort.links.navitime && <li><a href={resort.links.navitime}>NAVITIME</a></li>}
+        </ul>
+        <p class="muted">{t(lang, 'detail.checked', { date: formatFullDate(lang, resort.checkedAt) })}</p>
+      </section>
+    </article>
+  );
+}

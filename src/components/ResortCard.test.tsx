@@ -20,6 +20,11 @@ describe('ResortCard', () => {
     expect(screen.getByText('Nov 28 – May 5')).toBeTruthy();
   });
 
+  it('links to the resort page', () => {
+    render(<ResortCard view={view} lang="en" />);
+    expect(screen.getByRole('link', { name: 'Furano Ski Area' }).getAttribute('href')).toBe('#/resort/furano');
+  });
+
   it('shows Chinese labels and hides snow when there is no weather', () => {
     render(<ResortCard view={{ ...view, conditions: null }} lang="zh-TW" />);
     expect(screen.getByRole('heading', { name: '富良野スキー場' })).toBeTruthy();

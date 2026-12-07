@@ -188,7 +188,7 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 .filters__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-basis: 100%; }
 .filters__divider { width: 1px; align-self: stretch; margin: 2px 4px; background: var(--border); }
 .chip {
-  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  position: relative; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
   font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--text);
   border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 5px 8px 5px 12px;
   transition: background-color 0.15s, border-color 0.15s, transform 0.1s, opacity 0.15s;
@@ -213,7 +213,7 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
   --st: #0ea5e9; color: var(--text);
   background: linear-gradient(135deg, color-mix(in srgb, #38bdf8 22%, var(--surface)), color-mix(in srgb, #a5b4fc 22%, var(--surface)));
 }
-.profile-filters { flex-basis: 100%; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.profile-filters { flex-basis: 100%; min-width: 0; max-width: 100%; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .map-filters .profile-filters { margin-top: 10px; }
 .profile-filters__summary {
   display: flex; align-items: center; gap: 8px; padding: 8px 12px; cursor: pointer; list-style: none;

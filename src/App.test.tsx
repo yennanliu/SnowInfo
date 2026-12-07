@@ -32,6 +32,7 @@ describe('App', () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
   it('loads resorts and weather, then shows the computed status', async () => {
@@ -55,6 +56,15 @@ describe('App', () => {
     vi.stubGlobal('fetch', mockFetch());
     render(<App />);
     await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'Furano Ski Area' })).toBeTruthy());
+  });
+
+  it('still works when saving the language throws (storage full or blocked)', async () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    vi.stubGlobal('fetch', mockFetch());
+    render(<App />);
+    await waitFor(() => expect(screen.getByText('Snow ~120 cm')).toBeTruthy());
   });
 
   it('restores filters from the URL', async () => {

@@ -1,4 +1,4 @@
-import { detectLang, displayName, formatDateFor, t } from './i18n';
+import { detectLang, displayName, formatDateFor, placeName, t } from './i18n';
 import { makeResort } from './test/fixtures';
 
 describe('i18n', () => {
@@ -31,5 +31,18 @@ describe('i18n', () => {
   it('formats dates per language', () => {
     expect(formatDateFor('en', '2026-12-05')).toBe('Dec 5');
     expect(formatDateFor('zh-TW', '2026-12-05')).toBe('12月5日');
+  });
+
+  it('names the place with a Chinese prefecture name in zh-TW for every prefecture', () => {
+    const place = (prefecture: string, ja: string) =>
+      placeName(makeResort({ prefecture, municipality: { en: 'x', ja } }), 'zh-TW');
+    expect(place('Hokkaido', '富良野市')).toBe('北海道富良野市');
+    expect(place('Nagano', '白馬村')).toBe('長野縣白馬村');
+    expect(place('Niigata', '湯沢町')).toBe('新潟縣湯沢町');
+    expect(place('Tokyo', '奥多摩町')).toBe('東京都奥多摩町');
+    expect(place('Kyoto', '京都市')).toBe('京都府京都市');
+    expect(place('Gunma', 'みなかみ町')).toBe('群馬縣みなかみ町');
+    // Unknown names fall back to the town alone rather than mixing scripts.
+    expect(place('Atlantis', '某町')).toBe('某町');
   });
 });

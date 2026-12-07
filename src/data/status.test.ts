@@ -32,6 +32,12 @@ describe('computeStatus', () => {
     expect(status('2026-12-08', snow(0), override).source).toBe('estimated');
   });
 
+  it('ignores an override dated in the future', () => {
+    const future: StatusOverride = { resortId: resort.id, status: 'open', sourceUrl: 'https://x.jp', updatedAt: '2026-12-20' };
+    expect(status('2026-12-07', snow(0), future)).toEqual({ status: 'no_snow', source: 'estimated' });
+    expect(status('2026-12-20', snow(0), future).source).toBe('official');
+  });
+
   it('is off-season when the resort is not operating this season', () => {
     expect(computeStatus(makeResort({ availability: 'not_operating', season: null }), snow(80), null, '2027-01-10'))
       .toEqual({ status: 'off_season', source: 'estimated' });

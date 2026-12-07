@@ -15,6 +15,8 @@ export interface Filters {
   q: string;
   regions: Region[];
   prefectures: string[];
+  /** City, town or village, by English name (municipality.en). */
+  towns: string[];
   statuses: SnowStatus[];
   sort: SortKey;
   view: ListMode;
@@ -23,7 +25,9 @@ export interface Filters {
 export const LIST_MODES = ['list', 'map'] as const;
 export type ListMode = (typeof LIST_MODES)[number];
 
-export const DEFAULT_FILTERS: Filters = { q: '', regions: [], prefectures: [], statuses: [], sort: 'status', view: 'list' };
+export const DEFAULT_FILTERS: Filters = {
+  q: '', regions: [], prefectures: [], towns: [], statuses: [], sort: 'status', view: 'list',
+};
 
 export function filterViews(views: ResortView[], f: Filters): ResortView[] {
   const q = searchKey(f.q);
@@ -31,9 +35,31 @@ export function filterViews(views: ResortView[], f: Filters): ResortView[] {
     if (q && !resortSearchText(resort).includes(q)) return false;
     if (f.regions.length && !f.regions.includes(resort.region)) return false;
     if (f.prefectures.length && !f.prefectures.includes(resort.prefecture)) return false;
+    if (f.towns.length && !f.towns.includes(resort.municipality.en)) return false;
     if (f.statuses.length && !f.statuses.includes(status.status)) return false;
     return true;
   });
+}
+
+export interface TownOption {
+  value: string;
+  label: string;
+  count: number;
+}
+
+/** Cities and towns with resorts, within the chosen region and prefecture; most resorts first. */
+export function townOptions(views: ResortView[], f: Filters, lang: Lang): TownOption[] {
+  const byTown = new Map<string, TownOption>();
+  for (const { resort } of views) {
+    if (f.regions.length && !f.regions.includes(resort.region)) continue;
+    if (f.prefectures.length && !f.prefectures.includes(resort.prefecture)) continue;
+    const { en, ja } = resort.municipality;
+    const option = byTown.get(en) ?? { value: en, label: lang === 'en' ? en : ja, count: 0 };
+    option.count += 1;
+    byTown.set(en, option);
+  }
+  const collator = new Intl.Collator(lang === 'zh-TW' ? 'zh-Hant' : 'en');
+  return [...byTown.values()].sort((a, b) => b.count - a.count || collator.compare(a.label, b.label));
 }
 
 const STATUS_RANK: Record<SnowStatus, number> = Object.fromEntries(
@@ -64,6 +90,7 @@ export function queryToFilters(query: string): Filters {
     q: p.get('q') ?? '',
     regions: list(p.get('region')).filter((r): r is Region => (REGIONS as readonly string[]).includes(r)),
     prefectures: list(p.get('pref')),
+    towns: list(p.get('town')),
     statuses: list(p.get('status')).filter((s): s is SnowStatus => (SNOW_STATUSES as readonly string[]).includes(s)),
     sort: (SORTS as readonly string[]).includes(sort ?? '') ? (sort as SortKey) : DEFAULT_FILTERS.sort,
     view: (LIST_MODES as readonly string[]).includes(view ?? '') ? (view as ListMode) : DEFAULT_FILTERS.view,
@@ -75,6 +102,7 @@ export function filtersToQuery(f: Filters): string {
   if (f.q) p.set('q', f.q);
   if (f.regions.length) p.set('region', f.regions.join(','));
   if (f.prefectures.length) p.set('pref', f.prefectures.join(','));
+  if (f.towns.length) p.set('town', f.towns.join(','));
   if (f.statuses.length) p.set('status', f.statuses.join(','));
   if (f.sort !== DEFAULT_FILTERS.sort) p.set('sort', f.sort);
   if (f.view !== DEFAULT_FILTERS.view) p.set('view', f.view);

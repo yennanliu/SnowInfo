@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { withTimeout } from './async';
 import { Attribution } from './components/Attribution';
+import { BackToTop } from './components/BackToTop';
 import { LangSwitch } from './components/LangSwitch';
 import { ThemeSwitch } from './components/ThemeSwitch';
 import { loadOverrides } from './data/loadOverrides';
@@ -137,6 +138,7 @@ export function App() {
         {page}
       </main>
       <Attribution lang={lang} />
+      <BackToTop lang={lang} />
     </>
   );
 }

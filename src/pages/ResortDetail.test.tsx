@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/preact';
+import { render, screen, waitFor } from '@testing-library/preact';
 import { ResortDetail } from './ResortDetail';
 import { makeResort } from '../test/fixtures';
 import type { ResortView } from '../filters';
@@ -165,6 +165,26 @@ describe('ResortDetail', () => {
     expect(screen.getByText(/Course map from/).textContent).toBe('Course map from www.kamui-skilinks.com · open full size');
     expect(screen.getByRole('link', { name: 'Trail map (PDF)' }).getAttribute('href')).toBe('https://media.kamui-skilinks.com/map.pdf');
     expect(screen.getByRole('heading', { name: 'Runs and lifts on the map' })).toBeTruthy();
+  });
+
+  it('draws OpenStreetMap runs with a colour legend when there are some', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) =>
+      url === './data/pistes/furano.json'
+        ? new Response(JSON.stringify({ runs: [{ difficulty: 'easy', line: [[43, 142], [43.1, 142.1]] }], lifts: [] }))
+        : new Response('', { status: 404 })));
+    render(<ResortDetail weather={ready} view={view} lang="zh-TW" today="2026-12-07" backHref="#/" />);
+    const legend = await screen.findByRole('list', { name: '地圖上的雪道與纜車' });
+    expect(legend.textContent).toBe('初級中級上級纜車');
+    expect(screen.getByText(/© OpenStreetMap 貢獻者/)).toBeTruthy();
+    vi.unstubAllGlobals();
+  });
+
+  it('falls back to the OpenSnowMap note without saved runs', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })));
+    render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/" />);
+    await waitFor(() => expect(screen.getByText('Runs and lifts from OpenStreetMap via OpenSnowMap.')).toBeTruthy());
+    expect(screen.queryByRole('list', { name: 'Runs and lifts on the map' })).toBeNull();
+    vi.unstubAllGlobals();
   });
 
   it('shows not found for an unknown resort', () => {

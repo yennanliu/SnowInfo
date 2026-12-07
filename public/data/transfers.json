@@ -1,0 +1,32 @@
+{
+ "checkedAt": "2026-12-07",
+ "routes": [
+  {
+   "from": "new-chitose",
+   "to": "sapporo",
+   "mode": "bus",
+   "operator": { "en": "Airport limousine bus (Hokkaido Chuo Bus, Hokuto Kotsu)", "zhTW": "機場聯絡巴士（北海道中央巴士、北都交通）" },
+   "stops": { "en": "Sapporo Station, Susukino and Odori-area hotels", "zhTW": "札幌站、薄野與大通一帶飯店" },
+   "adult": 1500,
+   "child": 750,
+   "note": { "en": "One way, either direction. Routes and stops change from 11 December 2026 (three routes, including a new airport-bound Susukino direct bus of about 1 h 2 min); fares stay the same.", "zhTW": "單程，往返同價。2026 年 12 月 11 日起路線與站點重整（共三條路線，新增從薄野直達機場、約 1 小時 2 分鐘的班次），票價不變。" },
+   "sources": [
+    "https://www.chuo-bus.co.jp/airport/timetable/?ope=det&n=34&o=1&t=14",
+    "https://www.hokto.co.jp/information/49138/"
+   ]
+  },
+  {
+   "from": "new-chitose",
+   "to": "sapporo",
+   "mode": "train",
+   "operator": { "en": "JR Hokkaido Rapid Airport", "zhTW": "JR 北海道快速 Airport 列車" },
+   "stops": { "en": "New Chitose Airport Station to Sapporo Station", "zhTW": "新千歲機場站至札幌站" },
+   "adult": 1230,
+   "reserved": 2230,
+   "note": { "en": "One way, non-reserved seat; ¥2,230 with a reserved seat (car 4). Children 6–11 pay half.", "zhTW": "單程自由座；指定席（4 號車）¥2,230。6–11 歲兒童半價。" },
+   "sources": [
+    "https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html"
+   ]
+  }
+ ]
+}

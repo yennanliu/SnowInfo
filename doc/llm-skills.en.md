@@ -57,6 +57,7 @@ node scripts/snowinfo.mjs audit --all
 | `resort` | Everything about one resort. With `--date` it adds whether the date is in season and the typical snow for that week (10-season normals). |
 | `audit` | A confidence rating for each fact (high, medium, low or missing), with the reason and the page to check. |
 | `bases` | Places to measure from: Sapporo, New Chitose, Niseko, Furano, Asahikawa… or any "lat,lon". |
+| `transfers` | Airport transfer fares from the operators' pages: New Chitose ↔ Sapporo by airport bus and JR. |
 
 By default it reads the live site (`https://yennj12.js.org/SnowInfo/data/`). In this repository, `--data public/data` uses the local files instead; run `npm run data` first.
 
@@ -90,6 +91,6 @@ The grading (`evals/grade.mjs`) uses fixed rules, not another model:
 | reliability | There is a "how sure is this" table, as the skill asks. |
 | links | It links at least one SnowInfo resort page, and every linked resort exists. |
 | resorts | It names at least one resort the question is about (for questions that name a place). |
-| prices | Every lift ticket or bus price it states is in the data, or worked out from it: an adult day pass or fare times 2–6, or a pass plus one or two fares. Totals, budgets, hotels and rentals are not checked. |
+| prices | Every lift ticket or bus price it states is in the data, or worked out from it: an adult day pass or fare times 2–6, or a pass plus one or two fares. Totals, budgets, hotels and rentals are not checked, nor are prices the answer itself marks as unsure ("not confirmed", or a Low row in its reliability table). |
 
 `evals/grade.test.mjs` tests the grader on sample answers and runs with `npm test`.

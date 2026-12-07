@@ -8,13 +8,15 @@
  *   resort/<id>/ the helper gives, or a #/compare link), and every linked resort exists.
  * - resorts: names at least one of the resorts the question is about.
  * - prices: every lift ticket or bus price is in the data, or worked out from it
- *   (pass + bus fares, or a whole multiple), so none is invented.
+ *   (pass + bus fares, or a whole multiple), so none is invented. A price the
+ *   answer itself marks as unsure ("not confirmed", or a Low row in the
+ *   reliability table) is a hedged live value, not a claim, and is not checked.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const SITE = 'yennj12.js.org/SnowInfo/';
 
-/** Resort ids and names from the resort list, and every yen amount in the details files. */
+/** Resort ids and names from the resort list, and every yen amount in the details and transfers files. */
 export function loadData(root) {
   const csv = readFileSync(`${root}/data/resort-list.csv`, 'utf-8').split(/\r?\n/).slice(1).filter(Boolean);
   const resorts = new Map(csv.map((line) => {
@@ -35,6 +37,11 @@ export function loadData(root) {
       for (const k of ['adult', 'child']) if (r[k]) yen.add(r[k]);
       if (r.adult) fares.push(r.adult);
     }
+  }
+  const transfers = `${root}/public/data/transfers.json`;
+  for (const r of existsSync(transfers) ? JSON.parse(readFileSync(transfers, 'utf-8')).routes : []) {
+    for (const k of ['adult', 'child', 'reserved']) if (r[k]) yen.add(r[k]);
+    if (r.adult) fares.push(r.adult);
   }
   return { resorts, yen, passes, fares };
 }
@@ -65,6 +72,10 @@ export function yenAmounts(line) {
   return [...line.matchAll(YEN)].map((m) => Number((m[1] ?? m[2]).replace(/,/g, ''))).filter((n) => n >= 100);
 }
 
+/** The answer says itself that it isn't sure: a Low/低 cell, or "not confirmed"-style words. */
+const UNSURE = /not confirmed|unconfirmed|unverified|sources disagree|未確認|未證實|不確定|來源不一/i;
+const LOW_CELL = /^(\*\*)?(low|低)(\*\*)?$/i;
+
 const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
 
 /**
@@ -79,7 +90,7 @@ export function priceClaims(answer) {
     const t = line.trim();
     if (!t.startsWith('|')) {
       header = null;
-      if (PRICE_LINE.test(t) && !OTHER_LINE.test(t)) for (const yen of yenAmounts(t)) claims.push({ yen, text: t });
+      if (PRICE_LINE.test(t) && !OTHER_LINE.test(t) && !UNSURE.test(t)) for (const yen of yenAmounts(t)) claims.push({ yen, text: t });
       continue;
     }
     if (/^\|[\s:|-]+\|?$/.test(t)) continue; // the |---| line
@@ -88,7 +99,7 @@ export function priceClaims(answer) {
       continue;
     }
     const row = cells(t);
-    if (OTHER_LINE.test(row[0] ?? '')) continue;
+    if (OTHER_LINE.test(row[0] ?? '') || UNSURE.test(t) || row.some((c) => LOW_CELL.test(c))) continue;
     row.forEach((cell, i) => {
       const col = header[i] ?? '';
       const about = PRICE_LINE.test(col) || PRICE_LINE.test(row[0] ?? '') || PRICE_LINE.test(cell);

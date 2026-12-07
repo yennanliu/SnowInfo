@@ -67,6 +67,14 @@ For a date: index = days from October 1 of the season's first year (for
 2027-02-10 that is October 1, 2026). Sum `snow` over the 7 days around it
 for a typical week.
 
+### `transfers.json`: airport and city transfers
+
+`checkedAt`, then `routes[]`: `from` and `to` (base ids, as in `bases`),
+`mode` (`bus` or `train`), `operator`, `stops`, `note` (each `{en, zhTW}`),
+`adult`, `child` and `reserved` (one-way yen, left out when the page doesn't
+state them), and `sources` (official pages). Now: New Chitose ↔ Sapporo by
+airport bus and by JR Rapid Airport.
+
 ### `status-overrides.json`
 
 `[{ resortId, status, sourceUrl, updatedAt, note }]`: statuses confirmed by

@@ -106,6 +106,15 @@ Live cameras, courses, getting there, buses and lift ticket prices, read from ea
 - First pass: Hokkaido, read in December 2026; 90 resorts have something to show. Some sites still showed 2025-26 prices or no season. A few values look doubtful and are worth checking against the site before relying on them, for example Rusutsu's day pass price and Sahoro's N courses, which are all marked advanced.
 - **Season check.** `npm run season-check` lists the ticket and bus data not marked for the current season, with each official page to re-read. CI runs it on every build and puts the list in the run's summary; it never fails the build (`--strict` makes it fail). Set `season` only when the page itself shows the season (a season heading, a dated price list, or a 2026-27 opening notice next to the prices); a page that shows no season gets none, and one that still says last season keeps last season's label. Re-checked 7 December 2026 for the 54 resorts that were not marked 2026-27: no prices had changed; 15 parts were newly marked 2026-27 (tickets 10, buses 5) and 9 existing 2026-27 ticket labels confirmed; the rest still show last season or no season. Afterwards: tickets 44 of 78 resorts current, buses 19 of 27. Found then, to check: Fu's sells a new web-only FLEX15 pass, Saroma has a season pass not in the file, Nakayama Pass lists only spring skiing for 2026-27, Horotachi's own site no longer resolves, and Higashigaoka's page still says its lift is suspended.
 
+## Airport transfers (public/data/transfers.json)
+
+Fares between New Chitose Airport and Sapporo, read from the operators' own pages, for trip plans and the AI skill (`snowinfo.mjs transfers`). Checked 7 December 2026:
+
+- Airport limousine bus (Hokkaido Chuo Bus, Hokuto Kotsu): ¥1,500 adult, ¥750 child, one way, to or from Sapporo Station, Susukino and Odori-area hotels. Both operators reorganise the routes and stops from 11 December 2026 (Hokuto's notice: 運賃（変更なし）).
+- JR Rapid Airport: ¥1,230 one way, ¥2,230 with a reserved seat; children 6–11 half price.
+
+Ride times are left out: neither operator states one plainly for Sapporo Station. Check these each season, like ticket prices.
+
 ## Weather data
 
 Saved by `.github/workflows/update-weather.yml` every 3 hours, or by `npm run weather` locally. The source is the [Open-Meteo](https://open-meteo.com/) forecast API (weather-model estimates, not resort reports), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Open-Meteo when you reuse the data.

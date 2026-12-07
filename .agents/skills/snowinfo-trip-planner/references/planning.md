@@ -28,9 +28,13 @@ than a bigger one 40 minutes away. Show both and let the user choose.
   ahead; ski buses fill up on weekends), `free` shuttles for hotel guests, and
   `package` fares (Resort Liner, Access Network), which are tour prices.
 - **`access` text**: car times, interchanges, winter road closures and parking.
-- **Not in SnowInfo**: trains (JR Hokkaido), flights, airport transfers that
-  are not ski buses, and taxis. Search the operator's official site (JR
-  Hokkaido, Hokkaido Chuo Bus, airline sites) and give the date you checked.
+- **Airport to Sapporo**: `transfers` has the New Chitose ↔ Sapporo airport
+  bus and JR Rapid Airport fares from the operators' pages. Use them, with
+  their check date, instead of searching.
+- **Not in SnowInfo**: other trains, flights, other airport transfers, and
+  taxis. Search the operator's official site (JR Hokkaido, Hokkaido Chuo Bus,
+  airline sites) and give the date you checked. If sources disagree, say so,
+  rate it Low, and keep it out of firm totals.
 - **Driving in winter**: snow tyres come with rental cars in Hokkaido; mountain
   roads can close at night or in storms; allow extra time. Recommend public
   transport to people who have not driven on snow.

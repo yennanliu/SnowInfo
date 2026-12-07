@@ -1,4 +1,4 @@
-import { DEFAULT_FILTERS, filterViews, filtersToQuery, queryToFilters, sortViews, townOptions, type ResortView } from './filters';
+import { activeTokens, DEFAULT_FILTERS, filterViews, filtersToQuery, FRESH_SNOW_CM, queryToFilters, sortViews, statusCounts, townOptions, type ResortView } from './filters';
 import { makeResort } from './test/fixtures';
 
 const view = (id: string, over: Partial<ResortView> & { en?: string; zh?: string } = {}): ResortView => ({
@@ -130,7 +130,7 @@ describe('sortViews', () => {
 
 describe('query string sync', () => {
   it('round-trips filters through a query string', () => {
-    const f = { q: 'niseko', regions: ['hokkaido' as const], prefectures: ['Hokkaido'], towns: ['Asahikawa City', 'Otaru City'], statuses: ['open' as const, 'no_snow' as const], sort: 'snow' as const, view: 'map' as const };
+    const f = { q: 'niseko', regions: ['hokkaido' as const], prefectures: ['Hokkaido'], towns: ['Asahikawa City', 'Otaru City'], statuses: ['open' as const, 'no_snow' as const], fresh: true, sort: 'snow' as const, view: 'map' as const };
     expect(queryToFilters(filtersToQuery(f))).toEqual(f);
   });
 
@@ -140,5 +140,47 @@ describe('query string sync', () => {
 
   it('drops unknown values', () => {
     expect(queryToFilters('status=open,flying&region=mars&sort=random&view=3d')).toEqual({ ...DEFAULT_FILTERS, statuses: ['open'] });
+  });
+});
+
+const cond = (snowfall7dCm: number) => ({ snowDepthCm: 50, snowfall7dCm, forecast3dCm: 0, daily: [], tempC: -3, fetchedAt: '' });
+
+describe('fresh snow filter', () => {
+  it(`keeps resorts with at least ${FRESH_SNOW_CM} cm in the last 7 days`, () => {
+    const views = [view('a', { conditions: cond(FRESH_SNOW_CM) }), view('b', { conditions: cond(2) }), view('c')];
+    expect(filterViews(views, { ...DEFAULT_FILTERS, fresh: true }).map((v) => v.resort.id)).toEqual(['a']);
+    expect(filtersToQuery({ ...DEFAULT_FILTERS, fresh: true })).toBe('fresh=1');
+    expect(queryToFilters('fresh=1').fresh).toBe(true);
+  });
+});
+
+describe('statusCounts', () => {
+  it('counts each status among resorts matching the other filters', () => {
+    const views = [
+      view('a'),
+      view('b', { status: { status: 'no_snow', source: 'estimated' } }),
+      view('c', { resort: makeResort({ id: 'c', region: 'tohoku' }) }),
+    ];
+    const counts = statusCounts(views, { ...DEFAULT_FILTERS, regions: ['hokkaido'], statuses: ['no_snow'] });
+    expect(counts.open).toBe(1);
+    expect(counts.no_snow).toBe(1);
+    expect(counts.off_season).toBe(0);
+  });
+});
+
+describe('activeTokens', () => {
+  it('lists each active filter as a removable token, in order', () => {
+    const f = { ...DEFAULT_FILTERS, q: 'kamui', regions: ['hokkaido' as const], towns: ['Asahikawa City'], statuses: ['open' as const], fresh: true };
+    const tokens = activeTokens(f, 'en', [{ value: 'Asahikawa City', label: 'Asahikawa City', count: 3 }]);
+    expect(tokens.map((x) => x.label)).toEqual(['“kamui”', 'Hokkaido', 'Asahikawa City', 'Open', 'Fresh snow']);
+    expect(tokens[2]?.remove(f)).toEqual({ ...f, towns: [] });
+    expect(tokens[3]?.remove(f)).toEqual({ ...f, statuses: [] });
+    expect(tokens[4]?.remove(f)).toEqual({ ...f, fresh: false });
+  });
+
+  it('shows prefecture and town names in Chinese for zh-TW', () => {
+    const f = { ...DEFAULT_FILTERS, prefectures: ['Hokkaido'], towns: ['Asahikawa City'] };
+    const tokens = activeTokens(f, 'zh-TW', [{ value: 'Asahikawa City', label: '旭川市', count: 3 }]);
+    expect(tokens.map((x) => x.label)).toEqual(['北海道', '旭川市']);
   });
 });

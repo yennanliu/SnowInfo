@@ -4,8 +4,8 @@ import { Overview } from '../components/Overview';
 import { JAPAN_BOUNDS, markersFor, statusLegend } from '../components/mapMarkers';
 import { ResortCard } from '../components/ResortCard';
 import { ResortMap } from '../components/ResortMap';
-import { filterViews, LIST_MODES, sortViews, townOptions, type Filters, type ResortView } from '../filters';
-import { t, type Lang } from '../i18n';
+import { filterViews, LIST_MODES, sortViews, statusCounts, townOptions, type Filters, type ResortView } from '../filters';
+import { displayName, t, type Lang } from '../i18n';
 import { lastChecked, openSummary } from '../stats';
 import { useMediaQuery } from '../useMediaQuery';
 
@@ -34,6 +34,11 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
   const views = state.status === 'ready' ? state.views : [];
   const prefectures = useMemo(() => [...new Set(views.map((v) => v.resort.prefecture))].sort(), [views]);
   const towns = useMemo(() => townOptions(views, filters, lang), [views, filters, lang]);
+  const counts = useMemo(() => statusCounts(views, filters), [views, filters]);
+  const suggestions = useMemo(
+    () => [...new Set(views.map((v) => displayName(v.resort, lang).primary))].sort((a, b) => a.localeCompare(b, lang)),
+    [views, lang],
+  );
   const shown = useMemo(
     () => sortViews(filterViews(views, filters), filters.sort, lang),
     [views, filters, lang],
@@ -112,7 +117,15 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
   return (
     <section>
       <Overview open={summary.open} total={summary.total} weather={weather} checked={checked} lang={lang} />
-      <FilterBar filters={filters} onChange={onFiltersChange} lang={lang} prefectures={prefectures} towns={towns} />
+      <FilterBar
+        filters={filters}
+        onChange={onFiltersChange}
+        lang={lang}
+        prefectures={prefectures}
+        towns={towns}
+        counts={counts}
+        suggestions={suggestions}
+      />
       {weather.status === 'error' && (
         <p role="status" class="banner">{t(lang, 'weather.unavailable')}</p>
       )}

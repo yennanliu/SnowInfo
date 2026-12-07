@@ -20,23 +20,35 @@ test.describe('resort list', () => {
   test('search narrows the list, is saved in the URL and survives a reload', async ({ page, apis }) => {
     void apis;
     await page.goto('./#/resorts');
-    await page.getByRole('searchbox').fill('tomamu');
+    await page.getByRole('combobox', { name: 'Search by name or town' }).fill('tomamu');
     await expect(page.getByText('1 resort', { exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Hoshino Resorts TOMAMU']);
     await expect(page).toHaveURL(/#\/resorts\?q=tomamu/);
     await page.reload();
-    await expect(page.getByRole('searchbox')).toHaveValue('tomamu');
+    await expect(page.getByRole('combobox', { name: 'Search by name or town' })).toHaveValue('tomamu');
     await expect(page.getByText('1 resort', { exact: true })).toBeVisible();
+  });
+
+  test('shows active filters as tokens that can be removed', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resorts?q=tomamu&fresh=1');
+    const tokens = page.getByRole('group', { name: 'Active filters' });
+    await expect(tokens).toContainText('“tomamu”');
+    await tokens.getByRole('button', { name: 'Remove filter: Fresh snow' }).click();
+    await expect(page).toHaveURL(/#\/resorts\?q=tomamu$/);
+    await tokens.getByRole('button', { name: 'Clear all' }).click();
+    await expect(page.getByRole('group', { name: 'Active filters' })).toHaveCount(0);
+    await expect(page.locator('.list-bar__count')).toHaveText('126 resorts');
   });
 
   test('search works in English, Japanese and Traditional Chinese', async ({ page, apis }) => {
     void apis;
     await page.goto('./#/resorts');
     for (const q of ['kamui', 'カムイ', '神居', 'かむい']) {
-      await page.getByRole('searchbox').fill(q);
+      await page.getByRole('combobox', { name: 'Search by name or town' }).fill(q);
       await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Kamui Ski Links']);
     }
-    await page.getByRole('searchbox').fill('定山溪');
+    await page.getByRole('combobox', { name: 'Search by name or town' }).fill('定山溪');
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Jozankei Mikasa Ski Area']);
   });
 
@@ -54,7 +66,7 @@ test.describe('resort list', () => {
   test('status chips filter by status', async ({ page, apis }) => {
     void apis;
     await page.goto('./#/resorts');
-    await page.getByRole('button', { name: 'Off-season', exact: true }).click();
+    await page.getByRole('button', { name: /^Off-season ?\(\d+\)$/ }).click();
     const badges = page.locator('.card .badge');
     await expect(badges.first()).toBeVisible();
     for (const text of await badges.allTextContents()) expect(text).toContain('Off-season');
@@ -120,7 +132,7 @@ test.describe('landing page', () => {
     await expect(page.locator('.landing .flag-marker').first()).toBeAttached();
     await page.getByRole('link', { name: 'See what’s open' }).click();
     await expect(page).toHaveURL(/#\/resorts\?status=open$/);
-    await expect(page.getByRole('button', { name: 'Open', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: /^Open ?\(\d+\)$/ })).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('link', { name: 'Home' }).click();
     await page.getByRole('searchbox', { name: 'Find a resort' }).fill('kamui');
     await page.getByRole('button', { name: 'Search' }).click();
@@ -148,7 +160,7 @@ test.describe('resort detail', () => {
     await expect(page.getByRole('heading', { name: 'Daily snowfall' })).toBeVisible();
     await expect(page.locator('.detail .maplibregl-map')).toBeVisible();
     await page.getByRole('link', { name: '← All resorts' }).click();
-    await expect(page.getByRole('searchbox')).toHaveValue('furano');
+    await expect(page.getByRole('combobox', { name: 'Search by name or town' })).toHaveValue('furano');
     expect(consoleErrors).toEqual([]);
   });
 

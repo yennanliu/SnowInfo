@@ -177,6 +177,7 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
             center={[resort.location.lat, resort.location.lon]}
             zoom={14}
             label={t(lang, 'detail.trailMap')}
+            lang={lang}
           />
           {pisteData && (
             <ul class="legend" aria-label={t(lang, 'detail.runsMap')}>

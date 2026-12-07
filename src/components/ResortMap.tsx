@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { LayerGroup, Map as LeafletMap, TileLayer } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { LIFT_STYLE, pisteBounds, RUN_STYLE, type Lift, type PisteData, type Run } from '../data/pistes';
-import { MAP_TILES, markerColorVar, type MarkerData } from './mapMarkers';
+import type { Lang } from '../i18n';
+import { SNOW_STATUSES } from '../types';
+import { chooseBasemaps, googleCopyright, GOOGLE_KEY, type Basemap } from './basemaps';
+import { flagHtml, MAP_TILES, type MarkerData } from './mapMarkers';
 
 type Leaflet = typeof import('leaflet');
 export type Bounds = [[number, number], [number, number]];
@@ -28,35 +31,70 @@ interface Props {
   /** The view is re-applied only when this changes, so status chips don't move the map. */
   viewKey?: string;
   label: string;
+  /** Flag colours to explain, e.g. on the list map. */
+  legend?: { title: string; items: { status: string; label: string }[] };
+  /** Language of Google's map labels. */
+  lang: Lang;
   class?: string;
 }
 
 /** Japan, roughly centred so Hokkaido to Kyushu fits. */
 const JAPAN: [number, number] = [38.5, 138.5];
 
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text = ''): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
 function popupContent(m: MarkerData): HTMLElement {
   // Built with DOM APIs so resort names are never parsed as HTML.
-  const root = document.createElement('div');
-  const link = document.createElement('a');
-  link.href = m.href;
-  link.textContent = m.title;
-  link.className = 'map-popup__title';
-  const sub = document.createElement('div');
-  sub.textContent = m.subtitle;
-  const status = document.createElement('div');
-  status.textContent = m.statusLabel;
-  status.className = 'map-popup__status';
-  root.append(link, sub, status);
+  const root = el('div', 'map-popup');
+  const title = el('a', 'map-popup__title', m.title);
+  title.href = m.href;
+  const status = el('span', `map-popup__status map-popup__status--${m.status}`, m.statusLabel);
+  root.append(title, el('div', 'map-popup__sub', m.subtitle), status);
+  if (m.snow) root.append(el('div', 'map-popup__snow', m.snow));
+  const more = el('a', 'map-popup__more', `${m.linkLabel} →`);
+  more.href = m.href;
+  root.append(more);
   return root;
+}
+
+const STATUS_RANK = Object.fromEntries(SNOW_STATUSES.map((s, i) => [s, i])) as Record<string, number>;
+
+const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** Keeps Google's required credit in step with the area on screen. */
+function trackGoogleCredit(map: LeafletMap, google: NonNullable<Basemap['google']>, isActive: () => boolean) {
+  let shown = '';
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const update = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const b = map.getBounds();
+      const box = { north: b.getNorth(), south: b.getSouth(), east: b.getEast(), west: b.getWest() };
+      void googleCopyright(google, Math.round(map.getZoom()), box, (u) => fetch(u)).then((text) => {
+        const next = text && isActive() ? escapeHtml(text) : '';
+        if (next === shown) return;
+        if (shown) map.attributionControl.removeAttribution(shown);
+        if (next) map.attributionControl.addAttribution(next);
+        shown = next;
+      }).catch(() => {});
+    }, 300);
+  };
+  map.on('moveend baselayerchange', update);
+  update();
 }
 
 const isTouch = () => typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
 
 export function ResortMap({
   markers, pistes = false, pisteData = null, runLabel, liftLabel, layerNames, tapToMove,
-  center, zoom = 5, bounds, fitToMarkers = false, viewKey = '', label, class: className,
+  center, zoom = 5, bounds, fitToMarkers = false, viewKey = '', label, legend, lang, class: className,
 }: Props) {
-  const el = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState<{ L: Leaflet; map: LeafletMap; layer: LayerGroup; pisteLayer: LayerGroup; snowMap: TileLayer | null } | null>(null);
   const [locked, setLocked] = useState(false);
   const boundsKey = bounds ? bounds.flat().join(',') : '';
@@ -66,44 +104,74 @@ export function ResortMap({
     let cancelled = false;
     let map: LeafletMap | null = null;
     void import('leaflet').then((L) => {
-      if (cancelled || !el.current) return;
+      if (cancelled || !box.current) return;
       const lock = Boolean(tapToMove) && isTouch();
       // Quarter zoom steps let all of Japan fill the map instead of snapping to a wider view.
-      map = L.map(el.current, { preferCanvas: true, dragging: !lock, tapHold: false, zoomSnap: 0.25 });
+      map = L.map(box.current, { preferCanvas: true, dragging: !lock, tapHold: false, zoomSnap: 0.25 });
       if (center) map.setView(center, zoom);
       else if (bounds) map.fitBounds(bounds);
       else map.setView(JAPAN, 5);
-      const standard = L.tileLayer(MAP_TILES.base.url, { attribution: MAP_TILES.base.attribution, maxZoom: MAP_TILES.base.maxZoom }).addTo(map);
-      if (layerNames) {
-        const terrain = L.tileLayer(MAP_TILES.terrain.url, { attribution: MAP_TILES.terrain.attribution, maxZoom: MAP_TILES.terrain.maxZoom });
-        L.control.layers({ [layerNames.standard]: standard, [layerNames.terrain]: terrain }, {}, { position: 'topright' }).addTo(map);
-      }
+      const created = map;
+      // Google needs a session first; the map, flags and runs show while it loads.
+      void chooseBasemaps({ key: GOOGLE_KEY, lang, terrain: Boolean(layerNames), fetchFn: (u, init) => fetch(u, init) }).then((maps) => {
+        if (cancelled) return;
+        const tiles = (b: Basemap) =>
+          L.tileLayer(b.url, { attribution: b.attribution, maxZoom: b.maxZoom, ...(b.subdomains ? { subdomains: b.subdomains } : {}) });
+        const standard = tiles(maps.standard).addTo(created);
+        standard.bringToBack();
+        const terrain = maps.terrain ? tiles(maps.terrain) : null;
+        if (layerNames && terrain) {
+          L.control.layers({ [layerNames.standard]: standard, [layerNames.terrain]: terrain }, {}, { position: 'topright' }).addTo(created);
+        }
+        const google = maps.standard.google;
+        if (google) {
+          created.getContainer().classList.add('map--google');
+          trackGoogleCredit(created, google, () => created.hasLayer(standard) || Boolean(terrain && created.hasLayer(terrain)));
+        }
+      });
       const snowMap = pistes
         ? L.tileLayer(MAP_TILES.pistes.url, { attribution: MAP_TILES.pistes.attribution, maxZoom: MAP_TILES.pistes.maxZoom }).addTo(map)
         : null;
+      // Smaller flags when zoomed out, so a whole region's resorts don't pile up.
+      const sizeFlags = () => {
+        const z = created.getZoom();
+        created.getContainer().dataset.flags = z < 7 ? 'small' : z < 9 ? 'medium' : 'large';
+      };
+      created.on('zoomend', sizeFlags);
+      sizeFlags();
       setLocked(lock);
       setReady({ L, map, layer: L.layerGroup().addTo(map), pisteLayer: L.layerGroup().addTo(map), snowMap });
     });
     return () => {
       cancelled = true;
+      // Stop any zoom animation first: Leaflet errors if one ends after the map is gone.
+      map?.stop();
       map?.remove();
       setReady(null);
     };
-  }, [pistes, center?.[0], center?.[1], zoom, boundsKey]);
+  }, [pistes, center?.[0], center?.[1], zoom, boundsKey, lang]);
 
   useEffect(() => {
-    if (!ready || !el.current) return;
+    if (!ready || !box.current) return;
     const { L, map, layer } = ready;
     layer.clearLayers();
-    const styles = getComputedStyle(el.current);
     for (const marker of markers) {
-      const cssVar = markerColorVar(marker.status).slice(4, -1); // "--st-open"
-      const color = styles.getPropertyValue(cssVar).trim() || '#2563eb';
-      L.circleMarker([marker.lat, marker.lon], {
-        radius: 7, color: '#ffffff', weight: 2, fillColor: color, fillOpacity: 0.95,
+      const icon = L.divIcon({
+        html: flagHtml(marker.status),
+        className: `flag-marker flag-marker--${marker.status}`,
+        iconSize: [30, 38],
+        iconAnchor: [7, 35],
+        popupAnchor: [8, -32],
+        tooltipAnchor: [16, -22],
+      });
+      L.marker([marker.lat, marker.lon], {
+        icon,
+        title: `${marker.title} · ${marker.statusLabel}`,
+        // Open resorts stand in front of closed ones where flags overlap.
+        zIndexOffset: (SNOW_STATUSES.length - (STATUS_RANK[marker.status] ?? 0)) * 100,
+        riseOnHover: true,
       })
-        .bindTooltip(marker.title)
-        .bindPopup(() => popupContent(marker))
+        .bindPopup(() => popupContent(marker), { className: 'map-popup-wrap', minWidth: 180 })
         .addTo(layer);
     }
     if (!center && !bounds) {
@@ -140,11 +208,11 @@ export function ResortMap({
     if (!ready || center || !bounds) return;
     const { L, map } = ready;
     if (fitToMarkers && markers.length > 1) {
-      map.fitBounds(L.latLngBounds(markers.map((x) => [x.lat, x.lon])), { padding: [24, 24], maxZoom: 11 });
+      map.fitBounds(L.latLngBounds(markers.map((x) => [x.lat, x.lon])), { padding: [24, 24], maxZoom: 11, animate: false });
     } else if (fitToMarkers && markers[0]) {
-      map.setView([markers[0].lat, markers[0].lon], 11);
+      map.setView([markers[0].lat, markers[0].lon], 11, { animate: false });
     } else {
-      map.fitBounds(bounds);
+      map.fitBounds(bounds, { animate: false });
     }
     // Re-applied only on a new view request, not on every marker change.
   }, [ready, viewKey, fitToMarkers]);
@@ -156,7 +224,17 @@ export function ResortMap({
 
   return (
     <div class="map-wrap">
-      <div ref={el} class={className ? `map ${className}` : 'map'} role="region" aria-label={label} />
+      <div ref={box} class={className ? `map ${className}` : 'map'} role="region" aria-label={label} />
+      {legend && legend.items.length > 0 && (
+        <ul class="map-legend" aria-label={legend.title}>
+          {legend.items.map((item) => (
+            <li key={item.status}>
+              <span class={`map-legend__flag st--${item.status}`} aria-hidden="true" />
+              {item.label}
+            </li>
+          ))}
+        </ul>
+      )}
       {locked && tapToMove && (
         <button type="button" class="map__unlock" onClick={unlock}>
           {tapToMove}

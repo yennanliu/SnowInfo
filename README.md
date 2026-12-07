@@ -23,6 +23,16 @@ npm run build          # production build in dist/
 
 CI runs data validation, typecheck, lint, unit tests, build and the Playwright tests on every pull request. The Playwright tests mock Open-Meteo and the map tiles, so they never depend on live services.
 
+## Google Maps (optional)
+
+Maps use OpenStreetMap tiles by default. To use Google Maps instead, set a Google Maps Platform key with the **Map Tiles API** enabled:
+
+1. In Google Cloud, create an API key, enable the Map Tiles API, and restrict the key to HTTP referrer `https://yennj12.js.org/*` and to the Map Tiles API. A billing account is required; check Google's current free monthly quota.
+2. In the GitHub repo: Settings → Secrets and variables → Actions → New repository secret, named `GOOGLE_MAPS_API_KEY`.
+3. Re-run the "Deploy to GitHub Pages" workflow.
+
+The key is built into the page as `VITE_GOOGLE_MAPS_KEY`, so it is visible to visitors; the referrer restriction is what protects it. Locally, put `VITE_GOOGLE_MAPS_KEY=...` in `.env.local`. When the key is missing or Google refuses it, the maps fall back to OpenStreetMap. Runs, lifts and flags are drawn the same way on either base map.
+
 ## Status overrides
 
 `public/data/status-overrides.json` holds statuses confirmed from official resort news. Each entry needs `resortId`, `status`, `sourceUrl` (https) and `updatedAt` (YYYY-MM-DD), and optionally `note: { en, zhTW }`. An entry older than 7 days is ignored. `npm run validate-data` checks the file. Pushes to `main` deploy to GitHub Pages.

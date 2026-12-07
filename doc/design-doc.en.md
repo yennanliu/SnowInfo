@@ -88,7 +88,7 @@ flowchart LR
   end
   subgraph Public["Public services"]
     M["Open-Meteo API (free tier)"]
-    T["Map tile servers<br/>OSM + OpenSnowMap"]
+    T["Map tile servers<br/>Google Map Tiles or OSM, + OpenSnowMap"]
   end
   R --> L
   L -- coordinates --> W
@@ -106,7 +106,7 @@ The static host only serves files; the browser loads them, pulls weather and map
 | Build | Vite + TypeScript | Fast dev server, typed data model, static output |
 | UI | Preact (about 4 KB) + Preact Signals | Components and state without React's size; plain JSX |
 | Routing | Hash router (`#/`, `#/resort/:id`) | Works on any static host with no rewrite rules |
-| Map | Leaflet + OSM base tiles + OpenSnowMap piste overlay; canvas-drawn status dots | Light, no API key; 200+ small dots stay fast on canvas and keep each status colour visible (no clustering) |
+| Map | Leaflet with Google Map Tiles API 2D tiles when a key is set at build time (`VITE_GOOGLE_MAPS_KEY`), else OSM tiles; OpenSnowMap piste overlay; one SVG flag per resort in its status colour | Leaflet keeps the drawn runs, lifts and flags the same on either base map; Google needs a billed key, so the site still works without one. Flags shrink when zoomed out so a region's resorts don't pile up (no clustering) |
 | Styling | Plain CSS with custom properties, light and dark themes | No CSS framework to learn or ship |
 | i18n | One typed dictionary per language (`en`, `zh-TW`) in `src/i18n.ts` | Two languages do not need a library; missing keys fail typecheck |
 | Tests | Vitest for status logic and data validation; Playwright smoke test | Status rules and data quality are the real risks |
@@ -216,15 +216,23 @@ Open-Meteo accepts comma-separated `latitude` and `longitude` lists. The client 
 
 ## Pages and UI
 
-The site has two pages: a resort list with a map, and a resort detail page. Both are mobile-first. The theme follows the system setting unless the reader picks light or dark in the header; the choice is saved.
+The site has three pages: a landing page, a resort list with a map, and a resort detail page. Both are mobile-first. The theme follows the system setting unless the reader picks light or dark in the header; the choice is saved.
 
-### Resort list (`#/`)
+### Landing page (`#/`)
 
-- Header: site name, theme switch (system / light / dark), language switch (EN / 繁中). The "Weather updated" time sits above the cards.
+- Headline, a search box that opens the list with the query, and buttons to browse all resorts or only open ones.
+- Live numbers: open now, number of ski areas, deepest snow, and when the weather was updated (Japan time).
+- The six resorts with the deepest snow, a map of every resort as flags, links per region, where the data comes from, and download links for the raw data.
+- Links shared before the landing page existed (`#/?q=…`) open the list and are rewritten to `#/resorts?q=…`.
+
+### Resort list (`#/resorts`)
+
+- Header: site name, Home / Resorts tabs, theme switch (system / light / dark), language switch (EN / 繁中).
+- Overview above the filters: open resorts out of all resorts that match the search and place filters, with a bar for the share (the status chips don't change it, so the total stays the size of the area); when the weather and the resort list were last updated, in Japan time; and download links for the raw data (resorts.json, conditions.json, the resort CSV and the daily history CSVs).
 - Filters: region, prefecture, city/town (with resort counts, narrowed by the region and prefecture), status (multi-select chips), and search in English, Japanese or Traditional Chinese. Filters are kept in the URL query so a view can be shared. On phones the dropdowns fold behind a "Filters" button that counts the active ones, and the status chips scroll sideways in one row.
 - Sort: status (open first), snow depth, name, planned opening date.
 - Maps open centred on Japan's main islands and zoom to the results only when a place filter (search, region, prefecture or town) is set; status chips don't move the map.
-- Wide screens (960 px and up): a map of all of Japan on the left, sticky while the cards scroll on the right; one dot per shown resort, coloured by status. Narrow screens: a List / Map toggle instead, with the map fitted to the shown resorts. Cards come 60 at a time with a "Show more" button; placeholder cards hold the space until weather arrives, so cards don't jump when statuses change.
+- Wide screens (960 px and up): a map of all of Japan on the left, sticky while the cards scroll on the right; one flag per shown resort, coloured by status, with a legend for the colours and a popup giving status, snow depth and a link. Narrow screens: a List / Map toggle instead, with the map fitted to the shown resorts. Cards come 60 at a time with a "Show more" button; placeholder cards hold the space until weather arrives, so cards don't jump when statuses change.
 - Card content: name (EN or zh-TW, with Japanese below), prefecture, status badge, estimated snow depth with a small bar against the depth needed to open, planned season dates.
 
 ### Resort detail (`#/resort/:id`)

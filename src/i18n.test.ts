@@ -1,4 +1,4 @@
-import { detectLang, displayName, formatDateFor, placeName, t } from './i18n';
+import { detectLang, displayName, formatDateFor, formatUpdated, placeName, t } from './i18n';
 import { makeResort } from './test/fixtures';
 
 describe('i18n', () => {
@@ -49,5 +49,12 @@ describe('i18n', () => {
     expect(place('Gunma', 'みなかみ町')).toBe('群馬縣みなかみ町');
     // Unknown names fall back to the town alone rather than mixing scripts.
     expect(place('Atlantis', '某町')).toBe('某町');
+  });
+});
+
+describe('formatUpdated', () => {
+  it('shows the time in Japan, labelled as such', () => {
+    expect(formatUpdated('en', '2026-12-07T06:17:00Z')).toBe('Dec 7, 15:17 JST');
+    expect(formatUpdated('zh-TW', '2026-12-07T06:17:00Z')).toMatch(/^12月7日.*15:17 日本時間$/);
   });
 });

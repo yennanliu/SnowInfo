@@ -10,12 +10,13 @@ import { computeStatus, todayInJapan } from './data/status';
 import { loadConditions } from './data/weather';
 import { filtersToQuery, queryToFilters, type Filters, type ResortView } from './filters';
 import { detectLang, t, type Lang } from './i18n';
+import { Landing } from './pages/Landing';
 import { ResortDetail } from './pages/ResortDetail';
 import { ResortList, type LoadState, type WeatherState } from './pages/ResortList';
-import { useHashRoute } from './router';
+import { listHref as toListHref, useHashRoute } from './router';
 import type { Conditions, Resort, StatusOverride } from './types';
 import { applyTheme, readTheme, THEME_KEY, type Theme } from './theme';
-import { hashQuery, withHashQuery } from './url';
+import { hashQuery } from './url';
 
 const LANG_KEY = 'snowinfo:lang';
 /** After this, show season-only status instead of waiting for Open-Meteo. */
@@ -64,13 +65,21 @@ export function App() {
     }
   }, [theme]);
 
+  // A link from the landing page carries filters in the URL; pick them up on arrival.
+  // Runs before the effect below, which rewrites the URL from the filters.
+  useEffect(() => {
+    if (route.name === 'list') setFilters(queryToFilters(hashQuery(window.location.hash)));
+  }, [route]);
+
   useEffect(() => {
     if (route.name !== 'list') return;
-    const next = withHashQuery(window.location.hash, filtersToQuery(filters));
-    if (next !== (window.location.hash || '#/')) history.replaceState(null, '', next);
+    // Also moves old "#/?q=x" links to "#/resorts?q=x".
+    const next = toListHref(filtersToQuery(filters));
+    if (next !== window.location.hash) history.replaceState(null, '', next);
   }, [filters, route.name]);
 
   useEffect(() => window.scrollTo?.(0, 0), [route.name]);
+
 
   useEffect(() => {
     Promise.all([loadResorts(), loadOverrides()])
@@ -99,9 +108,11 @@ export function App() {
     return { status: 'ready', views };
   }, [data, conditions, today]);
 
-  const listHref = withHashQuery('#/', filtersToQuery(filters));
+  const listHref = toListHref(filtersToQuery(filters));
   let page;
-  if (route.name === 'list') {
+  if (route.name === 'home') {
+    page = <Landing state={state} weather={weather} lang={lang} />;
+  } else if (route.name === 'list') {
     page = <ResortList state={state} weather={weather} filters={filters} onFiltersChange={setFilters} lang={lang} />;
   } else if (state.status !== 'ready') {
     page = <ResortList state={state} weather={weather} filters={filters} onFiltersChange={setFilters} lang={lang} />;
@@ -123,12 +134,16 @@ export function App() {
       <header class="site-header">
         <div>
           {route.name === 'list' ? (
-            <h1 class="site-title"><a href={listHref}>{logo}SnowInfo</a></h1>
+            <h1 class="site-title"><a href="#/">{logo}SnowInfo</a></h1>
           ) : (
-            <p class="site-title"><a href={listHref}>{logo}SnowInfo</a></p>
+            <p class="site-title"><a href="#/">{logo}SnowInfo</a></p>
           )}
           <p class="muted">{t(lang, 'site.tagline')}</p>
         </div>
+        <nav class="site-nav" aria-label="SnowInfo">
+          <a href="#/" aria-current={route.name === 'home' ? 'page' : undefined}>{t(lang, 'nav.home')}</a>
+          <a href={listHref} aria-current={route.name === 'list' ? 'page' : undefined}>{t(lang, 'nav.resorts')}</a>
+        </nav>
         <div class="site-header__controls">
           <ThemeSwitch theme={theme} onChange={setTheme} lang={lang} />
           <LangSwitch lang={lang} onChange={setLang} />

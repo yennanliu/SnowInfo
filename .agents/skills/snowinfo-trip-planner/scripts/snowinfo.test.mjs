@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { computeStatus as siteStatus } from '../../../../src/data/status';
 import {
-  audit, busesFrom, computeStatus, dayCost, dayPass, distanceKm, find, normalsIndex, parseArgs, parsePlace, seasonOf, seasonOn, typicalOn,
+  audit, busesFrom, transfers, transfersMarkdown, computeStatus, dayCost, dayPass, distanceKm, find, normalsIndex, parseArgs, parsePlace, seasonOf, seasonOn, typicalOn,
 } from './snowinfo.mjs';
 
 const season = { plannedOpen: '2026-12-10', plannedClose: '2027-03-31', approximate: false };
@@ -174,5 +174,37 @@ describe('makeLoader', () => {
     expect(await load.resorts()).toEqual([]);
     expect(await load.details('a')).toBeNull();
     expect(await load.details('b')).toBeNull();
+  });
+});
+
+describe('transfers', () => {
+  const file = {
+    checkedAt: '2026-12-07',
+    routes: [
+      { from: 'new-chitose', to: 'sapporo', mode: 'bus', operator: { en: 'Airport bus', zhTW: '機場巴士' }, stops: { en: 'Sapporo Station', zhTW: '札幌站' }, adult: 1500, child: 750, note: { en: 'One way', zhTW: '單程' }, sources: ['https://bus.example'] },
+      { from: 'new-chitose', to: 'sapporo', mode: 'train', operator: { en: 'JR', zhTW: 'JR' }, stops: { en: 'Sapporo', zhTW: '札幌' }, adult: 1230, reserved: 2230, note: { en: 'One way', zhTW: '單程' }, sources: ['https://jr.example'] },
+    ],
+  };
+  const load = { transfers: async () => file };
+
+  it('lists the saved fares, filtered by place', async () => {
+    expect((await transfers(load, {})).routes).toHaveLength(2);
+    expect((await transfers(load, { from: 'sapporo' })).routes).toHaveLength(2);
+    expect((await transfers(load, { from: 'otaru' })).routes).toEqual([]);
+    const md = transfersMarkdown(await transfers(load, {}));
+    expect(md).toContain('| New Chitose Airport → Sapporo Station | Airport bus | Sapporo Station | ¥1,500 | ¥750 |');
+    expect(md).toContain('¥1,230 (reserved ¥2,230)');
+    expect(transfersMarkdown(await transfers({ transfers: async () => null }, {}))).toMatch(/^No transfers saved/);
+  });
+
+  it('reads the real file', async () => {
+    const { makeLoader } = await import('./snowinfo.mjs');
+    const t = await transfers(makeLoader(`${process.cwd()}/public/data/`), { from: 'new-chitose' });
+    expect(t.routes.map((r) => r.mode).sort()).toEqual(['bus', 'train']);
+    for (const r of t.routes) {
+      expect(r.adult).toBeGreaterThan(0);
+      expect(r.sources.every((u) => /^https:\/\//.test(u))).toBe(true);
+      expect(r.operator.zhTW && r.note.zhTW && r.stops.zhTW).toBeTruthy();
+    }
   });
 });

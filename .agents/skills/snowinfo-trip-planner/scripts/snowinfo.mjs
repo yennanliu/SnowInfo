@@ -191,6 +191,7 @@ export function makeLoader(base = DEFAULT_DATA, fetchFn = globalThis.fetch) {
     details: (id) => get(`details/${id}.json`),
     normals: (id) => get(`normals/${id}.json`),
     pistes: (id) => get(`pistes/${id}.json`),
+    transfers: () => get('transfers.json'),
   };
 }
 
@@ -397,6 +398,25 @@ export function findMarkdown(res) {
   return lines.join('\n');
 }
 
+/** Airport and city transfers (public/data/transfers.json), optionally only those touching one base. */
+export async function transfers(load, opts = {}) {
+  const file = (await load.transfers?.()) ?? { checkedAt: null, routes: [] };
+  const routes = opts.from ? file.routes.filter((r) => r.from === opts.from || r.to === opts.from) : file.routes;
+  return { checkedAt: file.checkedAt, routes };
+}
+
+export function transfersMarkdown(t) {
+  const yen = (n) => (n ? `¥${n.toLocaleString('en-US')}` : '–');
+  if (!t.routes.length) return 'No transfers saved for that place. Search the operators\' own pages, and say the fare is from a search.';
+  return [
+    `Transfers from the official pages, checked ${t.checkedAt}. One-way fares.`, '',
+    table(['From → to', 'How', 'Stops', 'Adult', 'Child', 'Note', 'Source'], t.routes.map((r) => [
+      `${BASES[r.from]?.name ?? r.from} → ${BASES[r.to]?.name ?? r.to}`, r.operator.en, r.stops.en,
+      r.reserved ? `${yen(r.adult)} (reserved ${yen(r.reserved)})` : yen(r.adult), yen(r.child), r.note.en, r.sources.join(' '),
+    ])),
+  ].join('\n');
+}
+
 export function auditMarkdown(a) {
   return [
     `Data audit for ${a.name} (\`${a.id}\`), ${a.today}, season ${a.season}. Overall confidence ${a.overall}/100 (fields with data).`, '',
@@ -413,6 +433,7 @@ Commands
   resort    Everything about one resort: <id>
   audit     How trustworthy one resort's data is: <id>, or --all for coverage
   bases     Places you can use with --from
+  transfers Airport and city transfer fares (bus, train); --from <base> to filter
 
 Options
   --from <base|lat,lon>     Distance, buses and day cost from here (see \`bases\`)
@@ -454,6 +475,7 @@ async function main(argv) {
   const load = makeLoader(opts.data ?? DEFAULT_DATA);
   const print = (x, md) => console.log(opts.json ? JSON.stringify(x, null, 2) : md(x));
   if (cmd === 'bases') return print(BASES, (b) => table(['--from', 'Place', 'Lat, lon'], Object.entries(b).map(([k, v]) => [k, v.name, `${v.lat}, ${v.lon}`])));
+  if (cmd === 'transfers') return print(await transfers(load, opts), transfersMarkdown);
   if (cmd === 'find') return print(await find(load, opts), findMarkdown);
   if (cmd === 'resort') {
     if (!arg) throw new Error('resort needs an id; use `find --q <name>` to look one up');

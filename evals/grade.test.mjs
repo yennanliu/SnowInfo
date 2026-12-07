@@ -46,6 +46,18 @@ describe('grade', () => {
     expect(t.checks.find((c) => c.name === 'prices')?.detail).toContain('¥5,900');
   });
 
+  it('does not check prices the answer itself marks as unsure', () => {
+    // From a real run: a fare looked up on the web, rated Low and kept out of the total.
+    const row = '| Fact | Confidence | Note |\n|---|---|---|\n| Airport bus fare | Low | Sources disagree: ¥1,030, ¥1,100, or ¥1,500. Check Chuo Bus. |';
+    expect(priceClaims(row)).toEqual([]);
+    expect(priceClaims('| 項目 | 把握 |\n|---|---|\n| 機場巴士 ¥1,030 | 低 |')).toEqual([]);
+    expect(priceClaims('- Airport bus ¥1,030 (not confirmed, check the operator)')).toEqual([]);
+    expect(priceClaims('- 機場巴士約 ¥1,030（未確認）')).toEqual([]);
+    // Stated as fact, it is still checked, and so is a High row.
+    expect(priceClaims('- Airport bus ¥1,030 each way').map((c) => c.yen)).toEqual([1030]);
+    expect(priceClaims('| Fact | Confidence |\n|---|---|\n| Bus ¥1,030 | High |').map((c) => c.yen)).toEqual([1030]);
+  });
+
   it('does not check totals, rentals or hotels, which are sums or live prices', () => {
     expect(priceClaims('| Item | Cost |\n|---|---|\n| Total | ¥99,999 |\n| Hotel | ¥12,345 |\nRental about ¥5,500 a day').map((c) => c.yen)).toEqual([]);
     expect(priceClaims('| Resort | Day pass | Hotel |\n|---|---|---|\n| Teine | ¥6,500 | ¥12,000 |').map((c) => c.yen)).toEqual([6500]);
@@ -99,6 +111,9 @@ it('reads the real data', () => {
   expect(real.resorts.get('sapporo-teine')?.[1]).toBe('Sapporo Teine Ski Area');
   expect(real.yen.size).toBeGreaterThan(100);
   expect(real.fares.length).toBeGreaterThan(20);
+  // Airport transfers count as data too: ¥1,500 bus, ¥1,230 JR, and both ways.
+  for (const n of [1500, 750, 1230, 2230]) expect(real.yen.has(n)).toBe(true);
+  expect(explainable(real).has(2460)).toBe(true);
 });
 
 it('reports a table of checks and the failures', () => {

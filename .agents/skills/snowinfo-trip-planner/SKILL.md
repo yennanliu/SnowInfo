@@ -38,6 +38,7 @@ node scripts/snowinfo.mjs resort sapporo-teine --from sapporo --date 2027-02-10
 node scripts/snowinfo.mjs audit sapporo-teine     # per-field confidence
 node scripts/snowinfo.mjs audit --all             # coverage of the whole data set
 node scripts/snowinfo.mjs bases                   # places for --from
+node scripts/snowinfo.mjs transfers               # New Chitose ↔ Sapporo bus and JR fares
 ```
 
 Run it with no arguments for all options. `find` shows Markdown tables; add
@@ -46,7 +47,7 @@ name (any language) into its id.
 
 **Without a shell (chat apps):** fetch the JSON files directly from
 `https://yennj12.js.org/SnowInfo/data/`: `resorts.json`, `conditions.json`,
-`details/<id>.json`, `normals/<id>.json`. See `references/data.md` for the fields and
+`details/<id>.json`, `normals/<id>.json`, `transfers.json`. See `references/data.md` for the fields and
 how the helper's numbers are worked out, so you can do the same by hand.
 
 Never invent a resort, price, bus or timetable. If SnowInfo does not have it,

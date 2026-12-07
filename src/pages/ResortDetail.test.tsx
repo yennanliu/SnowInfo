@@ -1,5 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/preact';
-import { ResortDetail } from './ResortDetail';
+import { ResortDetail, SITE_TITLE } from './ResortDetail';
 import { makeResort } from '../test/fixtures';
 import type { ResortView } from '../filters';
 
@@ -34,6 +34,13 @@ describe('ResortDetail', () => {
     expect(screen.getByText('富良野滑雪場')).toBeTruthy();
     expect(screen.getByText('Snowing / base building')).toBeTruthy();
     expect(screen.getByRole('link', { name: /all resorts/i }).getAttribute('href')).toBe('#/?q=fu');
+  });
+
+  it('names the resort in the tab title, and restores it on leaving', async () => {
+    const { unmount } = render(<ResortDetail weather={ready} view={view} lang="zh-TW" today="2026-12-07" backHref="#/" />);
+    expect(document.title).toBe('富良野滑雪場 — SnowInfo');
+    unmount();
+    await waitFor(() => expect(document.title).toBe(SITE_TITLE));
   });
 
   it('puts the official website up front, opening in a new tab', () => {

@@ -15,6 +15,9 @@ import { displayName, formatFullDate, placeName, t, type Lang } from '../i18n';
 import type { Resort } from '../types';
 import type { WeatherState } from './ResortList';
 
+/** Same as <title> in index.html. */
+export const SITE_TITLE = 'SnowInfo — Japan Ski Resorts';
+
 interface Props {
   view: ResortView | undefined;
   weather: WeatherState;
@@ -59,6 +62,15 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
       current = false;
     };
   }, [id]);
+  // The tab and bookmark title name the resort; the site title comes back on leaving.
+  const titleName = view ? displayName(view.resort, lang).primary : null;
+  useEffect(() => {
+    if (!titleName) return;
+    document.title = `${titleName} — SnowInfo`;
+    return () => {
+      document.title = SITE_TITLE;
+    };
+  }, [titleName]);
   const osmCourses = useMemo(() => (pisteData ? coursesFromRuns(pisteData) : []), [pisteData]);
   const back = <a href={backHref} class="back-link">{t(lang, 'detail.back')}</a>;
   if (!view) {

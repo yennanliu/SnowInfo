@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Template for public/og-image.jpg (the link preview image). Render with `npm run og-image`. -->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    font-family: -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang TC', 'Noto Sans TC', sans-serif;
+    color: #fff;
+    background: radial-gradient(ellipse at 80% 0%, #3b82f6 0%, transparent 55%), linear-gradient(160deg, #1d4ed8 0%, #0b1f44 70%);
+  }
+  .body { position: absolute; left: 80px; top: 56px; right: 80px; }
+  .brand { display: flex; align-items: center; gap: 20px; font-size: 40px; font-weight: 700; letter-spacing: -0.5px; }
+  .brand svg { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.25); }
+  h1 { margin: 36px 0 0; font-size: 76px; line-height: 1.05; letter-spacing: -2px; font-weight: 800; }
+  .zh { margin: 18px 0 0; font-size: 44px; font-weight: 600; color: #dbeafe; }
+  .chips { display: flex; gap: 14px; margin-top: 32px; }
+  .chip { padding: 10px 22px; border-radius: 999px; font-size: 26px; font-weight: 600; background: rgb(255 255 255 / 0.14); border: 1px solid rgb(255 255 255 / 0.25); }
+  .ridge { position: absolute; left: 0; right: 0; bottom: 0; width: 1200px; height: 150px; }
+  .flake { position: absolute; color: rgb(255 255 255 / 0.5); }
+</style>
+</head>
+<body>
+  <span class="flake" style="right: 120px; top: 90px; font-size: 90px">❄</span>
+  <span class="flake" style="right: 300px; top: 220px; font-size: 44px">❄</span>
+  <span class="flake" style="right: 200px; top: 330px; font-size: 30px">❄</span>
+  <div class="body">
+    <div class="brand">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2563eb"/><path d="M8 50 26 22l9 13 6-8 15 23z" fill="#fff"/><path d="m26 22-5 8 5-3 4 3z" fill="#bfdbfe"/></svg>
+      SnowInfo
+    </div>
+    <h1>Japan’s ski resorts,<br />with live snow</h1>
+    <p class="zh">日本滑雪場，即時雪況一次看</p>
+    <div class="chips">
+      <span class="chip">Snow depth</span><span class="chip">Season dates</span><span class="chip">Trail maps</span><span class="chip">Buses &amp; tickets</span>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 190" preserveAspectRatio="none">
+    <path d="M0 190V110l120-50 90 40 140-80 120 72 80-30 150 66 110-52 130 60 120-44 140 50v98z" fill="#93c5fd" fill-opacity="0.35"/>
+    <path d="M0 190v-40l150-44 110 36 160-60 140 66 120-32 170 48 130-36 220 56v6z" fill="#eff6ff"/>
+  </svg>
+</body>
+</html>

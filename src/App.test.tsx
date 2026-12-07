@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/preact';
 
 const badgeText = () => document.querySelector('.card .badge')?.textContent;
-import { App } from './App';
+import { App, WEATHER_TIMEOUT_MS } from './App';
 import { sampleResort } from './test/fixtures';
 
 vi.mock('./components/ResortMap', () => ({ ResortMap: () => <div data-testid="map" /> }));
@@ -47,6 +47,17 @@ describe('App', () => {
   it('falls back to season dates when weather fails', async () => {
     vi.stubGlobal('fetch', mockFetch(false));
     render(<App />);
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/unavailable/));
+    expect(badgeText()).toBe('OpenEstimated');
+  });
+
+  it('falls back to season dates when weather takes too long', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    vi.setSystemTime(new Date('2027-01-10T00:30:00Z'));
+    const fetchFn = mockFetch();
+    vi.stubGlobal('fetch', vi.fn((url: string) => (url.startsWith('https://api.open-meteo.com/') ? new Promise(() => {}) : fetchFn(url))));
+    render(<App />);
+    await vi.advanceTimersByTimeAsync(WEATHER_TIMEOUT_MS);
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/unavailable/));
     expect(badgeText()).toBe('OpenEstimated');
   });

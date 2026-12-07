@@ -49,6 +49,12 @@ describe('WeatherOutlook', () => {
     expect(screen.getAllByRole('link')).toHaveLength(weatherLinks(at).length);
   });
 
+  it('opens the JMA maps at the resort', () => {
+    const links = weatherLinks(at);
+    expect(links.find((l) => l.key === 'outlook.jmaSnow')?.href).toBe('https://www.jma.go.jp/bosai/snow/#lat:43.340300/lon:142.383600/zoom:10/colordepth:normal/elements:snowd');
+    expect(links.find((l) => l.key === 'outlook.jmaRadar')?.href).toBe('https://www.jma.go.jp/bosai/nowc/#lat:43.340300/lon:142.383600/zoom:10/colordepth:normal/elements:hrpns&slmcs');
+  });
+
   it('opens Windy at the resort', () => {
     expect(weatherLinks(at).find((l) => l.key === 'outlook.windy')?.href).toBe('https://www.windy.com/?43.340,142.384,10');
   });

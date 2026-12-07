@@ -272,7 +272,7 @@ describe('ResortDetail weather outlook', () => {
     expect(next.textContent).toContain('28 cm');
     expect(next.textContent).toContain('No normal to compare');
     expect(screen.getByRole('img', { name: 'Daily snowfall, last 14 days and next 14' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: /JMA snow depth/ }).getAttribute('href')).toBe('https://www.jma.go.jp/bosai/snow/');
+    expect(screen.getByRole('link', { name: /JMA snow depth/ }).getAttribute('href')).toMatch(/^https:\/\/www\.jma\.go\.jp\/bosai\/snow\/#lat:/);
     expect(screen.getByRole('link', { name: /Windy/ }).getAttribute('href')).toContain('windy.com');
   });
 

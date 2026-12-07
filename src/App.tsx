@@ -10,10 +10,11 @@ import { computeStatus, todayInJapan } from './data/status';
 import { loadConditions } from './data/weather';
 import { filtersToQuery, queryToFilters, type Filters, type ResortView } from './filters';
 import { detectLang, t, type Lang } from './i18n';
+import { AiPlanner } from './pages/AiPlanner';
 import { Landing } from './pages/Landing';
 import { ResortDetail } from './pages/ResortDetail';
 import { ResortList, type LoadState, type WeatherState } from './pages/ResortList';
-import { listHref as toListHref, useHashRoute } from './router';
+import { AI_PATH, listHref as toListHref, useHashRoute } from './router';
 import type { Conditions, Resort, StatusOverride } from './types';
 import { applyTheme, readTheme, THEME_KEY, type Theme } from './theme';
 import { hashQuery } from './url';
@@ -112,6 +113,8 @@ export function App() {
   let page;
   if (route.name === 'home') {
     page = <Landing state={state} weather={weather} lang={lang} />;
+  } else if (route.name === 'ai') {
+    page = <AiPlanner lang={lang} />;
   } else if (route.name === 'list') {
     page = <ResortList state={state} weather={weather} filters={filters} onFiltersChange={setFilters} lang={lang} />;
   } else if (state.status !== 'ready') {
@@ -143,6 +146,7 @@ export function App() {
         <nav class="site-nav" aria-label="SnowInfo">
           <a href="#/" aria-current={route.name === 'home' ? 'page' : undefined}>{t(lang, 'nav.home')}</a>
           <a href={listHref} aria-current={route.name === 'list' ? 'page' : undefined}>{t(lang, 'nav.resorts')}</a>
+          <a href={AI_PATH} aria-current={route.name === 'ai' ? 'page' : undefined}>{t(lang, 'nav.ai')}</a>
         </nav>
         <div class="site-header__controls">
           <ThemeSwitch theme={theme} onChange={setTheme} lang={lang} />

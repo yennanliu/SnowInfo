@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'preact/hooks';
 import { hashPath, hashQuery } from './url';
 
-export type Route = { name: 'home' } | { name: 'list' } | { name: 'resort'; id: string } | { name: 'not_found' };
+export type Route = { name: 'home' } | { name: 'list' } | { name: 'ai' } | { name: 'resort'; id: string } | { name: 'not_found' };
 
 export function parseRoute(hash: string): Route {
   const path = hashPath(hash);
   // "#/?q=x" is how list links looked before the landing page; keep them working.
   if (path === '/') return hashQuery(hash) ? { name: 'list' } : { name: 'home' };
   if (path === '/resorts') return { name: 'list' };
+  if (path === '/ai') return { name: 'ai' };
   const m = /^\/resort\/([^/]+)$/.exec(path);
   if (m?.[1]) return { name: 'resort', id: decodeURIComponent(m[1]) };
   return { name: 'not_found' };
@@ -15,6 +16,8 @@ export function parseRoute(hash: string): Route {
 
 export const LIST_PATH = '#/resorts';
 export const listHref = (query: string) => (query ? `${LIST_PATH}?${query}` : LIST_PATH);
+
+export const AI_PATH = '#/ai';
 
 export const resortHref = (id: string) => `#/resort/${encodeURIComponent(id)}`;
 

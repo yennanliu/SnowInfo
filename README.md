@@ -6,7 +6,7 @@ A static, frontend-only website for Japan's ski resorts: season dates, snow stat
 - Plan: [doc/plan.en.md](doc/plan.en.md) · [繁體中文](doc/plan.zh-tw.md)
 - Ideas for what to add next: [doc/roadmap.en.md](doc/roadmap.en.md) · [繁體中文](doc/roadmap.zh-tw.md)
 - Resort data: [data/resort-list.csv](data/resort-list.csv) ([how to maintain it](data/README.md))
-- Ask an AI assistant (Claude, Codex, Gemini) to plan a ski trip from this data: [doc/llm-skills.en.md](doc/llm-skills.en.md) · [繁體中文](doc/llm-skills.zh-tw.md)
+- Ask an AI assistant (Claude, Codex, Gemini) to plan a ski trip from this data: [doc/llm-skills.en.md](doc/llm-skills.en.md) · [繁體中文](doc/llm-skills.zh-tw.md) · on the site: [AI planner](https://yennj12.js.org/SnowInfo/#/ai)
 
 ## Develop
 

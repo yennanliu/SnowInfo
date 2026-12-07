@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * SnowInfo query helper for the trip-planner skill. Node 18+, no dependencies.
  *
@@ -168,10 +167,13 @@ export function makeLoader(base = DEFAULT_DATA, fetchFn = globalThis.fetch) {
         if (isUrl) {
           const res = await fetchFn(root + path);
           if (res.status === 404) return null;
+          // Some static hosts answer a missing file with their HTML page instead of a 404.
+          if (res.ok && /text\/html/i.test(res.headers?.get?.('content-type') ?? '')) return null;
           if (!res.ok) throw new Error(`${root + path}: HTTP ${res.status}`);
           return res.json();
         }
-        const { readFile } = await import('node:fs/promises');
+        const fsModule = 'node:fs/promises'; // a variable, so browser bundlers leave it alone
+        const { readFile } = await import(/* @vite-ignore */ fsModule);
         try {
           return JSON.parse(await readFile(root + path, 'utf8'));
         } catch (e) {
@@ -248,7 +250,8 @@ export async function find(load, opts) {
     fresh: (a, b) => (b.snowfall7dCm ?? -1) - (a.snowfall7dCm ?? -1),
     distance: (a, b) => (a.km ?? 1e9) - (b.km ?? 1e9),
     price: (a, b) => (a.dayPass?.adult ?? 1e9) - (b.dayPass?.adult ?? 1e9),
-    cost: (a, b) => (a.dayCost?.total ?? 1e9) - (b.dayCost?.total ?? 1e9),
+    // A cost with the bus counted beats one that leaves travel out, however cheap the pass.
+    cost: (a, b) => Number(Boolean(b.dayCost?.includesBus)) - Number(Boolean(a.dayCost?.includesBus)) || (a.dayCost?.total ?? 1e9) - (b.dayCost?.total ?? 1e9),
     size: (a, b) => (b.stats?.runs ?? -1) - (a.stats?.runs ?? -1),
   }[opts.sort ?? (from ? 'distance' : 'snow')];
   if (!by) throw new Error(`Unknown sort "${opts.sort}". Use snow, fresh, distance, price, cost or size.`);
@@ -464,7 +467,8 @@ async function main(argv) {
   throw new Error(`Unknown command "${cmd}"\n\n${HELP}`);
 }
 
-const isMain = import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('snowinfo.mjs');
+// Also imported by the website's AI page, where there is no `process`.
+const isMain = typeof process !== 'undefined' && (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('snowinfo.mjs'));
 if (isMain) {
   main(process.argv.slice(2)).catch((e) => {
     console.error(`Error: ${e.message}`);

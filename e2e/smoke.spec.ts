@@ -261,6 +261,43 @@ test.describe('resort detail', () => {
   });
 });
 
+test.describe('AI planner page', () => {
+  test('explains the skill, runs the live demo and offers the download', async ({ page, request, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./');
+    await page.getByRole('link', { name: 'See the AI planner' }).click();
+    await expect(page).toHaveURL(/#\/ai$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Plan your ski trip with an AI assistant');
+    const table = page.locator('.demo__table');
+    await expect(table.locator('tbody tr').first()).toBeVisible();
+    await page.getByRole('group', { name: 'Features' }).getByRole('button', { name: 'Night skiing' }).click();
+    await expect(page.getByText(/--feature night --sort cost/)).toBeVisible();
+    await table.getByRole('button', { name: 'Audit' }).first().click();
+    await expect(page.getByText(/How sure is the data for .+: \d+\/100/)).toBeVisible();
+    await page.getByRole('tab', { name: 'Codex CLI' }).click();
+    await expect(page.getByText('cp -r .agents/skills/snowinfo-trip-planner ~/.agents/skills/')).toBeVisible();
+    const zip = await request.get('./snowinfo-trip-planner.zip');
+    expect(zip.status()).toBe(200);
+    expect((await zip.body()).subarray(0, 4).toString('hex')).toBe('504b0304');
+    const { scroll, client } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+    expect(scroll).toBeLessThanOrEqual(client);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`no serious axe violations on the AI page with the demo and an audit open (${colorScheme})`, async ({ page, apis }) => {
+      void apis;
+      await page.emulateMedia({ colorScheme });
+      await page.goto('./#/ai');
+      await page.locator('.demo__table').getByRole('button', { name: 'Audit' }).first().click();
+      await expect(page.locator('.audit-list')).toBeVisible();
+      const results = await new AxeBuilder({ page }).analyze();
+      const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+    });
+  }
+});
+
 test.describe('accessibility', () => {
   for (const [path, colorScheme] of [
     ['./', 'light'], ['./#/resorts', 'light'], ['./#/resort/furano', 'light'],

@@ -4,6 +4,7 @@
  "liveCams": [],
  "courses": [],
  "tickets": {
+  "season": "2024-25",
   "rows": [
    {
     "type": "other",

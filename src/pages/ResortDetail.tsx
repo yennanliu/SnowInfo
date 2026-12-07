@@ -24,11 +24,12 @@ function countdown(resort: Resort, today: string, lang: Lang): string | null {
   if (!s || resort.availability === 'not_operating' || today > s.plannedClose) return null;
   if (today < s.plannedOpen) {
     const n = daysBetween(today, s.plannedOpen);
-    return t(lang, 'detail.opensIn', { n });
+    return n === 1 ? t(lang, 'detail.opensTomorrow') : t(lang, 'detail.opensIn', { n });
   }
   if (today === s.plannedOpen) return t(lang, 'detail.opensToday');
   const n = daysBetween(today, s.plannedClose);
-  return n === 0 ? t(lang, 'detail.closesToday') : t(lang, 'detail.closesIn', { n });
+  if (n === 0) return t(lang, 'detail.closesToday');
+  return n === 1 ? t(lang, 'detail.closesTomorrow') : t(lang, 'detail.closesIn', { n });
 }
 
 export function ResortDetail({ view, weather, lang, today, backHref }: Props) {

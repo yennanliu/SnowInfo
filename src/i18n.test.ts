@@ -7,6 +7,11 @@ describe('i18n', () => {
     expect(t('zh-TW', 'status.open')).toBe('營業中');
   });
 
+  it('names Chugoku so it is not read as China in zh-TW', () => {
+    expect(t('zh-TW', 'region.chugoku')).toBe('中國地方');
+    expect(t('zh-TW', 'filters.prefecture')).toBe('都道府縣');
+  });
+
   it('fills in variables', () => {
     expect(t('en', 'list.count', { n: 3 })).toBe('3 resorts');
     expect(t('zh-TW', 'list.count', { n: 3 })).toBe('共 3 個雪場');

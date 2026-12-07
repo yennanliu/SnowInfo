@@ -1,0 +1,44 @@
+# data/
+
+## resort-list.csv
+
+The master list of resorts in scope for SnowInfo v1: every resort on NAVITIME's ski page plus every ski area in Hokkaido. One row per resort. `public/data/resorts.json` (the app's data) is built from these rows plus details from official sites.
+
+Status as of 2026-12-07:
+
+| Source | Rows | State |
+| --- | --- | --- |
+| [SnowJapan, Hokkaido](https://www.snowjapan.com/ski-areas-in-japan/hokkaido) | 126 | Imported 2026-12-07 |
+| [NAVITIME ski page](https://japantravel.navitime.com/zh-tw/area/jp/feature/skiSnowboard) | 0 | Waiting: the site blocks automated fetches, so its list must be copied by hand |
+
+Of the 126 Hokkaido rows, 112 have a planned season, 12 are unconfirmed, and 2 are not operating in 2026–27 (`asahi`, `inosawa-shimin`).
+
+### Columns
+
+| Column | Required | Meaning |
+| --- | --- | --- |
+| `id` | Yes | Lowercase kebab-case slug, unique. Never change it once published |
+| `name_ja`, `name_en` | Yes | Names as the resort or the source lists them |
+| `name_zh_tw` | Later | Traditional Chinese name; NAVITIME's zh-TW name when listed there |
+| `prefecture`, `region` | Yes | `region` is one of `hokkaido`, `tohoku`, `kanto`, `chubu`, `kansai`, `chugoku`, `shikoku`, `kyushu` |
+| `municipality_en`, `municipality_ja` | Yes | City, town or village |
+| `lat`, `lon` | Yes | Base area, 5 decimal places |
+| `season_2026_27` | Yes | `planned`, `unconfirmed` or `not_operating` |
+| `season_note` | No | Season text as the source states it, e.g. "Late December 2026 until mid-March 2027" |
+| `listed_on` | Yes | Why the row is in scope: `navitime`, `snowjapan-hokkaido`, or both joined by `\|` |
+| `navitime_url`, `snowjapan_url` | When listed there | Source page for the row |
+| `official_url` | Later | The resort's official website |
+| `notes` | No | Anything a maintainer should check |
+| `checked_at` | Yes | Date the row was last checked, `YYYY-MM-DD` |
+
+### How to maintain it
+
+1. Edit the CSV in a pull request. Keep rows sorted by `id` and set `checked_at` to today on every row you touch.
+2. Run `python3 scripts/check_resort_list.py`. It must print `OK` before merging.
+3. **Adding a NAVITIME resort:** if the resort is already here (match on `name_ja` + `municipality_ja`), add `navitime` to `listed_on` and fill `navitime_url` and `name_zh_tw`. Otherwise add a new row.
+4. **A resort stops operating:** set `season_2026_27` to `not_operating` and keep the row, so its id stays stable.
+5. **Each pre-season (October):** add a `season_YYYY_YY` column for the new season, re-check every row against SnowJapan's "ski areas not operating" news and official sites, and update `checked_at`.
+
+Rows with a `notes` value need a human check. Four Hokkaido rows have season text that says "January 2026" for the 2026–27 season, which is probably a typo for 2027.
+
+Source data from SnowJapan is used for the list, names and coordinates only; details shown in the app are taken from official resort sites.

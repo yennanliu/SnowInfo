@@ -19,10 +19,12 @@ SnowInfo launches in 6 weeks (target: week of 2027-01-18) with every resort on N
 ## P0: building the resort list
 
 1. **NAVITIME list (manual).** NAVITIME refuses automated fetches, so copy each resort's name, prefecture and NAVITIME link from <https://japantravel.navitime.com/zh-tw/area/jp/feature/skiSnowboard> into the CSV by hand. Record the total count.
-2. **Hokkaido list.** Take every operating ski area from SnowJapan's Hokkaido page (126 for 2026–27): <https://www.snowjapan.com/ski-areas-in-japan/hokkaido>.
-3. **Remove closed areas.** Cross-check SnowJapan's "2026–2027 season: ski areas not operating" news post and drop or flag those areas.
+2. **Hokkaido list (done 2026-12-07, 126 rows).** Take every operating ski area from SnowJapan's Hokkaido page (126 for 2026–27): <https://www.snowjapan.com/ski-areas-in-japan/hokkaido>.
+3. **Flag closed areas (done for Hokkaido).** Areas not operating this season keep their row with `season_2026_27 = not_operating`; 2 in Hokkaido.
 4. **Merge.** Match NAVITIME's Hokkaido entries to SnowJapan rows by Japanese name; keep one row with both sources in `listedOn`.
 5. **Assign ids.** A lowercase romaji slug per resort, such as `niseko-grand-hirafu`, unique across the file.
+
+The list lives in [`data/resort-list.csv`](../data/resort-list.csv); columns and update rules are in [`data/README.md`](../data/README.md), and `python3 scripts/check_resort_list.py` validates it.
 
 ## Data fields: required vs. optional
 

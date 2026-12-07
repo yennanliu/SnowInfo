@@ -19,10 +19,12 @@ SnowInfo 預計 6 週上線（目標：2027-01-18 當週），收錄 NAVITIME �
 ## P0：建立雪場清單
 
 1. **NAVITIME 清單（人工）。** NAVITIME 拒絕自動抓取，需人工從 <https://japantravel.navitime.com/zh-tw/area/jp/feature/skiSnowboard> 抄錄每個雪場的名稱、縣市與 NAVITIME 連結到 CSV，並記錄總數。
-2. **北海道清單。** 取 SnowJapan 北海道頁面上所有營運中的雪場（2026–27 雪季共 126 個）：<https://www.snowjapan.com/ski-areas-in-japan/hokkaido>
-3. **排除停業雪場。** 對照 SnowJapan「2026–2027 season: ski areas not operating」公告，刪除或標記這些雪場。
+2. **北海道清單（2026-12-07 完成，126 筆）。** 取 SnowJapan 北海道頁面上所有營運中的雪場（2026–27 雪季共 126 個）：<https://www.snowjapan.com/ski-areas-in-japan/hokkaido>
+3. **標記停業雪場（北海道已完成）。** 本季未營業的雪場保留該列，`season_2026_27` 設為 `not_operating`；北海道有 2 個。
 4. **合併。** 以日文名稱比對 NAVITIME 的北海道雪場與 SnowJapan 資料，合併為一列，`listedOn` 同時記錄兩個來源。
 5. **指定 id。** 每個雪場一個小寫羅馬拼音 slug，例如 `niseko-grand-hirafu`，全檔不重複。
+
+清單位於 [`data/resort-list.csv`](../data/resort-list.csv)；欄位說明與維護規則見 [`data/README.md`](../data/README.md)，以 `python3 scripts/check_resort_list.py` 驗證。
 
 ## 資料欄位：必填與選填
 

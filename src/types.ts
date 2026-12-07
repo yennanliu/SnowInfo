@@ -1,3 +1,5 @@
+import type { ResortProfile } from './data/profile';
+
 export const REGIONS = [
   'hokkaido', 'tohoku', 'kanto', 'chubu', 'kansai', 'chugoku', 'shikoku', 'kyushu',
 ] as const;
@@ -43,6 +45,8 @@ export interface Resort {
   /** Official pages the intro, elevation and stats come from. */
   factsSource?: string[];
   trailMap?: { imageUrl?: string; pdfUrl?: string; officialPage: string };
+  /** Level fit and features, worked out at build time from the course lists; absent without course data. */
+  profile?: ResortProfile;
 }
 
 /** Weather-model conditions at the resort's coordinates (Open-Meteo). */

@@ -1,4 +1,6 @@
 import { displayName, prefectureZh, t, type Lang } from './i18n';
+import { FEATURES, matchesProfile, type Feature } from './data/profile';
+import { SKILL_STAGES, type SkillStage } from './data/skill';
 import { resortSearchText, searchKey } from './search';
 import { REGIONS, SNOW_STATUSES, type Conditions, type Region, type Resort, type SnowStatus, type StatusResult } from './types';
 
@@ -20,6 +22,10 @@ export interface Filters {
   statuses: SnowStatus[];
   /** Only resorts with fresh snow: at least FRESH_SNOW_CM in the last 7 days. */
   fresh: boolean;
+  /** Only resorts that suit every one of these levels. */
+  levels: SkillStage[];
+  /** Only resorts with every one of these features. */
+  features: Feature[];
   sort: SortKey;
   view: ListMode;
 }
@@ -28,7 +34,7 @@ export const LIST_MODES = ['list', 'map'] as const;
 export type ListMode = (typeof LIST_MODES)[number];
 
 export const DEFAULT_FILTERS: Filters = {
-  q: '', regions: [], prefectures: [], towns: [], statuses: [], fresh: false, sort: 'status', view: 'list',
+  q: '', regions: [], prefectures: [], towns: [], statuses: [], fresh: false, levels: [], features: [], sort: 'status', view: 'list',
 };
 
 export const FRESH_SNOW_CM = 10;
@@ -42,6 +48,7 @@ export function filterViews(views: ResortView[], f: Filters): ResortView[] {
     if (f.towns.length && !f.towns.includes(resort.municipality.en)) return false;
     if (f.statuses.length && !f.statuses.includes(status.status)) return false;
     if (f.fresh && (conditions?.snowfall7dCm ?? 0) < FRESH_SNOW_CM) return false;
+    if (!matchesProfile(resort.profile, f.levels, f.features)) return false;
     return true;
   });
 }
@@ -53,13 +60,34 @@ export function statusCounts(views: ResortView[], f: Filters): Record<SnowStatus
   return counts;
 }
 
+export interface ProfileCounts {
+  /** Resorts left if this level were chosen too. */
+  levels: Record<SkillStage, number>;
+  /** Resorts left if this feature were chosen too. */
+  features: Record<Feature, number>;
+  /** Resorts matching the other filters that have no course data, so no level or feature can match them. */
+  unprofiled: number;
+}
+
+export function profileCounts(views: ResortView[], f: Filters): ProfileCounts {
+  const base = filterViews(views, { ...f, levels: [], features: [] });
+  const count = (levels: SkillStage[], features: Feature[]) =>
+    base.filter((v) => matchesProfile(v.resort.profile, levels, features)).length;
+  const add = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs : [...xs, x]);
+  return {
+    levels: Object.fromEntries(SKILL_STAGES.map((s) => [s, count(add(f.levels, s), f.features)])) as Record<SkillStage, number>,
+    features: Object.fromEntries(FEATURES.map((x) => [x, count(f.levels, add(f.features, x))])) as Record<Feature, number>,
+    unprofiled: base.filter((v) => !v.resort.profile).length,
+  };
+}
+
 export interface FilterToken {
   key: string;
   label: string;
   remove: (f: Filters) => Filters;
 }
 
-/** The active filters as removable tokens: search, region, prefecture, town, statuses, fresh snow. */
+/** The active filters as removable tokens: search, region, prefecture, town, statuses, fresh snow, levels, features. */
 export function activeTokens(f: Filters, lang: Lang, towns: TownOption[]): FilterToken[] {
   const tokens: FilterToken[] = [];
   if (f.q) tokens.push({ key: 'q', label: `“${f.q}”`, remove: (x) => ({ ...x, q: '' }) });
@@ -78,6 +106,12 @@ export function activeTokens(f: Filters, lang: Lang, towns: TownOption[]): Filte
     tokens.push({ key: `status:${s}`, label: t(lang, `status.${s}`), remove: (x) => ({ ...x, statuses: x.statuses.filter((y) => y !== s) }) });
   }
   if (f.fresh) tokens.push({ key: 'fresh', label: t(lang, 'filters.fresh'), remove: (x) => ({ ...x, fresh: false }) });
+  for (const s of f.levels) {
+    tokens.push({ key: `level:${s}`, label: t(lang, 'filters.goodFor', { name: t(lang, `skill.${s}`) }), remove: (x) => ({ ...x, levels: x.levels.filter((y) => y !== s) }) });
+  }
+  for (const ft of f.features) {
+    tokens.push({ key: `feat:${ft}`, label: t(lang, `feature.${ft}`), remove: (x) => ({ ...x, features: x.features.filter((y) => y !== ft) }) });
+  }
   return tokens;
 }
 
@@ -133,6 +167,8 @@ export function queryToFilters(query: string): Filters {
     towns: list(p.get('town')),
     statuses: list(p.get('status')).filter((s): s is SnowStatus => (SNOW_STATUSES as readonly string[]).includes(s)),
     fresh: p.get('fresh') === '1',
+    levels: list(p.get('level')).filter((s): s is SkillStage => (SKILL_STAGES as readonly string[]).includes(s)),
+    features: list(p.get('feat')).filter((s): s is Feature => (FEATURES as readonly string[]).includes(s)),
     sort: (SORTS as readonly string[]).includes(sort ?? '') ? (sort as SortKey) : DEFAULT_FILTERS.sort,
     view: (LIST_MODES as readonly string[]).includes(view ?? '') ? (view as ListMode) : DEFAULT_FILTERS.view,
   };
@@ -146,6 +182,8 @@ export function filtersToQuery(f: Filters): string {
   if (f.towns.length) p.set('town', f.towns.join(','));
   if (f.statuses.length) p.set('status', f.statuses.join(','));
   if (f.fresh) p.set('fresh', '1');
+  if (f.levels.length) p.set('level', f.levels.join(','));
+  if (f.features.length) p.set('feat', f.features.join(','));
   if (f.sort !== DEFAULT_FILTERS.sort) p.set('sort', f.sort);
   if (f.view !== DEFAULT_FILTERS.view) p.set('view', f.view);
   return p.toString().replace(/%2C/g, ',');

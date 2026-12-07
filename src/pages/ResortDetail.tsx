@@ -224,6 +224,8 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
                   class="detail__trailmap"
                   src={tm.imageUrl}
                   alt={t(lang, 'detail.trailMapAlt', { name: name.primary })}
+                  // Some resort sites refuse images requested from other sites.
+                  referrerpolicy="no-referrer"
                   loading="lazy"
                   decoding="async"
                 />
@@ -233,13 +235,33 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
               </figcaption>
             </figure>
           )}
-          {tm && (
+          {tm && tm.imageUrl && (
             <p>
               {tm.pdfUrl && <a href={tm.pdfUrl} target="_blank" rel="noopener">{t(lang, 'detail.pdfMap')}</a>}
               {tm.pdfUrl && ' · '}
               <a href={tm.officialPage} target="_blank" rel="noopener">{t(lang, 'detail.officialMap')}</a>
             </p>
           )}
+          {tm && !tm.imageUrl && (
+            // No picture we can show here: point clearly to where the resort publishes it.
+            <div class="trailmap-card">
+              <span class="trailmap-card__icon" aria-hidden="true">🗺</span>
+              <p class="trailmap-card__text">
+                {t(lang, tm.pdfUrl ? 'detail.trailMapPdfOnly' : 'detail.trailMapPageOnly', { site: new URL(tm.officialPage).host })}
+              </p>
+              <p class="trailmap-card__actions">
+                {tm.pdfUrl && (
+                  <a class="button button--primary" href={tm.pdfUrl} target="_blank" rel="noopener">
+                    {t(lang, 'detail.pdfMap')} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                <a class={`button${tm.pdfUrl ? '' : ' button--primary'}`} href={tm.officialPage} target="_blank" rel="noopener">
+                  {t(lang, 'detail.officialMap')} <span aria-hidden="true">↗</span>
+                </a>
+              </p>
+            </div>
+          )}
+          {!tm && <p class="muted">{t(lang, 'detail.trailMapNone')}</p>}
           {tm && <h3 class="panel__sub">{t(lang, 'detail.runsMap')}</h3>}
           <div ref={mapRef}>
           {picked && highlight.length > 0 && (

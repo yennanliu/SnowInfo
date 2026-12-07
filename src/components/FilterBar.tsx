@@ -1,7 +1,8 @@
 import { useId, useState } from 'preact/hooks';
-import { activeTokens, DEFAULT_FILTERS, FRESH_SNOW_CM, SORTS, type Filters, type SortKey, type TownOption } from '../filters';
+import { activeTokens, DEFAULT_FILTERS, FRESH_SNOW_CM, SORTS, type Filters, type ProfileCounts, type SortKey, type TownOption } from '../filters';
 import { prefectureZh, t, type Lang } from '../i18n';
 import { REGIONS, SNOW_STATUSES, type Region, type SnowStatus } from '../types';
+import { ProfileFilters } from './ProfileFilters';
 
 interface Props {
   filters: Filters;
@@ -13,9 +14,11 @@ interface Props {
   counts?: Record<SnowStatus, number>;
   /** Resort names offered while typing in the search box. */
   suggestions?: string[];
+  /** Resorts each level and feature chip would leave; without it the level and feature panel is hidden. */
+  profileCounts?: ProfileCounts;
 }
 
-export function FilterBar({ filters, onChange, lang, prefectures, towns, counts, suggestions = [] }: Props) {
+export function FilterBar({ filters, onChange, lang, prefectures, towns, counts, suggestions = [], profileCounts }: Props) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const listId = useId();
@@ -161,6 +164,8 @@ export function FilterBar({ filters, onChange, lang, prefectures, towns, counts,
           {t(lang, 'filters.fresh')}
         </button>
       </div>
+
+      {profileCounts && <ProfileFilters filters={filters} onChange={onChange} counts={profileCounts} lang={lang} />}
 
       {tokens.length > 0 && (
         <div class="filters__tokens" role="group" aria-label={t(lang, 'filters.active')}>

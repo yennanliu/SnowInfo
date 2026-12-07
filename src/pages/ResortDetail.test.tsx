@@ -26,6 +26,14 @@ const view: ResortView = {
 
 const ready = { status: 'ready' as const, fetchedAt: '2026-12-07T00:30:00Z' };
 
+// Keep the page's own requests (details, pistes, the live outlook) off the network.
+beforeEach(() => {
+  vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))));
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
 describe('ResortDetail', () => {
   it('shows the hero with all names, the status and a back link', () => {
     render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/?q=fu" />);
@@ -230,5 +238,38 @@ describe('ResortDetail', () => {
   it('shows not found for an unknown resort', () => {
     render(<ResortDetail weather={ready} view={undefined} lang="en" today="2026-12-07" backHref="#/" />);
     expect(screen.getByText('Resort not found.')).toBeTruthy();
+  });
+});
+
+describe('ResortDetail weather outlook', () => {
+  const days = Array.from({ length: 29 }, (_, i) => new Date(Date.parse('2026-11-23') + i * 864e5).toISOString().slice(0, 10));
+  const forecastBody = {
+    current: { time: '2026-12-07T14:45', temperature_2m: -2.9, apparent_temperature: -6.6, weather_code: 73, wind_speed_10m: 12, wind_direction_10m: 315, relative_humidity_2m: 64 },
+    daily: {
+      time: days, weather_code: days.map(() => 71), temperature_2m_max: days.map(() => -1), temperature_2m_min: days.map(() => -8),
+      snowfall_sum: days.map(() => 2), precipitation_sum: days.map(() => 2), wind_gusts_10m_max: days.map(() => 30),
+    },
+  };
+  const ok = (body: unknown) => Promise.resolve({ ok: true, json: () => Promise.resolve(body) } as Response);
+  const deps = (fetchFn: (u: string) => Promise<Response>) => ({ fetchFn, storage: null, now: () => new Date('2026-12-07T05:00:00Z') });
+
+  it('shows current weather, the next 14 days and official links', async () => {
+    const fetchFn = (u: string) => (u.includes('archive') ? Promise.resolve({ ok: false, status: 503 } as Response) : ok(forecastBody));
+    render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/" outlookDeps={deps(fetchFn)} />);
+    expect(await screen.findByText('Snow')).toBeTruthy();
+    expect(screen.getByText(/Wind 12 km\/h from the northwest/)).toBeTruthy();
+    const next = screen.getByText('Next 14 days').closest('.compare')!;
+    expect(next.textContent).toContain('28 cm');
+    expect(next.textContent).toContain('No normal to compare');
+    expect(screen.getByRole('img', { name: 'Daily snowfall, last 14 days and next 14' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /JMA snow depth/ }).getAttribute('href')).toBe('https://www.jma.go.jp/bosai/snow/');
+    expect(screen.getByRole('link', { name: /Windy/ }).getAttribute('href')).toContain('windy.com');
+  });
+
+  it('says so when the forecast fails, and still links official forecasts', async () => {
+    const fetchFn = () => Promise.resolve({ ok: false, status: 500 } as Response);
+    render(<ResortDetail weather={ready} view={view} lang="zh-TW" today="2026-12-07" backHref="#/" outlookDeps={deps(fetchFn)} />);
+    expect(await screen.findByText('目前無法載入預報。')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /日本氣象廳 雨雪雷達/ })).toBeTruthy();
   });
 });

@@ -40,7 +40,11 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    safeStorage()?.setItem(LANG_KEY, lang);
+    try {
+      safeStorage()?.setItem(LANG_KEY, lang);
+    } catch {
+      // Storage full or blocked: remembering the language is best effort.
+    }
   }, [lang]);
 
   useEffect(() => {

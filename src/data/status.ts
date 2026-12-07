@@ -36,7 +36,9 @@ export function computeStatus(
   today: string,
   t: Thresholds = THRESHOLDS,
 ): StatusResult {
-  if (override && daysBetween(override.updatedAt, today) < t.overrideMaxAgeDays) {
+  const overrideAge = override ? daysBetween(override.updatedAt, today) : Number.NaN;
+  // A future-dated override is a mistake, not a standing official status.
+  if (override && overrideAge >= 0 && overrideAge < t.overrideMaxAgeDays) {
     return { status: override.status, source: 'official', ...(override.note ? { note: override.note } : {}) };
   }
   const estimated = (status: StatusResult['status']): StatusResult => ({ status, source: 'estimated' });

@@ -6,6 +6,13 @@
   --border: #dde4ea;
   --accent: #2563eb;
   --radius: 10px;
+  /* One colour per status (badge dot, chip, later map dot). */
+  --st-open: #16a34a;
+  --st-ready_to_open: #0d9488;
+  --st-base_building: #2563eb;
+  --st-no_snow: #d97706;
+  --st-season_ended: #6b7280;
+  --st-off_season: #9ca3af;
   font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans JP', 'Noto Sans TC', sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -20,30 +27,80 @@
     --muted: #9aa8b5;
     --border: #2a3642;
     --accent: #60a5fa;
+    --st-open: #4ade80;
+    --st-ready_to_open: #2dd4bf;
+    --st-base_building: #60a5fa;
+    --st-no_snow: #fbbf24;
+    --st-season_ended: #9ca3af;
+    --st-off_season: #6b7280;
   }
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; }
-main, .site-header { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
-.site-header { padding-top: 24px; padding-bottom: 8px; }
+a { color: var(--accent); }
+main, .site-header, .site-footer { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.site-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  padding-top: 24px; padding-bottom: 8px;
+}
 .site-header h1 { margin: 0; font-size: 1.6rem; }
+.site-footer { padding-top: 16px; padding-bottom: 32px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
 .muted { color: var(--muted); margin: 4px 0 12px; }
 .error { color: #b91c1c; }
+.empty { padding: 32px 0; color: var(--muted); }
+.banner {
+  background: color-mix(in srgb, var(--st-no_snow) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--st-no_snow) 40%, var(--border));
+  border-radius: var(--radius); padding: 8px 12px; margin: 8px 0;
+}
 
+/* Language switch */
+.lang-switch { display: flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.lang-switch button {
+  border: 0; background: transparent; color: var(--text); padding: 4px 12px; cursor: pointer; font: inherit;
+}
+.lang-switch button[aria-pressed='true'] { background: var(--accent); color: #fff; }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin: 12px 0; }
+.filters label { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--muted); gap: 2px; }
+.filters select, .filters__search {
+  font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px;
+}
+.filters__search { flex: 1 1 240px; min-width: 200px; }
+.filters__chips { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
+.chip {
+  font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--text);
+  border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 3px 10px;
+}
+.chip[aria-pressed='true'] { border-color: currentColor; font-weight: 600; }
+.link-button { font: inherit; font-size: 0.85rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 4px 0; }
+
+/* Status badge */
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; margin: 6px 0; }
+.badge__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--st, var(--muted)); }
+.badge__source { font-weight: 400; color: var(--muted); font-size: 0.75rem; border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+.badge__source--official { color: var(--st-open); border-color: currentColor; }
+.badge--open, .chip--open { --st: var(--st-open); }
+.badge--ready_to_open, .chip--ready_to_open { --st: var(--st-ready_to_open); }
+.badge--base_building, .chip--base_building { --st: var(--st-base_building); }
+.badge--no_snow, .chip--no_snow { --st: var(--st-no_snow); }
+.badge--season_ended, .chip--season_ended { --st: var(--st-season_ended); }
+.badge--off_season, .chip--off_season { --st: var(--st-off_season); }
+.chip[aria-pressed='true'] { color: var(--st); }
+
+/* Cards */
 .grid {
-  display: grid;
-  gap: 12px;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  padding-bottom: 32px;
+  display: grid; gap: 12px; padding-bottom: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 }
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-}
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
 .card__name { font-size: 1rem; margin: 0; }
-.card__ja { margin: 2px 0 8px; color: var(--muted); font-size: 0.9rem; }
-.card__place, .card__season { margin: 0; font-size: 0.9rem; }
-.card__season { color: var(--muted); }
+.card__secondary { margin: 2px 0 6px; color: var(--muted); font-size: 0.85rem; }
+.card__place, .card__season, .card__snow, .card__note { margin: 0; font-size: 0.9rem; }
+.card__snow { display: flex; gap: 8px; flex-wrap: wrap; }
+.card__snow .muted { margin: 0; }
+.card__season { color: var(--muted); margin-top: 4px; }
+.card__note { font-style: italic; }

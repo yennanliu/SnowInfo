@@ -2,12 +2,28 @@ import { render, screen } from '@testing-library/preact';
 import { ResortCard } from './ResortCard';
 import { sampleResort } from '../test/fixtures';
 
+const view = {
+  resort: sampleResort,
+  status: { status: 'open' as const, source: 'estimated' as const },
+  conditions: { snowDepthCm: 85, snowfall7dCm: 24.4, tempC: -5, fetchedAt: '' },
+};
+
 describe('ResortCard', () => {
-  it('shows the names, place and season', () => {
-    render(<ResortCard resort={sampleResort} />);
+  it('shows the names, place, status, snow and season in English', () => {
+    render(<ResortCard view={view} lang="en" />);
     expect(screen.getByRole('heading', { name: 'Furano Ski Area' })).toBeTruthy();
     expect(screen.getByText('富良野スキー場')).toBeTruthy();
     expect(screen.getByText('Furano City, Hokkaido')).toBeTruthy();
+    expect(screen.getByText('Open')).toBeTruthy();
+    expect(screen.getByText('Snow ~85 cm')).toBeTruthy();
+    expect(screen.getByText('+24.4 cm in 7 days')).toBeTruthy();
     expect(screen.getByText('Nov 28 – May 5')).toBeTruthy();
+  });
+
+  it('shows Chinese labels and hides snow when there is no weather', () => {
+    render(<ResortCard view={{ ...view, conditions: null }} lang="zh-TW" />);
+    expect(screen.getByRole('heading', { name: '富良野スキー場' })).toBeTruthy();
+    expect(screen.getByText('北海道富良野市')).toBeTruthy();
+    expect(screen.queryByText(/積雪約/)).toBeNull();
   });
 });

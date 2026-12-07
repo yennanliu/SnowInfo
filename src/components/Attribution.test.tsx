@@ -1,0 +1,11 @@
+import { render, screen } from '@testing-library/preact';
+import { Attribution } from './Attribution';
+
+describe('Attribution', () => {
+  it('credits Open-Meteo under CC BY 4.0 and states the data is derived', () => {
+    render(<Attribution lang="en" />);
+    expect(screen.getByRole('link', { name: 'Open-Meteo.com' }).getAttribute('href')).toBe('https://open-meteo.com/');
+    expect(screen.getByRole('link', { name: 'CC BY 4.0' }).getAttribute('href')).toMatch(/creativecommons\.org\/licenses\/by\/4\.0/);
+    expect(screen.getByText(/estimated from that data/)).toBeTruthy();
+  });
+});

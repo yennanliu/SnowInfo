@@ -1,16 +1,11 @@
+import { formatDateFor, t, type Lang } from './i18n';
 import type { Resort } from './types';
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-/** "2026-12-05" -> "Dec 5". Parsed from the string so time zones cannot shift the day. */
-export function formatDate(isoDate: string): string {
-  const [, m, d] = isoDate.split('-').map(Number);
-  return `${MONTHS[(m ?? 1) - 1]} ${d}`;
-}
-
-export function seasonSummary(resort: Pick<Resort, 'availability' | 'season'>): string {
-  if (resort.availability === 'not_operating') return 'Not operating this season';
-  if (!resort.season) return 'Season dates unconfirmed';
-  const t = resort.season.approximate ? '~' : '';
-  return `${t}${formatDate(resort.season.plannedOpen)} – ${t}${formatDate(resort.season.plannedClose)}`;
+export function seasonSummary(resort: Pick<Resort, 'availability' | 'season'>, lang: Lang): string {
+  if (resort.availability === 'not_operating') return t(lang, 'season.notOperating');
+  if (!resort.season) return t(lang, 'season.unconfirmed');
+  const tilde = resort.season.approximate ? '~' : '';
+  const open = formatDateFor(lang, resort.season.plannedOpen);
+  const close = formatDateFor(lang, resort.season.plannedClose);
+  return `${tilde}${open} – ${tilde}${close}`;
 }

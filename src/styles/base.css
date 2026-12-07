@@ -296,7 +296,13 @@ main { min-height: 100vh; display: flow-root; }
 .detail__hero > .muted { margin: 6px 0 0; }
 .detail__actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 6px; }
 .detail__big { font-size: 1.25rem; font-weight: 700; margin: 4px 0; }
-.detail__trailmap { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+.trailmap { margin: 0 0 8px; }
+.trailmap figcaption { margin: 6px 0 0; font-size: 0.85rem; }
+/* Reserve landscape space before the lazy image loads, then use the image's own shape. */
+.detail__trailmap {
+  display: block; width: 100%; height: auto; aspect-ratio: auto 17 / 12;
+  background: var(--surface-2); border-radius: 10px; border: 1px solid var(--border); cursor: zoom-in;
+}
 .panel {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 18px 20px; margin-top: 16px; box-shadow: var(--shadow);

@@ -74,6 +74,8 @@ const en = {
   'detail.trailMapAlt': '{name} trail map',
   'detail.officialMap': 'Official trail map',
   'detail.pdfMap': 'Trail map (PDF)',
+  'detail.mapCredit': 'Course map from {site} · open full size',
+  'detail.runsMap': 'Runs and lifts on the map',
   'detail.pisteNote': 'Runs and lifts from OpenStreetMap via OpenSnowMap.',
   'detail.about': 'About',
   'detail.elevation': 'Elevation',
@@ -166,6 +168,8 @@ const zhTW: Record<MessageKey, string> = {
   'detail.trailMapAlt': '{name}雪道地圖',
   'detail.officialMap': '官方雪道圖',
   'detail.pdfMap': '雪道圖（PDF）',
+  'detail.mapCredit': '雪道圖來自 {site}・點擊看大圖',
+  'detail.runsMap': '地圖上的雪道與纜車',
   'detail.pisteNote': '雪道與纜車資料來自 OpenStreetMap（經 OpenSnowMap）。',
   'detail.about': '簡介',
   'detail.elevation': '標高',
@@ -235,7 +239,12 @@ const PREFECTURE_ZH: Record<string, string> = {
 const prefectureKey = (name: string) =>
   name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s*prefecture$/, '').trim();
 
+/** Traditional Chinese prefecture name, or '' when unknown. "Hokkaido" -> "北海道". */
+export function prefectureZh(prefecture: string): string {
+  return PREFECTURE_ZH[prefectureKey(prefecture)] ?? '';
+}
+
 export function placeName(resort: Pick<Resort, 'municipality' | 'prefecture'>, lang: Lang): string {
-  if (lang === 'zh-TW') return `${PREFECTURE_ZH[prefectureKey(resort.prefecture)] ?? ''}${resort.municipality.ja}`;
+  if (lang === 'zh-TW') return `${prefectureZh(resort.prefecture)}${resort.municipality.ja}`;
   return `${resort.municipality.en}, ${resort.prefecture}`;
 }

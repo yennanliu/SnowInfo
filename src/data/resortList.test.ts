@@ -18,6 +18,9 @@ function row(over: Partial<Record<string, string>> = {}): Record<string, string>
     navitime_url: '',
     snowjapan_url: 'https://www.snowjapan.com/ski-areas-in-japan/hokkaido/furano-city/furano',
     official_url: '',
+    trail_map_image: '',
+    trail_map_pdf: '',
+    trail_map_page: '',
     notes: '',
     checked_at: '2026-12-07',
   };
@@ -62,6 +65,24 @@ describe('rowToResort', () => {
     expect(r.notes).toBe('check dates');
   });
 
+  it('maps the official trail map', () => {
+    const r = rowToResort(row({
+      official_url: 'https://www.kamui-skilinks.com/',
+      trail_map_image: 'https://media.kamui-skilinks.com/map.webp',
+      trail_map_pdf: 'https://media.kamui-skilinks.com/map.pdf',
+      trail_map_page: 'https://www.kamui-skilinks.com/courses/',
+    }));
+    expect(r.trailMap).toEqual({
+      imageUrl: 'https://media.kamui-skilinks.com/map.webp',
+      pdfUrl: 'https://media.kamui-skilinks.com/map.pdf',
+      officialPage: 'https://www.kamui-skilinks.com/courses/',
+    });
+    expect(rowToResort(row({ trail_map_page: 'https://example.jp/courses/' })).trailMap).toEqual({
+      officialPage: 'https://example.jp/courses/',
+    });
+    expect(rowToResort(row()).trailMap).toBeUndefined();
+  });
+
   it('has no season dates when the resort is not operating', () => {
     const r = rowToResort(row({ season_2026_27: 'not_operating', season_note: 'Late December 2026 until March 2027' }));
     expect(r.season).toBeNull();
@@ -71,6 +92,18 @@ describe('rowToResort', () => {
 describe('validateRows', () => {
   it('accepts valid rows', () => {
     expect(validateRows([row(), row({ id: 'biei', name_ja: '美瑛スキー場' })], CSV_COLUMNS)).toEqual([]);
+  });
+
+  it('requires https trail map links and a page for any map file', () => {
+    const errors = validateRows(
+      [
+        row({ id: 'a', trail_map_image: 'http://x.jp/map.jpg', trail_map_page: 'https://x.jp/' }),
+        row({ id: 'b', name_ja: 'b', trail_map_pdf: 'https://x.jp/map.pdf' }),
+      ],
+      CSV_COLUMNS,
+    );
+    expect(errors.join('\n')).toMatch(/\(a\): trail_map_image must start with https/);
+    expect(errors.join('\n')).toMatch(/\(b\): trail_map_page is required when trail_map_image or trail_map_pdf is set/);
   });
 
   it('rejects a wrong header', () => {

@@ -1,4 +1,5 @@
 import { displayName, type Lang } from './i18n';
+import { resortSearchText, searchKey } from './search';
 import { REGIONS, SNOW_STATUSES, type Conditions, type Region, type Resort, type SnowStatus, type StatusResult } from './types';
 
 export interface ResortView {
@@ -24,18 +25,10 @@ export type ListMode = (typeof LIST_MODES)[number];
 
 export const DEFAULT_FILTERS: Filters = { q: '', regions: [], prefectures: [], statuses: [], sort: 'status', view: 'list' };
 
-const norm = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[ \t]+/g, ' ').trim();
-
-function haystack(r: Resort): string {
-  return norm(
-    [r.name.en, r.name.ja, r.name.zhTW ?? '', r.municipality.en, r.municipality.ja, r.prefecture].join('\n'),
-  );
-}
-
 export function filterViews(views: ResortView[], f: Filters): ResortView[] {
-  const q = norm(f.q);
+  const q = searchKey(f.q);
   return views.filter(({ resort, status }) => {
-    if (q && !haystack(resort).includes(q)) return false;
+    if (q && !resortSearchText(resort).includes(q)) return false;
     if (f.regions.length && !f.regions.includes(resort.region)) return false;
     if (f.prefectures.length && !f.prefectures.includes(resort.prefecture)) return false;
     if (f.statuses.length && !f.statuses.includes(status.status)) return false;

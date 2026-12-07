@@ -119,22 +119,30 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
         <section class="panel">
           <h2>{t(lang, 'detail.trailMap')}</h2>
           {tm?.imageUrl && (
-            <a href={tm.imageUrl} target="_blank" rel="noopener">
-              <img
-                class="detail__trailmap"
-                src={tm.imageUrl}
-                alt={t(lang, 'detail.trailMapAlt', { name: name.primary })}
-                loading="lazy"
-              />
-            </a>
+            <figure class="trailmap">
+              {/* Linked from the resort's site, not copied; tap to open it full size. */}
+              <a href={tm.imageUrl} target="_blank" rel="noopener">
+                <img
+                  class="detail__trailmap"
+                  src={tm.imageUrl}
+                  alt={t(lang, 'detail.trailMapAlt', { name: name.primary })}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption class="muted">
+                {t(lang, 'detail.mapCredit', { site: new URL(tm.officialPage).host })}
+              </figcaption>
+            </figure>
           )}
-          {(tm?.pdfUrl || tm?.officialPage) && (
+          {tm && (
             <p>
-              {tm.pdfUrl && <a href={tm.pdfUrl}>{t(lang, 'detail.pdfMap')}</a>}
-              {tm.pdfUrl && tm.officialPage && ' · '}
-              {tm.officialPage && <a href={tm.officialPage}>{t(lang, 'detail.officialMap')}</a>}
+              {tm.pdfUrl && <a href={tm.pdfUrl} target="_blank" rel="noopener">{t(lang, 'detail.pdfMap')}</a>}
+              {tm.pdfUrl && ' · '}
+              <a href={tm.officialPage} target="_blank" rel="noopener">{t(lang, 'detail.officialMap')}</a>
             </p>
           )}
+          {tm && <h3 class="panel__sub">{t(lang, 'detail.runsMap')}</h3>}
           <ResortMap
             markers={markers}
             pistes

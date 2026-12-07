@@ -9,7 +9,8 @@ export const CSV_COLUMNS = [
   'id', 'name_ja', 'name_en', 'name_zh_tw', 'prefecture', 'region',
   'municipality_en', 'municipality_ja', 'lat', 'lon', 'season_2026_27',
   'season_note', 'listed_on', 'navitime_url', 'snowjapan_url',
-  'official_url', 'notes', 'checked_at',
+  'official_url', 'trail_map_image', 'trail_map_pdf', 'trail_map_page',
+  'notes', 'checked_at',
 ] as const;
 
 const REQUIRED = [
@@ -54,6 +55,12 @@ export function rowToResort(r: Row): Resort {
   };
   if (get(r, 'name_zh_tw')) resort.name.zhTW = get(r, 'name_zh_tw');
   if (get(r, 'notes')) resort.notes = get(r, 'notes');
+  const page = get(r, 'trail_map_page');
+  if (page) {
+    resort.trailMap = { officialPage: page };
+    if (get(r, 'trail_map_image')) resort.trailMap.imageUrl = get(r, 'trail_map_image');
+    if (get(r, 'trail_map_pdf')) resort.trailMap.pdfUrl = get(r, 'trail_map_pdf');
+  }
   return resort;
 }
 
@@ -119,9 +126,12 @@ export function validateRows(rows: Row[], header: readonly string[]): string[] {
       fail('checked_at must be YYYY-MM-DD');
     }
 
-    for (const col of ['navitime_url', 'snowjapan_url', 'official_url']) {
+    for (const col of ['navitime_url', 'snowjapan_url', 'official_url', 'trail_map_image', 'trail_map_pdf', 'trail_map_page']) {
       const v = get(r, col);
       if (v && !v.startsWith('https://')) fail(`${col} must start with https://`);
+    }
+    if ((get(r, 'trail_map_image') || get(r, 'trail_map_pdf')) && !get(r, 'trail_map_page')) {
+      fail('trail_map_page is required when trail_map_image or trail_map_pdf is set');
     }
   });
   return errors;

@@ -76,12 +76,26 @@ describe('ResortList', () => {
     expect(screen.queryByRole('heading', { level: 2 })).toBeNull();
   });
 
-  it('keeps a weather line under the count while weather loads, so nothing moves when it arrives', () => {
+  it('keeps a weather line in the overview while weather loads, so nothing moves when it arrives', () => {
     const views = [view('f', 'Furano')];
     const { rerender } = render(<ResortList {...props} weather={{ status: 'loading' }} state={{ status: 'ready', views }} />);
-    expect(screen.getByText('Loading weather…').className).toBe('list-bar__weather');
+    expect(screen.getByText('Loading weather…').className).toBe('overview__updated');
     rerender(<ResortList {...props} state={{ status: 'ready', views }} />);
-    expect(screen.getByText(/^Weather updated/).className).toBe('list-bar__weather');
+    expect(screen.getByText(/^Weather updated/).className).toBe('overview__updated');
+  });
+
+  it('counts open resorts out of those in the chosen area, updating with the filters', () => {
+    const views = [view('f', 'Furano'), view('b', 'Biei', 'no_snow'), {
+      ...view('z', 'Zao'), resort: makeResort({ id: 'z', name: { ja: 'z', en: 'Zao' }, region: 'tohoku' }),
+    }];
+    const open = () => document.querySelector('.overview__open')?.textContent;
+    const total = () => document.querySelector('.overview__total')?.textContent;
+    const { rerender } = render(<ResortList {...props} state={{ status: 'ready', views }} />);
+    expect([open(), total()]).toEqual(['2', 'of 3 resorts']);
+    rerender(<ResortList {...props} filters={{ ...DEFAULT_FILTERS, regions: ['hokkaido'] }} state={{ status: 'ready', views }} />);
+    expect([open(), total()]).toEqual(['1', 'of 2 resorts']);
+    rerender(<ResortList {...props} filters={{ ...DEFAULT_FILTERS, q: 'biei' }} state={{ status: 'ready', views }} />);
+    expect([open(), total()]).toEqual(['0', 'of 1 resort']);
   });
 
   it('shows placeholder cards while weather loads, since statuses and order depend on it', () => {

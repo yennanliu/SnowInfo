@@ -29,7 +29,7 @@ async function mockApis(page: Page, opts: { weatherFails?: boolean } = {}): Prom
     const body = lats.length === 1 ? forecastFor(lats[0]!) : lats.map(forecastFor);
     return route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
   });
-  for (const host of ['https://tile.openstreetmap.org/**', 'https://tiles.opensnowmap.org/**']) {
+  for (const host of ['https://tile.openstreetmap.org/**', 'https://tiles.opensnowmap.org/**', 'https://tile.opentopomap.org/**']) {
     await page.route(host, (route) => route.fulfill({ contentType: 'image/png', body: PNG }));
   }
   return mocks;

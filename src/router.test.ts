@@ -1,9 +1,12 @@
-import { parseRoute, resortHref } from './router';
+import { listHref, parseRoute, resortHref } from './router';
 
 describe('parseRoute', () => {
-  it('routes the list and resort pages', () => {
-    expect(parseRoute('')).toEqual({ name: 'list' });
-    expect(parseRoute('#/')).toEqual({ name: 'list' });
+  it('routes the landing, list and resort pages', () => {
+    expect(parseRoute('')).toEqual({ name: 'home' });
+    expect(parseRoute('#/')).toEqual({ name: 'home' });
+    expect(parseRoute('#/resorts')).toEqual({ name: 'list' });
+    expect(parseRoute('#/resorts?q=niseko')).toEqual({ name: 'list' });
+    // Links shared before the landing page existed keep opening the filtered list.
     expect(parseRoute('#/?q=niseko')).toEqual({ name: 'list' });
     expect(parseRoute('#/resort/furano')).toEqual({ name: 'resort', id: 'furano' });
     expect(parseRoute('#/resort/furano?from=x')).toEqual({ name: 'resort', id: 'furano' });
@@ -19,5 +22,9 @@ describe('parseRoute', () => {
 describe('resortHref', () => {
   it('builds a hash link to a resort', () => {
     expect(resortHref('furano')).toBe('#/resort/furano');
+  });
+  it('builds a link to the list with its filters', () => {
+    expect(listHref('')).toBe('#/resorts');
+    expect(listHref('status=open')).toBe('#/resorts?status=open');
   });
 });

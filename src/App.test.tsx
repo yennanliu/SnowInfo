@@ -25,7 +25,7 @@ function mockFetch(weatherOk = true) {
 describe('App', () => {
   beforeEach(() => {
     localStorage.clear();
-    window.location.hash = '';
+    window.location.hash = '#/resorts';
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2027-01-10T00:30:00Z'));
   });
@@ -83,5 +83,22 @@ describe('App', () => {
     vi.stubGlobal('fetch', mockFetch());
     render(<App />);
     await waitFor(() => expect(screen.getByText('No resorts match these filters.')).toBeTruthy());
+  });
+
+  it('opens on the landing page, which links to the list', async () => {
+    window.location.hash = '';
+    vi.stubGlobal('fetch', mockFetch());
+    render(<App />);
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Japan’s ski resorts, with live snow'));
+    expect(screen.getByRole('link', { name: 'Home' }).getAttribute('aria-current')).toBe('page');
+    expect(screen.getByRole('link', { name: 'Resorts' }).getAttribute('href')).toBe('#/resorts');
+  });
+
+  it('moves old list links to the new list address, keeping their filters', async () => {
+    window.location.hash = '#/?status=no_snow';
+    vi.stubGlobal('fetch', mockFetch());
+    render(<App />);
+    await waitFor(() => expect(screen.getByText('No resorts match these filters.')).toBeTruthy());
+    expect(window.location.hash).toBe('#/resorts?status=no_snow');
   });
 });

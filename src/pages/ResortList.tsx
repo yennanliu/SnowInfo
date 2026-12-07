@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { FilterBar } from '../components/FilterBar';
-import { JAPAN_BOUNDS, markersFor } from '../components/mapMarkers';
+import { Overview } from '../components/Overview';
+import { JAPAN_BOUNDS, markersFor, statusLegend } from '../components/mapMarkers';
 import { ResortCard } from '../components/ResortCard';
 import { ResortMap } from '../components/ResortMap';
 import { filterViews, LIST_MODES, sortViews, townOptions, type Filters, type ResortView } from '../filters';
 import { t, type Lang } from '../i18n';
+import { lastChecked, openSummary } from '../stats';
 import { useMediaQuery } from '../useMediaQuery';
 
 export type LoadState =
@@ -37,6 +39,9 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
     [views, filters, lang],
   );
   const markers = useMemo(() => markersFor(shown, lang), [shown, lang]);
+  const legend = useMemo(() => statusLegend(markers, lang), [markers, lang]);
+  const summary = useMemo(() => openSummary(views, filters), [views, filters]);
+  const checked = useMemo(() => lastChecked(views), [views]);
   // Place filters zoom the map to their results; with none, it shows all of Japan.
   const placeKey = [filters.q, filters.regions, filters.prefectures, filters.towns].flat().join('|');
   const fitToMarkers = placeKey.replace(/\|/g, '') !== '';
@@ -53,12 +58,6 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
     <div class="list-bar">
       <p class="muted list-bar__text">
         <span class="list-bar__count">{countText}</span>
-        {/* Always present, so the bar keeps its height when weather arrives. */}
-        <span class="list-bar__weather">
-          {weather.status === 'loading' && t(lang, 'weather.loading')}
-          {weather.status === 'ready' &&
-            t(lang, 'weather.updated', { time: new Date(weather.fetchedAt).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) })}
-        </span>
       </p>
       {!wide && (
         <div class="segmented" role="group">
@@ -108,6 +107,7 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
 
   return (
     <section>
+      <Overview open={summary.open} total={summary.total} weather={weather} checked={checked} lang={lang} />
       <FilterBar filters={filters} onChange={onFiltersChange} lang={lang} prefectures={prefectures} towns={towns} />
       {weather.status === 'error' && (
         <p role="status" class="banner">{t(lang, 'weather.unavailable')}</p>
@@ -117,10 +117,12 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
           <aside class="split__map">
             <ResortMap
               markers={markers}
+              legend={legend}
               bounds={JAPAN_BOUNDS}
               fitToMarkers={fitToMarkers}
               viewKey={placeKey}
               label={t(lang, 'view.map')}
+              lang={lang}
               class="map--side"
             />
           </aside>
@@ -135,10 +137,12 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
           {filters.view === 'map' && shown.length > 0 ? (
             <ResortMap
               markers={markers}
+              legend={legend}
               bounds={JAPAN_BOUNDS}
               fitToMarkers={fitToMarkers}
               viewKey={placeKey}
               label={t(lang, 'view.map')}
+              lang={lang}
             />
           ) : (
             cards

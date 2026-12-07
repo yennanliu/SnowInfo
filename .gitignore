@@ -5,3 +5,6 @@ dist/
 public/data/resorts.json
 test-results/
 playwright-report/
+
+# Local secrets, e.g. VITE_GOOGLE_MAPS_KEY
+.env*.local

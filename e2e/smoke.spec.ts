@@ -3,8 +3,12 @@ import { expect, mockApis, test } from './fixtures';
 
 test.describe('resort list', () => {
   test('loads every resort with a status, in at most 3 weather requests', async ({ page, apis, consoleErrors }) => {
-    await page.goto('./');
+    await page.goto('./#/resorts');
     await expect(page.getByText(/^\d+ resorts$/)).toHaveText('126 resorts');
+    await expect(page.locator('.overview__total')).toHaveText('of 126 resorts');
+    await expect(page.locator('.overview__open')).toHaveText(/^\d+$/);
+    await expect(page.getByText(/^Weather updated \w{3} \d+, \d\d:\d\d JST$/)).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Resort list (CSV)' })).toBeVisible();
     await expect(page.locator('.card').first().locator('.badge')).toBeVisible();
     await expect(page.locator('.card').first()).toContainText(/Snow ~\d+ cm/);
     expect(apis.openMeteoCalls.length).toBeGreaterThan(0);
@@ -15,11 +19,11 @@ test.describe('resort list', () => {
 
   test('search narrows the list, is saved in the URL and survives a reload', async ({ page, apis }) => {
     void apis;
-    await page.goto('./');
+    await page.goto('./#/resorts');
     await page.getByRole('searchbox').fill('tomamu');
     await expect(page.getByText('1 resort', { exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Hoshino Resorts TOMAMU']);
-    await expect(page).toHaveURL(/#\/\?q=tomamu/);
+    await expect(page).toHaveURL(/#\/resorts\?q=tomamu/);
     await page.reload();
     await expect(page.getByRole('searchbox')).toHaveValue('tomamu');
     await expect(page.getByText('1 resort', { exact: true })).toBeVisible();
@@ -27,7 +31,7 @@ test.describe('resort list', () => {
 
   test('search works in English, Japanese and Traditional Chinese', async ({ page, apis }) => {
     void apis;
-    await page.goto('./');
+    await page.goto('./#/resorts');
     for (const q of ['kamui', 'カムイ', '神居', 'かむい']) {
       await page.getByRole('searchbox').fill(q);
       await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Kamui Ski Links']);
@@ -38,17 +42,18 @@ test.describe('resort list', () => {
 
   test('filters by city or town', async ({ page, apis, isMobile }) => {
     void apis;
-    await page.goto('./');
+    await page.goto('./#/resorts');
     if (isMobile) await page.getByRole('button', { name: 'Filters', exact: true }).click();
     await page.getByLabel('City / town').selectOption('Asahikawa City');
     await expect(page).toHaveURL(/town=Asahikawa(\+|%20)City/);
-    await expect(page.getByText('3 resorts')).toBeVisible();
+    await expect(page.locator('.list-bar__count')).toHaveText('3 resorts');
+    await expect(page.locator('.overview__total')).toHaveText('of 3 resorts');
     if (isMobile) await expect(page.getByRole('button', { name: 'Filters (1)' })).toBeVisible();
   });
 
   test('status chips filter by status', async ({ page, apis }) => {
     void apis;
-    await page.goto('./');
+    await page.goto('./#/resorts');
     await page.getByRole('button', { name: 'Off-season', exact: true }).click();
     const badges = page.locator('.card .badge');
     await expect(badges.first()).toBeVisible();
@@ -57,12 +62,12 @@ test.describe('resort list', () => {
 
   test('switches to Traditional Chinese and remembers it', async ({ page, apis }) => {
     void apis;
-    await page.goto('./');
+    await page.goto('./#/resorts');
     await page.getByRole('button', { name: '繁中' }).click();
-    await expect(page.getByText('共 126 個雪場')).toBeVisible();
+    await expect(page.locator('.list-bar__count')).toHaveText('共 126 個雪場');
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
     await page.reload();
-    await expect(page.getByText('共 126 個雪場')).toBeVisible();
+    await expect(page.locator('.list-bar__count')).toHaveText('共 126 個雪場');
   });
 
   test('map view draws the resorts', async ({ page, apis, consoleErrors, isMobile }) => {
@@ -74,18 +79,20 @@ test.describe('resort list', () => {
       await expect(page.locator('.card')).toHaveCount(0);
     } else {
       // Wide screens: the Japan map sits beside the list.
-      await page.goto('./');
+      await page.goto('./#/resorts');
       await expect(page.locator('.split__map .leaflet-container')).toBeVisible();
       await expect(page.locator('.card').first()).toBeVisible();
       await expect(page.getByRole('button', { name: 'Map' })).toHaveCount(0);
     }
-    await expect(page.locator('.leaflet-container canvas')).toBeVisible();
+    // One flag per resort, coloured by status, with a legend for the colours.
+    await expect(page.locator('.flag-marker')).toHaveCount(126);
+    await expect(page.getByRole('list', { name: 'Flag colours' })).toBeVisible();
     expect(consoleErrors).toEqual([]);
   });
 
   test('switches to dark mode and remembers it', async ({ page, apis }) => {
     void apis;
-    await page.goto('./');
+    await page.goto('./#/resorts');
     await page.getByRole('button', { name: 'Dark' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await page.reload();
@@ -98,9 +105,34 @@ test.describe('resort list', () => {
   test('shows a banner and season-based status when weather fails', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2027-01-10T00:30:00Z'));
     await mockApis(page, { weatherFails: true });
-    await page.goto('./');
+    await page.goto('./#/resorts');
     await expect(page.getByRole('status')).toContainText('season dates only');
     await expect(page.locator('.card .badge').first()).toBeVisible();
+  });
+});
+
+test.describe('landing page', () => {
+  test('shows live numbers and leads into the filtered list', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Japan’s ski resorts, with live snow');
+    await expect(page.locator('.stat', { hasText: 'Ski areas' }).locator('.stat__value')).toHaveText('126');
+    await expect(page.locator('.landing .flag-marker').first()).toBeAttached();
+    await page.getByRole('link', { name: 'See what’s open' }).click();
+    await expect(page).toHaveURL(/#\/resorts\?status=open$/);
+    await expect(page.getByRole('button', { name: 'Open', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('link', { name: 'Home' }).click();
+    await page.getByRole('searchbox', { name: 'Find a resort' }).fill('kamui');
+    await page.getByRole('button', { name: 'Search' }).click();
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Kamui Ski Links']);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test('old list links still open the filtered list', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/?q=tomamu');
+    await expect(page).toHaveURL(/#\/resorts\?q=tomamu$/);
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Hoshino Resorts TOMAMU']);
   });
 });
 
@@ -136,12 +168,15 @@ test.describe('resort detail', () => {
 });
 
 test.describe('accessibility', () => {
-  for (const [path, colorScheme] of [['./', 'light'], ['./#/resort/furano', 'light'], ['./', 'dark'], ['./#/resort/furano', 'dark']] as const) {
+  for (const [path, colorScheme] of [
+    ['./', 'light'], ['./#/resorts', 'light'], ['./#/resort/furano', 'light'],
+    ['./', 'dark'], ['./#/resorts', 'dark'], ['./#/resort/furano', 'dark'],
+  ] as const) {
     test(`no serious axe violations on ${path} (${colorScheme})`, async ({ page, apis }) => {
       void apis;
       await page.emulateMedia({ colorScheme });
       await page.goto(path);
-      await expect(page.locator('.card, .detail h1').first()).toBeVisible();
+      await expect(page.locator('.card, .detail h1, .hero h1').first()).toBeVisible();
       const results = await new AxeBuilder({ page }).exclude('.leaflet-container').analyze();
       const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
       expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);

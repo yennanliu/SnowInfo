@@ -1,0 +1,267 @@
+# SnowInfo — Japan Ski Resort Info Site: Design Doc
+
+As of 2026-12-07 · [繁體中文版](design-doc.zh-tw.md) · [Implementation plan](plan.en.md)
+
+## Overview
+
+SnowInfo is a static, frontend-only website for browsing Japan's ski resorts in one place. For each resort it shows the season dates, a snow-condition status, the trail map and a short introduction. It needs no backend: resort data ships as JSON with the site, and live weather comes straight from Open-Meteo's free API in the browser.
+
+### Goals
+
+- One page that lists every covered resort, filterable by region, prefecture and snow status.
+- A detail page per resort: season dates, current snow status, trail map, basic intro, official links.
+- A clear status for each resort: **Off-season**, **No snow yet**, **Snowing / base building**, **Ready to open**, **Open**, **Season ended**.
+- Fast and simple: static hosting, no login, no server, first load under 200 KB of JS.
+- Bilingual UI: English and Traditional Chinese (zh-TW), with resort names also shown in Japanese.
+
+### Scope: which resorts (v1)
+
+v1 covers the union of two lists, with duplicates merged:
+
+1. Every resort on NAVITIME Japan Travel's ski and snowboard page: <https://japantravel.navitime.com/zh-tw/area/jp/feature/skiSnowboard>.
+2. Every operating ski area in Hokkaido. SnowJapan counts 126 for the 2026–27 season ([source](https://www.snowjapan.com/ski-areas-in-japan/hokkaido)).
+
+The NAVITIME count is not known yet: the site refuses automated fetches, so its list is copied by hand (see the plan). Expect roughly 200–250 resorts in total.
+
+### Non-goals (v1)
+
+- No backend, database or user accounts.
+- No lift-by-lift or run-by-run live open/closed status.
+- No booking, lift tickets or accommodation.
+- No ads or paid subscriptions (this keeps the site within Open-Meteo's free, non-commercial terms).
+- No scraping of resort websites from the browser (CORS and terms of use rule it out).
+
+## Data sources and data strategy
+
+Japan has no public, CORS-enabled API for ski resort operating status, so the site combines three layers: a curated static dataset, live weather from Open-Meteo, and a small manual override file. Static data changes a few times a season; weather changes hourly.
+
+| Data | Source | How the site gets it | Update frequency |
+| --- | --- | --- | --- |
+| Name (JA/EN/zh-TW), prefecture, coordinates, elevation, number of runs and lifts, intro | NAVITIME and SnowJapan lists for scope; details from official resort sites | `public/data/resorts.json`, bundled with the site | Once a season |
+| Season dates (planned opening and closing) | Official resort announcements | Same file, `season` field | Once a season, when resorts announce |
+| Snow depth, recent snowfall, temperature | [Open-Meteo](https://open-meteo.com/) forecast API, free tier | `fetch` from the browser, batched coordinates, cached in `localStorage` for 1 hour | Hourly |
+| Confirmed status ("opened today", "delayed") | Official resort news, entered by hand | `public/data/status-overrides.json` | As needed, by a pull request |
+| Trail map | Official trail map image or PDF, plus OpenStreetMap piste data | Link or image URL in `resorts.json`; piste overlay tiles from [OpenSnowMap](https://www.opensnowmap.org/) on the map | Once a season |
+
+Rules for the data:
+
+- Every resort record carries a `sourceUrl` and an `updatedAt` date, shown in the UI.
+- Weather-model snow depth is an estimate for the resort's coordinates, not a measured base. The UI labels it "estimated".
+- Official trail maps are linked, not rehosted, unless the resort allows it. OpenSnowMap data is ODbL and needs attribution.
+- With 200+ resorts, manual overrides cover only the larger resorts; the rest rely on the estimated status.
+
+### Open-Meteo free tier (decided)
+
+The site uses Open-Meteo's free tier. Terms as of 2026-12-07 ([terms](https://open-meteo.com/en/terms), [pricing](https://open-meteo.com/en/pricing)):
+
+| Item | Free tier |
+| --- | --- |
+| Limits | Under 10,000 calls a day, 5,000 an hour, 600 a minute; 300,000 a month |
+| How limits apply | By IP address and application |
+| Use | Non-commercial only: no ads, no subscriptions. Donations are allowed |
+| Licence | CC BY 4.0: attribution required, and any changes to the data must be stated |
+| API key | Not needed |
+| Uptime | No guarantee |
+
+What this means for the design:
+
+- The footer shows "Weather data by Open-Meteo.com (CC BY 4.0)" with a link, and notes that snow status is derived from that data.
+- Calls run from each visitor's browser, so limits apply per visitor IP, not to the site as a whole.
+- Coordinates are sent in chunks of up to 100 per request, so 250 resorts take 3 requests per visitor per hour.
+- Budget is safe even if Open-Meteo counts each location as one call: 250 per visitor per hour, under 5,000 an hour. A single shared hourly fetch (a scheduled GitHub Action) would use 24 × 250 = 6,000 a day, under 10,000.
+
+## Architecture and tech stack
+
+The app is a single-page app built with Vite, TypeScript and Preact, served as static files. The browser loads the bundled resort JSON, fetches weather for all resorts from Open-Meteo in a few batched calls, merges in manual overrides, and computes each resort's status on the client.
+
+```mermaid
+flowchart LR
+  subgraph Host["Static host (GitHub Pages)"]
+    R["resorts.json<br/>names, seasons, maps"]
+    O["status-overrides.json<br/>official status by hand"]
+  end
+  subgraph Browser["Browser (Preact SPA)"]
+    L["Load resort data"]
+    W["Weather client<br/>batched calls, 1 h cache"]
+    C["computeStatus()"]
+    U["UI: list, map, detail"]
+  end
+  subgraph Public["Public services"]
+    M["Open-Meteo API (free tier)"]
+    T["Map tile servers<br/>OSM + OpenSnowMap"]
+  end
+  R --> L
+  L -- coordinates --> W
+  W --> C
+  O --> C
+  C --> U
+  M --> W
+  T --> U
+```
+
+The static host only serves files; the browser loads them, pulls weather and map tiles from public services, and computes every status itself.
+
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Build | Vite + TypeScript | Fast dev server, typed data model, static output |
+| UI | Preact (about 4 KB) + Preact Signals | Components and state without React's size; plain JSX |
+| Routing | Hash router (`#/`, `#/resort/:id`) | Works on any static host with no rewrite rules |
+| Map | Leaflet + OSM base tiles + OpenSnowMap piste overlay; marker clustering | Light, no API key; clustering keeps 200+ dots readable |
+| Styling | Plain CSS with custom properties, light and dark themes | No CSS framework to learn or ship |
+| i18n | One JSON dictionary per language (`en`, `zh-TW`) | Two languages do not need a library |
+| Tests | Vitest for status logic and data validation; Playwright smoke test | Status rules and data quality are the real risks |
+| Hosting | GitHub Pages or Cloudflare Pages | Free, deploy on push |
+
+A framework-free version (vanilla TS + Web Components) is possible, but list filtering, a detail view and language switching are easier to keep tidy with small components.
+
+### Project structure
+
+```
+snowinfo/
+  public/
+    data/
+      resorts.json           # curated static data
+      status-overrides.json  # manual official status
+    trailmaps/               # only maps we may host
+  scripts/
+    validate-data.ts         # schema + duplicate + coordinate checks (CI)
+  src/
+    main.tsx                 # app entry, router
+    types.ts                 # Resort, Conditions, SnowStatus
+    data/
+      loadResorts.ts
+      weather.ts             # Open-Meteo client, chunking + cache
+      status.ts              # computeStatus()
+    pages/
+      ResortList.tsx
+      ResortDetail.tsx
+    components/
+      ResortCard.tsx  StatusBadge.tsx  Filters.tsx
+      ResortMap.tsx   TrailMap.tsx     LangSwitch.tsx
+      Attribution.tsx
+    i18n/  en.json  zh-TW.json
+    styles/  base.css
+  index.html
+```
+
+## Data model and snow status logic
+
+Three TypeScript types carry the whole app: `Resort` (static), `Conditions` (weather) and `SnowStatus` (computed). One pure function, `computeStatus()`, turns them into the badge the user sees.
+
+```ts
+type Region = 'hokkaido' | 'tohoku' | 'kanto' | 'chubu' | 'kansai' | 'chugoku' | 'shikoku' | 'kyushu';
+
+interface Resort {
+  id: string;                       // 'niseko-grand-hirafu'
+  name: { ja: string; en: string; zhTW: string };
+  region: Region;
+  prefecture: string;               // 'Hokkaido'
+  subRegion?: string;               // 'Shiribeshi', 'Kamikawa', ...
+  location: { lat: number; lon: number };
+  elevation?: { base: number; top: number };   // metres
+  stats?: { runs: number; lifts: number; longestRunKm?: number };
+  season: { plannedOpen: string; plannedClose: string };  // ISO dates
+  intro: { en: string; zhTW: string };
+  trailMap?: { imageUrl?: string; pdfUrl?: string; officialPage: string };
+  website: string;
+  listedOn: ('navitime' | 'snowjapan-hokkaido')[];   // why it is in scope
+  sourceUrl: string;
+  updatedAt: string;
+}
+
+interface Conditions {
+  snowDepthCm: number;     // estimated, at the resort's coordinates
+  snowfall7dCm: number;    // sum of the last 7 days
+  tempC: number;
+  fetchedAt: string;
+}
+
+type SnowStatus =
+  | 'off_season' | 'no_snow' | 'base_building'
+  | 'ready_to_open' | 'open' | 'season_ended';
+
+interface StatusOverride {
+  resortId: string;
+  status: SnowStatus;
+  note?: { en: string; zhTW: string };  // 'Opening delayed to Dec 20'
+  sourceUrl: string;
+  updatedAt: string;
+}
+```
+
+Small local ski areas often have no published elevation, run count or trail map, so those fields are optional and the UI hides empty blocks.
+
+### Status rules
+
+`computeStatus(resort, conditions, override, today)` checks the rules top to bottom and returns the first match. A manual override always wins and shows as "Official"; every other status shows as "Estimated".
+
+| Order | Status | Rule | Badge |
+| --- | --- | --- | --- |
+| 1 | (override) | An override exists and is under 7 days old | Override's status, marked "Official" |
+| 2 | Season ended | Today is after `plannedClose` | Grey |
+| 3 | Open | Today is between `plannedOpen` and `plannedClose`, and snow depth is at least 30 cm | Green |
+| 4 | Ready to open | Today is within 14 days before `plannedOpen` and snow depth is at least 30 cm | Teal |
+| 5 | Snowing / base building | Snow depth is 5 to 29 cm, or 7-day snowfall is at least 10 cm | Blue |
+| 6 | No snow yet | Within 45 days of `plannedOpen` and snow depth under 5 cm | Amber |
+| 7 | Off-season | Anything else | Grey |
+
+The 5 cm, 30 cm, 14-day and 45-day thresholds live in one config object, so they can be tuned without touching the rules. Each threshold gets a unit test.
+
+### Weather call
+
+Open-Meteo accepts comma-separated `latitude` and `longitude` lists. The client splits resorts into chunks of up to 100, asks for hourly `snow_depth` and daily `snowfall_sum` for the past 7 days, and caches the merged result in `localStorage` for 1 hour. If a call fails, the page still renders with season-date status only and a "weather unavailable" note.
+
+## Pages and UI
+
+The site has two pages: a resort list with a map, and a resort detail page. Both are mobile-first and work in light and dark themes.
+
+### Resort list (`#/`)
+
+- Header: site name, language switch (EN / 繁中), "Last updated" time for weather.
+- Filters: region, prefecture, Hokkaido sub-region, status (multi-select chips), search by name in any language. Filters are kept in the URL query so a view can be shared.
+- Sort: status (open first), snow depth, name, planned opening date.
+- List / Map toggle. List = cards, virtualised past 100 items; Map = Leaflet map of Japan with clustered dots coloured by status.
+- Card content: name (EN or zh-TW, with Japanese below), prefecture, status badge, estimated snow depth, planned opening date.
+
+### Resort detail (`#/resort/:id`)
+
+| Block | Content |
+| --- | --- |
+| Hero | Name in three languages, prefecture, status badge with "Official" or "Estimated" label |
+| Season | Planned opening and closing dates, days until opening or closing |
+| Snow now | Estimated snow depth, 7-day snowfall, temperature, last-fetched time |
+| Trail map | Official trail map image (tap to zoom) or a link to the official PDF; below it, a Leaflet map with the OpenSnowMap piste overlay centred on the resort |
+| About | Short intro, elevation (base to top), runs, lifts, longest run, when known |
+| Links | Official website, source of the data, date last checked |
+
+### Design principles
+
+- One accent colour per status, used only on the badge and map dot.
+- System font stack with a Japanese fallback (`"Noto Sans JP", "Noto Sans TC"`).
+- No images other than trail maps; the page stays light.
+- Every number shows its unit and whether it is official or estimated.
+- Footer carries the Open-Meteo, OpenStreetMap and OpenSnowMap attributions.
+
+## Deployment, milestones and risks
+
+The site deploys to GitHub Pages (or Cloudflare Pages) on every push to `main`: `vite build` outputs `dist/`, and a GitHub Actions workflow publishes it after `validate-data` passes. Data changes go through the same pull-request flow as code. The milestone plan is in [plan.en.md](plan.en.md).
+
+### Risks
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| Collecting data for 200+ resorts | Largest single effort; slows launch | Required fields kept small; optional fields filled over time; Hokkaido and NAVITIME batches |
+| Model snow depth differs from the real base | Status can be wrong near the thresholds | Label as "Estimated"; manual overrides for major resorts; link to the official page |
+| Season dates change (late openings) | "Open" shown for a resort that is closed | Overrides file; `updatedAt` shown on every record |
+| Open-Meteo limits or downtime (no uptime guarantee) | Weather stops loading | 3 chunked calls per visit, 1-hour cache; fallback to season-only status |
+| Breaking the non-commercial terms | Free tier no longer allowed | No ads or subscriptions; revisit before any monetisation |
+| Trail map copyright | Cannot rehost images | Link to official maps; use OpenSnowMap overlay with attribution |
+| Small areas close or skip a season | Stale entries | Check SnowJapan's "ski areas not operating" list each pre-season |
+
+### Open questions
+
+- [ ] Who copies the NAVITIME resort list by hand, since the site blocks automated fetches?
+- [ ] Who maintains `status-overrides.json` during the season, and how often?
+- [ ] Do we want a third language (Japanese UI) later?
+
+Decided: Open-Meteo free tier is used (2026-12-07). v1 scope is NAVITIME's list plus all Hokkaido ski areas.

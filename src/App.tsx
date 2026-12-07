@@ -6,7 +6,7 @@ import { ThemeSwitch } from './components/ThemeSwitch';
 import { loadOverrides } from './data/loadOverrides';
 import { loadResorts } from './data/loadResorts';
 import { computeStatus, todayInJapan } from './data/status';
-import { fetchConditions } from './data/weather';
+import { loadConditions } from './data/weather';
 import { filtersToQuery, queryToFilters, type Filters, type ResortView } from './filters';
 import { detectLang, t, type Lang } from './i18n';
 import { ResortDetail } from './pages/ResortDetail';
@@ -76,7 +76,7 @@ export function App() {
       .then(([resorts, overrides]) => {
         setData({ status: 'ready', resorts, overrides });
         return withTimeout(
-          fetchConditions(resorts, { fetchFn: (u) => fetch(u), storage: safeStorage(), now: () => new Date() }),
+          loadConditions(resorts, { fetchFn: (u) => fetch(u), storage: safeStorage(), now: () => new Date() }),
           WEATHER_TIMEOUT_MS,
         )
           .then((c) => {

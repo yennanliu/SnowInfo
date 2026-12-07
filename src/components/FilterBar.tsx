@@ -61,7 +61,7 @@ export function FilterBar({ filters, onChange, lang, prefectures }: Props) {
           <button
             key={s}
             type="button"
-            class={`chip chip--${s}`}
+            class={`chip st--${s}`}
             aria-pressed={filters.statuses.includes(s)}
             onClick={() => toggleStatus(s)}
           >

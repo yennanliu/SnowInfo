@@ -16,6 +16,9 @@ export const MAP_TILES = {
   },
 } as const;
 
+/** All of Japan, Hokkaido to Okinawa's main island. */
+export const JAPAN_BOUNDS: [[number, number], [number, number]] = [[26.2, 127.6], [45.6, 145.9]];
+
 export const markerColorVar = (status: SnowStatus) => `var(--st-${status})`;
 
 export interface MarkerData {

@@ -43,11 +43,23 @@ export interface Resort {
 }
 
 /** Weather-model conditions at the resort's coordinates (Open-Meteo). */
+/** One day of snowfall. `today` and `forecast` days are model forecasts, at least in part. */
+export interface DailySnow {
+  /** YYYY-MM-DD in Japan time. */
+  date: string;
+  cm: number;
+  kind: 'past' | 'today' | 'forecast';
+}
+
 export interface Conditions {
   /** Estimated snow depth now, in cm. */
   snowDepthCm: number;
   /** Snowfall over the last 7 full days, in cm. */
   snowfall7dCm: number;
+  /** Forecast snowfall for the next 3 days after today, in cm. */
+  forecast3dCm: number;
+  /** Daily snowfall: 7 past days, today, then 3 forecast days. */
+  daily: DailySnow[];
   /** Temperature now, in °C. */
   tempC: number;
   /** ISO timestamp of when the data was fetched. */

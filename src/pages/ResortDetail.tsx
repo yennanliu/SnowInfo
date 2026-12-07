@@ -1,6 +1,8 @@
 import { useMemo } from 'preact/hooks';
 import { markersFor } from '../components/mapMarkers';
 import { ResortMap } from '../components/ResortMap';
+import { SnowChart } from '../components/SnowChart';
+import { SnowDepthMeter } from '../components/SnowDepthMeter';
 import { StatusBadge } from '../components/StatusBadge';
 import { daysBetween } from '../date';
 import type { ResortView } from '../filters';
@@ -63,109 +65,131 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
           <p key={n} class="detail__alt">{n}</p>
         ))}
         <p class="muted">{placeName(resort, lang)}</p>
-        <StatusBadge result={status} lang={lang} />
+        <div class="detail__actions">
+          <StatusBadge result={status} lang={lang} />
+          {resort.links.official && (
+            <a class="button button--primary" href={resort.links.official} target="_blank" rel="noopener">
+              {t(lang, 'detail.visitOfficial')} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
         {status.note && <p class="card__note">{lang === 'en' ? status.note.en : status.note.zhTW}</p>}
       </header>
 
-      <section class="panel">
-        <h2>{t(lang, 'detail.season')}</h2>
-        <p class="detail__big">{seasonSummary(resort, lang)}</p>
-        {countdownText && <p>{countdownText}</p>}
-        {resort.seasonNote && (
-          <p class="muted">
-            {t(lang, 'detail.sourceText')} <span lang="en">{resort.seasonNote}</span>
-          </p>
-        )}
-      </section>
-
-      {conditions ? (
-        <section class="panel">
-          <h2>{t(lang, 'detail.snowNow')}</h2>
-          <dl class="stats">
-            <div><dt>{t(lang, 'detail.snowDepth')}</dt><dd>{`${conditions.snowDepthCm} cm`}</dd></div>
-            <div><dt>{t(lang, 'detail.snowfall7d')}</dt><dd>{`${conditions.snowfall7dCm} cm`}</dd></div>
-            {Number.isFinite(conditions.tempC) && (
-              <div><dt>{t(lang, 'detail.temp')}</dt><dd>{`${conditions.tempC} °C`}</dd></div>
-            )}
-          </dl>
-          <p class="muted">
-            {t(lang, 'detail.fetched', { time: new Date(conditions.fetchedAt).toLocaleString(lang) })}
-          </p>
-        </section>
-      ) : (
-        weather.status === 'loading' && (
-          // Same shape as the loaded panel, so the page doesn't shift when weather arrives.
-          <section class="panel" aria-busy="true">
+      <div class="detail__main">
+        {conditions ? (
+          <section class="panel">
             <h2>{t(lang, 'detail.snowNow')}</h2>
             <dl class="stats">
-              <div><dt>{t(lang, 'detail.snowDepth')}</dt><dd>—</dd></div>
-              <div><dt>{t(lang, 'detail.snowfall7d')}</dt><dd>—</dd></div>
-              <div><dt>{t(lang, 'detail.temp')}</dt><dd>—</dd></div>
+              <div><dt>{t(lang, 'detail.snowDepth')}</dt><dd>{`${conditions.snowDepthCm} cm`}</dd></div>
+              <div><dt>{t(lang, 'detail.snowfall7d')}</dt><dd>{`${conditions.snowfall7dCm} cm`}</dd></div>
+              <div><dt>{t(lang, 'detail.next3d')}</dt><dd>{`${conditions.forecast3dCm} cm`}</dd></div>
+              {Number.isFinite(conditions.tempC) && (
+                <div><dt>{t(lang, 'detail.temp')}</dt><dd>{`${conditions.tempC} °C`}</dd></div>
+              )}
             </dl>
-            <p class="muted">{t(lang, 'weather.loading')}</p>
-          </section>
-        )
-      )}
-
-      <section class="panel">
-        <h2>{t(lang, 'detail.trailMap')}</h2>
-        {tm?.imageUrl && (
-          <a href={tm.imageUrl} target="_blank" rel="noopener">
-            <img
-              class="detail__trailmap"
-              src={tm.imageUrl}
-              alt={t(lang, 'detail.trailMapAlt', { name: name.primary })}
-              loading="lazy"
-            />
-          </a>
-        )}
-        {(tm?.pdfUrl || tm?.officialPage) && (
-          <p>
-            {tm.pdfUrl && <a href={tm.pdfUrl}>{t(lang, 'detail.pdfMap')}</a>}
-            {tm.pdfUrl && tm.officialPage && ' · '}
-            {tm.officialPage && <a href={tm.officialPage}>{t(lang, 'detail.officialMap')}</a>}
-          </p>
-        )}
-        <ResortMap
-          markers={markers}
-          pistes
-          center={[resort.location.lat, resort.location.lon]}
-          zoom={14}
-          label={t(lang, 'detail.trailMap')}
-        />
-        <p class="muted">{t(lang, 'detail.pisteNote')}</p>
-      </section>
-
-      {hasAbout && (
-        <section class="panel">
-          <h2>{t(lang, 'detail.about')}</h2>
-          {intro && <p>{intro}</p>}
-          <dl class="stats">
-            {resort.elevation && (
-              <div><dt>{t(lang, 'detail.elevation')}</dt><dd>{`${resort.elevation.base}–${resort.elevation.top} m`}</dd></div>
-            )}
-            {resort.stats && (
+            <SnowDepthMeter depthCm={conditions.snowDepthCm} lang={lang} />
+            {conditions.daily.length > 0 && (
               <>
-                <div><dt>{t(lang, 'detail.runs')}</dt><dd>{resort.stats.runs}</dd></div>
-                <div><dt>{t(lang, 'detail.lifts')}</dt><dd>{resort.stats.lifts}</dd></div>
-                {resort.stats.longestRunKm !== undefined && (
-                  <div><dt>{t(lang, 'detail.longest')}</dt><dd>{`${resort.stats.longestRunKm} km`}</dd></div>
-                )}
+                <h3 class="panel__sub">{t(lang, 'detail.dailySnow')}</h3>
+                <SnowChart days={conditions.daily} lang={lang} />
               </>
             )}
-          </dl>
-        </section>
-      )}
+            <p class="muted">
+              {t(lang, 'detail.forecastNote')}{' '}
+              {t(lang, 'detail.fetched', { time: new Date(conditions.fetchedAt).toLocaleString(lang) })}
+            </p>
+          </section>
+        ) : (
+          weather.status === 'loading' && (
+            // Same shape as the loaded panel, so the page doesn't shift when weather arrives.
+            <section class="panel panel--loading" aria-busy="true">
+              <h2>{t(lang, 'detail.snowNow')}</h2>
+              <dl class="stats">
+                <div><dt>{t(lang, 'detail.snowDepth')}</dt><dd>—</dd></div>
+                <div><dt>{t(lang, 'detail.snowfall7d')}</dt><dd>—</dd></div>
+                <div><dt>{t(lang, 'detail.next3d')}</dt><dd>—</dd></div>
+                <div><dt>{t(lang, 'detail.temp')}</dt><dd>—</dd></div>
+              </dl>
+              <p class="muted">{t(lang, 'weather.loading')}</p>
+            </section>
+          )
+        )}
 
-      <section class="panel">
-        <h2>{t(lang, 'detail.links')}</h2>
-        <ul class="links">
-          {resort.links.official && <li><a href={resort.links.official}>{t(lang, 'detail.official')}</a></li>}
-          {resort.links.snowjapan && <li><a href={resort.links.snowjapan}>SnowJapan</a></li>}
-          {resort.links.navitime && <li><a href={resort.links.navitime}>NAVITIME</a></li>}
-        </ul>
-        <p class="muted">{t(lang, 'detail.checked', { date: formatFullDate(lang, resort.checkedAt) })}</p>
-      </section>
+        <section class="panel">
+          <h2>{t(lang, 'detail.trailMap')}</h2>
+          {tm?.imageUrl && (
+            <a href={tm.imageUrl} target="_blank" rel="noopener">
+              <img
+                class="detail__trailmap"
+                src={tm.imageUrl}
+                alt={t(lang, 'detail.trailMapAlt', { name: name.primary })}
+                loading="lazy"
+              />
+            </a>
+          )}
+          {(tm?.pdfUrl || tm?.officialPage) && (
+            <p>
+              {tm.pdfUrl && <a href={tm.pdfUrl}>{t(lang, 'detail.pdfMap')}</a>}
+              {tm.pdfUrl && tm.officialPage && ' · '}
+              {tm.officialPage && <a href={tm.officialPage}>{t(lang, 'detail.officialMap')}</a>}
+            </p>
+          )}
+          <ResortMap
+            markers={markers}
+            pistes
+            center={[resort.location.lat, resort.location.lon]}
+            zoom={14}
+            label={t(lang, 'detail.trailMap')}
+          />
+          <p class="muted">{t(lang, 'detail.pisteNote')}</p>
+        </section>
+
+        {hasAbout && (
+          <section class="panel">
+            <h2>{t(lang, 'detail.about')}</h2>
+            {intro && <p>{intro}</p>}
+            <dl class="stats">
+              {resort.elevation && (
+                <div><dt>{t(lang, 'detail.elevation')}</dt><dd>{`${resort.elevation.base}–${resort.elevation.top} m`}</dd></div>
+              )}
+              {resort.stats && (
+                <>
+                  <div><dt>{t(lang, 'detail.runs')}</dt><dd>{resort.stats.runs}</dd></div>
+                  <div><dt>{t(lang, 'detail.lifts')}</dt><dd>{resort.stats.lifts}</dd></div>
+                  {resort.stats.longestRunKm !== undefined && (
+                    <div><dt>{t(lang, 'detail.longest')}</dt><dd>{`${resort.stats.longestRunKm} km`}</dd></div>
+                  )}
+                </>
+              )}
+            </dl>
+          </section>
+        )}
+
+      </div>
+
+      <aside class="detail__side">
+        <section class="panel">
+          <h2>{t(lang, 'detail.season')}</h2>
+          <p class="detail__big">{seasonSummary(resort, lang)}</p>
+          {countdownText && <p>{countdownText}</p>}
+          {resort.seasonNote && (
+            <p class="muted">
+              {t(lang, 'detail.sourceText')} <span lang="en">{resort.seasonNote}</span>
+            </p>
+          )}
+        </section>
+
+        <section class="panel">
+          <h2>{t(lang, 'detail.links')}</h2>
+          <ul class="links">
+            {resort.links.official && <li><a href={resort.links.official}>{t(lang, 'detail.official')}</a></li>}
+            {resort.links.snowjapan && <li><a href={resort.links.snowjapan}>SnowJapan</a></li>}
+            {resort.links.navitime && <li><a href={resort.links.navitime}>NAVITIME</a></li>}
+          </ul>
+          <p class="muted">{t(lang, 'detail.checked', { date: formatFullDate(lang, resort.checkedAt) })}</p>
+        </section>
+      </aside>
     </article>
   );
 }

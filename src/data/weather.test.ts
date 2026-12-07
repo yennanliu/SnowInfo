@@ -11,8 +11,11 @@ function location(over: Partial<OpenMeteoLocation> = {}): OpenMeteoLocation {
       snow_depth: [0.4, 0.42, 0.5],
     },
     daily: {
-      time: ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07'],
-      snowfall_sum: [0.42, 1.68, 0.49, 15.47, 3.57, 2.8, 0, 9],
+      time: [
+        '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06',
+        '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10',
+      ],
+      snowfall_sum: [0.42, 1.68, 0.49, 15.47, 3.57, 2.8, 0, 9, 4.06, null, 12.5],
     },
     ...over,
   };
@@ -28,7 +31,7 @@ describe('chunk', () => {
 });
 
 describe('buildForecastUrl', () => {
-  it('asks Open-Meteo for snow depth, 7 days of snowfall and the current temperature', () => {
+  it('asks Open-Meteo for snow depth, 7 past and 3 forecast days of snowfall, and the current temperature', () => {
     const url = new URL(buildForecastUrl([{ lat: 43.33, lon: 142.35 }, { lat: 42.86, lon: 140.69 }]));
     expect(url.origin + url.pathname).toBe('https://api.open-meteo.com/v1/forecast');
     expect(url.searchParams.get('latitude')).toBe('43.33,42.86');
@@ -37,7 +40,7 @@ describe('buildForecastUrl', () => {
     expect(url.searchParams.get('daily')).toBe('snowfall_sum');
     expect(url.searchParams.get('current')).toBe('temperature_2m');
     expect(url.searchParams.get('past_days')).toBe('7');
-    expect(url.searchParams.get('forecast_days')).toBe('1');
+    expect(url.searchParams.get('forecast_days')).toBe('4');
     expect(url.searchParams.get('timezone')).toBe('Asia/Tokyo');
   });
 });
@@ -49,6 +52,19 @@ describe('parseLocation', () => {
 
   it('sums snowfall over the 7 full days before today, rounded to 0.1 cm', () => {
     expect(parseLocation(location(), NOW).snowfall7dCm).toBe(24.4);
+  });
+
+  it('keeps daily snowfall, marking today and the forecast days', () => {
+    const { daily } = parseLocation(location(), NOW);
+    expect(daily).toHaveLength(11);
+    expect(daily[0]).toEqual({ date: '2026-11-30', cm: 0.4, kind: 'past' });
+    expect(daily[7]).toEqual({ date: '2026-12-07', cm: 9, kind: 'today' });
+    expect(daily[9]).toEqual({ date: '2026-12-09', cm: 0, kind: 'forecast' });
+    expect(daily[10]).toEqual({ date: '2026-12-10', cm: 12.5, kind: 'forecast' });
+  });
+
+  it('sums the forecast snowfall for the days after today', () => {
+    expect(parseLocation(location(), NOW).forecast3dCm).toBe(16.6);
   });
 
   it('keeps the current temperature and the fetch time', () => {

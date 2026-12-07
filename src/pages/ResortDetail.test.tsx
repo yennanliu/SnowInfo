@@ -14,7 +14,14 @@ const resort = makeResort({
 const view: ResortView = {
   resort,
   status: { status: 'base_building', source: 'estimated' },
-  conditions: { snowDepthCm: 22, snowfall7dCm: 31.5, tempC: -7.4, fetchedAt: '2026-12-07T00:30:00Z' },
+  conditions: {
+    snowDepthCm: 22, snowfall7dCm: 31.5, forecast3dCm: 16.6, tempC: -7.4, fetchedAt: '2026-12-07T00:30:00Z',
+    daily: [
+      { date: '2026-12-06', cm: 0, kind: 'past' },
+      { date: '2026-12-07', cm: 9, kind: 'today' },
+      { date: '2026-12-08', cm: 4.1, kind: 'forecast' },
+    ],
+  },
 };
 
 const ready = { status: 'ready' as const, fetchedAt: '2026-12-07T00:30:00Z' };
@@ -27,6 +34,20 @@ describe('ResortDetail', () => {
     expect(screen.getByText('富良野滑雪場')).toBeTruthy();
     expect(screen.getByText('Snowing / base building')).toBeTruthy();
     expect(screen.getByRole('link', { name: /all resorts/i }).getAttribute('href')).toBe('#/?q=fu');
+  });
+
+  it('puts the official website up front, opening in a new tab', () => {
+    render(<ResortDetail weather={ready} view={view} lang="zh-TW" today="2026-12-07" backHref="#/" />);
+    const link = screen.getByRole('link', { name: /前往官方網站/ });
+    expect(link.getAttribute('href')).toBe('https://www.furano.jp/');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('noopener');
+  });
+
+  it('has no official button when the site is unknown', () => {
+    const noSite = { ...view, resort: { ...resort, links: { snowjapan: 'https://www.snowjapan.com/x' } } };
+    render(<ResortDetail weather={ready} view={noSite} lang="en" today="2026-12-07" backHref="#/" />);
+    expect(screen.queryByRole('link', { name: /official/i })).toBeNull();
   });
 
   it('shows season dates with a countdown and the source text', () => {
@@ -61,11 +82,36 @@ describe('ResortDetail', () => {
     expect(screen.queryByRole('heading', { name: 'Snow now' })).toBeNull();
   });
 
+  it('compares snow depth with the depth needed to open', () => {
+    render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/" />);
+    const meter = screen.getByRole('meter', { name: 'Depth vs. needed to open' });
+    expect(meter.getAttribute('aria-valuenow')).toBe('22');
+    expect(meter.getAttribute('aria-valuemax')).toBe('30');
+    expect(screen.getByText('22 of ~30 cm needed to open · 8 cm to go')).toBeTruthy();
+  });
+
+  it('says when the depth is enough to open', () => {
+    const deep = { ...view, conditions: { ...view.conditions!, snowDepthCm: 85 } };
+    render(<ResortDetail weather={ready} view={deep} lang="zh-TW" today="2026-12-07" backHref="#/" />);
+    expect(screen.getByText('85 cm，已達開場所需的約 30 cm')).toBeTruthy();
+  });
+
+  it('charts daily snowfall, with the forecast marked', () => {
+    render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/" />);
+    expect(screen.getByRole('heading', { name: 'Daily snowfall' })).toBeTruthy();
+    const bars = screen.getAllByRole('listitem').filter((li) => li.classList.contains('snowchart__day'));
+    expect(bars.map((b) => b.getAttribute('aria-label'))).toEqual([
+      'Dec 6: 0 cm', 'Today: 9 cm', 'Dec 8: 4.1 cm (forecast)',
+    ]);
+    expect(screen.getByText('Next 3 days')).toBeTruthy();
+    expect(screen.getByText('16.6 cm')).toBeTruthy();
+  });
+
   it('reserves the snow now panel while weather loads', () => {
     render(<ResortDetail view={{ ...view, conditions: null }} weather={{ status: 'loading' }} lang="en" today="2026-12-07" backHref="#/" />);
     expect(screen.getByRole('heading', { name: 'Snow now' })).toBeTruthy();
     expect(screen.getByText('Loading weather…')).toBeTruthy();
-    expect(screen.getAllByText('—')).toHaveLength(3);
+    expect(screen.getAllByText('—')).toHaveLength(4);
   });
 
   it('shows the piste map and links to official and source pages', () => {

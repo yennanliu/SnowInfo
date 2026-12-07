@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { withTimeout } from './async';
 import { Attribution } from './components/Attribution';
 import { LangSwitch } from './components/LangSwitch';
+import { ThemeSwitch } from './components/ThemeSwitch';
 import { loadOverrides } from './data/loadOverrides';
 import { loadResorts } from './data/loadResorts';
 import { computeStatus, todayInJapan } from './data/status';
@@ -12,6 +13,7 @@ import { ResortDetail } from './pages/ResortDetail';
 import { ResortList, type LoadState, type WeatherState } from './pages/ResortList';
 import { useHashRoute } from './router';
 import type { Conditions, Resort, StatusOverride } from './types';
+import { applyTheme, readTheme, THEME_KEY, type Theme } from './theme';
 import { hashQuery, withHashQuery } from './url';
 
 const LANG_KEY = 'snowinfo:lang';
@@ -35,6 +37,7 @@ export function App() {
   const [lang, setLang] = useState<Lang>(() =>
     detectLang(safeStorage()?.getItem(LANG_KEY) ?? null, navigator.languages ?? [navigator.language]),
   );
+  const [theme, setTheme] = useState<Theme>(() => readTheme(safeStorage()));
   const [filters, setFilters] = useState<Filters>(() => queryToFilters(hashQuery(window.location.hash)));
   const [data, setData] = useState<DataState>({ status: 'loading' });
   const [conditions, setConditions] = useState<Record<string, Conditions>>({});
@@ -49,6 +52,16 @@ export function App() {
       // Storage full or blocked: remembering the language is best effort.
     }
   }, [lang]);
+
+  useEffect(() => {
+    applyTheme(theme);
+    try {
+      if (theme === 'system') safeStorage()?.removeItem(THEME_KEY);
+      else safeStorage()?.setItem(THEME_KEY, theme);
+    } catch {
+      // Best effort, like the language.
+    }
+  }, [theme]);
 
   useEffect(() => {
     if (route.name !== 'list') return;
@@ -96,18 +109,29 @@ export function App() {
     page = <ResortDetail view={view} weather={weather} lang={lang} today={today} backHref={listHref} />;
   }
 
+  const logo = (
+    <svg class="site-title__logo" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#2563eb" />
+      <path d="M8 50 26 22l9 13 6-8 15 23z" fill="#fff" />
+      <path d="m26 22-5 8 5-3 4 3z" fill="#bfdbfe" />
+    </svg>
+  );
+
   return (
     <>
       <header class="site-header">
         <div>
           {route.name === 'list' ? (
-            <h1 class="site-title"><a href={listHref}>SnowInfo</a></h1>
+            <h1 class="site-title"><a href={listHref}>{logo}SnowInfo</a></h1>
           ) : (
-            <p class="site-title"><a href={listHref}>SnowInfo</a></p>
+            <p class="site-title"><a href={listHref}>{logo}SnowInfo</a></p>
           )}
           <p class="muted">{t(lang, 'site.tagline')}</p>
         </div>
-        <LangSwitch lang={lang} onChange={setLang} />
+        <div class="site-header__controls">
+          <ThemeSwitch theme={theme} onChange={setTheme} lang={lang} />
+          <LangSwitch lang={lang} onChange={setLang} />
+        </div>
       </header>
       <main>
         {page}

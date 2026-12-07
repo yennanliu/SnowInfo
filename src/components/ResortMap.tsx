@@ -1,16 +1,22 @@
-import { useEffect, useRef } from 'preact/hooks';
-import type { Map as LeafletMap } from 'leaflet';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { LayerGroup, Map as LeafletMap } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { MAP_TILES, markerColorVar, type MarkerData } from './mapMarkers';
+
+type Leaflet = typeof import('leaflet');
+export type Bounds = [[number, number], [number, number]];
 
 interface Props {
   markers: MarkerData[];
   /** Show the OpenSnowMap piste overlay (runs and lifts). */
   pistes?: boolean;
-  /** Fixed view. Without it the map fits all markers. */
+  /** Fixed view. */
   center?: [number, number];
   zoom?: number;
+  /** Fixed area to fit, e.g. all of Japan. Without center or bounds the map fits the markers. */
+  bounds?: Bounds;
   label: string;
+  class?: string;
 }
 
 /** Japan, roughly centred so Hokkaido to Kyushu fits. */
@@ -32,42 +38,54 @@ function popupContent(m: MarkerData): HTMLElement {
   return root;
 }
 
-export function ResortMap({ markers, pistes = false, center, zoom = 5, label }: Props) {
+export function ResortMap({ markers, pistes = false, center, zoom = 5, bounds, label, class: className }: Props) {
   const el = useRef<HTMLDivElement>(null);
-  const map = useRef<LeafletMap | null>(null);
+  const [ready, setReady] = useState<{ L: Leaflet; map: LeafletMap; layer: LayerGroup } | null>(null);
+  const boundsKey = bounds ? bounds.flat().join(',') : '';
 
+  // Create the map once per view setting; markers are updated separately below.
   useEffect(() => {
     let cancelled = false;
+    let map: LeafletMap | null = null;
     void import('leaflet').then((L) => {
       if (cancelled || !el.current) return;
-      const m = L.map(el.current, { preferCanvas: true });
-      if (center) m.setView(center, zoom);
-      else if (markers.length > 1) m.fitBounds(L.latLngBounds(markers.map((x) => [x.lat, x.lon])), { padding: [24, 24], maxZoom: 9 });
-      else if (markers[0]) m.setView([markers[0].lat, markers[0].lon], 10);
-      else m.setView(JAPAN, 5);
-      L.tileLayer(MAP_TILES.base.url, { attribution: MAP_TILES.base.attribution, maxZoom: MAP_TILES.base.maxZoom }).addTo(m);
+      map = L.map(el.current, { preferCanvas: true });
+      if (center) map.setView(center, zoom);
+      else if (bounds) map.fitBounds(bounds);
+      else map.setView(JAPAN, 5);
+      L.tileLayer(MAP_TILES.base.url, { attribution: MAP_TILES.base.attribution, maxZoom: MAP_TILES.base.maxZoom }).addTo(map);
       if (pistes) {
-        L.tileLayer(MAP_TILES.pistes.url, { attribution: MAP_TILES.pistes.attribution, maxZoom: MAP_TILES.pistes.maxZoom }).addTo(m);
+        L.tileLayer(MAP_TILES.pistes.url, { attribution: MAP_TILES.pistes.attribution, maxZoom: MAP_TILES.pistes.maxZoom }).addTo(map);
       }
-      const styles = getComputedStyle(el.current);
-      for (const marker of markers) {
-        const cssVar = markerColorVar(marker.status).slice(4, -1); // "--st-open"
-        const color = styles.getPropertyValue(cssVar).trim() || '#2563eb';
-        L.circleMarker([marker.lat, marker.lon], {
-          radius: 6, color: '#ffffff', weight: 1.5, fillColor: color, fillOpacity: 0.95,
-        })
-          .bindTooltip(marker.title)
-          .bindPopup(() => popupContent(marker))
-          .addTo(m);
-      }
-      map.current = m;
+      setReady({ L, map, layer: L.layerGroup().addTo(map) });
     });
     return () => {
       cancelled = true;
-      map.current?.remove();
-      map.current = null;
+      map?.remove();
+      setReady(null);
     };
-  }, [markers, pistes, center?.[0], center?.[1], zoom]);
+  }, [pistes, center?.[0], center?.[1], zoom, boundsKey]);
 
-  return <div ref={el} class="map" role="region" aria-label={label} />;
+  useEffect(() => {
+    if (!ready || !el.current) return;
+    const { L, map, layer } = ready;
+    layer.clearLayers();
+    const styles = getComputedStyle(el.current);
+    for (const marker of markers) {
+      const cssVar = markerColorVar(marker.status).slice(4, -1); // "--st-open"
+      const color = styles.getPropertyValue(cssVar).trim() || '#2563eb';
+      L.circleMarker([marker.lat, marker.lon], {
+        radius: 6, color: '#ffffff', weight: 1.5, fillColor: color, fillOpacity: 0.95,
+      })
+        .bindTooltip(marker.title)
+        .bindPopup(() => popupContent(marker))
+        .addTo(layer);
+    }
+    if (!center && !bounds) {
+      if (markers.length > 1) map.fitBounds(L.latLngBounds(markers.map((x) => [x.lat, x.lon])), { padding: [24, 24], maxZoom: 9 });
+      else if (markers[0]) map.setView([markers[0].lat, markers[0].lon], 10);
+    }
+  }, [ready, markers]);
+
+  return <div ref={el} class={className ? `map ${className}` : 'map'} role="region" aria-label={label} />;
 }

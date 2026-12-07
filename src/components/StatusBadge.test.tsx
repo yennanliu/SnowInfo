@@ -6,7 +6,7 @@ describe('StatusBadge', () => {
     const { container } = render(<StatusBadge result={{ status: 'open', source: 'official' }} lang="zh-TW" />);
     expect(screen.getByText('營業中')).toBeTruthy();
     expect(screen.getByText('官方')).toBeTruthy();
-    expect(container.querySelector('.badge--open')).toBeTruthy();
+    expect(container.querySelector('.badge.st--open')).toBeTruthy();
   });
 
   it('labels estimated statuses', () => {

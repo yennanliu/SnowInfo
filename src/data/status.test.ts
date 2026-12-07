@@ -7,7 +7,7 @@ const resort = makeResort({
   season: { plannedOpen: '2026-12-15', plannedClose: '2027-03-31', approximate: false },
 });
 const snow = (snowDepthCm: number, snowfall7dCm = 0): Conditions => ({
-  snowDepthCm, snowfall7dCm, tempC: -3, fetchedAt: '2026-12-07T00:00:00Z',
+  snowDepthCm, snowfall7dCm, forecast3dCm: 0, daily: [], tempC: -3, fetchedAt: '2026-12-07T00:00:00Z',
 });
 const status = (today: string, c: Conditions | null, o: StatusOverride | null = null) =>
   computeStatus(resort, c, o, today);

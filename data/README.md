@@ -13,6 +13,8 @@ Status as of 2026-12-07:
 
 Of the 126 Hokkaido rows, 112 have a planned season, 12 are unconfirmed, and 2 are not operating in 2026–27 (`asahi`, `inosawa-shimin`).
 
+103 rows have an `official_url`, each checked on 2026-12-07 to load and to name the ski area. The resort's own site comes first; small town-run hills link to their page on the municipality's site. Aggregators and blogs are never used. The other 23 are empty because no such page was found, or the only page was a news post, a closure notice or an http-only site; their `notes` say which.
+
 ### Columns
 
 | Column | Required | Meaning |

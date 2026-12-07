@@ -6,6 +6,7 @@ import { ResortMap } from '../components/ResortMap';
 import { SnowChart } from '../components/SnowChart';
 import { SnowDepthMeter } from '../components/SnowDepthMeter';
 import { LevelWeather } from '../components/LevelWeather';
+import { CompareButton } from '../components/CompareButton';
 import { ShareButton } from '../components/ShareButton';
 import { SkillFitView } from '../components/SkillFitView';
 import { StatusBadge } from '../components/StatusBadge';
@@ -167,6 +168,7 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
             </a>
           )}
           <ShareButton id={resort.id} title={`${name.primary} — SnowInfo`} lang={lang} />
+          <CompareButton id={resort.id} name={name.primary} lang={lang} />
         </div>
         {status.note && <p class="card__note">{lang === 'en' ? status.note.en : status.note.zhTW}</p>}
       </header>

@@ -79,7 +79,9 @@ rules that matter most:
   audit says "confirmed from official news". Tell people to check the resort
   site or live cams before going.
 - **Snow depth** is a weather-model estimate at the resort's coordinates,
-  often lower than on the slopes. It is not a measurement.
+  often lower than on the slopes. It is not a measurement. Where `snowNow`
+  has `base` and `summit`, quote both: they are estimates at the lowest and
+  highest lift station.
 - **Prices and buses** are only as current as their `season` field. Flag any
   that are not for the current season, buses sold as **tour packages**, and
   routes that need booking.
@@ -89,3 +91,5 @@ rules that matter most:
   date and source.
 
 Link the SnowInfo page (`page`) and the official source for every key fact.
+When you shortlist 2 to 4 resorts, also link the side-by-side comparison:
+`https://yennj12.js.org/SnowInfo/#/compare?ids=<id>,<id>`.

@@ -88,8 +88,12 @@ export function validateRows(rows: Row[], header: readonly string[]): string[] {
     if (availability && !(SEASON_AVAILABILITY as readonly string[]).includes(availability)) {
       fail(`season_2026_27 must be one of ${SEASON_AVAILABILITY.join(', ')}`);
     }
-    if (availability === 'planned' && !parseSeasonNote(get(r, 'season_note'))) {
+    const season = parseSeasonNote(get(r, 'season_note'));
+    if (availability === 'planned' && !season) {
       fail('planned season has no parseable dates in season_note');
+    }
+    if (season && season.plannedClose <= season.plannedOpen) {
+      fail(`season closes (${season.plannedClose}) on or before it opens (${season.plannedOpen})`);
     }
 
     const sources = splitSources(get(r, 'listed_on'));

@@ -147,6 +147,26 @@ describe('ResortDetail', () => {
     expect(screen.getByText('28')).toBeTruthy();
   });
 
+  it('shows the official course map first, credited to its site, then the runs map', () => {
+    const withMap = {
+      ...view,
+      resort: {
+        ...resort,
+        trailMap: {
+          imageUrl: 'https://media.kamui-skilinks.com/map.webp',
+          pdfUrl: 'https://media.kamui-skilinks.com/map.pdf',
+          officialPage: 'https://www.kamui-skilinks.com/courses/',
+        },
+      },
+    };
+    render(<ResortDetail weather={ready} view={withMap} lang="en" today="2026-12-07" backHref="#/" />);
+    const img = screen.getByRole('img', { name: 'Furano Ski Area trail map' });
+    expect(img.closest('a')?.getAttribute('href')).toBe('https://media.kamui-skilinks.com/map.webp');
+    expect(screen.getByText(/Course map from/).textContent).toBe('Course map from www.kamui-skilinks.com · open full size');
+    expect(screen.getByRole('link', { name: 'Trail map (PDF)' }).getAttribute('href')).toBe('https://media.kamui-skilinks.com/map.pdf');
+    expect(screen.getByRole('heading', { name: 'Runs and lifts on the map' })).toBeTruthy();
+  });
+
   it('shows not found for an unknown resort', () => {
     render(<ResortDetail weather={ready} view={undefined} lang="en" today="2026-12-07" backHref="#/" />);
     expect(screen.getByText('Resort not found.')).toBeTruthy();

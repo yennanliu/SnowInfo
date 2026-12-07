@@ -30,6 +30,9 @@ Of the 126 Hokkaido rows, 112 have a planned season, 12 are unconfirmed, and 2 a
 | `listed_on` | Yes | Why the row is in scope: `navitime`, `snowjapan-hokkaido`, or both joined by `\|` |
 | `navitime_url`, `snowjapan_url` | When listed there | Source page for the row |
 | `official_url` | Later | The resort's official website |
+| `trail_map_image` | No | Direct link to the official course map image on the resort's own site (linked, never copied) |
+| `trail_map_pdf` | No | Direct link to the official course map PDF |
+| `trail_map_page` | With either of the above | Official page that shows the course map |
 | `notes` | No | Anything a maintainer should check |
 | `checked_at` | Yes | Date the row was last checked, `YYYY-MM-DD` |
 

@@ -1,0 +1,74 @@
+# Ask an AI assistant about ski trips (SnowInfo skill)
+
+[繁體中文](llm-skills.zh-tw.md)
+
+The **snowinfo-trip-planner** skill lets AI assistants answer ski-trip questions from SnowInfo's data. It works with Claude, Codex and Gemini. With it, an assistant can:
+
+- find resorts by level, features, snow, price and distance;
+- work out buses and day costs from where you stay;
+- look up hotels with a live search;
+- write a day-by-day plan;
+- show, for each fact, how current and reliable it is.
+
+It is one folder in the open [Agent Skills](https://agentskills.io) format:
+
+```
+.agents/skills/snowinfo-trip-planner/
+  SKILL.md               What the assistant does, step by step
+  references/data.md     SnowInfo's files, fields and how accurate each is
+  references/planning.md Choosing resorts, transport, hotels, costs, plan layout
+  scripts/snowinfo.mjs   Helper that queries the live data (Node 18+, no install)
+```
+
+## Use it
+
+| Assistant | How |
+| --- | --- |
+| **Claude Code** | Open this repository: `.claude/skills/snowinfo-trip-planner` links to the skill. Elsewhere, copy the folder to `~/.claude/skills/`. |
+| **Claude app (claude.ai, desktop)** | Run `npm run skill:zip`, then upload `dist/snowinfo-trip-planner.zip` under Settings → Capabilities → Skills. The app cannot run the helper, so Claude reads the JSON files from the website instead. |
+| **Codex CLI** | Open this repository: Codex reads `.agents/skills/`. Elsewhere, copy the folder to `~/.agents/skills/`. Type `$snowinfo-trip-planner` or `/skills` to call it. |
+| **Gemini CLI** | Open this repository: Gemini reads `.agents/skills/`. Elsewhere, copy the folder to `~/.gemini/skills/`, or run `gemini skills link .agents/skills/snowinfo-trip-planner`. Check with `/skills list`. |
+| **Other chat apps** (ChatGPT, Gemini app) | Paste `SKILL.md` and the two `references` files as custom instructions, such as a GPT or a Gem, and turn on web browsing so the assistant can fetch the data. |
+
+Then ask in plain language, for example:
+
+- "We are 2 beginners and 1 good skier, staying in Sapporo 10–14 Feb 2027 without a car. Which resorts, and what will it cost?"
+- "札幌出發、一日來回、預算一萬日圓以內、適合刻滑的雪場？"
+- "Is Teine open now, and how sure is that?"
+- "Plan 5 days in Niseko in late January for a family with kids; find hotels near the lifts."
+
+## The helper
+
+Run it yourself to see what the assistant sees (run with no arguments for all options):
+
+```bash
+cd .agents/skills/snowinfo-trip-planner
+node scripts/snowinfo.mjs find --from sapporo --level firstTimer --feature night --sort cost
+node scripts/snowinfo.mjs resort sapporo-teine --from sapporo --date 2027-02-10
+node scripts/snowinfo.mjs audit sapporo-teine
+node scripts/snowinfo.mjs audit --all
+```
+
+| Command | What it gives |
+| --- | --- |
+| `find` | Resorts matching level, features, distance, price and season, sorted by snow, fresh snow, distance, price, cost or size. Each row has today's status, snow now, straight-line distance, the cheapest bus from the base, the day pass and a day cost (pass + return bus). |
+| `resort` | Everything about one resort. With `--date` it adds whether the date is in season and the typical snow for that week (10-season normals). |
+| `audit` | A confidence rating for each fact (high, medium, low or missing), with the reason and the page to check. |
+| `bases` | Places to measure from: Sapporo, New Chitose, Niseko, Furano, Asahikawa… or any "lat,lon". |
+
+By default it reads the live site (`https://yennj12.js.org/SnowInfo/data/`). In this repository, `--data public/data` uses the local files instead; run `npm run data` first.
+
+## What the skill does not know
+
+SnowInfo has no hotel, flight, train or rental data. The assistant searches for those live and must give the source and the date. Some SnowInfo data is estimated and is labelled that way:
+
+- **Status:** estimated, unless confirmed from official news.
+- **Snow depth:** a weather-model estimate, not a measurement.
+- **Bus and ticket prices:** only as current as the season they were read for.
+
+The skill tells the assistant to end each plan with a "How sure is this" table. `references/data.md` explains all of this.
+
+## Maintaining it
+
+- The helper follows the website's status rules. The test `scripts/snowinfo.test.mjs` compares the two and fails if they drift apart. It runs with `npm test`.
+- When the data gains a field, add it to `references/data.md`, and to the helper if plans need it.

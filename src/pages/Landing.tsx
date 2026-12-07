@@ -3,11 +3,11 @@ import { DataLinks } from '../components/Overview';
 import { JAPAN_BOUNDS, markersFor, statusLegend } from '../components/mapMarkers';
 import { ResortCard } from '../components/ResortCard';
 import { ResortMap } from '../components/ResortMap';
-import { DEFAULT_FILTERS, filtersToQuery } from '../filters';
+import { DEFAULT_FILTERS, filterViews, filtersToQuery, FRESH_SNOW_CM, statusCounts, type Filters } from '../filters';
 import { formatUpdated, t, type Lang } from '../i18n';
 import { listHref } from '../router';
 import { deepestSnow, openSummary } from '../stats';
-import { REGIONS } from '../types';
+import { REGIONS, SNOW_STATUSES, type Region, type SnowStatus } from '../types';
 import type { LoadState, WeatherState } from './ResortList';
 
 interface Props {
@@ -17,6 +17,81 @@ interface Props {
 }
 
 const FEATURED = 6;
+
+interface MapFiltersProps {
+  filters: Filters;
+  onChange: (f: Filters) => void;
+  counts: Record<SnowStatus, number>;
+  regions: { region: Region; count: number }[];
+  shown: number;
+  total: number;
+  lang: Lang;
+}
+
+/** Status chips, region and fresh snow for the landing map; the list page has the full filter bar. */
+function MapFilters({ filters, onChange, counts, regions, shown, total, lang }: MapFiltersProps) {
+  const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch });
+  const toggle = (s: SnowStatus) =>
+    set({ statuses: filters.statuses.includes(s) ? filters.statuses.filter((x) => x !== s) : [...filters.statuses, s] });
+  const freshHint = t(lang, 'filters.freshHint', { n: FRESH_SNOW_CM });
+  const filtered = shown !== total;
+  return (
+    <div class="map-filters">
+      <div class="filters__chips" role="group" aria-label={t(lang, 'landing.mapFilters')}>
+        {regions.length > 1 && (
+          <label class="pill-select">
+            <span>{t(lang, 'filters.region')}</span>
+            <select
+              value={filters.regions[0] ?? ''}
+              onChange={(e) => set({ regions: e.currentTarget.value ? [e.currentTarget.value as Region] : [] })}
+            >
+              <option value="">{t(lang, 'filters.all')}</option>
+              {regions.map(({ region, count }) => (
+                <option key={region} value={region}>{`${t(lang, `region.${region}`)} (${count})`}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        {SNOW_STATUSES.filter((s) => counts[s] > 0 || filters.statuses.includes(s)).map((s) => (
+          <button
+            key={s}
+            type="button"
+            class={`chip st--${s}`}
+            aria-pressed={filters.statuses.includes(s)}
+            onClick={() => toggle(s)}
+          >
+            <span class="chip__dot" aria-hidden="true" />
+            {t(lang, `status.${s}`)}
+            <span class="chip__count" aria-hidden="true">{counts[s]}</span>
+            <span class="visually-hidden">{` (${counts[s]})`}</span>
+          </button>
+        ))}
+        <button
+          type="button"
+          class="chip chip--fresh"
+          aria-pressed={filters.fresh}
+          title={freshHint}
+          aria-label={`${t(lang, 'filters.fresh')} (${freshHint})`}
+          onClick={() => set({ fresh: !filters.fresh })}
+        >
+          <span aria-hidden="true">❄</span>
+          {t(lang, 'filters.fresh')}
+        </button>
+      </div>
+      <p class="map-filters__summary" aria-live="polite">
+        <span>{t(lang, 'landing.mapShowing', { n: shown, total })}</span>
+        {filtered && (
+          <>
+            <button type="button" class="link-button" onClick={() => onChange(DEFAULT_FILTERS)}>
+              {t(lang, 'landing.mapShowAll')}
+            </button>
+            <a href={listHref(filtersToQuery({ ...filters, view: 'map' }))}>{t(lang, 'landing.mapInList')}</a>
+          </>
+        )}
+      </p>
+    </div>
+  );
+}
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
@@ -41,7 +116,10 @@ export function Landing({ state, weather, lang }: Props) {
   const counted = ready && weather.status !== 'loading';
   const summary = useMemo(() => openSummary(views, DEFAULT_FILTERS), [views]);
   const featured = useMemo(() => deepestSnow(views, FEATURED), [views]);
-  const markers = useMemo(() => markersFor(views, lang), [views, lang]);
+  const [mapFilters, setMapFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const mapViews = useMemo(() => filterViews(views, mapFilters), [views, mapFilters]);
+  const mapCounts = useMemo(() => statusCounts(views, mapFilters), [views, mapFilters]);
+  const markers = useMemo(() => markersFor(mapViews, lang), [mapViews, lang]);
   const regions = useMemo(
     () => REGIONS.map((r) => ({ region: r, count: views.filter((v) => v.resort.region === r).length })).filter((r) => r.count > 0),
     [views],
@@ -104,11 +182,21 @@ export function Landing({ state, weather, lang }: Props) {
       {ready && (
         <section class="landing__section">
           <h2>{t(lang, 'landing.map')}</h2>
+          <MapFilters
+            filters={mapFilters}
+            onChange={setMapFilters}
+            counts={mapCounts}
+            regions={regions}
+            shown={mapViews.length}
+            total={views.length}
+            lang={lang}
+          />
           <ResortMap
             markers={markers}
             bounds={JAPAN_BOUNDS}
             fitToMarkers
-            viewKey="landing"
+            // Zoom to what the filters leave each time they change.
+            viewKey={`landing?${filtersToQuery(mapFilters)}`}
             label={t(lang, 'landing.map')}
             tapToMove={t(lang, 'map.tapToMove')}
             legend={statusLegend(markers, lang)}

@@ -670,3 +670,7 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
   .tickets thead th:first-child, .tickets tbody th { padding-left: 10px; }
   .courses th, .courses td { padding: 8px 9px; }
 }
+
+/* Landing map filters */
+.map-filters { margin-bottom: 12px; }
+.map-filters__summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }

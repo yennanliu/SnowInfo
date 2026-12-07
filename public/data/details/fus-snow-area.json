@@ -1,0 +1,180 @@
+{
+ "id": "fus-snow-area",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Base camera (Core House)",
+    "zhTW": "山麓Core House前攝影機"
+   },
+   "url": "https://www.fujino-yagai-sports.jp/winter/live"
+  }
+ ],
+ "courses": [
+  {
+   "name": "ダイナミックコース",
+   "nameEn": "Dynamic",
+   "level": "advanced",
+   "lengthM": 1200,
+   "maxSlopeDeg": 38,
+   "avgSlopeDeg": 28,
+   "feature": {
+    "en": "Steepest run, up to 38°",
+    "zhTW": "最陡雪道，最大38度"
+   }
+  },
+  {
+   "name": "パノラマコース",
+   "nameEn": "Panorama",
+   "level": "advanced",
+   "lengthM": 800,
+   "maxSlopeDeg": 28,
+   "avgSlopeDeg": 25,
+   "feature": {
+    "en": "Steady steep pitch for strong intermediates",
+    "zhTW": "持續陡坡，適合中高級者"
+   }
+  },
+  {
+   "name": "クリスタルコース",
+   "nameEn": "Crystal",
+   "level": "intermediate",
+   "lengthM": 800,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 22,
+   "feature": {
+    "en": "Mid-pitch intermediate run",
+    "zhTW": "中等坡度的中級雪道"
+   }
+  },
+  {
+   "name": "ロマンスコース",
+   "nameEn": "Romance",
+   "level": "intermediate",
+   "lengthM": 800,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 20,
+   "feature": {
+    "en": "Moderate intermediate run",
+    "zhTW": "坡度適中的中級雪道"
+   }
+  },
+  {
+   "name": "マイルドコース",
+   "nameEn": "Mild",
+   "level": "intermediate",
+   "lengthM": 1800,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Longest run, 1.8 km, mostly gentle",
+    "zhTW": "最長雪道1.8公里，大致平緩"
+   }
+  },
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "level": "beginner",
+   "lengthM": 500,
+   "maxSlopeDeg": 15,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Short, gentle beginner slope",
+    "zhTW": "短而平緩的初級雪道"
+   }
+  }
+ ],
+ "coursesSource": "https://www.fujino-yagai-sports.jp/winter/trailmaps",
+ "access": {
+  "source": "https://www.fujino-yagai-sports.jp/winter/access",
+  "car": {
+   "en": "About 30 min from central Sapporo, heading toward Jozankei.",
+   "zhTW": "從札幌市中心往定山溪方向開車約30分鐘。"
+  },
+  "transit": {
+   "en": "Jotetsu bus from JR Sapporo Station or Makomanai subway station to Fujino 4-jo 11-chome, then 5 min walk.",
+   "zhTW": "從JR札幌站或地鐵真駒內站搭定鐵巴士至「藤野4条11丁目」，步行約5分鐘。"
+  },
+  "parking": {
+   "en": "Free parking.",
+   "zhTW": "免費停車場。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (9:00-16:00)",
+     "zhTW": "一日券（9:00-16:00）"
+    },
+    "adult": 3300,
+    "child": 2600,
+    "senior": 3000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "6-hour pass",
+     "zhTW": "6小時券"
+    },
+    "adult": 2900,
+    "child": 2200,
+    "senior": 2600
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 2400,
+    "child": 1900,
+    "senior": 2100
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 2000,
+    "child": 1500,
+    "senior": 1800
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (from 16:00)",
+     "zhTW": "夜間券（16:00起）"
+    },
+    "adult": 1700
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 280,
+    "senior": 220
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 41900,
+    "child": 30900,
+    "senior": 37000
+   }
+  ],
+  "source": "https://www.fujino-yagai-sports.jp/winter/fee",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = high school and older; child = elementary and junior high; senior = 60+. Preschoolers free. Web prices ¥100 cheaper. ¥500 refundable IC card deposit. Season pass for high school students ¥36,400.",
+   "zhTW": "成人為高中生以上；兒童為國小及國中生；長者為60歲以上。學齡前兒童免費。網路購票便宜100日圓。另需500日圓IC卡押金（可退）。高中生季票36,400日圓。"
+  }
+ }
+}

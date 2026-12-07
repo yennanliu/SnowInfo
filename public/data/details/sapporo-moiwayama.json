@@ -1,0 +1,230 @@
+{
+ "id": "sapporo-moiwayama",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://sapporo-moiwa.jp/live"
+  }
+ ],
+ "courses": [
+  {
+   "name": "うさぎ平コース",
+   "nameEn": "Usagidaira",
+   "level": "advanced",
+   "lengthM": 840,
+   "maxSlopeDeg": 35,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Steep bumpy run; night skiing",
+    "zhTW": "陡峭有雪包，有夜間滑雪"
+   }
+  },
+  {
+   "name": "ダイナミックコース",
+   "nameEn": "Dynamic",
+   "level": "advanced",
+   "lengthM": 290,
+   "maxSlopeDeg": 37,
+   "avgSlopeDeg": 22,
+   "feature": {
+    "en": "Steep run facing the city lights; night skiing",
+    "zhTW": "面向札幌市景的陡坡，有夜間滑雪"
+   }
+  },
+  {
+   "name": "クリスタルコース",
+   "nameEn": "Crystal",
+   "level": "intermediate",
+   "lengthM": 470,
+   "maxSlopeDeg": 28,
+   "avgSlopeDeg": 16,
+   "feature": {
+    "en": "Moderate, easy-to-ski pitch; night skiing",
+    "zhTW": "坡度適中好滑，有夜間滑雪"
+   }
+  },
+  {
+   "name": "パノラマコース",
+   "nameEn": "Panorama",
+   "level": "intermediate",
+   "lengthM": 800,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Scenic relaxed run; night skiing",
+    "zhTW": "景觀優美的輕鬆雪道，有夜間滑雪"
+   }
+  },
+  {
+   "name": "ファミリーゲレンデ",
+   "nameEn": "Family",
+   "level": "beginner",
+   "lengthM": 400,
+   "maxSlopeDeg": 13,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Gentle wide slope for families",
+    "zhTW": "適合家庭的寬闊緩坡"
+   }
+  },
+  {
+   "name": "フレンドリーゲレンデ",
+   "nameEn": "Friendly",
+   "level": "beginner",
+   "lengthM": 300,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "Gentle slope for lessons",
+    "zhTW": "適合上課練習的緩坡"
+   }
+  },
+  {
+   "name": "連絡路コース",
+   "nameEn": "Connecting Route",
+   "level": "beginner",
+   "lengthM": 980,
+   "maxSlopeDeg": 13,
+   "avgSlopeDeg": 7,
+   "feature": {
+    "en": "Links north and south slopes",
+    "zhTW": "連接北坡與南坡"
+   }
+  },
+  {
+   "name": "観光道路コース",
+   "nameEn": "Sightseeing Road",
+   "level": "beginner",
+   "lengthM": 2620,
+   "maxSlopeDeg": 7,
+   "avgSlopeDeg": 5,
+   "feature": {
+    "en": "Longest run at Moiwa",
+    "zhTW": "藻岩山最長雪道"
+   }
+  },
+  {
+   "name": "からまつコース",
+   "nameEn": "Karamatsu",
+   "level": "advanced",
+   "lengthM": 800,
+   "maxSlopeDeg": 38,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Wide ungroomed powder run",
+    "zhTW": "寬闊的未壓雪粉雪雪道"
+   }
+  },
+  {
+   "name": "林間コース",
+   "nameEn": "Forest",
+   "level": "intermediate",
+   "lengthM": 516,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Quiet run through trees",
+    "zhTW": "安靜的林間雪道"
+   }
+  }
+ ],
+ "coursesSource": "https://sapporo-moiwa.jp/skiareainformation/",
+ "access": {
+  "source": "https://sapporo-moiwa.jp/access",
+  "car": {
+   "en": "North slope via Route 230 (turn at Minami 36-jo); south slope via the Kanko Road off Route 230.",
+   "zhTW": "北坡經國道230號於南36條路口轉入；南坡經國道230號轉觀光道路。"
+  },
+  "transit": {
+   "en": "Subway Namboku Line to Makomanai, then the shuttle bus to the north slope (about 15 min, ¥1,000), or Chuo Bus Minami 98 to the south slope.",
+   "zhTW": "搭地下鐵南北線至真駒內站，轉接駁巴士至北坡（約15分鐘，1,000日圓），或搭中央巴士南98至南坡。"
+  },
+  "airport": {
+   "en": "From New Chitose Airport take the JR Rapid Airport to Sapporo, the subway to Makomanai, then the shuttle or a taxi.",
+   "zhTW": "從新千歲機場搭JR快速機場線至札幌站，轉地下鐵至真駒內站，再搭接駁巴士或計程車。"
+  },
+  "parking": {
+   "en": "Free parking: 450 cars at the north slope, 250 at the south slope.",
+   "zhTW": "免費停車場：北坡450輛、南坡250輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7500,
+    "child": 5500,
+    "senior": 6500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 6500,
+    "child": 4500,
+    "senior": 5700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 5500,
+    "child": 4000,
+    "senior": 4500
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-21:00)",
+     "zhTW": "夜間券（16:00-21:00）"
+    },
+    "adult": 3300
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (18:00-21:00)",
+     "zhTW": "夜間券（18:00-21:00）"
+    },
+    "adult": 2800
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 600,
+    "senior": 500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 80000,
+    "child": 40000,
+    "senior": 70000
+   }
+  ],
+  "source": "https://sapporo-moiwa.jp/ticket",
+  "season": "2026-27",
+  "notes": {
+   "en": "Window prices; web tickets are about ¥300 cheaper and Hokkaido residents get large discounts (1-day ¥4,700). Adult 16-64; senior 65+; child (junior) 4-15; 3 and under free.",
+   "zhTW": "以上為窗口價格；網路購票約便宜300日圓，北海道居民另有大幅折扣（一日券4,700日圓）。大人16-64歲；長者65歲以上；兒童（少年）4-15歲；3歲以下免費。"
+  }
+ }
+}

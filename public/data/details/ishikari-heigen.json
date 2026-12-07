@@ -1,0 +1,30 @@
+{
+ "id": "ishikari-heigen",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "第1ゲレンデ",
+   "nameEn": "Slope 1",
+   "lengthM": 620
+  },
+  {
+   "name": "第2ゲレンデ",
+   "nameEn": "Slope 2",
+   "lengthM": 300
+  },
+  {
+   "name": "第3ゲレンデ",
+   "nameEn": "Slope 3",
+   "lengthM": 350
+  }
+ ],
+ "coursesSource": "https://www.ishikari-heigen-ski.net/coursemap",
+ "access": {
+  "source": "https://www.ishikari-heigen-ski.net/bus",
+  "transit": {
+   "en": "Free shuttle from the Tobetsu Station area for ski school students only (8 seats, reservation required).",
+   "zhTW": "當別站一帶有免費接駁車，僅限滑雪學校學員（8人座，需預約）。"
+  }
+ }
+}

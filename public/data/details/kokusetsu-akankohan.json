@@ -1,0 +1,102 @@
+{
+ "id": "kokusetsu-akankohan",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "レフトウィング",
+   "nameEn": "Left Wing",
+   "level": "intermediate",
+   "lengthM": 900,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Easier side for beginners and intermediates",
+    "zhTW": "適合初中級者的較易雪道"
+   }
+  },
+  {
+   "name": "ライトウィング",
+   "nameEn": "Right Wing",
+   "level": "advanced",
+   "lengthM": 1200,
+   "maxSlopeDeg": 26,
+   "avgSlopeDeg": 16,
+   "feature": {
+    "en": "Steeper run for advanced skiers",
+    "zhTW": "坡度較陡的高級雪道"
+   }
+  }
+ ],
+ "coursesSource": "https://akan-ski.com/ski-area-guide/",
+ "access": {
+  "source": "https://akan-ski.com/access-info/",
+  "car": {
+   "en": "About 1 h 20 min from Kushiro Station; about 45 min from Akan IC.",
+   "zhTW": "從釧路站開車約1小時20分鐘；距阿寒IC約45分鐘。"
+  },
+  "airport": {
+   "en": "About 1 hour by car from Kushiro Airport or Memanbetsu Airport.",
+   "zhTW": "從釧路機場或女滿別機場開車約1小時。"
+  },
+  "parking": {
+   "en": "Free parking for about 300 cars.",
+   "zhTW": "免費停車場，約可停300輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4000,
+    "child": 2000,
+    "senior": 3000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 3000,
+    "child": 1700
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次券"
+    },
+    "adult": 3000,
+    "child": 1700
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "20-hour pass",
+     "zhTW": "20小時券"
+    },
+    "adult": 16000,
+    "child": 8400
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 35000,
+    "child": 23500
+   }
+  ],
+  "source": "https://akan-ski.com/",
+  "notes": {
+   "en": "Adult = high school and older; child = junior high and younger; senior = 60+. Kushiro residents: day ¥2,500 / ¥1,200. ¥500 IC deposit for season passes. Season year not stated next to the price table.",
+   "zhTW": "成人為高中生以上；兒童為國中生以下；長者為60歲以上。釧路市民一日券2,500／1,200日圓。季票需500日圓IC押金。價目表旁未註明適用雪季。"
+  }
+ }
+}

@@ -1,0 +1,434 @@
+{
+ "id": "furano",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "D1コース",
+   "nameEn": "D1",
+   "level": "beginner",
+   "lengthM": 795,
+   "maxSlopeDeg": 26,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Beginner run beside the Romance No. 2 lift",
+    "zhTW": "浪漫第2吊椅旁的初級雪道"
+   }
+  },
+  {
+   "name": "D2コース",
+   "nameEn": "D2",
+   "level": "beginner",
+   "lengthM": 510,
+   "maxSlopeDeg": 23,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Quiet, gentle slope for practising basics",
+    "zhTW": "人少平緩，適合練習基本技巧"
+   }
+  },
+  {
+   "name": "B1コース",
+   "nameEn": "B1",
+   "level": "beginner",
+   "lengthM": 1410,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Long, wide run; upper part is intermediate",
+    "zhTW": "長而寬的雪道，上段為中級"
+   }
+  },
+  {
+   "name": "B2コース",
+   "nameEn": "B2",
+   "level": "beginner",
+   "lengthM": 660,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Varied run through larch forest",
+    "zhTW": "穿越落葉松林、變化豐富"
+   }
+  },
+  {
+   "name": "C1コース",
+   "nameEn": "C1",
+   "level": "beginner",
+   "lengthM": 700,
+   "maxSlopeDeg": 19,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Wide slope used for lessons",
+    "zhTW": "寬闊雪道，適合上課"
+   }
+  },
+  {
+   "name": "E2コース",
+   "nameEn": "E2",
+   "level": "intermediate",
+   "lengthM": 620,
+   "maxSlopeDeg": 31,
+   "avgSlopeDeg": 17,
+   "feature": {
+    "en": "North-facing run at the top with views",
+    "zhTW": "山頂附近面北雪道，視野佳"
+   }
+  },
+  {
+   "name": "D3コース",
+   "nameEn": "D3",
+   "level": "intermediate",
+   "lengthM": 530,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Forest run with changing pitch",
+    "zhTW": "坡度多變的林間雪道"
+   }
+  },
+  {
+   "name": "A2コース",
+   "nameEn": "A2",
+   "level": "intermediate",
+   "lengthM": 1750,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Varied run through birch forest",
+    "zhTW": "穿越白樺林、變化豐富"
+   }
+  },
+  {
+   "name": "A1コース",
+   "nameEn": "A1",
+   "level": "intermediate",
+   "lengthM": 850,
+   "maxSlopeDeg": 21,
+   "avgSlopeDeg": 14,
+   "feature": {
+    "en": "Starts by the ropeway top station",
+    "zhTW": "由纜車山頂站右側進入"
+   }
+  },
+  {
+   "name": "C2コース",
+   "nameEn": "C2",
+   "level": "intermediate",
+   "lengthM": 570,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Wide run for stepping up",
+    "zhTW": "寬闊雪道，適合進階練習"
+   }
+  },
+  {
+   "name": "H1コース",
+   "nameEn": "H1",
+   "level": "intermediate",
+   "lengthM": 1500,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Links the Furano and Kitanomine zones",
+    "zhTW": "連接富良野區與北之峰區"
+   }
+  },
+  {
+   "name": "E1コース",
+   "nameEn": "E1",
+   "level": "advanced",
+   "lengthM": 430,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 18,
+   "feature": {
+    "en": "Steep, partly ungroomed powder and bumps",
+    "zhTW": "陡坡，部分未壓雪，有粉雪與雪包"
+   }
+  },
+  {
+   "name": "A4コース",
+   "nameEn": "A4",
+   "level": "advanced",
+   "lengthM": 500,
+   "maxSlopeDeg": 29,
+   "avgSlopeDeg": 17,
+   "feature": {
+    "en": "Steep ungroomed slope",
+    "zhTW": "陡峭的未壓雪坡"
+   }
+  },
+  {
+   "name": "A3コース",
+   "nameEn": "A3",
+   "level": "advanced",
+   "lengthM": 1770,
+   "maxSlopeDeg": 30,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Steep run with mogul fields",
+    "zhTW": "有雪包區的陡坡雪道"
+   }
+  },
+  {
+   "name": "G1コース",
+   "nameEn": "G1",
+   "level": "beginner",
+   "lengthM": 1080,
+   "maxSlopeDeg": 28,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Wide, varied run through birch forest",
+    "zhTW": "穿越白樺林的寬闊雪道"
+   }
+  },
+  {
+   "name": "F1コース",
+   "nameEn": "F1",
+   "level": "beginner",
+   "lengthM": 1900,
+   "maxSlopeDeg": 17,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Long forest run",
+    "zhTW": "長距離林間雪道"
+   }
+  },
+  {
+   "name": "F4コース",
+   "nameEn": "F4",
+   "level": "beginner",
+   "lengthM": 890,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 7,
+   "feature": {
+    "en": "Gentle step up from the family slope",
+    "zhTW": "從家庭雪道進階的平緩坡"
+   }
+  },
+  {
+   "name": "F5コース",
+   "nameEn": "F5",
+   "level": "beginner",
+   "lengthM": 1020,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Moderate, fun cruising slope",
+    "zhTW": "坡度適中、滑行暢快"
+   }
+  },
+  {
+   "name": "F6コース",
+   "nameEn": "F6",
+   "level": "beginner",
+   "lengthM": 1170,
+   "maxSlopeDeg": 19,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "Wide open slope for stepping up",
+    "zhTW": "寬闊整片坡面，適合進階"
+   }
+  },
+  {
+   "name": "F7コース",
+   "nameEn": "F7",
+   "level": "beginner",
+   "lengthM": 690,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Good for focused practice",
+    "zhTW": "適合專心練習"
+   }
+  },
+  {
+   "name": "G2コース",
+   "nameEn": "G2",
+   "level": "intermediate",
+   "lengthM": 410,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 18,
+   "feature": {
+    "en": "Views over Furano city",
+    "zhTW": "可眺望富良野市區"
+   }
+  },
+  {
+   "name": "F2コース",
+   "nameEn": "F2",
+   "level": "intermediate",
+   "lengthM": 880,
+   "maxSlopeDeg": 23,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Used for race training",
+    "zhTW": "適合競賽訓練"
+   }
+  },
+  {
+   "name": "K1コース",
+   "nameEn": "K1",
+   "level": "intermediate",
+   "lengthM": 1320,
+   "maxSlopeDeg": 29,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Panorama of the Tokachi and Daisetsu ranges",
+    "zhTW": "可眺望十勝連峰與大雪山"
+   }
+  },
+  {
+   "name": "G3コース",
+   "nameEn": "G3",
+   "level": "intermediate",
+   "lengthM": 660,
+   "maxSlopeDeg": 26,
+   "avgSlopeDeg": 18,
+   "feature": {
+    "en": "Cruiser for intermediate and advanced skiers",
+    "zhTW": "適合中高級者的滑行雪道"
+   }
+  },
+  {
+   "name": "K2コース",
+   "nameEn": "K2",
+   "level": "advanced",
+   "lengthM": 280,
+   "maxSlopeDeg": 34,
+   "avgSlopeDeg": 27,
+   "feature": {
+    "en": "Bowl-shaped ungroomed mogul run",
+    "zhTW": "碗狀未壓雪雪包道"
+   }
+  },
+  {
+   "name": "K4コース",
+   "nameEn": "K4",
+   "level": "advanced",
+   "lengthM": 360,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Short advanced run",
+    "zhTW": "短程高級雪道"
+   }
+  },
+  {
+   "name": "K3コース",
+   "nameEn": "K3",
+   "level": "advanced",
+   "lengthM": 340,
+   "maxSlopeDeg": 27,
+   "avgSlopeDeg": 23,
+   "feature": {
+    "en": "Scenic mogul run",
+    "zhTW": "景色優美的雪包道"
+   }
+  },
+  {
+   "name": "プレミアムゾーン",
+   "nameEn": "Premium Zone",
+   "level": "advanced",
+   "lengthM": 830,
+   "maxSlopeDeg": 34,
+   "avgSlopeDeg": 23,
+   "feature": {
+    "en": "Ungroomed powder area",
+    "zhTW": "未壓雪粉雪區"
+   }
+  }
+ ],
+ "coursesSource": "https://www.princehotels.co.jp/ski/furano/winter/coursemap/",
+ "access": {
+  "source": "https://www.princehotels.co.jp/ski/furano/winter/access/",
+  "car": {
+   "en": "About 2 hours (114 km) from Sapporo via the Do-o Expressway to Mikasa IC; about 1 hr 25 min (60 km) from Asahikawa via Route 237.",
+   "zhTW": "從札幌經道央自動車道至三笠交流道，開車約2小時（114公里）；從旭川經國道237號約1小時25分鐘（60公里）。"
+  },
+  "transit": {
+   "en": "JR to Furano Station (about 70 min from Asahikawa), then about 12 min by taxi. Lavender bus runs from Asahikawa Station to New Furano Prince Hotel (7 a day); Kosoku Furano bus from Sapporo to JR Furano Station.",
+   "zhTW": "搭JR至富良野站（從旭川約70分鐘），再搭計程車約12分鐘。薰衣草巴士從旭川站開往新富良野王子大飯店（每日7班）；高速富良野號巴士從札幌開往JR富良野站。"
+  },
+  "airport": {
+   "en": "Lavender bus from Asahikawa Airport to New Furano Prince Hotel, 7 a day.",
+   "zhTW": "旭川機場有薰衣草巴士直達新富良野王子大飯店，每日7班。"
+  },
+  "parking": {
+   "en": "Free parking for 2,430 cars; no overnight car camping.",
+   "zhTW": "免費停車場，可停2,430輛；禁止車中過夜。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 9000,
+    "senior": 8500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 8200,
+    "senior": 7700
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (weekdays)",
+     "zhTW": "夜間券（平日）"
+    },
+    "adult": 3100,
+    "senior": 2900
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (weekends, holidays, year-end)",
+     "zhTW": "夜間券（週末、假日、年末年初）"
+    },
+    "adult": 3900,
+    "senior": 3700
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "1-point ticket (one lift ride)",
+     "zhTW": "1點券（搭乘吊椅一次）"
+    },
+    "adult": 1200
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Ropeway round trip",
+     "zhTW": "纜車來回票"
+    },
+    "adult": 3700
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 98000,
+    "senior": 75000
+   }
+  ],
+  "source": "https://www.princehotels.co.jp/ski/furano/winter/lift/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular-period price (Dec 5 - Mar 22); early-season and spring day pass is ¥7,500 (senior ¥7,000). Senior = 60+. Elementary-school age and under ski free. SEIBU PRINCE CLUB members get lower prices.",
+   "zhTW": "以上為一般期間（12/5-3/22）票價；初雪期與春雪期一日券7,500日圓（長者7,000日圓）。長者為60歲以上。小學生以下免費。SEIBU PRINCE CLUB會員另有優惠價。"
+  }
+ }
+}

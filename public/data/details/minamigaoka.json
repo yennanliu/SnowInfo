@@ -1,0 +1,52 @@
+{
+ "id": "minamigaoka",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 1200,
+    "child": 600
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 600,
+    "child": 400
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 200,
+    "child": 100
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 11600,
+    "child": 5800
+   }
+  ],
+  "source": "https://www.town.oketo.hokkaido.jp/kyouiku_bunka/shakai/minamigaokaski/",
+  "season": "2025-26",
+  "notes": {
+   "en": "Child = junior high school and under. An 11-ride book is also sold.",
+   "zhTW": "兒童為國中生以下。另售11次回數券。"
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "id": "orofure",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "Aコース",
+   "nameEn": "A course",
+   "level": "advanced",
+   "lengthM": 600,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 20,
+   "feature": {
+    "en": "Steepest and longest-drop run",
+    "zhTW": "最陡、落差最大的雪道"
+   }
+  },
+  {
+   "name": "Bコース",
+   "nameEn": "B course",
+   "level": "advanced",
+   "lengthM": 200,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Short intermediate-to-advanced run",
+    "zhTW": "短距離中高級雪道"
+   }
+  },
+  {
+   "name": "Cコース",
+   "nameEn": "C course",
+   "level": "intermediate",
+   "lengthM": 500,
+   "maxSlopeDeg": 15,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Beginner-to-intermediate run",
+    "zhTW": "初中級雪道"
+   }
+  },
+  {
+   "name": "Dコース",
+   "nameEn": "D course",
+   "level": "intermediate",
+   "lengthM": 800,
+   "maxSlopeDeg": 10,
+   "avgSlopeDeg": 7,
+   "feature": {
+    "en": "Longest, gentle run",
+    "zhTW": "最長的平緩雪道"
+   }
+  },
+  {
+   "name": "初心者練習用コース",
+   "nameEn": "Beginner practice area",
+   "level": "beginner",
+   "lengthM": 100,
+   "maxSlopeDeg": 5,
+   "avgSlopeDeg": 3,
+   "feature": {
+    "en": "Practice slope in front of Hot Piazza, next to the sled area",
+    "zhTW": "位於Hot Piazza前的練習坡，旁有雪橇區"
+   }
+  }
+ ],
+ "coursesSource": "https://orofure.web.fc2.com/gelande.html",
+ "access": {
+  "source": "https://orofure.web.fc2.com/access.html",
+  "car": {
+   "en": "About 1 h from Muroran via Sobetsu; about 2 h 20 min (100 km) from Sapporo via Nakayama Pass.",
+   "zhTW": "從室蘭經壯瞥開車約1小時；從札幌經中山峠約2小時20分鐘（100公里）。"
+  },
+  "airport": {
+   "en": "About 1 h 20 min (78 km) by car from New Chitose Airport via Lake Shikotsu.",
+   "zhTW": "從新千歲機場經支笏湖開車約1小時20分鐘（78公里）。"
+  },
+  "parking": {
+   "en": "Two free car parks for 130 and 120 cars.",
+   "zhTW": "兩處免費停車場，分別可停130輛及120輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2900,
+    "child": 1600,
+    "senior": 2900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 2500,
+    "child": 1300,
+    "senior": 2500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "2-hour pass",
+     "zhTW": "2小時券"
+    },
+    "adult": 1500,
+    "child": 1000,
+    "senior": 1300
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 250,
+    "child": 150,
+    "senior": 250
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 2500,
+    "child": 1300,
+    "senior": 2500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 29000,
+    "child": 13000,
+    "senior": 22000
+   }
+  ],
+  "source": "https://orofure.web.fc2.com/ski_resort.html",
+  "notes": {
+   "en": "Child = elementary and junior high; senior = 60+; under 6 free. The page does not state which season the prices are for.",
+   "zhTW": "兒童為小學及國中生；長者為60歲以上；未滿6歲免費。官網未註明票價適用季度。"
+  }
+ }
+}

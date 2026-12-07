@@ -1,0 +1,87 @@
+{
+ "id": "mashike-choei-syokanbetsudake",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html",
+  "car": {
+   "en": "About 30 min from Rumoi IC to central Mashike, then about 10 min on the Shokan Koen road toward Mt. Shokanbetsu.",
+   "zhTW": "從留萌交流道開車約30分鐘到增毛市區，再沿道道暑寒公園線往暑寒別岳方向約10分鐘。"
+  },
+  "transit": {
+   "en": "Free ski bus from Michi-no-Eki Rumoi on weekends and holidays, early January to end of February.",
+   "zhTW": "1月上旬至2月底的週末及假日，有從「道の駅るもい」出發的免費滑雪巴士。"
+  },
+  "parking": {
+   "en": "Free parking for 250 cars.",
+   "zhTW": "免費停車場，可停250輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2500,
+    "child": 1500,
+    "senior": 1500
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 1000,
+    "child": 1000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 240,
+    "child": 120
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 2400,
+    "child": 1200
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "30-day pass",
+     "zhTW": "30日券"
+    },
+    "adult": 10000,
+    "child": 5000,
+    "senior": 7500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 24000,
+    "child": 12000,
+    "senior": 18000
+   }
+  ],
+  "source": "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html",
+  "notes": {
+   "en": "Age groups are not defined on the page, and it does not say which season the prices are for. Two pair chairlifts (857 m and 568 m).",
+   "zhTW": "官網未定義年齡區分，也未註明票價適用季度。設有兩座雙人吊椅（857公尺及568公尺）。"
+  }
+ }
+}

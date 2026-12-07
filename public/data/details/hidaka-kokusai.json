@@ -1,0 +1,211 @@
+{
+ "id": "hidaka-kokusai",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "デートコース",
+   "nameEn": "Date",
+   "level": "beginner",
+   "lengthM": 330,
+   "maxSlopeDeg": 17,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "Gentle run for warm-up and basics",
+    "zhTW": "適合暖身與基礎練習的緩坡"
+   }
+  },
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "level": "beginner",
+   "lengthM": 760,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "Beginner-friendly, lit for night skiing",
+    "zhTW": "適合初學者，夜間也開放"
+   }
+  },
+  {
+   "name": "林間コース",
+   "nameEn": "Forest",
+   "level": "intermediate",
+   "lengthM": 1900,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 8,
+   "feature": {
+    "en": "Winding bobsled-like trail, flat at the end",
+    "zhTW": "彎道多如雪橇道，終段平坦"
+   }
+  },
+  {
+   "name": "ツアーコース",
+   "nameEn": "Tour",
+   "level": "intermediate",
+   "lengthM": 630,
+   "maxSlopeDeg": 31,
+   "avgSlopeDeg": 14,
+   "feature": {
+    "en": "Top-of-hill views; bumpy lower half",
+    "zhTW": "山頂景觀佳，後段起伏大"
+   }
+  },
+  {
+   "name": "ジャイアントコース（中級）",
+   "nameEn": "Giant (intermediate)",
+   "level": "intermediate",
+   "lengthM": 520,
+   "maxSlopeDeg": 27,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Short, narrow in places, good for practice",
+    "zhTW": "距離短、部分較窄，適合練習"
+   }
+  },
+  {
+   "name": "宮様スロープ",
+   "nameEn": "Miyasama Slope",
+   "lengthM": 1170,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Rolling race slope named after Prince Tomohito",
+    "zhTW": "起伏多的比賽雪道，以寬仁親王命名"
+   }
+  },
+  {
+   "name": "チャレンジコース",
+   "nameEn": "Challenge",
+   "lengthM": 660,
+   "maxSlopeDeg": 31,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Night run with a jump at the lower right",
+    "zhTW": "夜間開放，下方右側有跳台"
+   }
+  },
+  {
+   "name": "パノラマコース",
+   "nameEn": "Panorama",
+   "level": "advanced",
+   "lengthM": 470,
+   "maxSlopeDeg": 35,
+   "avgSlopeDeg": 21,
+   "feature": {
+    "en": "Ungroomed summit run with distant mountain views",
+    "zhTW": "山頂非壓雪雪道，可遠眺群山"
+   }
+  },
+  {
+   "name": "ジャイアントコース（上級）",
+   "nameEn": "Giant (advanced)",
+   "level": "advanced",
+   "lengthM": 450,
+   "maxSlopeDeg": 35,
+   "avgSlopeDeg": 17,
+   "feature": {
+    "en": "Steep open face",
+    "zhTW": "視野開闊的陡坡"
+   }
+  },
+  {
+   "name": "スノーボード練習コース（上級）",
+   "nameEn": "Snowboard practice (advanced)",
+   "level": "advanced",
+   "lengthM": 460,
+   "maxSlopeDeg": 39,
+   "avgSlopeDeg": 16,
+   "feature": {
+    "en": "Steepest pitch, ungroomed",
+    "zhTW": "全場最陡，非壓雪"
+   }
+  }
+ ],
+ "coursesSource": "https://www.town.hidaka.hokkaido.jp/culture/?content=1148",
+ "access": {
+  "source": "https://www.town.hidaka.hokkaido.jp/culture/?content=1160",
+  "car": {
+   "en": "About 2 hr 30 min from Sapporo: expressway to Shimukappu IC, then 15 km on Route 237.",
+   "zhTW": "從札幌約2小時30分鐘：走高速公路至占冠IC，再經國道237號約15公里。"
+  },
+  "transit": {
+   "en": "JR Sekisho Line limited express to Shimukappu Station, then the town bus (about 25 min, ¥560).",
+   "zhTW": "搭JR石勝線特急至占冠站，再轉町營巴士（約25分鐘，560日圓）。"
+  },
+  "airport": {
+   "en": "About 2 hours by car from New Chitose Airport.",
+   "zhTW": "距新千歲機場開車約2小時。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (9:00-20:00)",
+     "zhTW": "一日券（9:00-20:00）"
+    },
+    "adult": 4000,
+    "child": 2500,
+    "senior": 3000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 3300,
+    "child": 1900,
+    "senior": 3300
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 2500,
+    "child": 1200,
+    "senior": 2500
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-20:00)",
+     "zhTW": "夜間券（16:00-20:00）"
+    },
+    "adult": 2000,
+    "child": 1200,
+    "senior": 2000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 400,
+    "child": 300,
+    "senior": 400
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 40000,
+    "child": 15000,
+    "senior": 28000
+   }
+  ],
+  "source": "https://www.town.hidaka.hokkaido.jp/culture/?content=1149",
+  "season": "2025-26",
+  "notes": {
+   "en": "Adult = junior high and older; child = elementary; senior = 55+. Preschoolers free with a guardian. Hidaka residents get a discount.",
+   "zhTW": "大人為國中生以上；兒童為小學生；長者為55歲以上。學齡前兒童由監護人陪同免費。日高町居民享優惠價。"
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "esashicho-mikasayama",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.emsc.npo-emsc.net/facility/mikasayama",
+  "car": {
+   "en": "About 5 min from central Esashi town.",
+   "zhTW": "從枝幸町中心開車約5分鐘。"
+  },
+  "parking": {
+   "en": "Free parking.",
+   "zhTW": "免費停車場。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (9:30-16:00)",
+     "zhTW": "一日券（9:30-16:00）"
+    },
+    "adult": 1630,
+    "child": 810
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (17:00-20:30)",
+     "zhTW": "夜間券（17:00-20:30）"
+    },
+    "adult": 750,
+    "child": 530
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 110,
+    "child": 70
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 1100,
+    "child": 530
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (daytime)",
+     "zhTW": "日間季票"
+    },
+    "adult": 11000,
+    "child": 5500
+   }
+  ],
+  "source": "https://www.emsc.npo-emsc.net/facility/mikasayama",
+  "notes": {
+   "en": "Season year not stated. Adult price also applies to high school students; child = elementary (junior high pays the same for day and night passes). Preschoolers free. Night skiing Tue, Thu and Sat.",
+   "zhTW": "頁面未標示適用季度。高中生同大人價；兒童為小學生（國中生日間、夜間券同兒童價）。學齡前兒童免費。夜間滑雪為週二、四、六。"
+  }
+ }
+}

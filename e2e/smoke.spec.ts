@@ -164,6 +164,27 @@ test.describe('resort detail', () => {
     expect(consoleErrors).toEqual([]);
   });
 
+  test('shows courses, ticket prices and how to get there from the official site', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./#/resort/furano');
+    await expect(page.getByRole('heading', { name: 'Lift tickets' })).toBeVisible();
+    await expect(page.getByRole('row', { name: /1-day pass/ })).toContainText('¥9,000');
+    await expect(page.getByRole('link', { name: /Official ticket page/ })).toHaveAttribute('href', /^https:/);
+    await expect(page.getByRole('heading', { name: 'Courses' })).toBeVisible();
+    await page.getByRole('button', { name: /Show all \d+ courses/ }).click();
+    await expect(page.getByRole('heading', { name: 'Getting there' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Directions in Google Maps/ })).toBeVisible();
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test('a resort without details still offers directions', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./#/resort/mount-racey');
+    await expect(page.getByRole('link', { name: /Directions in Google Maps/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Lift tickets' })).toHaveCount(0);
+    expect(consoleErrors).toEqual([]);
+  });
+
   test('draws OpenStreetMap runs and lifts with a legend', async ({ page, apis }) => {
     void apis;
     await page.goto('./#/resort/kamui-ski-links');

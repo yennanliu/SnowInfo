@@ -1,0 +1,199 @@
+{
+ "id": "canmore-ski-village",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "ラビットコース",
+   "nameEn": "Rabbit",
+   "level": "beginner",
+   "lengthM": 700,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 8,
+   "feature": {
+    "en": "Wide, gentle run for beginners and families",
+    "zhTW": "寬闊平緩，適合初學者與家庭"
+   }
+  },
+  {
+   "name": "メイプルコース",
+   "nameEn": "Maple",
+   "level": "beginner",
+   "lengthM": 1280,
+   "maxSlopeDeg": 15,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Popular straight run with a scenic start, good for practice",
+    "zhTW": "起點景色佳的人氣直線雪道，適合練習"
+   }
+  },
+  {
+   "name": "ロッキーコース",
+   "nameEn": "Rocky",
+   "level": "intermediate",
+   "lengthM": 1570,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 9,
+   "feature": {
+    "en": "Longest run, a gentle cruise through the woods",
+    "zhTW": "全場最長雪道，穿越林間的平緩滑行"
+   }
+  },
+  {
+   "name": "カリブーコース",
+   "nameEn": "Caribou",
+   "level": "intermediate",
+   "lengthM": 280,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 16,
+   "feature": {
+    "en": "Short ungroomed run, good for mogul practice",
+    "zhTW": "短距離非壓雪雪道，適合練習貓跳"
+   }
+  },
+  {
+   "name": "マーモットコース",
+   "nameEn": "Marmot",
+   "level": "intermediate",
+   "lengthM": 1200,
+   "maxSlopeDeg": 17,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Varied layout for a non-stop descent",
+    "zhTW": "變化豐富，可一路不停滑下"
+   }
+  },
+  {
+   "name": "バッファローコース",
+   "nameEn": "Buffalo",
+   "level": "intermediate",
+   "lengthM": 310,
+   "maxSlopeDeg": 17,
+   "avgSlopeDeg": 13,
+   "feature": {
+    "en": "Wide ungroomed run with gentle slopes",
+    "zhTW": "寬闊平緩的非壓雪雪道"
+   }
+  },
+  {
+   "name": "キャニオンコース",
+   "nameEn": "Canyon",
+   "level": "advanced",
+   "lengthM": 240,
+   "maxSlopeDeg": 29,
+   "avgSlopeDeg": 16,
+   "feature": {
+    "en": "Ungroomed, steep right from the start",
+    "zhTW": "非壓雪，起點即為陡坡"
+   }
+  },
+  {
+   "name": "デスバレーコース",
+   "nameEn": "Death Valley",
+   "level": "expert",
+   "lengthM": 103,
+   "maxSlopeDeg": 31,
+   "avgSlopeDeg": 27.5,
+   "feature": {
+    "en": "Steepest pitch in the area, from the summit, deep soft snow",
+    "zhTW": "從山頂出發的全場最陡雪道，積雪深厚鬆軟"
+   }
+  }
+ ],
+ "coursesSource": "https://www.canmore-ski.jp/guide/",
+ "access": {
+  "source": "https://www.canmore-ski.jp/access/",
+  "car": {
+   "en": "About 15 min from Asahikawa Airport, about 30 min from JR Asahikawa Station; about 5 min from central Higashikawa.",
+   "zhTW": "距旭川機場開車約15分鐘，距JR旭川站約30分鐘；從東川町中心約5分鐘。"
+  },
+  "transit": {
+   "en": "Free ski bus from Sento Pia in Higashikawa on set days in January and February (no service on public holidays).",
+   "zhTW": "1至2月指定日有從東川町Sento Pia出發的免費滑雪巴士（國定假日停駛）。"
+  },
+  "airport": {
+   "en": "About 15 min by car from Asahikawa Airport, the closest ski area to the airport.",
+   "zhTW": "距旭川機場開車約15分鐘，是離機場最近的滑雪場。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (no night)",
+     "zhTW": "一日券（不含夜間）"
+    },
+    "adult": 3000,
+    "child": 2500,
+    "senior": 2500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 2500,
+    "child": 2000,
+    "senior": 2000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "2-hour pass",
+     "zhTW": "2小時券"
+    },
+    "adult": 2000,
+    "child": 1500,
+    "senior": 1500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "1-hour pass",
+     "zhTW": "1小時券"
+    },
+    "adult": 1200,
+    "child": 900,
+    "senior": 900
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (from 16:30)",
+     "zhTW": "夜間券（16:30起）"
+    },
+    "adult": 500,
+    "child": 500,
+    "senior": 500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 200,
+    "child": 180,
+    "senior": 180
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (regular)",
+     "zhTW": "季票（一般）"
+    },
+    "adult": 35000,
+    "child": 28000,
+    "senior": 28000
+   }
+  ],
+  "source": "https://www.canmore-ski.jp/price/",
+  "season": "2025-26",
+  "notes": {
+   "en": "Adult = junior high and older; child = elementary and younger; senior = 65+. Hour passes are valid at night. Season passes were cheaper when bought early (¥25,000 by 30 Sep, ¥30,000 by 30 Nov for adults).",
+   "zhTW": "成人為國中生以上；兒童為小學生以下；長者為65歲以上。小時券可用於夜間。季票提早購買較便宜（成人9月30日前25,000日圓、11月30日前30,000日圓）。"
+  }
+ }
+}

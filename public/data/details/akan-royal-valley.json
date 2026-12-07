@@ -1,0 +1,25 @@
+{
+ "id": "akan-royal-valley",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.akanroyalvalley.jp/アクセス",
+  "car": {
+   "en": "About 40 min from Kushiro Station; about 5 min from Akan IC.",
+   "zhTW": "從釧路站開車約40分鐘；從阿寒交流道約5分鐘。"
+  },
+  "transit": {
+   "en": "Akan Line or Akan Honmachi Line bus to Akan Koko-mae, then about 10 min on foot.",
+   "zhTW": "搭乘阿寒線或阿寒本町線巴士至「阿寒高校前」，再步行約10分鐘。"
+  },
+  "airport": {
+   "en": "About 20 min by car from Kushiro Airport.",
+   "zhTW": "距釧路機場開車約20分鐘。"
+  },
+  "parking": {
+   "en": "Parking for about 50 cars.",
+   "zhTW": "停車場約可停50輛。"
+  }
+ }
+}

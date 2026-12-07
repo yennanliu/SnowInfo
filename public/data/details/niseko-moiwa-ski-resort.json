@@ -1,0 +1,187 @@
+{
+ "id": "niseko-moiwa-ski-resort",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "Giant Run",
+   "nameEn": "Giant Run",
+   "level": "advanced",
+   "lengthM": 600,
+   "feature": {
+    "en": "Ungroomed zone off the peak; tight upper section",
+    "zhTW": "山頂右側非壓雪區，上段窄而硬"
+   }
+  },
+  {
+   "name": "Expert Run",
+   "nameEn": "Expert Run",
+   "level": "advanced",
+   "lengthM": 800,
+   "feature": {
+    "en": "Race slope with occasional ungroomed powder",
+    "zhTW": "比賽用雪道，有時可滑非壓雪粉雪"
+   }
+  },
+  {
+   "name": "Shirakaba Slope (A)",
+   "nameEn": "Shirakaba Slope (A)",
+   "level": "advanced",
+   "lengthM": 500,
+   "feature": {
+    "en": "Ungroomed powder through birch forest",
+    "zhTW": "穿越白樺林的非壓雪粉雪道"
+   }
+  },
+  {
+   "name": "Shirakaba Slope (B)",
+   "nameEn": "Shirakaba Slope (B)",
+   "level": "advanced",
+   "lengthM": 500,
+   "feature": {
+    "en": "Second line of the birch-forest powder run",
+    "zhTW": "白樺林粉雪道的另一路線"
+   }
+  },
+  {
+   "name": "Forest Run",
+   "nameEn": "Forest Run",
+   "level": "intermediate",
+   "lengthM": 600,
+   "feature": {
+    "en": "Groomed, winding tree-lined route",
+    "zhTW": "整備過的蜿蜒林間雪道"
+   }
+  },
+  {
+   "name": "Sky Slope",
+   "nameEn": "Sky Slope",
+   "level": "intermediate",
+   "lengthM": 2000,
+   "feature": {
+    "en": "Long groomed run with Mt. Yotei views",
+    "zhTW": "可眺望羊蹄山的整備長雪道"
+   }
+  },
+  {
+   "name": "Main Burn",
+   "nameEn": "Main Burn",
+   "level": "intermediate",
+   "lengthM": 1200,
+   "feature": {
+    "en": "Wide groomed slope by the base lodge",
+    "zhTW": "山麓小屋旁的寬闊整備雪道"
+   }
+  },
+  {
+   "name": "Fairy Tale",
+   "nameEn": "Fairy Tale",
+   "level": "beginner",
+   "lengthM": 400,
+   "feature": {
+    "en": "Two short, gentle beginner loops",
+    "zhTW": "兩條短而平緩的初學者環線"
+   }
+  },
+  {
+   "name": "Sky Slope",
+   "nameEn": "Sky Slope (novice)",
+   "level": "beginner",
+   "lengthM": 2000,
+   "feature": {
+    "en": "Family-friendly groomed beginner trail",
+    "zhTW": "適合家庭的整備初級雪道"
+   }
+  }
+ ],
+ "coursesSource": "https://niseko-moiwa.jp/slope/",
+ "access": {
+  "source": "https://niseko-moiwa.jp/about-moiwa/",
+  "car": {
+   "en": "About 2 hours from Sapporo via Route 230.",
+   "zhTW": "從札幌經國道230號開車約2小時。"
+  },
+  "transit": {
+   "en": "JR to Niseko Station (about 2.5-3 h from New Chitose Airport), then about 10 min by taxi. Hokkaido Resort Liner bus to Hotel Kanronomori stop (about 3 h), then 3 min by taxi.",
+   "zhTW": "搭JR至二世古站（從新千歲機場約2.5-3小時），再搭計程車約10分鐘。或搭Hokkaido Resort Liner巴士至「Hotel Kanronomori」站（約3小時），再搭計程車3分鐘。"
+  },
+  "airport": {
+   "en": "About 2 hours by car from New Chitose Airport via Route 276.",
+   "zhTW": "從新千歲機場經國道276號開車約2小時。"
+  },
+  "parking": {
+   "en": "Free parking for 250 cars.",
+   "zhTW": "免費停車場，可停250輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 13000,
+    "child": 3000,
+    "senior": 12000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 24700,
+    "child": 5700,
+    "senior": 22800
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "3-day pass",
+     "zhTW": "三日券"
+    },
+    "adult": 36200,
+    "child": 8300,
+    "senior": 33400
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 12000,
+    "child": 2000,
+    "senior": 11000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "12-point pass",
+     "zhTW": "12點數券"
+    },
+    "adult": 10000,
+    "child": 8000,
+    "senior": 9000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 91000,
+    "child": 41000,
+    "senior": 84000
+   }
+  ],
+  "source": "https://niseko-moiwa.jp/lift-pass/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular-season prices (19 Dec-28 Feb). Early season (to 18 Dec) and spring (from 3 Mar) are cheaper; web prices about 10% off. Adult 19-64; senior 65+; child = 7-15 (season pass: 7-12); students 16-18 day pass ¥11,000. Preschoolers free.",
+   "zhTW": "以上為一般期價格（12/19-2/28）。早季（至12/18）與春季（3/3起）較便宜；網路購票約九折。成人19-64歲；長者65歲以上；兒童為7-15歲（季票為7-12歲）；16-18歲學生一日券11,000日圓。學齡前兒童免費。"
+  }
+ }
+}

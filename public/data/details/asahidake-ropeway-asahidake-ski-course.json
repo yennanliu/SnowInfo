@@ -1,0 +1,80 @@
+{
+ "id": "asahidake-ropeway-asahidake-ski-course",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Asahidake ropeway camera",
+    "zhTW": "旭岳纜車攝影機"
+   },
+   "url": "https://webcam.wakasagroup.com/asahidake_webcam_now.jpg"
+  }
+ ],
+ "courses": [],
+ "access": {
+  "source": "https://asahidake.hokkaido.jp/ja/",
+  "car": {
+   "en": "About 1 h 10 min by car from JR Asahikawa Station; about 1 h 30 min from Asahikawa-Takasu IC.",
+   "zhTW": "從JR旭川站開車約1小時10分鐘；從旭川鷹栖交流道約1小時30分鐘。"
+  },
+  "parking": {
+   "en": "Free parking from November to May (about 150 cars and 10 large vehicles); no overnight parking.",
+   "zhTW": "11月至5月停車免費（約150輛小客車、10輛大型車），禁止過夜。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "other",
+    "label": {
+     "en": "Ropeway round trip",
+     "zhTW": "纜車來回票"
+    },
+    "adult": 3000,
+    "child": 1750
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Ropeway one way",
+     "zhTW": "纜車單程票"
+    },
+    "adult": 1800,
+    "child": 1100
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour ropeway pass (winter)",
+     "zhTW": "纜車4小時券（冬季）"
+    },
+    "adult": 5800,
+    "child": 3800
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day ropeway pass (winter)",
+     "zhTW": "纜車一日券（冬季）"
+    },
+    "adult": 7000,
+    "child": 4500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "6-ride ropeway ticket (winter)",
+     "zhTW": "纜車6次券（冬季）"
+    },
+    "adult": 8200,
+    "child": 5200
+   }
+  ],
+  "source": "https://www.potato.ne.jp/wakasaresort/white/index.htm",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = junior high and up; preschoolers ride free with an adult. Tickets cover the ropeway only and ski passes are sold only while the ungroomed courses are open (GPS device required). From 16 March the 4-hour pass is ¥4,500/¥3,200 and the 1-day pass ¥5,600/¥3,900.",
+   "zhTW": "大人為國中生以上；學齡前兒童由大人陪同免費。票券僅限纜車，且只在非壓雪滑雪道開放期間販售（須攜帶GPS裝置）。3月16日起4小時券為4,500/3,200日圓，一日券為5,600/3,900日圓。"
+  }
+ }
+}

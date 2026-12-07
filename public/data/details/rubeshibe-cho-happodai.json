@@ -1,0 +1,105 @@
+{
+ "id": "rubeshibe-cho-happodai",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "ファミリーＡコース",
+   "nameEn": "Family A",
+   "lengthM": 500,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 12
+  },
+  {
+   "name": "ファミリーＢコース",
+   "nameEn": "Family B",
+   "lengthM": 550,
+   "maxSlopeDeg": 23,
+   "avgSlopeDeg": 11
+  },
+  {
+   "name": "初心者コース",
+   "nameEn": "Beginner",
+   "level": "beginner",
+   "lengthM": 1000,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 6
+  }
+ ],
+ "coursesSource": "https://www.city.kitami.lg.jp/administration/town/detail.php?content=12858",
+ "access": {
+  "source": "https://www.city.kitami.lg.jp/administration/town/detail.php?content=12858",
+  "car": {
+   "en": "About 5 min from Rubeshibe Station; about 40 min from Kitami.",
+   "zhTW": "從留邊蘂站開車約5分鐘；從北見約40分鐘。"
+  },
+  "parking": {
+   "en": "Parking for about 200 cars.",
+   "zhTW": "停車場約可停200輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4200,
+    "child": 2400
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 2400,
+    "child": 1500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "2-hour pass",
+     "zhTW": "2小時券"
+    },
+    "adult": 1500,
+    "child": 850
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 310,
+    "child": 210
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 3100,
+    "child": 2100
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 43800,
+    "child": 26200
+   }
+  ],
+  "source": "https://www.city.kitami.lg.jp/administration/town/detail.php?content=12858",
+  "season": "2025-26",
+  "notes": {
+   "en": "Adult = high school and older; child = junior high and younger.",
+   "zhTW": "大人為高中生以上；兒童為國中生以下。"
+  }
+ }
+}

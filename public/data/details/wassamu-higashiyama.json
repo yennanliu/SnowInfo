@@ -1,0 +1,77 @@
+{
+ "id": "wassamu-higashiyama",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.town.wassamu.hokkaido.jp/school-board/facility/ski-resort/",
+  "car": {
+   "en": "About 5 min from the Wassamu expressway exit; on Route 40 between Asahikawa and Nayoro.",
+   "zhTW": "距和寒高速公路出口約5分鐘；位於旭川與名寄之間的國道40號沿線。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2400,
+    "child": 1400
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 1500,
+    "child": 800
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (17:00-20:00)",
+     "zhTW": "夜間券（17:00-20:00）"
+    },
+    "adult": 800,
+    "child": 600
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次券"
+    },
+    "adult": 1600,
+    "child": 1000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 160,
+    "child": 100
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 24000,
+    "child": 6000
+   }
+  ],
+  "source": "https://www.town.wassamu.hokkaido.jp/school-board/facility/ski-resort/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Age groups not defined for day tickets. Season pass: child = junior high and younger; high school ¥14,500.",
+   "zhTW": "一般票券未註明年齡區分。季票兒童為國中生以下；高中生14,500日圓。"
+  }
+ }
+}

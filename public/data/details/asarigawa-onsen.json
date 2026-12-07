@@ -1,0 +1,208 @@
+{
+ "id": "asarigawa-onsen",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "グリーンBコース",
+   "nameEn": "Green B",
+   "level": "beginner",
+   "lengthM": 1100,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Easy detour run with a view of the Sea of Japan",
+    "zhTW": "平緩迂迴雪道，轉彎後可眺望日本海"
+   }
+  },
+  {
+   "name": "イエローBコース",
+   "nameEn": "Yellow B",
+   "level": "beginner",
+   "lengthM": 500,
+   "maxSlopeDeg": 19,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Good first run, entered from the Yellow lift mid-station",
+    "zhTW": "從黃色纜車中間站進入，適合初次上雪場"
+   }
+  },
+  {
+   "name": "初心者ゾーン",
+   "nameEn": "Beginner zone",
+   "level": "beginner",
+   "feature": {
+    "en": "Beginner area served by a snow escalator",
+    "zhTW": "設有雪地手扶梯的初學者區"
+   }
+  },
+  {
+   "name": "パープルコース",
+   "nameEn": "Purple",
+   "level": "intermediate",
+   "lengthM": 1100,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Sea-view run; links to Yellow for a 3,000 m long run",
+    "zhTW": "可眺望日本海，接黃色雪道可滑3,000公尺長程"
+   }
+  },
+  {
+   "name": "レッドAコース",
+   "nameEn": "Red A",
+   "level": "intermediate",
+   "lengthM": 800,
+   "maxSlopeDeg": 23,
+   "avgSlopeDeg": 17,
+   "feature": {
+    "en": "Long, well-groomed slope for building skills",
+    "zhTW": "整備良好的長斜面，適合練技術"
+   }
+  },
+  {
+   "name": "イエローAコース",
+   "nameEn": "Yellow A",
+   "level": "intermediate",
+   "lengthM": 500,
+   "maxSlopeDeg": 19,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Groomed mid-pitch run popular with intermediates",
+    "zhTW": "中級者喜愛的整備中斜面"
+   }
+  },
+  {
+   "name": "ブルーコース",
+   "nameEn": "Blue",
+   "level": "advanced",
+   "lengthM": 1500,
+   "maxSlopeDeg": 29,
+   "avgSlopeDeg": 17,
+   "feature": {
+    "en": "Varied run opening out from a tree-lined section",
+    "zhTW": "由林間雪道轉為開闊視野，變化豐富"
+   }
+  },
+  {
+   "name": "グリーンAコース",
+   "nameEn": "Green A",
+   "level": "expert",
+   "lengthM": 450,
+   "maxSlopeDeg": 30,
+   "avgSlopeDeg": 20,
+   "feature": {
+    "en": "Steep, ungroomed run with deep-snow moguls",
+    "zhTW": "陡坡加深雪蘑菇的非壓雪難道"
+   }
+  },
+  {
+   "name": "レッドBコース",
+   "nameEn": "Red B",
+   "level": "expert",
+   "feature": {
+    "en": "Ungroomed natural terrain with powder",
+    "zhTW": "非壓雪自然地形，可滑粉雪"
+   }
+  },
+  {
+   "name": "オレンジコース",
+   "nameEn": "Orange",
+   "level": "expert",
+   "maxSlopeDeg": 35,
+   "feature": {
+    "en": "Wide, steep off-piste slope for deep snow",
+    "zhTW": "寬闊陡峭的非壓雪深雪斜面"
+   }
+  },
+  {
+   "name": "ツリーランゾーン",
+   "nameEn": "Tree run zone",
+   "level": "expert",
+   "feature": {
+    "en": "Tree-run powder zones; helmet required",
+    "zhTW": "林間粉雪區，須戴安全帽"
+   }
+  }
+ ],
+ "coursesSource": "https://asari-ski.com/slopes/",
+ "access": {
+  "source": "https://www.asari-ski.com/",
+  "car": {
+   "en": "About 40 min from Sapporo and about 15 min from Otaru.",
+   "zhTW": "距札幌約40分鐘，距小樽約15分鐘。"
+  },
+  "parking": {
+   "en": "Free parking for 800 cars.",
+   "zhTW": "免費停車場，可停800輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6500,
+    "child": 4000,
+    "senior": 5500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 12500,
+    "child": 7500,
+    "senior": 10500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 5500,
+    "child": 3500,
+    "senior": 4500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "After 14:00 pass",
+     "zhTW": "14點後券"
+    },
+    "adult": 4000,
+    "child": 2000,
+    "senior": 4000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 1000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 90000,
+    "child": 58000,
+    "senior": 84000
+   }
+  ],
+  "source": "https://www.asari-ski.com/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult 19-59; senior 60+ (ID required); child = elementary (6-12); junior/senior high (13-18) day pass ¥4,500. Preschoolers free with a guardian. Web prices ¥200 cheaper; Hokkaido-resident discounts available.",
+   "zhTW": "成人19-59歲；長者60歲以上（需證件）；兒童為小學生（6-12歲）；國高中生（13-18歲）一日券4,500日圓。學齡前兒童由家長陪同免費。網路購票便宜200日圓；北海道居民另有優惠。"
+  }
+ }
+}

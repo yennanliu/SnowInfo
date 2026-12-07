@@ -1,0 +1,97 @@
+{
+ "id": "takinouecho-sakuragaoka",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "ダイナミックコース",
+   "nameEn": "Dynamic",
+   "lengthM": 500,
+   "maxSlopeDeg": 35,
+   "avgSlopeDeg": 20
+  },
+  {
+   "name": "渓谷コース",
+   "nameEn": "Valley",
+   "lengthM": 600,
+   "maxSlopeDeg": 33,
+   "avgSlopeDeg": 15
+  },
+  {
+   "name": "林間コース",
+   "nameEn": "Forest",
+   "lengthM": 600,
+   "maxSlopeDeg": 27,
+   "avgSlopeDeg": 17
+  },
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "lengthM": 250,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 11
+  }
+ ],
+ "coursesSource": "https://www.town.takinoue.hokkaido.jp/kyoikuiinkai/social/shisetsu/sakuragaokaski.html",
+ "access": {
+  "source": "https://www.town.takinoue.hokkaido.jp/kyoikuiinkai/social/shisetsu/sakuragaokaski.html",
+  "parking": {
+   "en": "Free parking for 50 cars.",
+   "zhTW": "免費停車場，可停50輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 1500,
+    "child": 750
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 100,
+    "child": 50
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride book",
+     "zhTW": "11次回數券"
+    },
+    "adult": 1000,
+    "child": 500
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (rope tow)",
+     "zhTW": "夜間券（拖牽索道）"
+    },
+    "adult": 500,
+    "child": 250
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 15000,
+    "child": 5000
+   }
+  ],
+  "source": "https://www.town.takinoue.hokkaido.jp/files/00000900/00000973/20160620105448.pdf",
+  "notes": {
+   "en": "Child = high school or 18 and under; child prices shown are for non-residents (Takinoue resident children appear to be free). From the town's fee table PDF, which is undated.",
+   "zhTW": "兒童為高中生或18歲以下；所列兒童價為町外居民價（瀧上町內兒童似為免費）。資料來自町公所未註明日期的收費表PDF。"
+  }
+ }
+}

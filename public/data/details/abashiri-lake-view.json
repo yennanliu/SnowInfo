@@ -1,0 +1,134 @@
+{
+ "id": "abashiri-lake-view",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "第1コース",
+   "nameEn": "Course 1",
+   "level": "beginner",
+   "lengthM": 680,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 13
+  },
+  {
+   "name": "第2コース",
+   "nameEn": "Course 2",
+   "level": "advanced",
+   "lengthM": 950,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 10
+  },
+  {
+   "name": "第3コース",
+   "nameEn": "Course 3",
+   "level": "intermediate",
+   "lengthM": 1000,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 10
+  },
+  {
+   "name": "第4コース",
+   "nameEn": "Course 4",
+   "level": "intermediate",
+   "lengthM": 780,
+   "maxSlopeDeg": 16,
+   "avgSlopeDeg": 11
+  },
+  {
+   "name": "第5コース",
+   "nameEn": "Course 5",
+   "level": "beginner",
+   "lengthM": 1100,
+   "maxSlopeDeg": 16,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Longest run on the hill",
+    "zhTW": "場內最長的雪道"
+   }
+  },
+  {
+   "name": "第6コース",
+   "nameEn": "Course 6",
+   "level": "beginner",
+   "lengthM": 200,
+   "maxSlopeDeg": 9,
+   "avgSlopeDeg": 7,
+   "feature": {
+    "en": "Short gentle slope, shared with sledding",
+    "zhTW": "短而平緩，兼作雪橇區"
+   }
+  }
+ ],
+ "coursesSource": "https://www.ok-abashiri.com/abashiri_lake_view_ski.html",
+ "access": {
+  "source": "https://www.ok-abashiri.com/abashiri_lake_view_ski.html",
+  "parking": {
+   "en": "Free parking: 275 spaces at the base and 278 at the summit.",
+   "zhTW": "免費停車場：山麓275個車位、山頂278個車位。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2940,
+    "child": 1680
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 1700,
+    "child": 900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "2-hour pass",
+     "zhTW": "2小時券"
+    },
+    "adult": 1200,
+    "child": 700
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 210,
+    "child": 130
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride book",
+     "zhTW": "11次回數券"
+    },
+    "adult": 2100,
+    "child": 1360
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 21800,
+    "child": 13100
+   }
+  ],
+  "source": "https://www.ok-abashiri.com/abashiri_lake_view_ski.html",
+  "notes": {
+   "en": "Child = junior high school and under. Parent-and-child 4-hour set ¥2,200; 2-hour pass ¥600 on Wednesdays. The page does not state which season these prices are for.",
+   "zhTW": "兒童為國中生以下。親子4小時套票2,200日圓；週三2小時券600日圓。頁面未註明適用雪季。"
+  }
+ }
+}

@@ -192,6 +192,34 @@ describe('ResortDetail', () => {
     vi.unstubAllGlobals();
   });
 
+  it('adds live cams, courses, tickets and access from the official site', async () => {
+    const L = (en: string) => ({ en, zhTW: en });
+    const details = {
+      id: resort.id,
+      checkedAt: '2026-12-07',
+      liveCams: [{ label: L('Summit cam'), url: 'https://x.jp/cam' }],
+      courses: [{ name: 'D1', level: 'beginner', lengthM: 795 }],
+      coursesSource: 'https://x.jp/courses',
+      access: { car: L('2 h from Sapporo'), source: 'https://x.jp/access' },
+      tickets: { season: '2026-27', rows: [{ type: 'day', label: L('1-day pass'), adult: 6800 }], source: 'https://x.jp/tickets' },
+    };
+    vi.stubGlobal('fetch', (url: string) =>
+      Promise.resolve(url.includes('/details/') ? new Response(JSON.stringify(details)) : new Response('', { status: 404 })),
+    );
+    render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/" />);
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Lift tickets' })).toBeTruthy());
+    expect(screen.getByRole('link', { name: /Summit cam/ })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Courses' })).toBeTruthy();
+    expect(screen.getByText('¥6,800')).toBeTruthy();
+    expect(screen.getByText('2 h from Sapporo')).toBeTruthy();
+    vi.unstubAllGlobals();
+  });
+
+  it('offers directions even without details', () => {
+    render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/" />);
+    expect(screen.getByRole('link', { name: /Directions in Google Maps/ })).toBeTruthy();
+  });
+
   it('shows not found for an unknown resort', () => {
     render(<ResortDetail weather={ready} view={undefined} lang="en" today="2026-12-07" backHref="#/" />);
     expect(screen.getByText('Resort not found.')).toBeTruthy();

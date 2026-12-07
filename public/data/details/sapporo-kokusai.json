@@ -1,0 +1,178 @@
+{
+ "id": "sapporo-kokusai",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Summit camera",
+    "zhTW": "山頂攝影機"
+   },
+   "url": "https://www.sapporo-kokusai.jp/live.php"
+  },
+  {
+   "label": {
+    "en": "Base camera",
+    "zhTW": "山麓攝影機"
+   },
+   "url": "https://www.sapporo-kokusai.jp/live.php"
+  },
+  {
+   "label": {
+    "en": "Snowfall camera",
+    "zhTW": "降雪攝影機"
+   },
+   "url": "https://www.sapporo-kokusai.jp/live.php"
+  }
+ ],
+ "courses": [
+  {
+   "name": "林間コース",
+   "nameEn": "Forest",
+   "level": "beginner",
+   "lengthM": 1200,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 8,
+   "feature": {
+    "en": "Part of a 3.6 km long run",
+    "zhTW": "3.6公里長距離路線的一段"
+   }
+  },
+  {
+   "name": "メルヘンコース",
+   "nameEn": "Märchen",
+   "level": "beginner",
+   "lengthM": 2400,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 8,
+   "feature": {
+    "en": "Part of a 3.6 km long run",
+    "zhTW": "3.6公里長距離路線的一段"
+   }
+  },
+  {
+   "name": "ウッディコース",
+   "nameEn": "Woody",
+   "level": "intermediate",
+   "lengthM": 1200,
+   "maxSlopeDeg": 16,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Smooth open slope with a park",
+    "zhTW": "寬闊平整的雪坡，設有公園"
+   }
+  },
+  {
+   "name": "スイングコース",
+   "nameEn": "Swing",
+   "level": "intermediate",
+   "lengthM": 2000,
+   "maxSlopeDeg": 28,
+   "avgSlopeDeg": 10,
+   "feature": {
+    "en": "Includes a 28-degree steep pitch",
+    "zhTW": "含28度陡坡"
+   }
+  },
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "level": "intermediate",
+   "lengthM": 1600,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 11,
+   "feature": {
+    "en": "Over 100 m wide, good for families",
+    "zhTW": "寬逾100公尺，適合家庭"
+   }
+  },
+  {
+   "name": "エコーコース",
+   "nameEn": "Echo",
+   "level": "advanced",
+   "lengthM": 1000,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 12,
+   "feature": {
+    "en": "Quality powder near the summit",
+    "zhTW": "山頂附近的優質粉雪"
+   }
+  },
+  {
+   "name": "ダウンヒルコース",
+   "nameEn": "Downhill",
+   "level": "advanced",
+   "lengthM": 2200,
+   "maxSlopeDeg": 30,
+   "avgSlopeDeg": 15,
+   "feature": {
+    "en": "Dynamic steep run",
+    "zhTW": "具挑戰性的陡坡"
+   }
+  },
+  {
+   "name": "初心者・そりコース",
+   "nameEn": "Beginner & sled area",
+   "level": "beginner",
+   "feature": {
+    "en": "Free sledding area",
+    "zhTW": "免費雪橇區"
+   }
+  }
+ ],
+ "coursesSource": "https://www.sapporo-kokusai.jp/slopes/",
+ "access": {
+  "source": "https://www.sapporo-kokusai.jp/access/",
+  "car": {
+   "en": "About 60 min from central Sapporo; about 20 min from Asari IC. Route 1 to Jozankei closes overnight (19:00-7:00) in winter.",
+   "zhTW": "從札幌市區開車約60分鐘；從朝里IC約20分鐘。冬季國道1號往定山溪路段夜間（19:00-7:00）封閉。"
+  },
+  "transit": {
+   "en": "Reserved ski buses from Sapporo (direct bus about 80 min) and Otaru; shuttle for Jozankei hotel guests. Book the return trip too.",
+   "zhTW": "札幌（直達約80分鐘）與小樽有預約制滑雪巴士；定山溪住宿旅客有接駁車。建議同時預約回程。"
+  },
+  "airport": {
+   "en": "About 100 min by car from New Chitose Airport.",
+   "zhTW": "距新千歲機場開車約100分鐘。"
+  },
+  "parking": {
+   "en": "Free parking for 1,850 cars.",
+   "zhTW": "免費停車場，可停1,850輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7000,
+    "child": 2800,
+    "senior": 6000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 6500
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (spring, Apr 1-May 5)",
+     "zhTW": "一日券（春季4/1-5/5）"
+    },
+    "adult": 6500
+   }
+  ],
+  "source": "https://www.sapporo-kokusai.jp/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Counter prices; web prices ¥300 less. Child = elementary; senior = 60+ (65+ ¥5,700). Junior high/high school 1-day ¥4,000. Preschoolers free. ¥500 IC card deposit.",
+   "zhTW": "櫃台價格，網路購買便宜300日圓。兒童為小學生；長者為60歲以上（65歲以上5,700日圓）。國高中生一日券4,000日圓。學齡前兒童免費。IC卡押金500日圓。"
+  }
+ }
+}

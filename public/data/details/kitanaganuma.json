@@ -1,0 +1,88 @@
+{
+ "id": "kitanaganuma",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "パノラマコース",
+   "nameEn": "Panorama",
+   "level": "beginner",
+   "feature": {
+    "en": "Easy run for first-timers and families",
+    "zhTW": "適合初學者與家庭的平緩雪道"
+   }
+  },
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "level": "intermediate",
+   "feature": {
+    "en": "Wide, fairly easy slope",
+    "zhTW": "寬闊且較容易的雪道"
+   }
+  },
+  {
+   "name": "メインコース",
+   "nameEn": "Main",
+   "level": "intermediate",
+   "feature": {
+    "en": "Long mid-pitch run, gentler at the bottom",
+    "zhTW": "中等坡度的長雪道，下段較平緩"
+   }
+  },
+  {
+   "name": "アルペンコース",
+   "nameEn": "Alpine",
+   "level": "advanced",
+   "feature": {
+    "en": "Fairly steep with moguls",
+    "zhTW": "坡度較陡並有雪包"
+   }
+  }
+ ],
+ "coursesSource": "https://ski-kitanaganuma.com/facility/",
+ "access": {
+  "source": "https://ski-kitanaganuma.com/facility/",
+  "parking": {
+   "en": "Free parking for 500 cars.",
+   "zhTW": "免費停車場，可停500輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2200,
+    "child": 1100
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 1600,
+    "child": 800
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Multi-ride ticket",
+     "zhTW": "回數券"
+    },
+    "adult": 1800,
+    "child": 900
+   }
+  ],
+  "source": "https://ski-kitanaganuma.com/ticket/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = junior high and up; child = elementary school. A parent-and-child ticket (¥810) is available for riding with young children. Cashless payment accepted.",
+   "zhTW": "大人為國中生以上；兒童為小學生。另有親子券（810日圓）供陪同幼童搭乘。可使用無現金支付。"
+  }
+ }
+}

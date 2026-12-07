@@ -1,0 +1,69 @@
+{
+ "id": "kiyosato-choei-midori",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2400,
+    "child": 1200
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 1800,
+    "child": 900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "2-hour pass",
+     "zhTW": "2小時券"
+    },
+    "adult": 1400,
+    "child": 700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "1-hour pass",
+     "zhTW": "1小時券"
+    },
+    "adult": 1000,
+    "child": 500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 200,
+    "child": 100
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 19000,
+    "child": 9500
+   }
+  ],
+  "source": "https://www.town.kiyosato.hokkaido.jp/education/?content=706",
+  "notes": {
+   "en": "Child = junior high school and under. Kiyosato residents of high-school age and under ski free on Saturdays. The page (updated Nov 2026) does not state the season year.",
+   "zhTW": "兒童為國中生以下。清里町內高中生以下於週六免費。頁面（2026年11月更新）未註明適用雪季。"
+  }
+ }
+}

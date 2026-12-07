@@ -1,0 +1,52 @@
+{
+ "id": "saroma-choei",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Day pass (10:00-16:00)",
+     "zhTW": "一日券（10:00-16:00）"
+    },
+    "adult": 1500,
+    "child": 800
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-21:00)",
+     "zhTW": "夜間券（16:00-21:00）"
+    },
+    "adult": 500,
+    "child": 300
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次券"
+    },
+    "adult": 1000,
+    "child": 500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 100,
+    "child": 50
+   }
+  ],
+  "source": "https://www.town.saroma.hokkaido.jp/shisetsu/sports_bunka/ski.html",
+  "season": "2025-26",
+  "notes": {
+   "en": "Adult = high school and older; child = preschool to junior high. Three courses (beginner, intermediate, advanced).",
+   "zhTW": "成人為高中生以上；兒童為學齡前至國中生。共三條雪道（初、中、高級）。"
+  }
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "id": "kiroro-snow-world",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Mt. Asari summit (Kiroro Gondola)",
+    "zhTW": "朝里岳山頂（Kiroro纜車）"
+   },
+   "url": "https://www.kiroro.co.jp/wp-content/themes/kiroro_new_v2/_template/getlivecameraimage1.php"
+  },
+  {
+   "label": {
+    "en": "Nagamine 2 area",
+    "zhTW": "長峰第2區"
+   },
+   "url": "https://www.kiroro.co.jp/wp-content/themes/kiroro_new_v2/_template/getlivecameraimage2.php"
+  },
+  {
+   "label": {
+    "en": "In front of Mountain Center",
+    "zhTW": "Mountain Center前"
+   },
+   "url": "https://www.kiroro.co.jp/wp-content/themes/kiroro_new_v2/_template/getlivecameraimage3.php"
+  },
+  {
+   "label": {
+    "en": "Annie Kids \"Atelier\"",
+    "zhTW": "Annie Kids「Atelier」"
+   },
+   "url": "https://www.kiroro.co.jp/wp-content/themes/kiroro_new_v2/_template/getlivecameraimage4.php"
+  },
+  {
+   "label": {
+    "en": "24-hour snowfall camera",
+    "zhTW": "24小時降雪攝影機"
+   },
+   "url": "https://www.kiroro.co.jp/wp-content/themes/kiroro_new_v2/_template/getlivecameraimage5.php"
+  }
+ ],
+ "courses": [
+  {
+   "name": "コース1",
+   "nameEn": "Course 1",
+   "level": "intermediate",
+   "lengthM": 4050,
+   "maxSlopeDeg": 23.9,
+   "avgSlopeDeg": 12.5
+  },
+  {
+   "name": "コース2",
+   "nameEn": "Course 2",
+   "level": "advanced",
+   "lengthM": 3500,
+   "maxSlopeDeg": 34.6,
+   "avgSlopeDeg": 9.2
+  },
+  {
+   "name": "コース3",
+   "nameEn": "Course 3",
+   "level": "advanced",
+   "lengthM": 3800,
+   "maxSlopeDeg": 34.6,
+   "avgSlopeDeg": 10.7
+  },
+  {
+   "name": "コース4",
+   "nameEn": "Course 4",
+   "level": "advanced",
+   "lengthM": 1250,
+   "maxSlopeDeg": 27.2,
+   "avgSlopeDeg": 11.3
+  },
+  {
+   "name": "コース5",
+   "nameEn": "Course 5",
+   "level": "advanced",
+   "lengthM": 1150,
+   "maxSlopeDeg": 33.7,
+   "avgSlopeDeg": 12.5
+  },
+  {
+   "name": "コース6",
+   "nameEn": "Course 6",
+   "level": "advanced",
+   "lengthM": 1100,
+   "maxSlopeDeg": 36.8,
+   "avgSlopeDeg": 14
+  },
+  {
+   "name": "コース7",
+   "nameEn": "Course 7",
+   "level": "intermediate",
+   "lengthM": 2500,
+   "maxSlopeDeg": 16,
+   "avgSlopeDeg": 6.7
+  },
+  {
+   "name": "コース8",
+   "nameEn": "Course 8",
+   "level": "beginner",
+   "lengthM": 710,
+   "maxSlopeDeg": 10.3,
+   "avgSlopeDeg": 6.6
+  },
+  {
+   "name": "コース9",
+   "nameEn": "Course 9",
+   "level": "beginner",
+   "lengthM": 650,
+   "maxSlopeDeg": 14.6,
+   "avgSlopeDeg": 7.2
+  },
+  {
+   "name": "コース10",
+   "nameEn": "Course 10",
+   "level": "beginner",
+   "lengthM": 1900,
+   "maxSlopeDeg": 15.3,
+   "avgSlopeDeg": 6.3
+  },
+  {
+   "name": "コース11",
+   "nameEn": "Course 11",
+   "level": "intermediate",
+   "lengthM": 1000,
+   "maxSlopeDeg": 25.4,
+   "avgSlopeDeg": 18.2
+  },
+  {
+   "name": "コース12",
+   "nameEn": "Course 12",
+   "level": "advanced",
+   "lengthM": 1100,
+   "maxSlopeDeg": 23.2,
+   "avgSlopeDeg": 16.6
+  },
+  {
+   "name": "コース13",
+   "nameEn": "Course 13",
+   "level": "intermediate",
+   "lengthM": 1150,
+   "maxSlopeDeg": 23.2,
+   "avgSlopeDeg": 15.8
+  },
+  {
+   "name": "コース14",
+   "nameEn": "Course 14",
+   "level": "intermediate",
+   "lengthM": 1950,
+   "maxSlopeDeg": 25.7,
+   "avgSlopeDeg": 10
+  },
+  {
+   "name": "コース15",
+   "nameEn": "Course 15",
+   "level": "intermediate",
+   "lengthM": 2050,
+   "maxSlopeDeg": 25.4,
+   "avgSlopeDeg": 9.5
+  },
+  {
+   "name": "コース16",
+   "nameEn": "Course 16",
+   "level": "beginner",
+   "lengthM": 500,
+   "maxSlopeDeg": 14,
+   "avgSlopeDeg": 8.7
+  },
+  {
+   "name": "コース17",
+   "nameEn": "Course 17",
+   "level": "advanced",
+   "lengthM": 400,
+   "maxSlopeDeg": 27.5,
+   "avgSlopeDeg": 10.3
+  },
+  {
+   "name": "コース18",
+   "nameEn": "Course 18",
+   "level": "intermediate",
+   "lengthM": 1150,
+   "maxSlopeDeg": 23.4,
+   "avgSlopeDeg": 11.8
+  },
+  {
+   "name": "コース19",
+   "nameEn": "Course 19",
+   "level": "intermediate",
+   "lengthM": 1250,
+   "maxSlopeDeg": 21.3,
+   "avgSlopeDeg": 11
+  },
+  {
+   "name": "コース20",
+   "nameEn": "Course 20",
+   "level": "advanced",
+   "lengthM": 1450,
+   "maxSlopeDeg": 26.6,
+   "avgSlopeDeg": 9.8
+  },
+  {
+   "name": "コース21",
+   "nameEn": "Course 21",
+   "level": "beginner",
+   "lengthM": 250,
+   "maxSlopeDeg": 6.6,
+   "avgSlopeDeg": 6.2
+  },
+  {
+   "name": "コース22",
+   "nameEn": "Course 22",
+   "level": "advanced",
+   "lengthM": 600,
+   "maxSlopeDeg": 25,
+   "avgSlopeDeg": 15
+  },
+  {
+   "name": "コース23",
+   "nameEn": "Course 23",
+   "level": "beginner",
+   "lengthM": 900,
+   "maxSlopeDeg": 7,
+   "avgSlopeDeg": 5
+  }
+ ],
+ "coursesSource": "https://www.kiroro.co.jp/ja/guide_map/",
+ "access": {
+  "source": "https://www.kiroro.co.jp/ja/access-winter/",
+  "car": {
+   "en": "From Sapporo, take the Sapporo-Otaru Expressway to Asari IC, then Routes 1, 956 and 393.",
+   "zhTW": "從札幌走札樽自動車道至朝里IC，再經國道1號、道道956號、國道393號。"
+  },
+  "transit": {
+   "en": "JR to Otaru Station, then taxi (about 40 min, ¥12,000+). Seasonal reserved buses run from Sapporo, Otaru and Niseko.",
+   "zhTW": "搭JR至小樽站，再轉計程車（約40分鐘，12,000日圓以上）。冬季有從札幌、小樽、二世谷出發的預約制巴士。"
+  },
+  "airport": {
+   "en": "From New Chitose Airport, JR Rapid Airport to Otaru-Chikko Station, then taxi or rental car.",
+   "zhTW": "從新千歲機場搭JR快速Airport至小樽築港站，再轉計程車或租車。"
+  },
+  "parking": {
+   "en": "Free outdoor parking for about 1,900 cars.",
+   "zhTW": "免費戶外停車場，約可停1,900輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 9200,
+    "child": 5500,
+    "senior": 8000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 7800,
+    "child": 4100,
+    "senior": 7000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 3000,
+    "child": 2000,
+    "senior": 3000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 18400,
+    "child": 11000,
+    "senior": 16000
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (early/spring season)",
+     "zhTW": "一日券（初雪/春季）"
+    },
+    "adult": 5800,
+    "child": 3800,
+    "senior": 5400
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 103000,
+    "child": 47000,
+    "senior": 98000
+   }
+  ],
+  "source": "https://www.kiroro.co.jp/ja/lift_price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "High-season prices (Dec 12-Apr 11). Child 6-12, youth 13-18 same as senior, senior 65+. Age 5 and under free with a guardian. 5% off online; ¥500 IC card deposit.",
+   "zhTW": "高峰期價格（12/12-4/11）。兒童6-12歲，青少年13-18歲同長者價，長者65歲以上。5歲以下由監護人陪同免費。網路購買95折；IC卡押金500日圓。"
+  }
+ }
+}

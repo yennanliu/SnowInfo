@@ -1,0 +1,266 @@
+{
+ "id": "sahoro-resort",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slope camera (hourly still image)",
+    "zhTW": "雪場攝影機（每小時更新影像）"
+   },
+   "url": "https://sahoro-resort.com/winter/live-camera-24"
+  }
+ ],
+ "courses": [
+  {
+   "name": "ノース・ウェイ",
+   "nameEn": "North Way",
+   "level": "advanced",
+   "lengthM": 950,
+   "maxSlopeDeg": 39,
+   "avgSlopeDeg": 20
+  },
+  {
+   "name": "セントラル・ウェイ",
+   "nameEn": "Central Way",
+   "level": "advanced",
+   "lengthM": 890,
+   "maxSlopeDeg": 36,
+   "avgSlopeDeg": 25
+  },
+  {
+   "name": "セカンド・セントラル・ウェイ",
+   "nameEn": "Second Central Way",
+   "level": "advanced",
+   "lengthM": 1250,
+   "maxSlopeDeg": 37,
+   "avgSlopeDeg": 10
+  },
+  {
+   "name": "サウス・ウェイ",
+   "nameEn": "South Way",
+   "level": "advanced",
+   "lengthM": 400,
+   "maxSlopeDeg": 35,
+   "avgSlopeDeg": 22
+  },
+  {
+   "name": "ノース・アベニュー",
+   "nameEn": "North Avenue",
+   "level": "intermediate",
+   "lengthM": 3000,
+   "maxSlopeDeg": 30,
+   "avgSlopeDeg": 10
+  },
+  {
+   "name": "セントラル・アベニュー",
+   "nameEn": "Central Avenue",
+   "level": "intermediate",
+   "lengthM": 2840,
+   "maxSlopeDeg": 35,
+   "avgSlopeDeg": 12
+  },
+  {
+   "name": "センター・ボウル・ウェイ",
+   "nameEn": "Center Bowl Way",
+   "level": "advanced",
+   "lengthM": 930,
+   "maxSlopeDeg": 36,
+   "avgSlopeDeg": 12
+  },
+  {
+   "name": "ノース・ストリート",
+   "nameEn": "North Street",
+   "level": "beginner",
+   "lengthM": 670,
+   "maxSlopeDeg": 34,
+   "avgSlopeDeg": 13
+  },
+  {
+   "name": "セントラル・ストリート",
+   "nameEn": "Central Street",
+   "level": "beginner",
+   "lengthM": 680,
+   "maxSlopeDeg": 18,
+   "avgSlopeDeg": 13
+  },
+  {
+   "name": "サウス・ストリート",
+   "nameEn": "South Street",
+   "level": "beginner",
+   "lengthM": 2700,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 12
+  },
+  {
+   "name": "ノース・ロード",
+   "nameEn": "North Road",
+   "level": "beginner",
+   "lengthM": 900,
+   "maxSlopeDeg": 16,
+   "avgSlopeDeg": 10
+  },
+  {
+   "name": "セントラル・ロード",
+   "nameEn": "Central Road",
+   "level": "beginner",
+   "lengthM": 1330,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 10
+  },
+  {
+   "name": "セカンド・セントラル・ロード",
+   "nameEn": "Second Central Road",
+   "level": "beginner",
+   "lengthM": 900,
+   "maxSlopeDeg": 15,
+   "avgSlopeDeg": 12
+  },
+  {
+   "name": "ザ・スカーツ・ロード",
+   "nameEn": "The Skirts Road",
+   "level": "beginner",
+   "lengthM": 440,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 6
+  },
+  {
+   "name": "サウス・ロード",
+   "nameEn": "South Road",
+   "level": "beginner",
+   "lengthM": 640,
+   "maxSlopeDeg": 12,
+   "avgSlopeDeg": 10
+  },
+  {
+   "name": "セカンド・ノース・アベニュー",
+   "nameEn": "Second North Avenue",
+   "level": "intermediate",
+   "lengthM": 1200,
+   "maxSlopeDeg": 28,
+   "avgSlopeDeg": 12
+  },
+  {
+   "name": "N1ダウンヒルコース",
+   "nameEn": "N1 Downhill",
+   "level": "advanced",
+   "lengthM": 1655,
+   "maxSlopeDeg": 33,
+   "avgSlopeDeg": 17
+  },
+  {
+   "name": "N2ダイナミックコース",
+   "nameEn": "N2 Dynamic",
+   "level": "advanced",
+   "lengthM": 513,
+   "maxSlopeDeg": 26,
+   "avgSlopeDeg": 20
+  },
+  {
+   "name": "N3チャレンジコース",
+   "nameEn": "N3 Challenge",
+   "level": "advanced",
+   "lengthM": 1313,
+   "maxSlopeDeg": 28,
+   "avgSlopeDeg": 17
+  },
+  {
+   "name": "N4エキスパートコース",
+   "nameEn": "N4 Expert",
+   "level": "advanced",
+   "lengthM": 686,
+   "maxSlopeDeg": 23,
+   "avgSlopeDeg": 18
+  },
+  {
+   "name": "N5ロマンスコース",
+   "nameEn": "N5 Romance",
+   "level": "advanced",
+   "lengthM": 674,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 18
+  }
+ ],
+ "coursesSource": "https://sahoro-resort.com/winter/ski/course-info",
+ "access": {
+  "source": "https://sahoro-resort.com/access",
+  "car": {
+   "en": "About 2 hr 40 min (166 km) from Sapporo; about 60 min (54 km) from Obihiro.",
+   "zhTW": "從札幌開車約2小時40分鐘（166公里）；從帶廣約60分鐘（54公里）。"
+  },
+  "transit": {
+   "en": "Nearest station is JR Shintoku, where all Ozora and Tokachi limited expresses stop; taxi about ¥4,800 in winter. Free shuttle from Shintoku Station for hotel guests only (book by 17:00 the day before).",
+   "zhTW": "最近車站為JR新得站，特急大空號與十勝號全數停靠；冬季搭計程車約4,800日圓。新得站免費接駁車僅限住宿旅客（需於前一天17:00前預約）。"
+  },
+  "airport": {
+   "en": "Winter-only direct buses from New Chitose Airport and Tokachi-Obihiro Airport.",
+   "zhTW": "冬季有新千歲機場及十勝帶廣機場直達巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 9300,
+    "child": 7400,
+    "senior": 7400
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 7400,
+    "child": 5900,
+    "senior": 5900
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (from 13:00)",
+     "zhTW": "午後券（13:00起）"
+    },
+    "adult": 5300,
+    "child": 4200
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次搭乘券"
+    },
+    "adult": 750,
+    "child": 600
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Gondola round trip",
+     "zhTW": "吊車來回票"
+    },
+    "adult": 3750,
+    "child": 3000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "25-hour pass",
+     "zhTW": "25小時券"
+    },
+    "adult": 33000,
+    "child": 17600,
+    "senior": 26400
+   }
+  ],
+  "source": "https://sahoro-resort.com/winter/ski/price",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = age 4 to elementary school (3 and under free); senior = 60+ with ID. Day pass cheaper in opening, early and spring periods (from ¥4,700).",
+   "zhTW": "兒童為4歲至國小生（3歲以下免費）；長者為60歲以上，需證件。開幕期、初雪期與春雪期一日券較便宜（4,700日圓起）。"
+  }
+ }
+}

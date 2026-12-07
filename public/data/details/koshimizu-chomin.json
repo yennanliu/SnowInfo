@@ -1,0 +1,33 @@
+{
+ "id": "koshimizu-chomin",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 200,
+    "child": 100
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 4000,
+    "child": 2000
+   }
+  ],
+  "source": "https://www.town.koshimizu.hokkaido.jp/hotnews/detail/00000214.html",
+  "notes": {
+   "en": "Rope tow. Prices shown are for non-residents; child = elementary to high school students. Koshimizu residents pay ¥100 (day) / ¥2,000 (season) and resident children are free. Season not stated.",
+   "zhTW": "拖繩式。所列為非町民票價；兒童為小學至高中生。小清水町民一日券100日圓、季票2,000日圓，町民兒童免費。未註明適用季度。"
+  }
+ }
+}

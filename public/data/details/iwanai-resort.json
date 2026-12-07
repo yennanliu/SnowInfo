@@ -1,0 +1,13 @@
+{
+ "id": "iwanai-resort",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://iwanairesort.com/jp/getting-here",
+  "transit": {
+   "en": "Chuo Bus from Sapporo and Otaru; Niseko Bus from Kutchan and Niseko; Iwanai town bus locally. Taxis available in Iwanai.",
+   "zhTW": "札幌、小樽有中央巴士；俱知安、二世谷有二世谷巴士；岩內町內有町營巴士，也可搭計程車。"
+  }
+ }
+}

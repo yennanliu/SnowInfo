@@ -1,0 +1,104 @@
+{
+ "id": "shibetsu-shi-hinata",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "ファミリーコース",
+   "nameEn": "Family",
+   "level": "intermediate"
+  },
+  {
+   "name": "スラロームコース",
+   "nameEn": "Slalom",
+   "level": "intermediate"
+  },
+  {
+   "name": "パノラマコース",
+   "nameEn": "Panorama",
+   "level": "intermediate"
+  },
+  {
+   "name": "センターコース",
+   "nameEn": "Center",
+   "level": "advanced"
+  },
+  {
+   "name": "ダイナミックコース",
+   "nameEn": "Dynamic",
+   "level": "advanced"
+  }
+ ],
+ "coursesSource": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.html",
+ "access": {
+  "source": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.html",
+  "transit": {
+   "en": "Shibetsu Kido bus (Nakatayoro line) from JR Shibetsu Station to Hinata Onsen, about 28 min, two runs a day; free for Hinata Onsen riders.",
+   "zhTW": "從JR士別站搭士別軌道巴士（中多寄線）至日向溫泉約28分鐘，每天2班；往返日向溫泉免費。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 2400,
+    "child": 900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 2000,
+    "child": 800
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-20:30)",
+     "zhTW": "夜間券（16:00-20:30）"
+    },
+    "adult": 1200,
+    "child": 500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 160,
+    "child": 70
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 1600,
+    "child": 700
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 24000,
+    "child": 9000
+   }
+  ],
+  "source": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.html",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = high school and older; child = junior high and younger. Shibetsu residents get a discount (1-day ¥2,200). Cash or QR payment only.",
+   "zhTW": "大人為高中生以上；兒童為國中生以下。士別市民享優惠（一日券2,200日圓）。僅收現金或QR碼支付。"
+  }
+ }
+}

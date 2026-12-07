@@ -1,0 +1,32 @@
+{
+ "id": "unabetsu",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.shiretoko.asia/detail/tourist/unabetsu",
+  "parking": {
+   "en": "Parking for 100 cars.",
+   "zhTW": "停車場可停100輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 3200,
+    "child": 1900
+   }
+  ],
+  "source": "https://www.shiretoko.asia/detail/tourist/unabetsu",
+  "season": "2026-27",
+  "notes": {
+   "en": "Planned opening Jan 3, 2027. Pair lift with night lighting.",
+   "zhTW": "預計2027年1月3日開放。設雙人纜椅與夜間照明。"
+  }
+ }
+}

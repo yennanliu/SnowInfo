@@ -1,0 +1,255 @@
+/**
+ * Extra facts for a resort page, read from the resort's official site:
+ * live cameras, the course list, how to get there and lift ticket prices.
+ * One file per resort in public/data/details/<id>.json; any part may be missing.
+ */
+
+import { distanceM, type Difficulty, type PisteData } from './pistes';
+
+export interface Localized {
+  en: string;
+  zhTW: string;
+}
+
+export const COURSE_LEVELS = ['beginner', 'intermediate', 'advanced', 'expert'] as const;
+export type CourseLevel = (typeof COURSE_LEVELS)[number];
+
+export interface Course {
+  /** Name as the resort writes it, usually Japanese. */
+  name: string;
+  nameEn?: string;
+  level?: CourseLevel;
+  lengthM?: number;
+  maxSlopeDeg?: number;
+  avgSlopeDeg?: number;
+  feature?: Localized;
+}
+
+export interface LiveCam {
+  label: Localized;
+  url: string;
+}
+
+export const ACCESS_KINDS = ['car', 'transit', 'airport', 'parking'] as const;
+export type AccessKind = (typeof ACCESS_KINDS)[number];
+
+export type Access = Partial<Record<AccessKind, Localized>> & { source: string };
+
+export const TICKET_TYPES = ['day', 'half', 'hours', 'night', 'single', 'season', 'other'] as const;
+export type TicketType = (typeof TICKET_TYPES)[number];
+
+export interface TicketRow {
+  type: TicketType;
+  label: Localized;
+  adult?: number;
+  child?: number;
+  senior?: number;
+}
+
+export interface Tickets {
+  /** Season the prices are for, such as "2026-27". */
+  season?: string;
+  rows: TicketRow[];
+  notes?: Localized;
+  source: string;
+}
+
+export interface ResortDetails {
+  id: string;
+  /** YYYY-MM-DD the official site was read. */
+  checkedAt: string;
+  liveCams: LiveCam[];
+  courses: Course[];
+  coursesSource?: string;
+  access?: Access;
+  tickets?: Tickets;
+}
+
+type Obj = Record<string, unknown>;
+const isObj = (x: unknown): x is Obj => typeof x === 'object' && x !== null && !Array.isArray(x);
+const isUrl = (x: unknown): x is string => typeof x === 'string' && /^https?:\/\/\S+$/.test(x);
+const isText = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';
+const isLocalized = (x: unknown): x is Localized => isObj(x) && isText(x.en) && isText(x.zhTW);
+const isNum = (x: unknown, max: number): x is number => typeof x === 'number' && Number.isFinite(x) && x > 0 && x <= max;
+
+/**
+ * Checks and tidies one details file: drops null and empty parts, and reports
+ * anything malformed. Returns null details when the file can't be used at all.
+ */
+export function parseDetails(raw: unknown): { details: ResortDetails | null; errors: string[] } {
+  const errors: string[] = [];
+  if (!isObj(raw) || !isText(raw.id)) return { details: null, errors: ['not an object with an id'] };
+  if (typeof raw.checkedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(raw.checkedAt)) errors.push('checkedAt must be YYYY-MM-DD');
+  const out: ResortDetails = { id: raw.id, checkedAt: String(raw.checkedAt), liveCams: [], courses: [] };
+
+  const list = (key: string): unknown[] => {
+    const v = raw[key];
+    if (v == null) return [];
+    if (!Array.isArray(v)) {
+      errors.push(`${key} must be a list`);
+      return [];
+    }
+    return v;
+  };
+
+  list('liveCams').forEach((c, i) => {
+    if (isObj(c) && isLocalized(c.label) && isUrl(c.url)) out.liveCams.push({ label: c.label, url: c.url });
+    else errors.push(`liveCams[${i}] needs label {en, zhTW} and an http(s) url`);
+  });
+
+  list('courses').forEach((c, i) => {
+    if (!isObj(c) || !isText(c.name)) return errors.push(`courses[${i}] needs a name`);
+    const course: Course = { name: c.name };
+    if (isText(c.nameEn)) course.nameEn = c.nameEn;
+    if (c.level != null) {
+      if ((COURSE_LEVELS as readonly unknown[]).includes(c.level)) course.level = c.level as CourseLevel;
+      else errors.push(`courses[${i}].level is not one of ${COURSE_LEVELS.join(', ')}`);
+    }
+    const num = (k: 'lengthM' | 'maxSlopeDeg' | 'avgSlopeDeg', max: number) => {
+      if (c[k] == null) return;
+      if (isNum(c[k], max)) course[k] = c[k];
+      else errors.push(`courses[${i}].${k} must be a number from 0 to ${max}`);
+    };
+    num('lengthM', 15000);
+    num('maxSlopeDeg', 60);
+    num('avgSlopeDeg', 60);
+    if (course.maxSlopeDeg && course.avgSlopeDeg && course.avgSlopeDeg > course.maxSlopeDeg) {
+      errors.push(`courses[${i}] average slope is steeper than its maximum`);
+    }
+    if (c.feature != null) {
+      if (isLocalized(c.feature)) course.feature = c.feature;
+      else errors.push(`courses[${i}].feature needs en and zhTW`);
+    }
+    out.courses.push(course);
+  });
+  if (out.courses.length) {
+    if (isUrl(raw.coursesSource)) out.coursesSource = raw.coursesSource;
+    else errors.push('coursesSource must be the official page the courses came from');
+  }
+
+  if (raw.access != null) {
+    const a = raw.access;
+    if (!isObj(a) || !isUrl(a.source)) errors.push('access needs a source url');
+    else {
+      const access: Access = { source: a.source };
+      for (const k of ACCESS_KINDS) {
+        if (a[k] == null) continue;
+        if (isLocalized(a[k])) access[k] = a[k];
+        else errors.push(`access.${k} needs en and zhTW`);
+      }
+      if (ACCESS_KINDS.some((k) => access[k])) out.access = access;
+    }
+  }
+
+  if (raw.tickets != null) {
+    const tk = raw.tickets;
+    if (!isObj(tk) || !isUrl(tk.source) || !Array.isArray(tk.rows)) errors.push('tickets needs rows and a source url');
+    else {
+      const rows: TicketRow[] = [];
+      tk.rows.forEach((r: unknown, i: number) => {
+        if (!isObj(r) || !(TICKET_TYPES as readonly unknown[]).includes(r.type) || !isLocalized(r.label)) {
+          return errors.push(`tickets.rows[${i}] needs a known type and a label`);
+        }
+        const row: TicketRow = { type: r.type as TicketType, label: r.label };
+        for (const k of ['adult', 'child', 'senior'] as const) {
+          if (r[k] == null) continue;
+          if (isNum(r[k], 500000) && Number.isInteger(r[k])) row[k] = r[k];
+          else errors.push(`tickets.rows[${i}].${k} must be whole yen`);
+        }
+        if (row.adult === undefined && row.child === undefined && row.senior === undefined) {
+          return errors.push(`tickets.rows[${i}] has no price`);
+        }
+        rows.push(row);
+      });
+      if (rows.length) {
+        const tickets: Tickets = { rows, source: tk.source };
+        if (tk.season != null) {
+          if (typeof tk.season === 'string' && /^\d{4}-\d{2}$/.test(tk.season)) tickets.season = tk.season;
+          else errors.push('tickets.season must look like 2026-27');
+        }
+        if (tk.notes != null) {
+          if (isLocalized(tk.notes)) tickets.notes = tk.notes;
+          else errors.push('tickets.notes needs en and zhTW');
+        }
+        out.tickets = tickets;
+      }
+    }
+  }
+
+  return { details: out, errors };
+}
+
+/** True when a details file has anything to show. */
+export const hasDetails = (d: ResortDetails): boolean =>
+  d.liveCams.length > 0 || d.courses.length > 0 || Boolean(d.access) || Boolean(d.tickets);
+
+/** The saved details for a resort, or null when there are none. */
+export async function loadDetails(
+  id: string,
+  fetchFn: (url: string) => Promise<Response> = (u) => fetch(u),
+): Promise<ResortDetails | null> {
+  try {
+    const res = await fetchFn(`./data/details/${id}.json`);
+    if (!res.ok) return null;
+    const { details } = parseDetails(await res.json());
+    return details && details.id === id && hasDetails(details) ? details : null;
+  } catch {
+    return null;
+  }
+}
+
+/** ¥6,800 */
+export const formatYen = (n: number): string => `¥${n.toLocaleString('en-US')}`;
+
+/** 1,410 m, or 2.3 km from 2,000 m up. */
+export const formatLength = (m: number): string =>
+  m >= 2000 ? `${(Math.round(m / 100) / 10).toLocaleString('en-US')} km` : `${m.toLocaleString('en-US')} m`;
+
+const LEVEL_OF: Record<Difficulty, CourseLevel | undefined> = {
+  novice: 'beginner', easy: 'beginner', intermediate: 'intermediate', advanced: 'advanced',
+  expert: 'expert', freeride: 'expert', unknown: undefined,
+};
+
+/** Named OSM runs as courses, for resorts without an official list. */
+export function coursesFromRuns(d: PisteData): Course[] {
+  const byName = new Map<string, { length: number; rank: number }>();
+  for (const r of d.runs) {
+    if (!r.name) continue;
+    const level = LEVEL_OF[r.difficulty];
+    const rank = level ? COURSE_LEVELS.indexOf(level) : -1;
+    const length = r.line.slice(1).reduce((sum, p, i) => sum + distanceM(r.line[i]!, p), 0);
+    const seen = byName.get(r.name);
+    byName.set(r.name, { length: (seen?.length ?? 0) + length, rank: Math.max(seen?.rank ?? -1, rank) });
+  }
+  return [...byName].map(([name, { length, rank }]) => {
+    const course: Course = { name, lengthM: Math.round(length) };
+    const level = COURSE_LEVELS[rank];
+    return level ? { ...course, level } : course;
+  });
+}
+
+/** "2026-27" for any day from July 2026 to June 2027. */
+export function currentSeason(today: string): string {
+  const y = Number(today.slice(0, 4));
+  const start = Number(today.slice(5, 7)) >= 7 ? y : y - 1;
+  return `${start}-${String((start + 1) % 100).padStart(2, '0')}`;
+}
+
+export interface CourseSummary {
+  count: number;
+  longestM?: number;
+  steepestDeg?: number;
+  byLevel: Record<CourseLevel | 'unknown', number>;
+}
+
+export function courseSummary(courses: Course[]): CourseSummary {
+  const byLevel = { beginner: 0, intermediate: 0, advanced: 0, expert: 0, unknown: 0 };
+  for (const c of courses) byLevel[c.level ?? 'unknown'] += 1;
+  const max = (xs: (number | undefined)[]) => {
+    const ns = xs.filter((x): x is number => x !== undefined);
+    return ns.length ? Math.max(...ns) : undefined;
+  };
+  const longestM = max(courses.map((c) => c.lengthM));
+  const steepestDeg = max(courses.map((c) => c.maxSlopeDeg));
+  return { count: courses.length, ...(longestM ? { longestM } : {}), ...(steepestDeg ? { steepestDeg } : {}), byLevel };
+}

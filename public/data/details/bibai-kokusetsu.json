@@ -1,0 +1,129 @@
+{
+ "id": "bibai-kokusetsu",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "東コース",
+   "nameEn": "East",
+   "level": "beginner",
+   "lengthM": 1780,
+   "maxSlopeDeg": 22,
+   "avgSlopeDeg": 12
+  },
+  {
+   "name": "パノラマコース",
+   "nameEn": "Panorama",
+   "level": "advanced",
+   "lengthM": 840,
+   "maxSlopeDeg": 23,
+   "avgSlopeDeg": 13
+  },
+  {
+   "name": "パラダイスコース",
+   "nameEn": "Paradise",
+   "level": "advanced",
+   "lengthM": 480,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 13
+  },
+  {
+   "name": "西コース",
+   "nameEn": "West",
+   "level": "intermediate",
+   "lengthM": 1100,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 14
+  },
+  {
+   "name": "林間コース",
+   "nameEn": "Forest",
+   "level": "advanced",
+   "lengthM": 580,
+   "maxSlopeDeg": 24,
+   "avgSlopeDeg": 13
+  },
+  {
+   "name": "熊の坂",
+   "nameEn": "Kuma-no-saka",
+   "level": "advanced"
+  }
+ ],
+ "coursesSource": "https://bibaiski.jp/skislopemap/",
+ "access": {
+  "source": "https://bibaiski.jp/",
+  "car": {
+   "en": "About 50 min from Sapporo IC and about 70 min from Asahikawa.",
+   "zhTW": "從札幌IC開車約50分鐘，從旭川約70分鐘。"
+  },
+  "parking": {
+   "en": "Parking for 250 cars.",
+   "zhTW": "停車場可停250輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (9:00-16:00)",
+     "zhTW": "一日券（9:00-16:00）"
+    },
+    "adult": 2700,
+    "child": 1600
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 2000,
+    "child": 1200
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 1200,
+    "child": 800
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 220,
+    "child": 120
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 2200,
+    "child": 1300
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 26000,
+    "child": 11000,
+    "senior": 24000
+   }
+  ],
+  "source": "https://bibaiski.jp/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school or younger (season pass child price is for elementary pupils). Senior = 60+. Seniors and weekday ladies pay the group rate (1-day ¥2,100 adult). Night skiing Tue and Thu only, from January.",
+   "zhTW": "兒童為小學生以下（季票兒童價為小學生）；長者為60歲以上。長者與平日女性適用團體價（大人一日券2,100日圓）。夜間滑雪僅週二、週四，1月起開放。"
+  }
+ }
+}

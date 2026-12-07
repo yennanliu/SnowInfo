@@ -1,0 +1,153 @@
+{
+ "id": "greenpia-onuma",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slope live camera (Weathernews)",
+    "zhTW": "雪場即時攝影機（Weathernews）"
+   },
+   "url": "https://weathernews.jp/ski/spot/31613/"
+  }
+ ],
+ "courses": [
+  {
+   "name": "ファミリーロード",
+   "nameEn": "Family Road",
+   "level": "intermediate",
+   "lengthM": 1200,
+   "maxSlopeDeg": 14
+  },
+  {
+   "name": "ミルキーウェイ",
+   "nameEn": "Milky Way",
+   "level": "intermediate",
+   "lengthM": 550,
+   "maxSlopeDeg": 17
+  },
+  {
+   "name": "パノラマコース",
+   "nameEn": "Panorama",
+   "level": "intermediate",
+   "lengthM": 800,
+   "maxSlopeDeg": 22
+  },
+  {
+   "name": "スカイウェイ",
+   "nameEn": "Skyway",
+   "level": "advanced",
+   "lengthM": 400,
+   "maxSlopeDeg": 30
+  },
+  {
+   "name": "ロマンスコース",
+   "nameEn": "Romance",
+   "level": "beginner",
+   "lengthM": 800,
+   "maxSlopeDeg": 17
+  },
+  {
+   "name": "コスミックコース",
+   "nameEn": "Cosmic",
+   "level": "advanced",
+   "lengthM": 560,
+   "maxSlopeDeg": 24
+  },
+  {
+   "name": "超上級者コース",
+   "nameEn": "Super Advanced",
+   "level": "advanced",
+   "lengthM": 200,
+   "maxSlopeDeg": 26
+  }
+ ],
+ "coursesSource": "https://www.gp-onuma.com/ski/ski_course/",
+ "access": {
+  "source": "https://www.gp-onuma.com/access/",
+  "car": {
+   "en": "About 50 min from Hakodate via Route 5; about 4 hours from Sapporo via the Do-O Expressway to Onuma-koen IC.",
+   "zhTW": "從函館經國道5號開車約50分鐘；從札幌經道央自動車道至大沼公園IC約4小時。"
+  },
+  "transit": {
+   "en": "JR to Onuma-koen Station (about 40 min from Hakodate), then about 15 min by taxi. Hotel guests can book a free shuttle from Shin-Hakodate-Hokuto Station.",
+   "zhTW": "搭JR至大沼公園站（從函館約40分鐘），再搭計程車約15分鐘。住宿旅客可預約新函館北斗站免費接駁巴士。"
+  },
+  "airport": {
+   "en": "From Hakodate Airport, about 1 hr 10 min by bus to Onuma-koen Station, then about 15 min by taxi.",
+   "zhTW": "從函館機場搭巴士至大沼公園站約1小時10分鐘，再搭計程車約15分鐘。"
+  },
+  "parking": {
+   "en": "Free parking for about 600 cars.",
+   "zhTW": "免費停車場，約可停600輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5500,
+    "child": 2500,
+    "senior": 4500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4700,
+    "child": 2300,
+    "senior": 3700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "2-hour pass",
+     "zhTW": "2小時券"
+    },
+    "adult": 3700,
+    "child": 1900,
+    "senior": 2900
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 2000,
+    "child": 800,
+    "senior": 1500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 450,
+    "child": 300,
+    "senior": 350
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 38000,
+    "child": 29000,
+    "senior": 33000
+   }
+  ],
+  "source": "https://www.gp-onuma.com/ski/ski_lift/",
+  "notes": {
+   "en": "Day-visitor prices; hotel guests get 10% off. Child = elementary school; senior = 60+ (junior high to university students pay the senior price). Preschoolers free. Night skiing on weekends only. Season year not stated on the price page.",
+   "zhTW": "為當日來回價格，住宿旅客享9折。兒童為小學生；長者為60歲以上（國中至大學生同長者價）。學齡前兒童免費。夜間滑雪僅限週末。價格頁未標示適用季度。"
+  }
+ }
+}

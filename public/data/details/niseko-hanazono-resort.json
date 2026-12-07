@@ -1,0 +1,247 @@
+{
+ "id": "niseko-hanazono-resort",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "HANAZONO 308 base live view",
+    "zhTW": "HANAZONO 308山麓即時影像"
+   },
+   "url": "https://hanazononiseko.com/ja/winter/resort/live-camera"
+  }
+ ],
+ "courses": [
+  {
+   "name": "羊蹄サンセット",
+   "nameEn": "Yotei Sunset",
+   "level": "intermediate",
+   "lengthM": 1238,
+   "maxSlopeDeg": 29,
+   "feature": {
+    "en": "Views of Mt. Yotei, some steep pitches",
+    "zhTW": "可眺望羊蹄山，部分路段較陡"
+   }
+  },
+  {
+   "name": "パラレルコース",
+   "nameEn": "Parallel",
+   "level": "intermediate",
+   "lengthM": 575,
+   "maxSlopeDeg": 20,
+   "feature": {
+    "en": "Tree-lined run linking Grand Hirafu and HANAZONO",
+    "zhTW": "兩側樹林，可往返比羅夫與花園"
+   }
+  },
+  {
+   "name": "マンゴーサラダ",
+   "nameEn": "Mango Salad",
+   "level": "beginner",
+   "lengthM": 800,
+   "maxSlopeDeg": 8,
+   "feature": {
+    "en": "Gentle run past the HANA2 mini park",
+    "zhTW": "平緩雪道，途經HANA2迷你公園"
+   }
+  },
+  {
+   "name": "接続コース",
+   "nameEn": "Connector",
+   "level": "intermediate",
+   "lengthM": 257,
+   "maxSlopeDeg": 24,
+   "feature": {
+    "en": "Short run below Lift 1 with tree runs at the edges",
+    "zhTW": "1號吊椅下方短程雪道，兩側可滑樹林"
+   }
+  },
+  {
+   "name": "ステアウェイ・トゥ・ヘブン",
+   "nameEn": "Stairway to Heaven",
+   "level": "intermediate",
+   "lengthM": 1200,
+   "maxSlopeDeg": 26,
+   "feature": {
+    "en": "Wide, smooth run back to the HANAZONO base",
+    "zhTW": "寬闊順暢，可回到花園山麓"
+   }
+  },
+  {
+   "name": "シルバードリーム",
+   "nameEn": "Silver Dream",
+   "level": "intermediate",
+   "lengthM": 2700,
+   "maxSlopeDeg": 20,
+   "feature": {
+    "en": "Long cruiser with changing pitch",
+    "zhTW": "坡度多變的長距離滑行雪道"
+   }
+  },
+  {
+   "name": "クリスタルガーデン",
+   "nameEn": "Crystal Garden",
+   "level": "intermediate",
+   "lengthM": 1047,
+   "maxSlopeDeg": 17,
+   "feature": {
+    "en": "Flat start, steeper middle with snow walls",
+    "zhTW": "起段平緩，中段較陡並有雪牆"
+   }
+  },
+  {
+   "name": "レジェンド・オブ・シンヤ",
+   "nameEn": "Legend of Shinya",
+   "level": "advanced",
+   "lengthM": 896,
+   "maxSlopeDeg": 30,
+   "feature": {
+    "en": "Signature ungroomed run, best after fresh snow",
+    "zhTW": "招牌未壓雪道，降雪隔天早上最佳"
+   }
+  },
+  {
+   "name": "コリーズフォリー",
+   "nameEn": "Colly's Folly",
+   "level": "intermediate",
+   "lengthM": 550,
+   "maxSlopeDeg": 22,
+   "feature": {
+    "en": "Night-skiing run on the upper gondola",
+    "zhTW": "夜間開放，位於吊車上段"
+   }
+  },
+  {
+   "name": "ジューシーフルーツ",
+   "nameEn": "Juicy Fruit",
+   "level": "beginner",
+   "lengthM": 800,
+   "maxSlopeDeg": 12,
+   "feature": {
+    "en": "Night-skiing run for first-timers",
+    "zhTW": "夜間開放，適合完全初學者"
+   }
+  },
+  {
+   "name": "ストンピンググラウンド",
+   "nameEn": "Stomping Ground",
+   "level": "intermediate",
+   "lengthM": 624,
+   "maxSlopeDeg": 25,
+   "feature": {
+    "en": "Home of the HANAZONO terrain park",
+    "zhTW": "花園地形公園所在雪道"
+   }
+  },
+  {
+   "name": "連絡コース",
+   "nameEn": "Link",
+   "level": "beginner",
+   "lengthM": 281,
+   "maxSlopeDeg": 10,
+   "feature": {
+    "en": "Short link to Grand Hirafu",
+    "zhTW": "通往比羅夫的短程連絡道"
+   }
+  }
+ ],
+ "coursesSource": "https://hanazononiseko.com/ja/winter/resort/courses",
+ "access": {
+  "source": "https://hanazononiseko.com/ja/winter/resort/access",
+  "car": {
+   "en": "About 2 to 2.5 hours from central Hokkaido cities. Map code 398 504 798*71.",
+   "zhTW": "從道央主要城市開車約2至2.5小時。地圖代碼398 504 798*71。"
+  },
+  "transit": {
+   "en": "JR Hakodate Line to Kutchan Station, then taxi or Chuo Bus to Hirafu and the free HANAZONO shuttle (2 an hour from Hirafu Welcome Center). Free Park Hyatt shuttle also runs from Kutchan Station.",
+   "zhTW": "搭JR函館本線至俱知安站，再搭計程車或中央巴士到比羅夫，轉乘免費花園接駁車（比羅夫Welcome Center每小時2班）。俱知安站另有柏悅酒店免費接駁車。"
+  },
+  "airport": {
+   "en": "From New Chitose Airport: Niseko Snow Express direct to HANAZONO (about 2.5 hours, Jan-Feb) or Hokkaido Resort Liner (about 3.5 hours); both need booking.",
+   "zhTW": "從新千歲機場可搭Niseko Snow Express直達花園（約2.5小時，1-2月）或Hokkaido Resort Liner（約3.5小時），皆需預約。"
+  },
+  "parking": {
+   "en": "Free parking for about 500 cars (lots A and B); closed when full.",
+   "zhTW": "免費停車場約500個車位（A、B區），滿位即關閉。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (HANAZONO-Hirafu)",
+     "zhTW": "一日券（花園-比羅夫共通）"
+    },
+    "adult": 11600,
+    "child": 7000,
+    "senior": 9900
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "4-hour afternoon pass",
+     "zhTW": "下午4小時券"
+    },
+    "adult": 8300,
+    "child": 5000,
+    "senior": 7100
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 6400,
+    "child": 3800,
+    "senior": 5400
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "7-day pass",
+     "zhTW": "7日券"
+    },
+    "adult": 78200,
+    "child": 46900,
+    "senior": 66500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Gondola round trip",
+     "zhTW": "吊車來回票"
+    },
+    "adult": 4600,
+    "child": 3200,
+    "senior": 4600
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day Niseko United All Mountain pass",
+     "zhTW": "二世谷聯合全山一日券"
+    },
+    "adult": 12600,
+    "child": 7600,
+    "senior": 10700
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (HANAZONO-Hirafu)",
+     "zhTW": "季票（花園-比羅夫共通）"
+    },
+    "adult": 181700,
+    "child": 109000,
+    "senior": 154400
+   }
+  ],
+  "source": "https://hanazononiseko.com/ja/winter/resort/lift-tickets",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular-period window prices (Dec 12-23, Mar 1-22). Peak (Dec 24 - Feb 28) day pass ¥12,500; early and spring seasons cheaper. Online prices are about 5% lower. Child = 4-12 (3 and under free); senior price also applies to 65+ and junior high students.",
+   "zhTW": "以上為一般期間（12/12-23、3/1-22）窗口價。旺季（12/24-2/28）一日券12,500日圓；初雪期與春雪期較便宜。網購約便宜5%。兒童為4-12歲（3歲以下免費）；長者價適用65歲以上及國中生。"
+  }
+ }
+}

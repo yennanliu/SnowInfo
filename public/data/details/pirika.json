@@ -1,0 +1,17 @@
+{
+ "id": "pirika",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://kurplazapirika.net/ski/access_map/",
+  "car": {
+   "en": "About 15 min from Kunnui IC (Do-O Expressway) via Route 230 toward Imakane.",
+   "zhTW": "從道央自動車道國縫IC經國道230號往今金方向開車約15分鐘。"
+  },
+  "transit": {
+   "en": "About 30 min by Hakodate Bus from JR Oshamambe Station.",
+   "zhTW": "從JR長萬部站搭函館巴士約30分鐘。"
+  }
+ }
+}

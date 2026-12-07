@@ -241,7 +241,7 @@ The site has three pages: a landing page, a resort list with a map, and a resort
 
 ### Resort detail (`#/resort/:id`)
 
-On wide screens (1024 px and up) the season and links sit in a right-hand column.
+On wide screens (1024 px and up) the season, ticket prices, getting there and links sit in a right-hand column.
 
 | Block | Content |
 | --- | --- |
@@ -249,8 +249,12 @@ On wide screens (1024 px and up) the season and links sit in a right-hand column
 | Season | Planned opening and closing dates, days until opening or closing |
 | Snow now | Estimated snow depth, 7-day snowfall, 3-day forecast snowfall, temperature; a meter of depth against the ~30 cm needed to open; a daily snowfall chart (7 past days, today, 3 forecast days); last-fetched time |
 | Trail map | Official trail map image (tap to zoom) or a link to the official PDF; below it, a MapLibre map of runs (coloured by difficulty: green beginner, red intermediate, black advanced) and lifts from OpenStreetMap, saved per resort by `npm run pistes`, with a legend, a Standard / Aerial photo / Terrain switch and a 3D toggle; resorts without saved runs fall back to the OpenSnowMap overlay. On touch screens one finger scrolls the page until the map is tapped |
+| Live cameras | Links to the resort's own live camera pages, when it has any (opened in a new tab, not embedded) |
+| Courses | Each course's level (beginner, intermediate, advanced, expert), length, maximum and average slope and a short note, from the official course guide; a summary line (count, longest, steepest) and a bar of the level mix. Long lists fold after 10. Resorts without an official list show their named OpenStreetMap runs, with lengths measured along the mapped line |
 | About | Short intro, base and summit elevation, vertical, runs, lifts, longest run, each only when known; links to the official pages they come from |
-| Links | Official website, source of the data, date last checked |
+| Lift tickets | Price table (adult, child, senior; only the columns used) for the main passes, the season the prices are for, a warning when they are from an earlier season or the site doesn't say, notes such as age bands, and a button to the official ticket page |
+| Getting there | By car, train and bus, from the airport and parking, from the official access page; a "Directions in Google Maps" link for every resort |
+| Links | Official website, source of the data, date last checked, and when the official-site details were read |
 
 ### Phones and tablets
 

@@ -1,0 +1,114 @@
+{
+ "id": "nakayamatoge",
+ "checkedAt": "2026-12-07",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slope camera",
+    "zhTW": "雪場攝影機"
+   },
+   "url": "https://nakayama-ski.com/live-camera"
+  }
+ ],
+ "courses": [
+  {
+   "name": "シルバーコース",
+   "nameEn": "Silver",
+   "level": "intermediate",
+   "lengthM": 700,
+   "maxSlopeDeg": 24,
+   "feature": {
+    "en": "Main intermediate run from the pair lift",
+    "zhTW": "雙人吊椅旁的主要中級雪道"
+   }
+  },
+  {
+   "name": "ダウンヒルコース",
+   "nameEn": "Downhill",
+   "level": "advanced",
+   "lengthM": 850,
+   "maxSlopeDeg": 22,
+   "feature": {
+    "en": "Longest run, intermediate to advanced",
+    "zhTW": "最長雪道，中高級"
+   }
+  }
+ ],
+ "coursesSource": "https://nakayama-ski.com/gerende",
+ "access": {
+  "source": "https://nakayama-ski.com/access",
+  "car": {
+   "en": "About 60 min from Sapporo, 1 h 15 min from Otaru, 30 min from Rusutsu, on Route 230.",
+   "zhTW": "位於國道230號旁，從札幌開車約60分鐘、小樽約1小時15分鐘、留壽都約30分鐘。"
+  },
+  "transit": {
+   "en": "Donan Bus from Sapporo Station toward Toyako Onsen, get off at Nakayama Toge (about 1 h 30 min), then 15 min on foot.",
+   "zhTW": "從札幌站搭乘道南巴士往洞爺湖溫泉方向，於「中山峠」下車（約1小時30分鐘），再步行15分鐘。"
+  },
+  "airport": {
+   "en": "About 1 h 30 min by car from New Chitose Airport.",
+   "zhTW": "距新千歲機場開車約1小時30分鐘。"
+  },
+  "parking": {
+   "en": "Free parking for 250 cars.",
+   "zhTW": "免費停車場，可停250輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5200,
+    "child": 4600,
+    "senior": 4600
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4400,
+    "child": 3900,
+    "senior": 3900
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 600,
+    "child": 500,
+    "senior": 500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 4900,
+    "child": 4400,
+    "senior": 4400
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Spring season pass",
+     "zhTW": "春季季票"
+    },
+    "adult": 28000
+   }
+  ],
+  "source": "https://nakayama-ski.com/price-2",
+  "notes": {
+   "en": "Senior = 60+ (ID required); preschoolers free. Spring pass is one price for all ages. The page does not state which season the prices are for.",
+   "zhTW": "長者為60歲以上（需出示證件）；學齡前免費。春季季票不分年齡同價。官網未註明票價適用季度。"
+  }
+ }
+}

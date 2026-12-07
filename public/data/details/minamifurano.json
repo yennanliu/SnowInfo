@@ -1,0 +1,67 @@
+{
+ "id": "minamifurano",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/",
+  "parking": {
+   "en": "Free parking for about 80 cars.",
+   "zhTW": "免費停車場，約可停80輛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "hours",
+    "label": {
+     "en": "8-hour pass",
+     "zhTW": "8小時券"
+    },
+    "adult": 2500,
+    "child": 1500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 1500,
+    "child": 1000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 200,
+    "child": 100
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
+    },
+    "adult": 2000,
+    "child": 1000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (non-residents)",
+     "zhTW": "季票（非町民）"
+    },
+    "adult": 15000,
+    "child": 7500
+   }
+  ],
+  "source": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/",
+  "notes": {
+   "en": "Adult = high school and up; child = elementary/junior high; preschoolers free. Town residents get cheaper season passes (adult ¥10,000, 55+ ¥5,000). Max slope 35°, longest run 800 m. Season year not stated.",
+   "zhTW": "大人為高中生以上；兒童為國小、國中生；學齡前免費。町民季票較便宜（大人10,000日圓、55歲以上5,000日圓）。最大坡度35度，最長雪道800公尺。頁面未註明適用雪季。"
+  }
+ }
+}

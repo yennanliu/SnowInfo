@@ -603,3 +603,61 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) brightness(1.4); }
 }
+
+/* ---------- Resort extras: cams, courses, tickets, access ---------- */
+:root { --lv-beginner: #16a34a; --lv-intermediate: #dc2626; --lv-advanced: #111827; --lv-expert: #7c3aed; --lv-unknown: #9aa7b5; }
+:root[data-theme='dark'] { --lv-advanced: #e6edf3; --lv-expert: #a78bfa; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --lv-advanced: #e6edf3; --lv-expert: #a78bfa; } }
+.lv--beginner { --lv: var(--lv-beginner); }
+.lv--intermediate { --lv: var(--lv-intermediate); }
+.lv--advanced { --lv: var(--lv-advanced); }
+.lv--expert { --lv: var(--lv-expert); }
+.lv--unknown { --lv: var(--lv-unknown); }
+
+.cams { list-style: none; padding: 0; margin: 0 0 6px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.cam {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; text-decoration: none;
+  color: var(--text); background: var(--surface-2); border: 1px solid var(--border);
+  transition: border-color 0.15s, transform 0.1s;
+}
+.cam:hover { border-color: var(--accent); transform: translateY(-1px); }
+.cam__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; background: var(--accent-strong); flex-shrink: 0; }
+.cam__label { flex: 1; font-weight: 600; min-width: 0; }
+.cam__live { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; color: #fff; background: #dc2626; border-radius: 4px; padding: 2px 5px; }
+
+.courses__facts { font-weight: 600; }
+.level-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; gap: 2px; margin: 8px 0 6px; }
+.level-bar__part { background: var(--lv); min-width: 4px; }
+.level-key { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; margin: 0 0 10px; font-size: 0.85rem; color: var(--muted); }
+.level-key li { display: inline-flex; align-items: center; gap: 6px; }
+.level-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--lv); }
+.level { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 0.85rem; }
+.level::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--lv); }
+.lv--expert.level::before { border-radius: 2px; transform: rotate(45deg); }
+
+.table-scroll { overflow-x: auto; margin: 4px 0 6px; border: 1px solid var(--border); border-radius: 12px; }
+.courses, .tickets { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.courses th, .courses td, .tickets th, .tickets td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.courses thead th, .tickets thead th {
+  position: sticky; top: 0; background: var(--surface-2); color: var(--muted);
+  font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+}
+.courses tbody tr:last-child > *, .tickets tbody tr:last-child > * { border-bottom: 0; }
+.courses tbody tr:hover, .tickets tbody tr:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.courses tbody th { font-weight: 600; white-space: nowrap; }
+.courses .num, .tickets .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.courses__feature { color: var(--muted); min-width: 14rem; }
+.tickets tbody th { font-weight: 500; }
+.tickets td.num { font-weight: 700; }
+.tickets__season { font-weight: 600; }
+
+.access { margin: 0 0 10px; display: grid; gap: 10px; }
+.access > div { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+.access dt { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+.access dd { margin: 0; font-size: 0.92rem; line-height: 1.5; }
+@media (max-width: 640px) {
+  .tickets { font-size: 0.85rem; }
+  .tickets th, .tickets td { padding: 8px 7px; }
+  .tickets thead th:first-child, .tickets tbody th { padding-left: 10px; }
+  .courses th, .courses td { padding: 8px 9px; }
+}

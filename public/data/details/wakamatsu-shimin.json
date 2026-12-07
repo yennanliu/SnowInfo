@@ -1,0 +1,96 @@
+{
+ "id": "wakamatsu-shimin",
+ "checkedAt": "2026-12-07",
+ "liveCams": [],
+ "courses": [
+  {
+   "name": "Aコース",
+   "nameEn": "A course",
+   "level": "intermediate",
+   "lengthM": 1080,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 9
+  },
+  {
+   "name": "Bコース",
+   "nameEn": "B course",
+   "level": "advanced",
+   "lengthM": 693,
+   "maxSlopeDeg": 23,
+   "avgSlopeDeg": 14,
+   "feature": {
+    "en": "SAJ-certified course",
+    "zhTW": "全日本滑雪聯盟認證雪道"
+   }
+  },
+  {
+   "name": "Cコース",
+   "nameEn": "C course",
+   "level": "intermediate",
+   "lengthM": 900,
+   "maxSlopeDeg": 20,
+   "avgSlopeDeg": 11
+  },
+  {
+   "name": "スーパーAロープトウ",
+   "nameEn": "Super A rope tow",
+   "level": "beginner",
+   "lengthM": 210
+  }
+ ],
+ "coursesSource": "https://www.city.kitami.lg.jp/administration/town/detail.php?content=7589",
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 3900,
+    "child": 2600
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 2800,
+    "child": 1600
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (per hour)",
+     "zhTW": "夜間券（每小時）"
+    },
+    "adult": 1000,
+    "child": 700
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 300,
+    "child": 200
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 40000,
+    "child": 22000
+   }
+  ],
+  "source": "https://okhotsk-kikaku.jp/wakamatsuski/ws_ski/",
+  "notes": {
+   "en": "Preschoolers free. Season pass is ¥30,000 for high school students and ¥22,000 for elementary/junior high. Child age range and season year not stated. Night skiing 16:00-20:30.",
+   "zhTW": "學齡前免費。季票高中生30,000日圓、國中小學生22,000日圓。頁面未註明兒童年齡範圍及適用雪季。夜間滑雪16:00-20:30。"
+  }
+ }
+}

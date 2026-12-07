@@ -21,7 +21,7 @@ Of the 126 Hokkaido rows, 112 have a planned season, 12 are unconfirmed, and 2 a
 | --- | --- | --- |
 | `id` | Yes | Lowercase kebab-case slug, unique. Never change it once published |
 | `name_ja`, `name_en` | Yes | Names as the resort or the source lists them |
-| `name_zh_tw` | Later | Traditional Chinese name; NAVITIME's zh-TW name when listed there |
+| `name_zh_tw` | Yes (filled for all rows) | Traditional Chinese name; NAVITIME's zh-TW name when listed there |
 | `prefecture`, `region` | Yes | `region` is one of `hokkaido`, `tohoku`, `kanto`, `chubu`, `kansai`, `chugoku`, `shikoku`, `kyushu` |
 | `municipality_en`, `municipality_ja` | Yes | City, town or village |
 | `lat`, `lon` | Yes | Base area, 5 decimal places |
@@ -43,6 +43,13 @@ Of the 126 Hokkaido rows, 112 have a planned season, 12 are unconfirmed, and 2 a
 3. **Adding a NAVITIME resort:** if the resort is already here (match on `name_ja` + `municipality_ja`), add `navitime` to `listed_on` and fill `navitime_url` and `name_zh_tw`. Otherwise add a new row.
 4. **A resort stops operating:** set `season_2026_27` to `not_operating` and keep the row, so its id stays stable.
 5. **Each pre-season (October):** add a `season_YYYY_YY` column for the new season, re-check every row against SnowJapan's "ski areas not operating" news and official sites, and update `checked_at`.
+
+`name_zh_tw` was filled on 2026-12-07 for all 126 rows, by these rules:
+- Use the name in common use in Taiwan where there is one: 二世谷, 留壽都, 喜樂樂, 札幌手稻, 神居.
+- Otherwise convert the kanji to Traditional characters and スキー場 to 滑雪場. Write ヶ丘 as 丘 and の as 之.
+- Keep romaji for kana-only names that have no standard Chinese form, e.g. Horotachi滑雪場.
+
+A native zh-TW speaker should review them once. Replace them with NAVITIME's names when NAVITIME rows are added.
 
 Rows with a `notes` value need a human check. Four Hokkaido rows have season text that says "January 2026" for the 2026–27 season, which is probably a typo for 2027.
 

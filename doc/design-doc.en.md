@@ -106,7 +106,7 @@ The static host only serves files; the browser loads them, pulls weather and map
 | Build | Vite + TypeScript | Fast dev server, typed data model, static output |
 | UI | Preact (about 4 KB) + Preact Signals | Components and state without React's size; plain JSX |
 | Routing | Hash router (`#/`, `#/resort/:id`) | Works on any static host with no rewrite rules |
-| Map | Leaflet + OSM base tiles + OpenSnowMap piste overlay; marker clustering | Light, no API key; clustering keeps 200+ dots readable |
+| Map | Leaflet + OSM base tiles + OpenSnowMap piste overlay; canvas-drawn status dots | Light, no API key; 200+ small dots stay fast on canvas and keep each status colour visible (no clustering) |
 | Styling | Plain CSS with custom properties, light and dark themes | No CSS framework to learn or ship |
 | i18n | One typed dictionary per language (`en`, `zh-TW`) in `src/i18n.ts` | Two languages do not need a library; missing keys fail typecheck |
 | Tests | Vitest for status logic and data validation; Playwright smoke test | Status rules and data quality are the real risks |
@@ -222,7 +222,7 @@ The site has two pages: a resort list with a map, and a resort detail page. Both
 - Header: site name, language switch (EN / 繁中), "Last updated" time for weather.
 - Filters: region, prefecture, Hokkaido sub-region, status (multi-select chips), search by name in any language. Filters are kept in the URL query so a view can be shared.
 - Sort: status (open first), snow depth, name, planned opening date.
-- List / Map toggle. List = cards, virtualised past 100 items; Map = Leaflet map of Japan with clustered dots coloured by status.
+- List / Map toggle. List = cards, 60 at a time with a "Show more" button; Map = Leaflet map fitted to the shown resorts, one dot per resort coloured by status.
 - Card content: name (EN or zh-TW, with Japanese below), prefecture, status badge, estimated snow depth, planned opening date.
 
 ### Resort detail (`#/resort/:id`)

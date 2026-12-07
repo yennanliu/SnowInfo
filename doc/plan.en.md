@@ -12,7 +12,7 @@ SnowInfo launches in 6 weeks (target: week of 2027-01-18) with every resort on N
 | P1 App skeleton | 1 | Vite + Preact + TS app, types, `validate-data` script, list page with 10 sample resorts, GitHub Pages deploy | `main` deploys automatically; CI fails on invalid data |
 | P2 Live snow status | 2 | Open-Meteo client (chunks of 100, 1-hour cache), `computeStatus()`, status badges, filters, attribution footer | Unit tests cover every status rule; page works with weather offline |
 | P3 Data batch A: Hokkaido | 2–3 | Required fields for about 126 Hokkaido ski areas | All Hokkaido rows pass `validate-data` |
-| P4 Detail page and maps | 3 | Detail page, clustered Leaflet map, OpenSnowMap overlay, trail map links | Every resort page renders with or without optional fields |
+| P4 Detail page and maps | 3 | Detail page, Leaflet map with status dots, OpenSnowMap overlay, trail map links | Every resort page renders with or without optional fields |
 | P5 Data batch B: rest of Japan | 4–5 | Required fields for the NAVITIME resorts outside Hokkaido | All rows pass `validate-data`; resort count matches `resort-list.csv` |
 | P6 Polish and launch | 5–6 | zh-TW and EN copy review, overrides for the ~30 largest resorts, accessibility and Lighthouse pass | Launch checklist below is complete |
 
@@ -62,10 +62,10 @@ Required fields keep the first pass to about 10 minutes per resort, roughly 40 h
 
 ### P4 Detail page and maps
 - [ ] Detail page blocks: hero, season, snow now, trail map, about, links
-- [ ] Leaflet map with marker clustering on the list page
+- [ ] Leaflet map with status-coloured dots on the list page
 - [ ] OpenSnowMap piste overlay on the detail page
 - [ ] Hide empty optional blocks
-- [ ] Virtualise the list past 100 cards
+- [ ] Render cards 60 at a time with "Show more"
 
 ### P6 Polish and launch
 - [ ] zh-TW and EN dictionaries reviewed by a native reader

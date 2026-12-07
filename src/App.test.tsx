@@ -4,6 +4,8 @@ const badgeText = () => document.querySelector('.card .badge')?.textContent;
 import { App } from './App';
 import { sampleResort } from './test/fixtures';
 
+vi.mock('./components/ResortMap', () => ({ ResortMap: () => <div data-testid="map" /> }));
+
 function mockFetch(weatherOk = true) {
   return vi.fn(async (url: string) => {
     if (url.endsWith('resorts.json')) return new Response(JSON.stringify([sampleResort]));
@@ -38,6 +40,7 @@ describe('App', () => {
     await waitFor(() => expect(screen.getByText('Snow ~120 cm')).toBeTruthy());
     expect(badgeText()).toBe('OpenEstimated');
     expect(screen.getByText('1 resort')).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('SnowInfo');
   });
 
   it('falls back to season dates when weather fails', async () => {
@@ -45,6 +48,13 @@ describe('App', () => {
     render(<App />);
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/unavailable/));
     expect(badgeText()).toBe('OpenEstimated');
+  });
+
+  it('opens the resort page from the URL', async () => {
+    window.location.hash = '#/resort/furano';
+    vi.stubGlobal('fetch', mockFetch());
+    render(<App />);
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'Furano Ski Area' })).toBeTruthy());
   });
 
   it('restores filters from the URL', async () => {

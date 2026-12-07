@@ -1,3 +1,4 @@
+import { daysBetween } from '../date';
 import type { Conditions, Resort, StatusOverride, StatusResult } from '../types';
 
 export const THRESHOLDS = {
@@ -16,8 +17,6 @@ export const THRESHOLDS = {
 };
 export type Thresholds = typeof THRESHOLDS;
 
-const DAY_MS = 864e5;
-const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
 
 /** Today's date (YYYY-MM-DD) in Japan Standard Time (UTC+9, no DST). */
 export function todayInJapan(now: Date): string {

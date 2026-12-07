@@ -1,7 +1,9 @@
-import { render, screen } from '@testing-library/preact';
+import { fireEvent, render, screen } from '@testing-library/preact';
 import { ResortList } from './ResortList';
 import { DEFAULT_FILTERS, type ResortView } from '../filters';
 import { makeResort } from '../test/fixtures';
+
+vi.mock('../components/ResortMap', () => ({ ResortMap: () => <div data-testid="map" /> }));
 
 const view = (id: string, en: string, status: ResortView['status']['status'] = 'open'): ResortView => ({
   resort: makeResort({ id, name: { ja: id, en } }),
@@ -38,6 +40,30 @@ describe('ResortList', () => {
   it('says when nothing matches', () => {
     render(<ResortList {...props} filters={{ ...DEFAULT_FILTERS, q: 'zzz' }} state={{ status: 'ready', views: [view('f', 'Furano')] }} />);
     expect(screen.getByText('No resorts match these filters.')).toBeTruthy();
+  });
+
+  it('renders 60 cards at a time with a show-more button', () => {
+    const views = Array.from({ length: 130 }, (_, i) => view(`r${String(i).padStart(3, '0')}`, `R${String(i).padStart(3, '0')}`));
+    render(<ResortList {...props} state={{ status: 'ready', views }} />);
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(60);
+    fireEvent.click(screen.getByRole('button', { name: 'Show more (70 left)' }));
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(120);
+    fireEvent.click(screen.getByRole('button', { name: 'Show more (10 left)' }));
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(130);
+    expect(screen.queryByRole('button', { name: /show more/i })).toBeNull();
+  });
+
+  it('switches between list and map views', () => {
+    const onFiltersChange = vi.fn();
+    render(<ResortList {...props} onFiltersChange={onFiltersChange} state={{ status: 'ready', views: [view('f', 'Furano')] }} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Map' }));
+    expect(onFiltersChange).toHaveBeenCalledWith({ ...DEFAULT_FILTERS, view: 'map' });
+  });
+
+  it('shows the map instead of cards in map view', () => {
+    render(<ResortList {...props} filters={{ ...DEFAULT_FILTERS, view: 'map' }} state={{ status: 'ready', views: [view('f', 'Furano')] }} />);
+    expect(screen.getByTestId('map')).toBeTruthy();
+    expect(screen.queryByRole('heading', { level: 2 })).toBeNull();
   });
 
   it('warns when weather is unavailable', () => {

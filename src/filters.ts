@@ -16,9 +16,13 @@ export interface Filters {
   prefectures: string[];
   statuses: SnowStatus[];
   sort: SortKey;
+  view: ListMode;
 }
 
-export const DEFAULT_FILTERS: Filters = { q: '', regions: [], prefectures: [], statuses: [], sort: 'status' };
+export const LIST_MODES = ['list', 'map'] as const;
+export type ListMode = (typeof LIST_MODES)[number];
+
+export const DEFAULT_FILTERS: Filters = { q: '', regions: [], prefectures: [], statuses: [], sort: 'status', view: 'list' };
 
 const norm = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[ \t]+/g, ' ').trim();
 
@@ -62,12 +66,14 @@ const list = (v: string | null) => (v ? v.split(',').filter(Boolean) : []);
 export function queryToFilters(query: string): Filters {
   const p = new URLSearchParams(query);
   const sort = p.get('sort');
+  const view = p.get('view');
   return {
     q: p.get('q') ?? '',
     regions: list(p.get('region')).filter((r): r is Region => (REGIONS as readonly string[]).includes(r)),
     prefectures: list(p.get('pref')),
     statuses: list(p.get('status')).filter((s): s is SnowStatus => (SNOW_STATUSES as readonly string[]).includes(s)),
     sort: (SORTS as readonly string[]).includes(sort ?? '') ? (sort as SortKey) : DEFAULT_FILTERS.sort,
+    view: (LIST_MODES as readonly string[]).includes(view ?? '') ? (view as ListMode) : DEFAULT_FILTERS.view,
   };
 }
 
@@ -78,5 +84,6 @@ export function filtersToQuery(f: Filters): string {
   if (f.prefectures.length) p.set('pref', f.prefectures.join(','));
   if (f.statuses.length) p.set('status', f.statuses.join(','));
   if (f.sort !== DEFAULT_FILTERS.sort) p.set('sort', f.sort);
+  if (f.view !== DEFAULT_FILTERS.view) p.set('view', f.view);
   return p.toString().replace(/%2C/g, ',');
 }

@@ -73,7 +73,7 @@ describe('sortViews', () => {
 
 describe('query string sync', () => {
   it('round-trips filters through a query string', () => {
-    const f = { q: 'niseko', regions: ['hokkaido' as const], prefectures: ['Hokkaido'], statuses: ['open' as const, 'no_snow' as const], sort: 'snow' as const };
+    const f = { q: 'niseko', regions: ['hokkaido' as const], prefectures: ['Hokkaido'], statuses: ['open' as const, 'no_snow' as const], sort: 'snow' as const, view: 'map' as const };
     expect(queryToFilters(filtersToQuery(f))).toEqual(f);
   });
 
@@ -82,6 +82,6 @@ describe('query string sync', () => {
   });
 
   it('drops unknown values', () => {
-    expect(queryToFilters('status=open,flying&region=mars&sort=random')).toEqual({ ...DEFAULT_FILTERS, statuses: ['open'] });
+    expect(queryToFilters('status=open,flying&region=mars&sort=random&view=3d')).toEqual({ ...DEFAULT_FILTERS, statuses: ['open'] });
   });
 });

@@ -14,10 +14,15 @@ npm run dev            # builds public/data/resorts.json from the CSV, then star
 npm test               # unit tests (Vitest)
 npm run typecheck      # tsc --noEmit
 npm run lint           # ESLint
-npm run validate-data  # checks data/resort-list.csv
+npm run validate-data  # checks data/resort-list.csv and status-overrides.json
+npm run e2e            # Playwright smoke + accessibility tests (desktop and mobile)
 npm run build          # production build in dist/
 ```
 
 `public/data/resorts.json` is generated from `data/resort-list.csv` before every `dev` and `build`; do not edit it by hand.
 
-CI runs data validation, typecheck, lint, tests and build on every pull request. Pushes to `main` deploy to GitHub Pages.
+CI runs data validation, typecheck, lint, unit tests, build and the Playwright tests on every pull request. The Playwright tests mock Open-Meteo and the map tiles, so they never depend on live services.
+
+## Status overrides
+
+`public/data/status-overrides.json` holds statuses confirmed from official resort news. Each entry needs `resortId`, `status`, `sourceUrl` (https) and `updatedAt` (YYYY-MM-DD), and optionally `note: { en, zhTW }`. An entry older than 7 days is ignored. `npm run validate-data` checks the file. Pushes to `main` deploy to GitHub Pages.

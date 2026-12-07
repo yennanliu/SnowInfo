@@ -8,4 +8,10 @@ describe('Attribution', () => {
     expect(screen.getByRole('link', { name: 'CC BY 4.0' }).getAttribute('href')).toMatch(/creativecommons\.org\/licenses\/by\/4\.0/);
     expect(screen.getByText(/estimated from that data/)).toBeTruthy();
   });
+
+  it('uses Chinese punctuation in zh-TW', () => {
+    const { container } = render(<Attribution lang="zh-TW" />);
+    expect(container.textContent).toContain('CC BY 4.0)。');
+    expect(container.textContent).toContain('SnowJapan、NAVITIME Japan Travel。');
+  });
 });

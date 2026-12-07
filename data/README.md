@@ -57,6 +57,17 @@ Rows with a `notes` value need a human check. Four Hokkaido rows have season tex
 
 Source data from SnowJapan is used for the list, names and coordinates only; details shown in the app are taken from official resort sites.
 
+## Runs and lifts (public/data/pistes/)
+
+`npm run pistes` saves each resort's downhill runs and lifts from [OpenStreetMap](https://www.openstreetmap.org/copyright) (© OpenStreetMap contributors, ODbL) through the Overpass API, within 3 km of the resort's location, to `public/data/pistes/<id>.json`:
+
+```json
+{ "runs": [{ "name": "ファミリー", "difficulty": "easy", "line": [[43.70123, 142.18988], …] }],
+  "lifts": [{ "name": "カムイゴンドラ", "type": "gondola", "line": [[…], …] }] }
+```
+
+`difficulty` is OSM's `piste:difficulty` (`novice`, `easy`, `intermediate`, `advanced`, `expert`, `freeride`, or `unknown`). Resorts with nothing mapped get no file, and their page falls back to the OpenSnowMap overlay. Re-run it once a season, or for a few resorts: `npm run pistes -- kamui-ski-links furano`. Neighbouring resorts that share a mountain, such as the Niseko areas, can include each other's runs.
+
 ## Weather data
 
 Saved by `.github/workflows/update-weather.yml` every 3 hours, or by `npm run weather` locally. The source is the [Open-Meteo](https://open-meteo.com/) forecast API (weather-model estimates, not resort reports), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Open-Meteo when you reuse the data.

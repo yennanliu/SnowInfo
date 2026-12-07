@@ -3,7 +3,7 @@ import { FilterBar } from '../components/FilterBar';
 import { JAPAN_BOUNDS, markersFor } from '../components/mapMarkers';
 import { ResortCard } from '../components/ResortCard';
 import { ResortMap } from '../components/ResortMap';
-import { filterViews, LIST_MODES, sortViews, type Filters, type ResortView } from '../filters';
+import { filterViews, LIST_MODES, sortViews, townOptions, type Filters, type ResortView } from '../filters';
 import { t, type Lang } from '../i18n';
 import { useMediaQuery } from '../useMediaQuery';
 
@@ -31,11 +31,15 @@ interface Props {
 export function ResortList({ state, weather, filters, onFiltersChange, lang }: Props) {
   const views = state.status === 'ready' ? state.views : [];
   const prefectures = useMemo(() => [...new Set(views.map((v) => v.resort.prefecture))].sort(), [views]);
+  const towns = useMemo(() => townOptions(views, filters, lang), [views, filters, lang]);
   const shown = useMemo(
     () => sortViews(filterViews(views, filters), filters.sort, lang),
     [views, filters, lang],
   );
   const markers = useMemo(() => markersFor(shown, lang), [shown, lang]);
+  // Place filters zoom the map to their results; with none, it shows all of Japan.
+  const placeKey = [filters.q, filters.regions, filters.prefectures, filters.towns].flat().join('|');
+  const fitToMarkers = placeKey.replace(/\|/g, '') !== '';
   const [limit, setLimit] = useState(PAGE_SIZE);
   const wide = useMediaQuery(WIDE_QUERY);
   useEffect(() => setLimit(PAGE_SIZE), [filters]);
@@ -104,14 +108,21 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
 
   return (
     <section>
-      <FilterBar filters={filters} onChange={onFiltersChange} lang={lang} prefectures={prefectures} />
+      <FilterBar filters={filters} onChange={onFiltersChange} lang={lang} prefectures={prefectures} towns={towns} />
       {weather.status === 'error' && (
         <p role="status" class="banner">{t(lang, 'weather.unavailable')}</p>
       )}
       {wide ? (
         <div class="split">
           <aside class="split__map">
-            <ResortMap markers={markers} bounds={JAPAN_BOUNDS} label={t(lang, 'view.map')} class="map--side" />
+            <ResortMap
+              markers={markers}
+              bounds={JAPAN_BOUNDS}
+              fitToMarkers={fitToMarkers}
+              viewKey={placeKey}
+              label={t(lang, 'view.map')}
+              class="map--side"
+            />
           </aside>
           <div class="split__list">
             {listBar}
@@ -122,7 +133,13 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
         <>
           {listBar}
           {filters.view === 'map' && shown.length > 0 ? (
-            <ResortMap markers={markers} label={t(lang, 'view.map')} />
+            <ResortMap
+              markers={markers}
+              bounds={JAPAN_BOUNDS}
+              fitToMarkers={fitToMarkers}
+              viewKey={placeKey}
+              label={t(lang, 'view.map')}
+            />
           ) : (
             cards
           )}

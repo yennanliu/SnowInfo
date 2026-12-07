@@ -5,7 +5,18 @@ import { DEFAULT_FILTERS } from '../filters';
 describe('FilterBar', () => {
   const setup = (filters = DEFAULT_FILTERS) => {
     const onChange = vi.fn();
-    render(<FilterBar filters={filters} onChange={onChange} lang="en" prefectures={['Hokkaido', 'Nagano']} />);
+    render(
+      <FilterBar
+        filters={filters}
+        onChange={onChange}
+        lang="en"
+        prefectures={['Hokkaido', 'Nagano']}
+        towns={[
+          { value: 'Asahikawa City', label: 'Asahikawa City', count: 3 },
+          { value: 'Sapporo City', label: 'Sapporo City', count: 6 },
+        ]}
+      />,
+    );
     return onChange;
   };
 
@@ -32,6 +43,29 @@ describe('FilterBar', () => {
     expect(onChange).toHaveBeenLastCalledWith({ ...DEFAULT_FILTERS, prefectures: ['Nagano'] });
     fireEvent.change(screen.getByLabelText('Sort'), { target: { value: 'snow' } });
     expect(onChange).toHaveBeenLastCalledWith({ ...DEFAULT_FILTERS, sort: 'snow' });
+  });
+
+  it('picks a city or town, showing resort counts', () => {
+    const onChange = setup();
+    const select = screen.getByLabelText('City / town');
+    expect(screen.getByRole('option', { name: 'Asahikawa City (3)' })).toBeTruthy();
+    fireEvent.change(select, { target: { value: 'Asahikawa City' } });
+    expect(onChange).toHaveBeenLastCalledWith({ ...DEFAULT_FILTERS, towns: ['Asahikawa City'] });
+  });
+
+  it('clears the town when the region or prefecture changes', () => {
+    const onChange = setup({ ...DEFAULT_FILTERS, towns: ['Asahikawa City'] });
+    fireEvent.change(screen.getByLabelText('Prefecture'), { target: { value: 'Nagano' } });
+    expect(onChange).toHaveBeenLastCalledWith({ ...DEFAULT_FILTERS, prefectures: ['Nagano'] });
+  });
+
+  it('folds the dropdowns behind a Filters button that counts active ones', () => {
+    setup({ ...DEFAULT_FILTERS, regions: ['hokkaido'], towns: ['Sapporo City'] });
+    const toggle = screen.getByRole('button', { name: 'Filters (2)' });
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(document.getElementById(toggle.getAttribute('aria-controls')!)?.classList.contains('filters__more--open')).toBe(true);
   });
 
   it('resets all filters', () => {

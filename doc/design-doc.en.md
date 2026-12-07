@@ -220,8 +220,9 @@ The site has two pages: a resort list with a map, and a resort detail page. Both
 ### Resort list (`#/`)
 
 - Header: site name, theme switch (system / light / dark), language switch (EN / 繁中). The "Weather updated" time sits above the cards.
-- Filters: region, prefecture, Hokkaido sub-region, status (multi-select chips), search by name in any language. Filters are kept in the URL query so a view can be shared.
+- Filters: region, prefecture, city/town (with resort counts, narrowed by the region and prefecture), status (multi-select chips), and search in English, Japanese or Traditional Chinese. Filters are kept in the URL query so a view can be shared. On phones the dropdowns fold behind a "Filters" button that counts the active ones, and the status chips scroll sideways in one row.
 - Sort: status (open first), snow depth, name, planned opening date.
+- Maps open centred on Japan's main islands and zoom to the results only when a place filter (search, region, prefecture or town) is set; status chips don't move the map.
 - Wide screens (960 px and up): a map of all of Japan on the left, sticky while the cards scroll on the right; one dot per shown resort, coloured by status. Narrow screens: a List / Map toggle instead, with the map fitted to the shown resorts. Cards come 60 at a time with a "Show more" button; placeholder cards hold the space until weather arrives, so cards don't jump when statuses change.
 - Card content: name (EN or zh-TW, with Japanese below), prefecture, status badge, estimated snow depth with a small bar against the depth needed to open, planned season dates.
 
@@ -234,9 +235,15 @@ On wide screens (1024 px and up) the season and links sit in a right-hand column
 | Hero | Name in three languages, prefecture, status badge with "Official" or "Estimated" label, "Visit official site" button when the official URL is known |
 | Season | Planned opening and closing dates, days until opening or closing |
 | Snow now | Estimated snow depth, 7-day snowfall, 3-day forecast snowfall, temperature; a meter of depth against the ~30 cm needed to open; a daily snowfall chart (7 past days, today, 3 forecast days); last-fetched time |
-| Trail map | Official trail map image (tap to zoom) or a link to the official PDF; below it, a Leaflet map with the OpenSnowMap piste overlay centred on the resort |
+| Trail map | Official trail map image (tap to zoom) or a link to the official PDF; below it, a Leaflet map of runs (coloured by difficulty: green beginner, red intermediate, black advanced) and lifts from OpenStreetMap, saved per resort by `npm run pistes`, with a legend and a map/terrain switch; resorts without saved runs fall back to the OpenSnowMap overlay. On touch screens one finger scrolls the page until the map is tapped |
 | About | Short intro, elevation (base to top), runs, lifts, longest run, when known |
 | Links | Official website, source of the data, date last checked |
+
+### Phones and tablets
+
+- Installable: web app manifest and icons for Android, Apple touch icon and status-bar settings for iOS.
+- `viewport-fit=cover` with safe-area padding for notches; 16 px form fields so iOS Safari doesn't zoom on focus; touch targets about 44 px.
+- A "Back to top" button appears on long pages.
 
 ### Design principles
 

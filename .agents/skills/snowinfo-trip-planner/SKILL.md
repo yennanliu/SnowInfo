@@ -69,6 +69,10 @@ transport and costs, and lay out a day-by-day plan. In short:
    the bus times to book, and a cost table (passes, buses, hotel, rental).
 5. **Suggest** what the user didn't ask but should know: night skiing, cheaper
    web tickets, bus seats that sell out, a closer resort with the same terrain.
+6. **Booking-ready**: when the user will book from the plan, follow
+   "Booking-ready plans" in `references/planning.md`: a checklist with the
+   booking page, what to pick, price, deadline and cancellation for every item,
+   checked on the official pages; costs from `scripts/costs.mjs`.
 
 ## 4. Audit what you said
 

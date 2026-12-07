@@ -20,6 +20,7 @@ It is one folder in the open [Agent Skills](https://agentskills.io) format:
   references/data.md     SnowInfo's files, fields and how accurate each is
   references/planning.md Choosing resorts, transport, hotels, costs, plan layout
   scripts/snowinfo.mjs   Helper that queries the live data (Node 18+, no install)
+  scripts/costs.mjs      Adds up a trip's costs (unit price × quantity, yen → your currency)
 ```
 
 ## Use it
@@ -60,6 +61,17 @@ node scripts/snowinfo.mjs audit --all
 | `transfers` | Airport transfer fares from the operators' pages: New Chitose ↔ Sapporo by airport bus and JR. |
 
 By default it reads the live site (`https://yennj12.js.org/SnowInfo/data/`). In this repository, `--data public/data` uses the local files instead; run `npm run data` first.
+
+### Booking-ready plans and costs
+
+Ask for a plan you can book from ("so I can just follow it and book") and the assistant writes a checklist: for each item the booking page, what to pick (date, bus run and stop, ticket, rental plan), the price, the deadline and the cancellation fees, checked on the operators' own pages. `references/planning.md` ("Booking-ready plans") has the rules, including how to make a PDF.
+
+`scripts/costs.mjs` adds up the costs from a small JSON plan, unit price × quantity, with yen converted at your exchange rate:
+
+```bash
+node scripts/costs.mjs plan.json --lang zh-TW
+node scripts/costs.mjs plan.json --rate 0.205
+```
 
 ## What the skill does not know
 

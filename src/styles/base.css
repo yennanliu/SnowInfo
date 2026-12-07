@@ -298,9 +298,9 @@ main { min-height: 100vh; display: flow-root; }
 .detail__big { font-size: 1.25rem; font-weight: 700; margin: 4px 0; }
 .trailmap { margin: 0 0 8px; }
 .trailmap figcaption { margin: 6px 0 0; font-size: 0.85rem; }
-/* Reserve space before the lazy image loads; most course maps are landscape. */
+/* Reserve landscape space before the lazy image loads, then use the image's own shape. */
 .detail__trailmap {
-  display: block; width: 100%; height: auto; aspect-ratio: 17 / 12; object-fit: contain;
+  display: block; width: 100%; height: auto; aspect-ratio: auto 17 / 12;
   background: var(--surface-2); border-radius: 10px; border: 1px solid var(--border); cursor: zoom-in;
 }
 .panel {

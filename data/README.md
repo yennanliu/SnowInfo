@@ -44,6 +44,8 @@ Of the 126 Hokkaido rows, 112 have a planned season, 12 are unconfirmed, and 2 a
 4. **A resort stops operating:** set `season_2026_27` to `not_operating` and keep the row, so its id stays stable.
 5. **Each pre-season (October):** add a `season_YYYY_YY` column for the new season, re-check every row against SnowJapan's "ski areas not operating" news and official sites, and update `checked_at`.
 
+Trail map columns were filled on 2026-12-07 for 45 resorts, from official sites only. Each image or PDF was checked to load when linked from another site. 56 of the resorts with an official site publish no course map. Where a site also offers a 1024 px version of a very large image (Kiroro, Canmore), that version is used.
+
 `name_zh_tw` was filled on 2026-12-07 for all 126 rows, by these rules:
 - Use the name in common use in Taiwan where there is one: 二世谷, 留壽都, 喜樂樂, 札幌手稻, 神居.
 - Otherwise convert the kanji to Traditional characters and スキー場 to 滑雪場. Write ヶ丘 as 丘 and の as 之.

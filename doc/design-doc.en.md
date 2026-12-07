@@ -88,7 +88,7 @@ flowchart LR
   end
   subgraph Public["Public services"]
     M["Open-Meteo API (free tier)"]
-    T["Map tile servers<br/>Google Map Tiles or OSM, + OpenSnowMap"]
+    T["Map tile servers<br/>Google Map Tiles or GSI, + OpenSnowMap"]
   end
   R --> L
   L -- coordinates --> W
@@ -106,7 +106,7 @@ The static host only serves files; the browser loads them, pulls weather and map
 | Build | Vite + TypeScript | Fast dev server, typed data model, static output |
 | UI | Preact (about 4 KB) + Preact Signals | Components and state without React's size; plain JSX |
 | Routing | Hash router (`#/`, `#/resort/:id`) | Works on any static host with no rewrite rules |
-| Map | Leaflet with Google Map Tiles API 2D tiles when a key is set at build time (`VITE_GOOGLE_MAPS_KEY`), else OSM tiles; OpenSnowMap piste overlay; one SVG flag per resort in its status colour | Leaflet keeps the drawn runs, lifts and flags the same on either base map; Google needs a billed key, so the site still works without one. Flags shrink when zoomed out so a region's resorts don't pile up (no clustering) |
+| Map | Leaflet with Google Map Tiles API 2D tiles when a key is set at build time (`VITE_GOOGLE_MAPS_KEY`), else Japan GSI's pale map (地理院タイル, no key, credit only); a Map / Aerial photo (GSI) / Terrain (OpenTopoMap) switch on every map; OpenSnowMap piste overlay; one SVG flag per resort in its status colour | Leaflet keeps the drawn runs, lifts and flags the same on either base map; Google needs a billed key, so the site still works without one. Flags shrink when zoomed out so a region's resorts don't pile up (no clustering) |
 | Styling | Plain CSS with custom properties, light and dark themes | No CSS framework to learn or ship |
 | i18n | One typed dictionary per language (`en`, `zh-TW`) in `src/i18n.ts` | Two languages do not need a library; missing keys fail typecheck |
 | Tests | Vitest for status logic and data validation; Playwright smoke test | Status rules and data quality are the real risks |

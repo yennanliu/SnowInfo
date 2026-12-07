@@ -47,6 +47,7 @@ export function Landing({ state, weather, lang }: Props) {
     [views],
   );
   const [q, setQ] = useState('');
+  const layerNames = { standard: t(lang, 'map.standard'), photo: t(lang, 'map.photo'), terrain: t(lang, 'map.terrain') };
 
   const deepest = featured[0]?.conditions;
   const search = (e: Event) => {
@@ -111,6 +112,7 @@ export function Landing({ state, weather, lang }: Props) {
             label={t(lang, 'landing.map')}
             tapToMove={t(lang, 'map.tapToMove')}
             legend={statusLegend(markers, lang)}
+            layerNames={layerNames}
             lang={lang}
             class="map--landing"
           />

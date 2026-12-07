@@ -6,16 +6,26 @@ const okSession = (session: string) =>
 describe('chooseBasemaps', () => {
   it('uses free tiles when no Google Maps key is configured, without calling Google', async () => {
     const fetchFn = vi.fn();
-    const maps = await chooseBasemaps({ key: '', lang: 'en', terrain: true, fetchFn });
-    expect(maps.standard).toEqual(FREE_TILES.standard);
-    expect(maps.terrain).toEqual(FREE_TILES.terrain);
+    const maps = await chooseBasemaps({ key: '', lang: 'en', layers: true, fetchFn });
+    expect(maps).toEqual({ standard: FREE_TILES.standard, terrain: FREE_TILES.terrain, photo: FREE_TILES.photo });
     expect(fetchFn).not.toHaveBeenCalled();
+  });
+
+  it('uses the Japan GSI pale map and aerial photos, credited as Japan’s map agency asks', () => {
+    expect(FREE_TILES.standard.url).toBe('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png');
+    expect(FREE_TILES.photo.url).toBe('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg');
+    for (const b of [FREE_TILES.standard, FREE_TILES.photo]) {
+      expect(b.attribution).toContain('<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>');
+      expect(b.maxNativeZoom).toBe(18);
+    }
+    // The pale map starts at zoom 5; below that its tiles are scaled up instead of left blank.
+    expect(FREE_TILES.standard.minNativeZoom).toBe(5);
   });
 
   it('uses Google road and terrain tiles when a key is configured', async () => {
     const fetchFn = vi.fn(async (_url: string, init?: RequestInit) =>
       okSession(JSON.parse(String(init?.body)).mapType === 'terrain' ? 'T1' : 'R1'));
-    const maps = await chooseBasemaps({ key: 'k', lang: 'zh-TW', terrain: true, fetchFn });
+    const maps = await chooseBasemaps({ key: 'k', lang: 'zh-TW', layers: true, fetchFn });
     expect(fetchFn).toHaveBeenCalledWith(
       'https://tile.googleapis.com/v1/createSession?key=k',
       expect.objectContaining({ method: 'POST' }),
@@ -23,20 +33,22 @@ describe('chooseBasemaps', () => {
     expect(maps.standard.url).toBe('https://tile.googleapis.com/v1/2dtiles/{z}/{x}/{y}?session=R1&key=k');
     expect(maps.standard.google).toEqual({ session: 'R1', key: 'k' });
     expect(maps.terrain?.url).toBe('https://tile.googleapis.com/v1/2dtiles/{z}/{x}/{y}?session=T1&key=k');
+    // Aerial photos stay GSI's: they show the ski slopes in detail.
+    expect(maps.photo).toEqual(FREE_TILES.photo);
   });
 
-  it('only asks for terrain when the map offers it', async () => {
+  it('only asks for terrain when the map offers a layer switch', async () => {
     const fetchFn = vi.fn(async () => okSession('R1'));
-    const maps = await chooseBasemaps({ key: 'k', lang: 'en', terrain: false, fetchFn });
+    const maps = await chooseBasemaps({ key: 'k', lang: 'en', layers: false, fetchFn });
     expect(fetchFn).toHaveBeenCalledTimes(1);
     expect(maps.terrain).toBeNull();
+    expect(maps.photo).toBeNull();
   });
 
   it('falls back to free tiles when Google refuses the key', async () => {
     const fetchFn = vi.fn(async () => new Response('denied', { status: 403 }));
-    const maps = await chooseBasemaps({ key: 'bad', lang: 'en', terrain: true, fetchFn });
-    expect(maps.standard).toEqual(FREE_TILES.standard);
-    expect(maps.terrain).toEqual(FREE_TILES.terrain);
+    const maps = await chooseBasemaps({ key: 'bad', lang: 'en', layers: true, fetchFn });
+    expect(maps).toEqual({ standard: FREE_TILES.standard, terrain: FREE_TILES.terrain, photo: FREE_TILES.photo });
   });
 });
 

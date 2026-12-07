@@ -88,7 +88,7 @@ flowchart LR
   end
   subgraph Public["公開服務"]
     M["Open-Meteo API（免費方案）"]
-    T["地圖圖磚<br/>Google Map Tiles 或 OSM，加上 OpenSnowMap"]
+    T["地圖圖磚<br/>Google Map Tiles 或國土地理院，加上 OpenSnowMap"]
   end
   R --> L
   L -- 座標 --> W
@@ -106,7 +106,7 @@ flowchart LR
 | 建置 | Vite + TypeScript | 開發伺服器快、資料有型別、輸出靜態檔 |
 | UI | Preact（約 4 KB）+ Preact Signals | 有元件與狀態管理，體積遠小於 React |
 | 路由 | Hash router（`#/`、`#/resort/:id`） | 任何靜態主機都能用，不需重寫規則 |
-| 地圖 | Leaflet；建置時設定金鑰（`VITE_GOOGLE_MAPS_KEY`）就使用 Google Map Tiles API 2D 圖磚，否則使用 OSM 圖磚；OpenSnowMap 雪道圖層；每個雪場一面依狀態上色的 SVG 旗子 | 換底圖時，Leaflet 畫的雪道、纜車與旗子都不變；Google 需要綁定帳單的金鑰，沒有金鑰網站照常運作。縮小地圖時旗子變小，避免同一地區的雪場疊在一起（不聚合） |
+| 地圖 | Leaflet；建置時設定金鑰（`VITE_GOOGLE_MAPS_KEY`）就使用 Google Map Tiles API 2D 圖磚，否則使用日本國土地理院的淡色地圖（地理院タイル，免金鑰，只需標示出處）；每張地圖都可切換 地圖／空照圖（國土地理院）／地形（OpenTopoMap）；OpenSnowMap 雪道圖層；每個雪場一面依狀態上色的 SVG 旗子 | 換底圖時，Leaflet 畫的雪道、纜車與旗子都不變；Google 需要綁定帳單的金鑰，沒有金鑰網站照常運作。縮小地圖時旗子變小，避免同一地區的雪場疊在一起（不聚合） |
 | 樣式 | 純 CSS + CSS 變數，支援淺色／深色 | 不需要 CSS 框架 |
 | 多語系 | 每種語言一個有型別的字典（`en`、`zh-TW`），位於 `src/i18n.ts` | 兩種語言不需要函式庫；缺少的字串會在型別檢查時失敗 |
 | 測試 | Vitest 測狀態邏輯與資料驗證；Playwright 煙霧測試 | 狀態規則與資料品質是主要風險 |

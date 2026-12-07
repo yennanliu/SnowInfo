@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import { withTimeout } from './async';
 import { Attribution } from './components/Attribution';
 import { LangSwitch } from './components/LangSwitch';
 import { loadOverrides } from './data/loadOverrides';
@@ -14,6 +15,8 @@ import type { Conditions, Resort, StatusOverride } from './types';
 import { hashQuery, withHashQuery } from './url';
 
 const LANG_KEY = 'snowinfo:lang';
+/** After this, show season-only status instead of waiting for Open-Meteo. */
+export const WEATHER_TIMEOUT_MS = 8000;
 
 function safeStorage(): Storage | null {
   try {
@@ -59,7 +62,10 @@ export function App() {
     Promise.all([loadResorts(), loadOverrides()])
       .then(([resorts, overrides]) => {
         setData({ status: 'ready', resorts, overrides });
-        return fetchConditions(resorts, { fetchFn: (u) => fetch(u), storage: safeStorage(), now: () => new Date() })
+        return withTimeout(
+          fetchConditions(resorts, { fetchFn: (u) => fetch(u), storage: safeStorage(), now: () => new Date() }),
+          WEATHER_TIMEOUT_MS,
+        )
           .then((c) => {
             setConditions(c);
             setWeather({ status: 'ready', fetchedAt: Object.values(c)[0]?.fetchedAt ?? new Date().toISOString() });
@@ -87,7 +93,7 @@ export function App() {
     page = <ResortList state={state} weather={weather} filters={filters} onFiltersChange={setFilters} lang={lang} />;
   } else {
     const view = route.name === 'resort' ? state.views.find((v) => v.resort.id === route.id) : undefined;
-    page = <ResortDetail view={view} lang={lang} today={today} backHref={listHref} />;
+    page = <ResortDetail view={view} weather={weather} lang={lang} today={today} backHref={listHref} />;
   }
 
   return (

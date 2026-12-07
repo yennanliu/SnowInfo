@@ -14,6 +14,8 @@ export type LoadState =
 export type WeatherState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; fetchedAt: string };
 
 export const PAGE_SIZE = 60;
+/** Placeholder cards shown while weather loads: enough to fill a screen. */
+export const PLACEHOLDER_CARDS = 12;
 
 interface Props {
   state: LoadState;
@@ -45,10 +47,14 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
         <p role="status" class="banner">{t(lang, 'weather.unavailable')}</p>
       )}
       <div class="list-bar">
-        <p class="muted">
+        <p class="muted list-bar__text">
           <span>{shown.length === 1 ? t(lang, 'list.countOne') : t(lang, 'list.count', { n: shown.length })}</span>
-          {weather.status === 'ready' &&
-            ` · ${t(lang, 'weather.updated', { time: new Date(weather.fetchedAt).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) })}`}
+          {/* Always present, so the bar keeps its height when weather arrives. */}
+          <span class="list-bar__weather">
+            {weather.status === 'loading' && t(lang, 'weather.loading')}
+            {weather.status === 'ready' &&
+              t(lang, 'weather.updated', { time: new Date(weather.fetchedAt).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) })}
+          </span>
         </p>
         <div class="segmented" role="group">
           {LIST_MODES.map((mode) => (
@@ -67,6 +73,13 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
         <p class="empty">{t(lang, 'list.empty')}</p>
       ) : filters.view === 'map' ? (
         <ResortMap markers={markers} label={t(lang, 'view.map')} />
+      ) : weather.status === 'loading' ? (
+        // Status and order depend on weather; hold the space until it arrives so cards don't jump.
+        <div class="grid" aria-busy="true">
+          {Array.from({ length: Math.min(shown.length, PLACEHOLDER_CARDS) }, (_, i) => (
+            <div key={i} class="card card--placeholder" aria-hidden="true" />
+          ))}
+        </div>
       ) : (
         <>
           <div class="grid">

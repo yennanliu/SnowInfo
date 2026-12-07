@@ -7,9 +7,11 @@ import type { ResortView } from '../filters';
 import { seasonSummary } from '../format';
 import { displayName, formatFullDate, placeName, t, type Lang } from '../i18n';
 import type { Resort } from '../types';
+import type { WeatherState } from './ResortList';
 
 interface Props {
   view: ResortView | undefined;
+  weather: WeatherState;
   lang: Lang;
   /** Today in JST, YYYY-MM-DD. */
   today: string;
@@ -29,7 +31,7 @@ function countdown(resort: Resort, today: string, lang: Lang): string | null {
   return n === 0 ? t(lang, 'detail.closesToday') : t(lang, 'detail.closesIn', { n });
 }
 
-export function ResortDetail({ view, lang, today, backHref }: Props) {
+export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
   const markers = useMemo(() => (view ? markersFor([view], lang) : []), [view, lang]);
   const back = <a href={backHref} class="back-link">{t(lang, 'detail.back')}</a>;
   if (!view) {
@@ -75,7 +77,7 @@ export function ResortDetail({ view, lang, today, backHref }: Props) {
         )}
       </section>
 
-      {conditions && (
+      {conditions ? (
         <section class="panel">
           <h2>{t(lang, 'detail.snowNow')}</h2>
           <dl class="stats">
@@ -89,6 +91,19 @@ export function ResortDetail({ view, lang, today, backHref }: Props) {
             {t(lang, 'detail.fetched', { time: new Date(conditions.fetchedAt).toLocaleString(lang) })}
           </p>
         </section>
+      ) : (
+        weather.status === 'loading' && (
+          // Same shape as the loaded panel, so the page doesn't shift when weather arrives.
+          <section class="panel" aria-busy="true">
+            <h2>{t(lang, 'detail.snowNow')}</h2>
+            <dl class="stats">
+              <div><dt>{t(lang, 'detail.snowDepth')}</dt><dd>—</dd></div>
+              <div><dt>{t(lang, 'detail.snowfall7d')}</dt><dd>—</dd></div>
+              <div><dt>{t(lang, 'detail.temp')}</dt><dd>—</dd></div>
+            </dl>
+            <p class="muted">{t(lang, 'weather.loading')}</p>
+          </section>
+        )
       )}
 
       <section class="panel">

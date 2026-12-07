@@ -66,6 +66,23 @@ describe('ResortList', () => {
     expect(screen.queryByRole('heading', { level: 2 })).toBeNull();
   });
 
+  it('keeps a weather line under the count while weather loads, so nothing moves when it arrives', () => {
+    const views = [view('f', 'Furano')];
+    const { rerender } = render(<ResortList {...props} weather={{ status: 'loading' }} state={{ status: 'ready', views }} />);
+    expect(screen.getByText('Loading weather…').className).toBe('list-bar__weather');
+    rerender(<ResortList {...props} state={{ status: 'ready', views }} />);
+    expect(screen.getByText(/^Weather updated/).className).toBe('list-bar__weather');
+  });
+
+  it('shows placeholder cards while weather loads, since statuses and order depend on it', () => {
+    const views = Array.from({ length: 20 }, (_, i) => view(`r${i}`, `R${i}`));
+    const { container } = render(<ResortList {...props} weather={{ status: 'loading' }} state={{ status: 'ready', views }} />);
+    expect(screen.queryAllByRole('heading', { level: 2 })).toHaveLength(0);
+    expect(container.querySelectorAll('.card--placeholder')).toHaveLength(12);
+    expect(container.querySelector('.grid')?.getAttribute('aria-busy')).toBe('true');
+    expect(screen.getByText('20 resorts')).toBeTruthy();
+  });
+
   it('warns when weather is unavailable', () => {
     render(<ResortList {...props} weather={{ status: 'error' }} state={{ status: 'ready', views: [] }} />);
     expect(screen.getByRole('status').textContent).toMatch(/season dates only/);

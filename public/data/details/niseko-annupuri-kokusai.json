@@ -214,5 +214,73 @@
    "en": "Regular-season prices (12-23 Dec, 1-22 Mar). Peak season (24 Dec-28 Feb) is higher: 1-day ¥7,800, 5-hour ¥6,700. Adult 16-64; senior 65+ (junior high 13-15 pays the same); child 4-12; 3 and under free.",
    "zhTW": "以上為一般季價格（12月12-23日、3月1-22日）。旺季（12月24日-2月28日）較貴：一日券7,800日圓、5小時券6,700日圓。大人16-64歲；長者65歲以上（國中生13-15歲同價）；兒童4-12歲；3歲以下免費。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus",
+     "zhTW": "北海道中央巴士"
+    },
+    "from": {
+     "en": "New Chitose Airport",
+     "zhTW": "新千歲機場"
+    },
+    "to": {
+     "en": "Niseko Annupuri Ski Area",
+     "zhTW": "二世谷安努普利滑雪場"
+    },
+    "minutes": 176,
+    "adult": 6000,
+    "child": 3000,
+    "reservation": true,
+    "note": {
+     "en": "Reservation required; Dec 12, 2026 to Mar 22, 2027",
+     "zhTW": "需預約；2026年12月12日至2027年3月22日"
+    },
+    "url": "https://teikan.chuo-bus.co.jp/course/18958"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus",
+     "zhTW": "北海道中央巴士"
+    },
+    "from": {
+     "en": "Sapporo Station",
+     "zhTW": "札幌站"
+    },
+    "to": {
+     "en": "Niseko Annupuri Ski Area",
+     "zhTW": "二世谷安努普利滑雪場"
+    },
+    "minutes": 221,
+    "adult": 6000,
+    "child": 3000,
+    "reservation": true,
+    "note": {
+     "en": "Reservation required; Dec 12, 2026 to Mar 22, 2027",
+     "zhTW": "需預約；2026年12月12日至2027年3月22日"
+    },
+    "url": "https://teikan.chuo-bus.co.jp/course/18958"
+   },
+   {
+    "operator": {
+     "en": "Local bus",
+     "zhTW": "路線巴士"
+    },
+    "from": {
+     "en": "JR Niseko Station",
+     "zhTW": "JR二世古站"
+    },
+    "minutes": 10,
+    "note": {
+     "en": "Bus or taxi, about 10 min",
+     "zhTW": "搭巴士或計程車約10分鐘"
+    },
+    "url": "https://annupuri.info/"
+   }
+  ],
+  "source": "https://annupuri.info/"
  }
 }

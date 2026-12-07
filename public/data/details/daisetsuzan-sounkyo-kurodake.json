@@ -84,5 +84,30 @@
    "en": "Adult = junior high and up; child = elementary school; preschoolers free. Winter lift is for skiers and snowboarders only. Ski season about 1 Dec-5 May.",
    "zhTW": "大人為國中生以上；兒童為小學生；學齡前免費。冬季吊椅僅限攜帶雪具者搭乘。雪季約12月1日至5月5日。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Dohoku Bus",
+     "zhTW": "道北巴士"
+    },
+    "from": {
+     "en": "JR Kamikawa Station",
+     "zhTW": "JR上川站"
+    },
+    "to": {
+     "en": "Sounkyo (terminus)",
+     "zhTW": "層雲峽（終點站）"
+    },
+    "minutes": 30,
+    "note": {
+     "en": "Sounkyo–Kamikawa line; 5 min walk to the ropeway",
+     "zhTW": "層雲峽・上川線；下車步行5分鐘至纜車站"
+    },
+    "url": "https://www.rinyu.co.jp/kurodake/facility/"
+   }
+  ],
+  "source": "https://www.rinyu.co.jp/kurodake/facility/"
  }
 }

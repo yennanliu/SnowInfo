@@ -403,5 +403,102 @@
    "en": "Child = 12 and under or elementary school; senior = 65+ with ID. Preschoolers free (¥500 refundable card). Season pass presale in November was cheaper.",
    "zhTW": "兒童為12歲以下或國小生；長者為65歲以上，需證件。學齡前兒童免費（需500日圓可退押金卡）。11月預購季票較便宜。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Dohoku Bus",
+     "zhTW": "道北巴士"
+    },
+    "from": {
+     "en": "Asahikawa Station (stop 22)",
+     "zhTW": "旭川站前（22號站牌）"
+    },
+    "to": {
+     "en": "Kamui Ski Links",
+     "zhTW": "神居滑雪場"
+    },
+    "minutes": 40,
+    "adult": 1000,
+    "child": 500,
+    "note": {
+     "en": "Route 455, every 30 min on operating days, Dec 19 2026 – Mar 31 2027",
+     "zhTW": "455路，滑雪場營業日每30分鐘一班，2026/12/19至2027/3/31"
+    },
+    "url": "https://www.kamui-skilinks.com/access/"
+   },
+   {
+    "operator": {
+     "en": "Kamui Ski Links shuttle",
+     "zhTW": "神居滑雪場接駁車"
+    },
+    "from": {
+     "en": "Asahikawa Airport",
+     "zhTW": "旭川機場"
+    },
+    "to": {
+     "en": "Kamui Ski Links",
+     "zhTW": "神居滑雪場"
+    },
+    "minutes": 60,
+    "adult": 3500,
+    "child": 3500,
+    "reservation": true,
+    "note": {
+     "en": "Book by 17:00 the day before; card prepayment",
+     "zhTW": "需於前一天17:00前預約，信用卡預付"
+    },
+    "url": "https://www.kamui-skilinks.com/access/"
+   },
+   {
+    "operator": {
+     "en": "Kamui Ski Links shuttle",
+     "zhTW": "神居滑雪場接駁車"
+    },
+    "from": {
+     "en": "Hotel MyStays Sapporo Aspen",
+     "zhTW": "札幌Aspen MyStays飯店"
+    },
+    "to": {
+     "en": "Kamui Ski Links",
+     "zhTW": "神居滑雪場"
+    },
+    "minutes": 120,
+    "adult": 2000,
+    "child": 1500,
+    "reservation": true,
+    "note": {
+     "en": "Jan 2 – Mar 7 2027; book by 6:00 same day",
+     "zhTW": "2027/1/2至3/7；需於當天6:00前預約"
+    },
+    "url": "https://www.kamui-skilinks.com/access/"
+   },
+   {
+    "operator": {
+     "en": "Kamui Ski Links shuttle",
+     "zhTW": "神居滑雪場接駁車"
+    },
+    "from": {
+     "en": "New Furano Prince Hotel",
+     "zhTW": "新富良野王子大飯店"
+    },
+    "to": {
+     "en": "Kamui Ski Links",
+     "zhTW": "神居滑雪場"
+    },
+    "minutes": 90,
+    "adult": 1500,
+    "child": 1000,
+    "reservation": true,
+    "note": {
+     "en": "Dec 26 2026 – Mar 7 2027; book by 17:00 the day before",
+     "zhTW": "2026/12/26至2027/3/7；需於前一天17:00前預約"
+    },
+    "url": "https://www.kamui-skilinks.com/access/"
+   }
+  ],
+  "source": "https://www.kamui-skilinks.com/access/"
  }
 }

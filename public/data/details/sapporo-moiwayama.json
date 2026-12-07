@@ -236,5 +236,51 @@
    "en": "Window prices; web tickets are about ¥300 cheaper and Hokkaido residents get large discounts (1-day ¥4,700). Adult 16-64; senior 65+; child (junior) 4-15; 3 and under free.",
    "zhTW": "以上為窗口價格；網路購票約便宜300日圓，北海道居民另有大幅折扣（一日券4,700日圓）。大人16-64歲；長者65歲以上；兒童（少年）4-15歲；3歲以下免費。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Resort shuttle bus",
+     "zhTW": "滑雪場接駁巴士"
+    },
+    "from": {
+     "en": "Makomanai Station",
+     "zhTW": "地下鐵真駒內站"
+    },
+    "to": {
+     "en": "North slope",
+     "zhTW": "北坡"
+    },
+    "minutes": 15,
+    "adult": 1000,
+    "note": {
+     "en": "Daily Dec 20, 2026 to Mar 14, 2027; under 6 and Sapporo elementary pupils free; tickets online or cash",
+     "zhTW": "2026年12月20日至2027年3月14日每日行駛；未滿6歲及札幌市小學生免費；可網購或現金"
+    },
+    "url": "https://sapporo-moiwa.jp/access"
+   },
+   {
+    "operator": {
+     "en": "Jotetsu Bus",
+     "zhTW": "定鐵巴士"
+    },
+    "from": {
+     "en": "Makomanai Station (stop 6)",
+     "zhTW": "地下鐵真駒內站（6號乘車處）"
+    },
+    "to": {
+     "en": "Doro Kanri Jimusho (south slope)",
+     "zhTW": "道路管理事務所（南坡）"
+    },
+    "note": {
+     "en": "Route Minami 98 to the last stop; no ski rental at the south slope",
+     "zhTW": "搭南98至終點站；南坡不提供雪具租借"
+    },
+    "url": "https://www.jotetsu.co.jp/bus/ski_bus/qlqoi200000003ic.html"
+   }
+  ],
+  "source": "https://sapporo-moiwa.jp/access"
  }
 }

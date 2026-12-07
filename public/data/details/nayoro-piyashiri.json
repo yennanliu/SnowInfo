@@ -152,5 +152,31 @@
    "en": "Adult = high school and older; senior = 60+. Junior high and younger ride free (¥500 IC card deposit). Web 1-day ¥3,800. Nayoro residents get a discount.",
    "zhTW": "大人為高中生以上；長者為60歲以上。國中生以下免費搭乘（IC卡押金500日圓）。網路一日券3,800日圓。名寄市民享優惠。"
   }
+ },
+ "bus": {
+  "season": "2025-26",
+  "routes": [
+   {
+    "operator": {
+     "en": "Meishi Bus",
+     "zhTW": "名士巴士"
+    },
+    "from": {
+     "en": "Nayoro Station",
+     "zhTW": "名寄站前"
+    },
+    "to": {
+     "en": "Piyashiri Ski Area",
+     "zhTW": "Piyashiri滑雪場"
+    },
+    "minutes": 30,
+    "note": {
+     "en": "Nisshin-Piyashiri Line, 3 a day; no service Jan 1",
+     "zhTW": "日進Piyashiri線，每日3班；1月1日停駛"
+    },
+    "url": "https://www.nayoro.co.jp/piyashiri/wp-content/themes/piyashiri2023/pdf/piyasiriline-timetable2025.pdf"
+   }
+  ],
+  "source": "https://www.nayoro.co.jp/piyashiri/"
  }
 }

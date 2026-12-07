@@ -126,5 +126,32 @@
    "en": "Chairlift prices; the ropeway is charged separately. Adult price covers junior high and high school students. Senior = 60+. No child day pass is listed.",
    "zhTW": "為纜椅價格，空中纜車另計。大人價含國高中生；長者為60歲以上。未列兒童一日券。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus",
+     "zhTW": "北海道中央巴士"
+    },
+    "from": {
+     "en": "Otaru Station bus terminal, stop 4",
+     "zhTW": "小樽站前巴士總站4號站牌"
+    },
+    "to": {
+     "en": "Tenguyama Ropeway",
+     "zhTW": "天狗山纜車"
+    },
+    "minutes": 17,
+    "adult": 240,
+    "child": 120,
+    "note": {
+     "en": "Route 9; 2-3 an hour",
+     "zhTW": "9號線；每小時2-3班"
+    },
+    "url": "https://tenguyama.ckk.chuo-bus.co.jp/access/"
+   }
+  ],
+  "source": "https://tenguyama.ckk.chuo-bus.co.jp/access/"
  }
 }

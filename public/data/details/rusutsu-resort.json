@@ -544,5 +544,122 @@
    "en": "Regular-season window prices (19 Dec-14 Mar); online prices are lower (1-day ¥13,200). Early season and spring 1-day passes cost ¥7,900-10,500. Adult 19-64; senior 65+; youth 13-18 pays the senior price; child 4-12; 3 and under free.",
    "zhTW": "以上為一般季（12月19日-3月14日）窗口價格；線上購買較便宜（一日券13,200日圓）。初滑季及春季一日券為7,900-10,500日圓。大人19-64歲；長者65歲以上；13-18歲與長者同價；兒童4-12歲；3歲以下免費。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Big Lands (Rusutsu Resort)",
+     "zhTW": "Big Lands號（留壽都度假村）"
+    },
+    "from": {
+     "en": "New Chitose Airport",
+     "zhTW": "新千歲機場"
+    },
+    "to": {
+     "en": "Rusutsu Resort",
+     "zhTW": "留壽都度假村"
+    },
+    "minutes": 120,
+    "adult": 5000,
+    "child": 5000,
+    "reservation": true,
+    "note": {
+     "en": "Online price; ¥5,500 if not booked online. 7 a day, Nov 28, 2026 to Mar 30, 2027",
+     "zhTW": "網路預約價；非網路預約5,500日圓。每天7班，2026年11月28日至2027年3月30日"
+    },
+    "url": "https://rusutsu.com/access-shuttle-bus-new-chitose-airport"
+   },
+   {
+    "operator": {
+     "en": "Rusutsu Express (Rusutsu Resort)",
+     "zhTW": "Rusutsu Express（留壽都度假村）"
+    },
+    "from": {
+     "en": "Kamori Building, Sapporo",
+     "zhTW": "札幌加森大樓"
+    },
+    "to": {
+     "en": "Rusutsu Resort",
+     "zhTW": "留壽都度假村"
+    },
+    "minutes": 105,
+    "adult": 3000,
+    "child": 3000,
+    "reservation": true,
+    "note": {
+     "en": "1 round trip a day (dep. 8:00); free with K-Winter Pass",
+     "zhTW": "每天1班來回（8:00發車）；持K-Winter Pass免費"
+    },
+    "url": "https://rusutsu.com/access-shuttle-bus-sapporo/"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Resort Liner",
+     "zhTW": "北海道Resort Liner"
+    },
+    "from": {
+     "en": "New Chitose Airport",
+     "zhTW": "新千歲機場"
+    },
+    "to": {
+     "en": "Rusutsu Resort",
+     "zhTW": "留壽都度假村"
+    },
+    "adult": 5500,
+    "child": 4500,
+    "reservation": true,
+    "note": {
+     "en": "Reservation required; daily, Dec 1, 2026 to Mar 30, 2027",
+     "zhTW": "需預約；2026年12月1日至2027年3月30日每日運行"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/101chitose_rusutsu_niseko.html"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Resort Liner",
+     "zhTW": "北海道Resort Liner"
+    },
+    "from": {
+     "en": "Sapporo city",
+     "zhTW": "札幌市區"
+    },
+    "to": {
+     "en": "Rusutsu Resort Hotel & Convention",
+     "zhTW": "留壽都度假飯店"
+    },
+    "adult": 5500,
+    "child": 4500,
+    "reservation": true,
+    "note": {
+     "en": "Reservation required; daily, Dec 2, 2026 to Mar 31, 2027",
+     "zhTW": "需預約；2026年12月2日至2027年3月31日每日運行"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_rusutsu_niseko.html"
+   },
+   {
+    "operator": {
+     "en": "Rusutsu Powder Day Trip",
+     "zhTW": "Rusutsu Powder Day Trip"
+    },
+    "from": {
+     "en": "Hirafu Welcome Center",
+     "zhTW": "比羅夫Welcome Center"
+    },
+    "to": {
+     "en": "Rusutsu East Mt.",
+     "zhTW": "留壽都East Mt."
+    },
+    "minutes": 45,
+    "reservation": true,
+    "note": {
+     "en": "Round trip only, ¥9,900; Jan 3 to Feb 28, 2027",
+     "zhTW": "僅售來回票9,900日圓；2027年1月3日至2月28日"
+    },
+    "url": "https://rusutsu.com/access-shuttle-bus-niseko/"
+   }
+  ],
+  "source": "https://rusutsu.com/access-shuttle-bus-new-chitose-airport"
  }
 }

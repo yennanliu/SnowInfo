@@ -192,5 +192,30 @@
    "en": "Regular-season prices (19 Dec-28 Feb). Early season (to 18 Dec) and spring (from 3 Mar) are cheaper; web prices about 10% off. Adult 19-64; senior 65+; child = 7-15 (season pass: 7-12); students 16-18 day pass ¥11,000. Preschoolers free.",
    "zhTW": "以上為一般期價格（12/19-2/28）。早季（至12/18）與春季（3/3起）較便宜；網路購票約九折。成人19-64歲；長者65歲以上；兒童為7-15歲（季票為7-12歲）；16-18歲學生一日券11,000日圓。學齡前兒童免費。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hokkaido Resort Liner",
+     "zhTW": "北海道Resort Liner"
+    },
+    "from": {
+     "en": "New Chitose Airport / Sapporo",
+     "zhTW": "新千歲機場／札幌"
+    },
+    "to": {
+     "en": "Hotel Kanronomori",
+     "zhTW": "甘露之森飯店"
+    },
+    "minutes": 180,
+    "note": {
+     "en": "Then about 3 min by taxi (15 min on foot)",
+     "zhTW": "再搭計程車約3分鐘（步行約15分鐘）"
+    },
+    "url": "https://niseko-moiwa.jp/about-moiwa/"
+   }
+  ],
+  "source": "https://niseko-moiwa.jp/about-moiwa/"
  }
 }

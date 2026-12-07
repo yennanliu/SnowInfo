@@ -89,5 +89,132 @@
    "en": "Regular-season ticket-window prices; buying online is about 5% cheaper. Peak season (24 Dec-28 Feb) 1-day pass is ¥12,500; early and spring seasons are cheaper. Adult 16-64, child 4-12, senior 65+ (junior high 13-15 pay the senior price); 3 and under free.",
    "zhTW": "為常規季窗口價格，線上購買約便宜5%。旺季（12/24至2/28）一日券為12,500日圓；早季與春季較便宜。成人16至64歲，兒童4至12歲，長者65歲以上（國中生13至15歲同長者價）；3歲以下免費。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus",
+     "zhTW": "北海道中央巴士"
+    },
+    "from": {
+     "en": "New Chitose Airport",
+     "zhTW": "新千歲機場"
+    },
+    "to": {
+     "en": "Niseko Hirafu Welcome Center",
+     "zhTW": "二世谷比羅夫Welcome Center"
+    },
+    "minutes": 213,
+    "adult": 6000,
+    "child": 3000,
+    "reservation": true,
+    "note": {
+     "en": "Reservation required; Dec 12, 2026 to Mar 22, 2027",
+     "zhTW": "需預約；2026年12月12日至2027年3月22日"
+    },
+    "url": "https://teikan.chuo-bus.co.jp/course/7768"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus",
+     "zhTW": "北海道中央巴士"
+    },
+    "from": {
+     "en": "Sapporo Station",
+     "zhTW": "札幌站"
+    },
+    "to": {
+     "en": "Niseko Hirafu Welcome Center",
+     "zhTW": "二世谷比羅夫Welcome Center"
+    },
+    "minutes": 186,
+    "adult": 6000,
+    "child": 3000,
+    "reservation": true,
+    "note": {
+     "en": "Reservation required; Dec 12, 2026 to Mar 22, 2027",
+     "zhTW": "需預約；2026年12月12日至2027年3月22日"
+    },
+    "url": "https://teikan.chuo-bus.co.jp/course/7768"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Resort Liner",
+     "zhTW": "北海道Resort Liner"
+    },
+    "from": {
+     "en": "New Chitose Airport",
+     "zhTW": "新千歲機場"
+    },
+    "to": {
+     "en": "Hirafu No. 1 Parking",
+     "zhTW": "比羅夫第1停車場"
+    },
+    "adult": 6000,
+    "child": 5000,
+    "reservation": true,
+    "note": {
+     "en": "Reservation required; daily, Dec 1, 2026 to Mar 30, 2027",
+     "zhTW": "需預約；2026年12月1日至2027年3月30日每日運行"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/101chitose_rusutsu_niseko.html"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Resort Liner",
+     "zhTW": "北海道Resort Liner"
+    },
+    "from": {
+     "en": "Sapporo city",
+     "zhTW": "札幌市區"
+    },
+    "to": {
+     "en": "Niseko area",
+     "zhTW": "二世谷地區"
+    },
+    "adult": 6000,
+    "child": 5000,
+    "reservation": true,
+    "note": {
+     "en": "Reservation required; daily, Dec 2, 2026 to Mar 31, 2027",
+     "zhTW": "需預約；2026年12月2日至2027年3月31日每日運行"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_rusutsu_niseko.html"
+   },
+   {
+    "operator": {
+     "en": "Hirafu Free Shuttle",
+     "zhTW": "比羅夫免費循環巴士"
+    },
+    "from": {
+     "en": "Upper and Lower Hirafu",
+     "zhTW": "上比羅夫、下比羅夫"
+    },
+    "free": true,
+    "note": {
+     "en": "Loops the Hirafu area; after 17:00 also serves Kutchan",
+     "zhTW": "循環比羅夫地區；17:00後也行駛俱知安"
+    },
+    "url": "https://www.grand-hirafu.jp/snow/access/"
+   },
+   {
+    "operator": {
+     "en": "Niseko United Shuttle (Niseko Bus)",
+     "zhTW": "Niseko United接駁巴士（二世谷巴士）"
+    },
+    "from": {
+     "en": "Annupuri, Niseko Village, Grand Hirafu, HANAZONO",
+     "zhTW": "安努普利、二世谷村、比羅夫、花園"
+    },
+    "note": {
+     "en": "Free same day with an All-Mountain lift ticket; others pay the fare on board",
+     "zhTW": "持當日全山纜車票免費；其他乘客依車內票價付費"
+    },
+    "url": "https://www.niseko.ne.jp/ja/getting-to-niseko2/"
+   }
+  ],
+  "source": "https://www.grand-hirafu.jp/snow/access/"
  }
 }

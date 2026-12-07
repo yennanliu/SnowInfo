@@ -278,5 +278,78 @@
    "en": "Regular-season window prices (Dec 19 - Mar 7); online advance purchase about ¥1,000 cheaper. Early season and spring are cheaper. Adult = 19-64; junior high/high school (13-18) pay the senior price; senior = 65+; child = 4-12; 3 and under free.",
    "zhTW": "以上為一般期間（12/19-3/7）窗口價；網路預購約便宜1,000日圓。初雪期與春雪期較便宜。大人為19-64歲；國高中生（13-18歲）適用長者價；長者為65歲以上；兒童為4-12歲；3歲以下免費。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "JR Hokkaido Bus",
+     "zhTW": "JR北海道巴士"
+    },
+    "from": {
+     "en": "JR Teine Station (south exit, stop 3)",
+     "zhTW": "JR手稻站（南口3號乘車處）"
+    },
+    "to": {
+     "en": "Teine Olympia",
+     "zhTW": "手稻奧林匹亞"
+    },
+    "minutes": 16,
+    "adult": 1000,
+    "child": 500,
+    "note": {
+     "en": "Teine-yama Line; runs Dec 5, 2026 to Mar 28, 2027; exact fare or SAPICA/Kitaca",
+     "zhTW": "手稻山線；2026年12月5日至2027年3月28日行駛；請備零錢或使用SAPICA/Kitaca"
+    },
+    "url": "https://sapporo-teine.com/snow/access/other"
+   },
+   {
+    "operator": {
+     "en": "JR Hokkaido Bus",
+     "zhTW": "JR北海道巴士"
+    },
+    "from": {
+     "en": "JR Teine Station (south exit, stop 3)",
+     "zhTW": "JR手稻站（南口3號乘車處）"
+    },
+    "to": {
+     "en": "Teine Highland",
+     "zhTW": "手稻高原區"
+    },
+    "minutes": 28,
+    "adult": 1000,
+    "child": 500,
+    "note": {
+     "en": "Teine-yama Line; runs Dec 5, 2026 to Mar 28, 2027",
+     "zhTW": "手稻山線；2026年12月5日至2027年3月28日行駛"
+    },
+    "url": "https://sapporo-teine.com/snow/access/other"
+   },
+   {
+    "operator": {
+     "en": "Kamori Kanko (Bigruns Teine Line)",
+     "zhTW": "加森觀光（Bigruns號 手稻線）"
+    },
+    "from": {
+     "en": "Central Sapporo hotels",
+     "zhTW": "札幌市中心各飯店"
+    },
+    "to": {
+     "en": "Olympia / Highland",
+     "zhTW": "奧林匹亞區／高原區"
+    },
+    "minutes": 50,
+    "adult": 4000,
+    "child": 3000,
+    "reservation": true,
+    "note": {
+     "en": "Bus-only fare booked online; lift ticket + round-trip bus set ¥11,000 adult",
+     "zhTW": "僅搭車票限網路預約；7小時纜車券＋來回巴士套票大人11,000日圓"
+    },
+    "url": "https://sapporo-teine.com/snow/plan/bus-pack"
+   }
+  ],
+  "source": "https://sapporo-teine.com/snow/access/other"
  }
 }

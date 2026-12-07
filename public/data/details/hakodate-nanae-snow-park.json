@@ -189,5 +189,52 @@
    "en": "Adult 16-59; senior (60+) and junior high students pay the senior price. Elementary school and younger ride free. Gondola uphill ¥2,000, round trip ¥2,500.",
    "zhTW": "成人16-59歲；長者（60歲以上）與國中生適用長者價。小學生以下免費搭乘。吊車單程2,000日圓、來回2,500日圓。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hakodate Nanae Snow Park",
+     "zhTW": "函館七飯滑雪公園"
+    },
+    "from": {
+     "en": "Shin-Hakodate-Hokuto Station (north exit)",
+     "zhTW": "新函館北斗站（北口）"
+    },
+    "to": {
+     "en": "Hakodate Nanae Snow Park",
+     "zhTW": "函館七飯滑雪公園"
+    },
+    "minutes": 35,
+    "free": true,
+    "note": {
+     "en": "Winter shuttle via Onuma-koen Station, daily",
+     "zhTW": "冬季接駁車，經大沼公園站，每日運行"
+    },
+    "url": "https://hakodate-nanae.jp/#bus"
+   },
+   {
+    "operator": {
+     "en": "Hakodate Nanae Snow Park",
+     "zhTW": "函館七飯滑雪公園"
+    },
+    "from": {
+     "en": "Onuma-koen Station",
+     "zhTW": "大沼公園站"
+    },
+    "to": {
+     "en": "Hakodate Nanae Snow Park",
+     "zhTW": "函館七飯滑雪公園"
+    },
+    "minutes": 15,
+    "free": true,
+    "note": {
+     "en": "Winter shuttle, daily",
+     "zhTW": "冬季接駁車，每日運行"
+    },
+    "url": "https://hakodate-nanae.jp/#bus"
+   }
+  ],
+  "source": "https://hakodate-nanae.jp/"
  }
 }

@@ -156,5 +156,32 @@
    "en": "Day-visitor prices; hotel guests get 10% off. Child = elementary school; senior = 60+ (junior high to university students pay the senior price). Preschoolers free. Night skiing on weekends only. Season year not stated on the price page.",
    "zhTW": "為當日來回價格，住宿旅客享9折。兒童為小學生；長者為60歲以上（國中至大學生同長者價）。學齡前兒童免費。夜間滑雪僅限週末。價格頁未標示適用季度。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hotel Greenpia Onuma",
+     "zhTW": "Greenpia大沼飯店"
+    },
+    "from": {
+     "en": "Shin-Hakodate-Hokuto Station",
+     "zhTW": "新函館北斗站"
+    },
+    "to": {
+     "en": "Greenpia Onuma",
+     "zhTW": "Greenpia大沼"
+    },
+    "minutes": 50,
+    "free": true,
+    "reservation": true,
+    "note": {
+     "en": "Hotel guests only, via Onuma-koen; book by 18:00 the day before",
+     "zhTW": "限住宿旅客，經大沼公園；需於前一天18:00前預約"
+    },
+    "url": "https://www.gp-onuma.com/access/"
+   }
+  ],
+  "source": "https://www.gp-onuma.com/access/"
  }
 }

@@ -283,5 +283,78 @@
    "en": "Child = age 4 to elementary school (3 and under free); senior = 60+ with ID. Day pass cheaper in opening, early and spring periods (from ¥4,700).",
    "zhTW": "兒童為4歲至國小生（3歲以下免費）；長者為60歲以上，需證件。開幕期、初雪期與春雪期一日券較便宜（4,700日圓起）。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Club Med (Sahoro Express)",
+     "zhTW": "Club Med（Sahoro Express）"
+    },
+    "from": {
+     "en": "New Chitose Airport",
+     "zhTW": "新千歲機場"
+    },
+    "to": {
+     "en": "Sahoro Resort Hotel",
+     "zhTW": "Sahoro度假飯店"
+    },
+    "minutes": 175,
+    "adult": 11300,
+    "child": 9100,
+    "reservation": true,
+    "note": {
+     "en": "Hotel guests only; book 10 days ahead; Dec 5 2026 – Mar 31 2027",
+     "zhTW": "限住宿旅客；需10天前預約；2026/12/5至2027/3/31"
+    },
+    "url": "https://sahoro-resort.com/access/bus_chitose"
+   },
+   {
+    "operator": {
+     "en": "Club Med (Sahoro Express)",
+     "zhTW": "Club Med（Sahoro Express）"
+    },
+    "from": {
+     "en": "Tokachi-Obihiro Airport",
+     "zhTW": "十勝帶廣機場"
+    },
+    "to": {
+     "en": "Sahoro Resort Hotel",
+     "zhTW": "Sahoro度假飯店"
+    },
+    "adult": 8600,
+    "child": 7000,
+    "reservation": true,
+    "note": {
+     "en": "Hotel guests only; meets JAL573; book 10 days ahead",
+     "zhTW": "限住宿旅客；接駁JAL573航班；需10天前預約"
+    },
+    "url": "https://sahoro-resort.com/access/bus_obihiro"
+   },
+   {
+    "operator": {
+     "en": "Sahoro Resort Hotel",
+     "zhTW": "Sahoro度假飯店"
+    },
+    "from": {
+     "en": "JR Shintoku Station",
+     "zhTW": "JR新得站"
+    },
+    "to": {
+     "en": "Sahoro Resort Hotel",
+     "zhTW": "Sahoro度假飯店"
+    },
+    "minutes": 15,
+    "free": true,
+    "reservation": true,
+    "note": {
+     "en": "Hotel guests only; book by 17:00 the day before",
+     "zhTW": "限住宿旅客；需於前一天17:00前預約"
+    },
+    "url": "https://sahoro-resort.com/access/sougei_bus"
+   }
+  ],
+  "source": "https://sahoro-resort.com/access"
  }
 }

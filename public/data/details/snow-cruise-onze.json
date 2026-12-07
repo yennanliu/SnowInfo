@@ -202,5 +202,30 @@
    "en": "Regular-season adult prices; the page lists lower prices for other groups without labelling them. Child = elementary; senior = 55+. Preschoolers free with a guardian.",
    "zhTW": "一般季大人價格；頁面另列其他較低價格但未標示對象。兒童為小學生；長者為55歲以上。學齡前兒童由監護人陪同免費。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Snow Cruise ONZE free shuttle",
+     "zhTW": "ONZE滑雪場免費接駁車"
+    },
+    "from": {
+     "en": "JR Zenibako Station / Katsuraoka stop",
+     "zhTW": "JR錢函站前／桂岡巴士站旁"
+    },
+    "to": {
+     "en": "Snow Cruise ONZE",
+     "zhTW": "ONZE滑雪場"
+    },
+    "free": true,
+    "note": {
+     "en": "Loops every 15-20 min; first from Zenibako 9:00, last from ONZE 22:00; about 27 seats",
+     "zhTW": "每15至20分鐘一班；錢函首班9:00，滑雪場末班22:00；約27席"
+    },
+    "url": "https://onze.jp/bus/"
+   }
+  ],
+  "source": "https://onze.jp/access/"
  }
 }

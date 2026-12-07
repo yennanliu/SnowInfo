@@ -446,5 +446,118 @@
    "en": "Counter prices. Online 1-day ¥9,200 adult / ¥7,200 child. Adult 12-59, child 7-11, senior 60+; 6 and under free. Season pass early-bird ¥76,000 (adult, Oct-Nov); youth 12-17 ¥72,000.",
    "zhTW": "櫃台價格。網路一日券大人9,200日圓、兒童7,200日圓。大人12-59歲，兒童7-11歲，長者60歲以上；6歲以下免費。季票早鳥（10-11月）大人76,000日圓；青少年（12-17歲）72,000日圓。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Hoshino Resorts Tomamu",
+     "zhTW": "星野度假村TOMAMU"
+    },
+    "from": {
+     "en": "JR Tomamu Station",
+     "zhTW": "JR Tomamu站"
+    },
+    "to": {
+     "en": "Tomamu The Tower",
+     "zhTW": "Tomamu The Tower"
+    },
+    "minutes": 5,
+    "note": {
+     "en": "Hotel shuttle meets trains; Risonare about 10 min",
+     "zhTW": "飯店接駁車接送列車，至RISONARE約10分鐘"
+    },
+    "url": "https://www.snowtomamu.jp/winter/access/"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Access Network",
+     "zhTW": "北海道Access Network"
+    },
+    "from": {
+     "en": "New Chitose Airport",
+     "zhTW": "新千歲機場"
+    },
+    "to": {
+     "en": "Tomamu",
+     "zhTW": "Tomamu"
+    },
+    "adult": 6000,
+    "child": 5000,
+    "reservation": true,
+    "note": {
+     "en": "Daily Dec 1 2026 – Mar 31 2027",
+     "zhTW": "2026/12/1至2027/3/31每日運行"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/chitose_tomamu.html"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Access Network",
+     "zhTW": "北海道Access Network"
+    },
+    "from": {
+     "en": "Sapporo city",
+     "zhTW": "札幌市區"
+    },
+    "to": {
+     "en": "Tomamu",
+     "zhTW": "Tomamu"
+    },
+    "adult": 7000,
+    "child": 6000,
+    "reservation": true,
+    "note": {
+     "en": "Daily Dec 1 2026 – Mar 31 2027",
+     "zhTW": "2026/12/1至2027/3/31每日運行"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_tomamu.html"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Access Network",
+     "zhTW": "北海道Access Network"
+    },
+    "from": {
+     "en": "Tokachi-Obihiro Airport",
+     "zhTW": "十勝帶廣機場"
+    },
+    "to": {
+     "en": "Tomamu",
+     "zhTW": "Tomamu"
+    },
+    "adult": 4500,
+    "child": 3500,
+    "reservation": true,
+    "note": {
+     "en": "Mon, Wed, Fri, Sun; Jan 1 – Mar 1 2027",
+     "zhTW": "週一、三、五、日運行；2027/1/1至3/1"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/obohiroairport_tomamu.html"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Access Network",
+     "zhTW": "北海道Access Network"
+    },
+    "from": {
+     "en": "Obihiro city",
+     "zhTW": "帶廣市區"
+    },
+    "to": {
+     "en": "Tomamu",
+     "zhTW": "Tomamu"
+    },
+    "free": true,
+    "reservation": true,
+    "note": {
+     "en": "Fri–Sun & holidays (daily Dec 25 – Jan 11), Dec 18 2026 – Apr 4 2027",
+     "zhTW": "週五至週日及假日（12/25至1/11每日），2026/12/18至2027/4/4"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/obihirocity_tomamu.html"
+   }
+  ],
+  "source": "https://www.snowtomamu.jp/winter/access/"
  }
 }

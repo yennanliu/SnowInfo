@@ -1,4 +1,5 @@
 import type { Conditions, DailySnow, Resort } from '../types';
+import { SNAPSHOT_PATH, snapshotUsable, type Snapshot } from './snapshot';
 
 export const CHUNK_SIZE = 100;
 export const CACHE_TTL_MS = 60 * 60 * 1000;
@@ -117,4 +118,26 @@ export async function fetchConditions(resorts: Located[], deps: WeatherDeps): Pr
   }
   writeCache(deps.storage, { savedAt: now.getTime(), ids, data: result });
   return result;
+}
+
+/**
+ * The saved snapshot (public/data/conditions.json, refreshed every 3 hours by a
+ * scheduled workflow) when it's fresh; otherwise a live Open-Meteo fetch.
+ */
+export async function loadConditions(resorts: Located[], deps: WeatherDeps): Promise<ConditionsById> {
+  try {
+    const res = await deps.fetchFn(SNAPSHOT_PATH);
+    if (res.ok) {
+      const snap = (await res.json()) as Partial<Snapshot>;
+      if (
+        typeof snap.fetchedAt === 'string' && snap.conditions && typeof snap.conditions === 'object' &&
+        snapshotUsable(snap as Snapshot, resorts.map((r) => r.id), deps.now())
+      ) {
+        return snap.conditions;
+      }
+    }
+  } catch {
+    // No usable snapshot: fall through to a live fetch.
+  }
+  return fetchConditions(resorts, deps);
 }

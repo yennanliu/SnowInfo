@@ -211,7 +211,7 @@ interface StatusOverride {
 
 ### 天氣呼叫
 
-Open-Meteo 接受以逗號分隔的 `latitude`、`longitude` 清單。用戶端把雪場切成每批最多 100 個，請求過去 7 天、今天與未來 3 天的每小時 `snow_depth` 與每日 `snowfall_sum`，合併後快取於 `localStorage` 1 小時。呼叫失敗或超過 8 秒時頁面仍以開放日期顯示狀態，並提示「天氣資料暫時無法取得」。
+Open-Meteo 接受以逗號分隔的 `latitude`、`longitude` 清單。用戶端把雪場切成每批最多 100 個，請求過去 7 天、今天與未來 3 天的每小時 `snow_depth` 與每日 `snowfall_sum`，合併後快取於 `localStorage` 1 小時。GitHub 排程工作流程每 3 小時把同樣的資料存到 `public/data/conditions.json`，並把每個雪場每天一列寫進 `data/history/YYYY-MM.csv`。網站先讀這個檔案，超過 4 小時才直接呼叫 Open-Meteo（見 `data/README.md`）。呼叫失敗或超過 8 秒時頁面仍以開放日期顯示狀態，並提示「天氣資料暫時無法取得」。
 
 ## 頁面與介面
 

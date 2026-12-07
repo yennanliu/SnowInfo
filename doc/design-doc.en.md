@@ -211,7 +211,7 @@ The 5 cm, 30 cm, 14-day and 45-day thresholds live in one config object, so they
 
 ### Weather call
 
-Open-Meteo accepts comma-separated `latitude` and `longitude` lists. The client splits resorts into chunks of up to 100, asks for hourly `snow_depth` and daily `snowfall_sum` for the past 7 days plus today and 3 forecast days, and caches the merged result in `localStorage` for 1 hour. If a call fails or takes more than 8 seconds, the page still renders with season-date status only and a "weather unavailable" note.
+Open-Meteo accepts comma-separated `latitude` and `longitude` lists. The client splits resorts into chunks of up to 100, asks for hourly `snow_depth` and daily `snowfall_sum` for the past 7 days plus today and 3 forecast days, and caches the merged result in `localStorage` for 1 hour. A scheduled GitHub workflow saves the same data every 3 hours to `public/data/conditions.json`, and a daily row per resort to `data/history/YYYY-MM.csv`. The app reads the saved file first and calls Open-Meteo only when that file is more than 4 hours old (see `data/README.md`). If a call fails or takes more than 8 seconds, the page still renders with season-date status only and a "weather unavailable" note.
 
 ## Pages and UI
 

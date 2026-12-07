@@ -56,3 +56,45 @@ A native zh-TW speaker should review them once. Replace them with NAVITIME's nam
 Rows with a `notes` value need a human check. Four Hokkaido rows have season text that says "January 2026" for the 2026–27 season, which is probably a typo for 2027.
 
 Source data from SnowJapan is used for the list, names and coordinates only; details shown in the app are taken from official resort sites.
+
+## Weather data
+
+Saved by `.github/workflows/update-weather.yml` every 3 hours, or by `npm run weather` locally. The source is the [Open-Meteo](https://open-meteo.com/) forecast API (weather-model estimates, not resort reports), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Open-Meteo when you reuse the data.
+
+### public/data/conditions.json
+
+The latest snapshot for every resort, also served with the site at `/data/conditions.json`. The app uses it when it is less than 4 hours old; otherwise the app calls Open-Meteo directly.
+
+```json
+{
+  "fetchedAt": "2026-12-07T02:46:33.405Z",
+  "source": "open-meteo",
+  "conditions": {
+    "<resort id>": {
+      "snowDepthCm": 20, "snowfall7dCm": 18.1, "forecast3dCm": 7.8, "tempC": -1.5,
+      "fetchedAt": "…",
+      "daily": [{ "date": "2026-12-07", "cm": 0.4, "kind": "today" }]
+    }
+  }
+}
+```
+
+`daily` holds 7 past days, today, then 3 forecast days. `kind` is `past`, `today` or `forecast`.
+
+### data/history/YYYY-MM.csv
+
+One row per resort per day (Japan time), so you can track a season. Each run replaces that day's row, so a day's row holds the day's last reading.
+
+| Column | Meaning |
+| --- | --- |
+| `date` | `YYYY-MM-DD`, Japan time |
+| `id` | Resort id from `resort-list.csv` |
+| `status` | Status the site showed: `open`, `ready_to_open`, `base_building`, `no_snow`, `season_ended`, `off_season` |
+| `snow_depth_cm` | Estimated snow depth at the time of the reading |
+| `snowfall_today_cm` | Snowfall for the day, partly forecast until the day ends |
+| `snowfall_7d_cm` | Snowfall over the 7 full days before `date` |
+| `forecast_3d_cm` | Forecast snowfall for the 3 days after `date` |
+| `temp_c` | Temperature at the time of the reading |
+| `fetched_at` | UTC time of the reading |
+
+History starts on 2026-12-07.

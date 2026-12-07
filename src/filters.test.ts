@@ -51,7 +51,7 @@ describe('sortViews', () => {
   });
 
   it('sorts by snow depth, deepest first, unknown last', () => {
-    const c = (n: number) => ({ snowDepthCm: n, snowfall7dCm: 0, tempC: 0, fetchedAt: '' });
+    const c = (n: number) => ({ snowDepthCm: n, snowfall7dCm: 0, forecast3dCm: 0, daily: [], tempC: 0, fetchedAt: '' });
     const v = [view('a', { conditions: c(10) }), view('b'), view('c', { conditions: c(80) })];
     expect(sortViews(v, 'snow', 'en').map((x) => x.resort.id)).toEqual(['c', 'a', 'b']);
   });

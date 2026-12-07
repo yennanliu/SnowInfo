@@ -1,8 +1,8 @@
-import type { Conditions, Resort } from '../types';
+import type { Conditions, DailySnow, Resort } from '../types';
 
 export const CHUNK_SIZE = 100;
 export const CACHE_TTL_MS = 60 * 60 * 1000;
-export const CACHE_KEY = 'snowinfo:conditions:v1';
+export const CACHE_KEY = 'snowinfo:conditions:v2';
 const ENDPOINT = 'https://api.open-meteo.com/v1/forecast';
 
 /** The slice of an Open-Meteo forecast response this app reads. */
@@ -36,7 +36,7 @@ export function buildForecastUrl(points: { lat: number; lon: number }[]): string
     daily: 'snowfall_sum',
     current: 'temperature_2m',
     past_days: '7',
-    forecast_days: '1',
+    forecast_days: '4',
     timezone: 'Asia/Tokyo',
   });
   return `${ENDPOINT}?${params.toString().replace(/%2C/g, ',').replace(/%2F/g, '/')}`;
@@ -54,14 +54,19 @@ export function parseLocation(data: OpenMeteoLocation, now: Date): Conditions {
     if (time <= nowLocal && v !== null && v !== undefined) depthM = v;
   });
 
-  const snowfall = data.daily.time.reduce((sum, day, i) => {
-    const v = data.daily.snowfall_sum[i];
-    return day < today && v !== null && v !== undefined ? sum + v : sum;
-  }, 0);
+  const daily: DailySnow[] = data.daily.time.map((date, i) => ({
+    date,
+    cm: round1(data.daily.snowfall_sum[i] ?? 0),
+    kind: date < today ? 'past' : date === today ? 'today' : 'forecast',
+  }));
+  const sum = (kind: DailySnow['kind']) =>
+    daily.reduce((s, d, i) => (d.kind === kind ? s + (data.daily.snowfall_sum[i] ?? 0) : s), 0);
 
   return {
     snowDepthCm: Math.round(depthM * 100),
-    snowfall7dCm: round1(snowfall),
+    snowfall7dCm: round1(sum('past')),
+    forecast3dCm: round1(sum('forecast')),
+    daily,
     tempC: data.current.temperature_2m ?? Number.NaN,
     fetchedAt: now.toISOString(),
   };

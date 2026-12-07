@@ -44,12 +44,34 @@ test.describe('resort list', () => {
     await expect(page.getByText('共 126 個雪場')).toBeVisible();
   });
 
-  test('map view draws the resorts', async ({ page, apis, consoleErrors }) => {
+  test('map view draws the resorts', async ({ page, apis, consoleErrors, isMobile }) => {
     void apis;
-    await page.goto('./#/?view=map');
+    if (isMobile) {
+      // Narrow screens: the map sits behind the List/Map toggle.
+      await page.goto('./#/?view=map');
+      await expect(page.getByRole('button', { name: 'Map' })).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('.card')).toHaveCount(0);
+    } else {
+      // Wide screens: the Japan map sits beside the list.
+      await page.goto('./');
+      await expect(page.locator('.split__map .leaflet-container')).toBeVisible();
+      await expect(page.locator('.card').first()).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Map' })).toHaveCount(0);
+    }
     await expect(page.locator('.leaflet-container canvas')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Map' })).toHaveAttribute('aria-pressed', 'true');
     expect(consoleErrors).toEqual([]);
+  });
+
+  test('switches to dark mode and remembers it', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./');
+    await page.getByRole('button', { name: 'Dark' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Match system' }).click();
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /./);
   });
 
   test('shows a banner and season-based status when weather fails', async ({ page }) => {
@@ -69,6 +91,8 @@ test.describe('resort detail', () => {
     await expect(page).toHaveURL(/#\/resort\/furano$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Furano Ski Area');
     await expect(page.getByRole('heading', { name: 'Snow now' })).toBeVisible();
+    await expect(page.getByRole('meter', { name: 'Depth vs. needed to open' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Daily snowfall' })).toBeVisible();
     await expect(page.locator('.detail .leaflet-container')).toBeVisible();
     await page.getByRole('link', { name: '← All resorts' }).click();
     await expect(page.getByRole('searchbox')).toHaveValue('furano');
@@ -83,9 +107,10 @@ test.describe('resort detail', () => {
 });
 
 test.describe('accessibility', () => {
-  for (const path of ['./', './#/resort/furano']) {
-    test(`no serious axe violations on ${path}`, async ({ page, apis }) => {
+  for (const [path, colorScheme] of [['./', 'light'], ['./#/resort/furano', 'light'], ['./', 'dark'], ['./#/resort/furano', 'dark']] as const) {
+    test(`no serious axe violations on ${path} (${colorScheme})`, async ({ page, apis }) => {
       void apis;
+      await page.emulateMedia({ colorScheme });
       await page.goto(path);
       await expect(page.locator('.card, .detail h1').first()).toBeVisible();
       const results = await new AxeBuilder({ page }).exclude('.leaflet-container').analyze();

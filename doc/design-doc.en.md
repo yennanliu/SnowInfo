@@ -211,27 +211,29 @@ The 5 cm, 30 cm, 14-day and 45-day thresholds live in one config object, so they
 
 ### Weather call
 
-Open-Meteo accepts comma-separated `latitude` and `longitude` lists. The client splits resorts into chunks of up to 100, asks for hourly `snow_depth` and daily `snowfall_sum` for the past 7 days, and caches the merged result in `localStorage` for 1 hour. If a call fails, the page still renders with season-date status only and a "weather unavailable" note.
+Open-Meteo accepts comma-separated `latitude` and `longitude` lists. The client splits resorts into chunks of up to 100, asks for hourly `snow_depth` and daily `snowfall_sum` for the past 7 days plus today and 3 forecast days, and caches the merged result in `localStorage` for 1 hour. If a call fails or takes more than 8 seconds, the page still renders with season-date status only and a "weather unavailable" note.
 
 ## Pages and UI
 
-The site has two pages: a resort list with a map, and a resort detail page. Both are mobile-first and work in light and dark themes.
+The site has two pages: a resort list with a map, and a resort detail page. Both are mobile-first. The theme follows the system setting unless the reader picks light or dark in the header; the choice is saved.
 
 ### Resort list (`#/`)
 
-- Header: site name, language switch (EN / 繁中), "Last updated" time for weather.
+- Header: site name, theme switch (system / light / dark), language switch (EN / 繁中). The "Weather updated" time sits above the cards.
 - Filters: region, prefecture, Hokkaido sub-region, status (multi-select chips), search by name in any language. Filters are kept in the URL query so a view can be shared.
 - Sort: status (open first), snow depth, name, planned opening date.
-- List / Map toggle. List = cards, 60 at a time with a "Show more" button; Map = Leaflet map fitted to the shown resorts, one dot per resort coloured by status.
-- Card content: name (EN or zh-TW, with Japanese below), prefecture, status badge, estimated snow depth, planned opening date.
+- Wide screens (960 px and up): a map of all of Japan on the left, sticky while the cards scroll on the right; one dot per shown resort, coloured by status. Narrow screens: a List / Map toggle instead, with the map fitted to the shown resorts. Cards come 60 at a time with a "Show more" button; placeholder cards hold the space until weather arrives, so cards don't jump when statuses change.
+- Card content: name (EN or zh-TW, with Japanese below), prefecture, status badge, estimated snow depth with a small bar against the depth needed to open, planned season dates.
 
 ### Resort detail (`#/resort/:id`)
 
+On wide screens (1024 px and up) the season and links sit in a right-hand column.
+
 | Block | Content |
 | --- | --- |
-| Hero | Name in three languages, prefecture, status badge with "Official" or "Estimated" label |
+| Hero | Name in three languages, prefecture, status badge with "Official" or "Estimated" label, "Visit official site" button when the official URL is known |
 | Season | Planned opening and closing dates, days until opening or closing |
-| Snow now | Estimated snow depth, 7-day snowfall, temperature, last-fetched time |
+| Snow now | Estimated snow depth, 7-day snowfall, 3-day forecast snowfall, temperature; a meter of depth against the ~30 cm needed to open; a daily snowfall chart (7 past days, today, 3 forecast days); last-fetched time |
 | Trail map | Official trail map image (tap to zoom) or a link to the official PDF; below it, a Leaflet map with the OpenSnowMap piste overlay centred on the resort |
 | About | Short intro, elevation (base to top), runs, lifts, longest run, when known |
 | Links | Official website, source of the data, date last checked |

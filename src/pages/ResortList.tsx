@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { FilterBar } from '../components/FilterBar';
-import { markersFor } from '../components/mapMarkers';
+import { JAPAN_BOUNDS, markersFor } from '../components/mapMarkers';
 import { ResortCard } from '../components/ResortCard';
 import { ResortMap } from '../components/ResortMap';
 import { filterViews, LIST_MODES, sortViews, type Filters, type ResortView } from '../filters';
 import { t, type Lang } from '../i18n';
+import { useMediaQuery } from '../useMediaQuery';
 
 export type LoadState =
   | { status: 'loading' }
@@ -16,6 +17,8 @@ export type WeatherState = { status: 'loading' } | { status: 'error' } | { statu
 export const PAGE_SIZE = 60;
 /** Placeholder cards shown while weather loads: enough to fill a screen. */
 export const PLACEHOLDER_CARDS = 12;
+/** From this width the Japan map sits beside the list instead of behind a toggle. */
+export const WIDE_QUERY = '(min-width: 960px)';
 
 interface Props {
   state: LoadState;
@@ -34,28 +37,26 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
   );
   const markers = useMemo(() => markersFor(shown, lang), [shown, lang]);
   const [limit, setLimit] = useState(PAGE_SIZE);
+  const wide = useMediaQuery(WIDE_QUERY);
   useEffect(() => setLimit(PAGE_SIZE), [filters]);
 
   if (state.status === 'loading') return <p class="muted">{t(lang, 'list.loading')}</p>;
   if (state.status === 'error') return <p role="alert" class="error">{state.message}</p>;
 
   const left = shown.length - limit;
-  return (
-    <section>
-      <FilterBar filters={filters} onChange={onFiltersChange} lang={lang} prefectures={prefectures} />
-      {weather.status === 'error' && (
-        <p role="status" class="banner">{t(lang, 'weather.unavailable')}</p>
-      )}
-      <div class="list-bar">
-        <p class="muted list-bar__text">
-          <span>{shown.length === 1 ? t(lang, 'list.countOne') : t(lang, 'list.count', { n: shown.length })}</span>
-          {/* Always present, so the bar keeps its height when weather arrives. */}
-          <span class="list-bar__weather">
-            {weather.status === 'loading' && t(lang, 'weather.loading')}
-            {weather.status === 'ready' &&
-              t(lang, 'weather.updated', { time: new Date(weather.fetchedAt).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) })}
-          </span>
-        </p>
+  const countText = shown.length === 1 ? t(lang, 'list.countOne') : t(lang, 'list.count', { n: shown.length });
+  const listBar = (
+    <div class="list-bar">
+      <p class="muted list-bar__text">
+        <span class="list-bar__count">{countText}</span>
+        {/* Always present, so the bar keeps its height when weather arrives. */}
+        <span class="list-bar__weather">
+          {weather.status === 'loading' && t(lang, 'weather.loading')}
+          {weather.status === 'ready' &&
+            t(lang, 'weather.updated', { time: new Date(weather.fetchedAt).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) })}
+        </span>
+      </p>
+      {!wide && (
         <div class="segmented" role="group">
           {LIST_MODES.map((mode) => (
             <button
@@ -68,29 +69,62 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
             </button>
           ))}
         </div>
+      )}
+    </div>
+  );
+
+  let cards;
+  if (shown.length === 0) {
+    cards = <p class="empty">{t(lang, 'list.empty')}</p>;
+  } else if (weather.status === 'loading') {
+    // Status and order depend on weather; hold the space until it arrives so cards don't jump.
+    cards = (
+      <div class="grid" aria-busy="true">
+        {Array.from({ length: Math.min(shown.length, PLACEHOLDER_CARDS) }, (_, i) => (
+          <div key={i} class="card card--placeholder" aria-hidden="true" />
+        ))}
       </div>
-      {shown.length === 0 ? (
-        <p class="empty">{t(lang, 'list.empty')}</p>
-      ) : filters.view === 'map' ? (
-        <ResortMap markers={markers} label={t(lang, 'view.map')} />
-      ) : weather.status === 'loading' ? (
-        // Status and order depend on weather; hold the space until it arrives so cards don't jump.
-        <div class="grid" aria-busy="true">
-          {Array.from({ length: Math.min(shown.length, PLACEHOLDER_CARDS) }, (_, i) => (
-            <div key={i} class="card card--placeholder" aria-hidden="true" />
+    );
+  } else {
+    cards = (
+      <>
+        <div class="grid">
+          {shown.slice(0, limit).map((v) => (
+            <ResortCard key={v.resort.id} view={v} lang={lang} />
           ))}
+        </div>
+        {left > 0 && (
+          <button type="button" class="show-more" onClick={() => setLimit(limit + PAGE_SIZE)}>
+            {t(lang, 'list.showMore', { n: left })}
+          </button>
+        )}
+      </>
+    );
+  }
+
+  return (
+    <section>
+      <FilterBar filters={filters} onChange={onFiltersChange} lang={lang} prefectures={prefectures} />
+      {weather.status === 'error' && (
+        <p role="status" class="banner">{t(lang, 'weather.unavailable')}</p>
+      )}
+      {wide ? (
+        <div class="split">
+          <aside class="split__map">
+            <ResortMap markers={markers} bounds={JAPAN_BOUNDS} label={t(lang, 'view.map')} class="map--side" />
+          </aside>
+          <div class="split__list">
+            {listBar}
+            {cards}
+          </div>
         </div>
       ) : (
         <>
-          <div class="grid">
-            {shown.slice(0, limit).map((v) => (
-              <ResortCard key={v.resort.id} view={v} lang={lang} />
-            ))}
-          </div>
-          {left > 0 && (
-            <button type="button" class="show-more" onClick={() => setLimit(limit + PAGE_SIZE)}>
-              {t(lang, 'list.showMore', { n: left })}
-            </button>
+          {listBar}
+          {filters.view === 'map' && shown.length > 0 ? (
+            <ResortMap markers={markers} label={t(lang, 'view.map')} />
+          ) : (
+            cards
           )}
         </>
       )}

@@ -5,7 +5,7 @@ import { sampleResort } from '../test/fixtures';
 const view = {
   resort: sampleResort,
   status: { status: 'open' as const, source: 'estimated' as const },
-  conditions: { snowDepthCm: 85, snowfall7dCm: 24.4, tempC: -5, fetchedAt: '' },
+  conditions: { snowDepthCm: 85, snowfall7dCm: 24.4, forecast3dCm: 0, daily: [], tempC: -5, fetchedAt: '' },
 };
 
 describe('ResortCard', () => {
@@ -30,5 +30,10 @@ describe('ResortCard', () => {
     expect(screen.getByRole('heading', { name: '富良野スキー場' })).toBeTruthy();
     expect(screen.getByText('北海道富良野市')).toBeTruthy();
     expect(screen.queryByText(/積雪約/)).toBeNull();
+  });
+
+  it('shows a small depth meter when there is weather', () => {
+    const { container } = render(<ResortCard view={view} lang="en" />);
+    expect(container.querySelector('.meter')).toBeTruthy();
   });
 });

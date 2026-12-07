@@ -1,9 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/preact';
-import { ResortList } from './ResortList';
+import { ResortList, WIDE_QUERY } from './ResortList';
+import { JAPAN_BOUNDS } from '../components/mapMarkers';
 import { DEFAULT_FILTERS, type ResortView } from '../filters';
 import { makeResort } from '../test/fixtures';
 
-vi.mock('../components/ResortMap', () => ({ ResortMap: () => <div data-testid="map" /> }));
+vi.mock('../components/ResortMap', () => ({
+  ResortMap: ({ bounds }: { bounds?: unknown }) => <div data-testid="map" data-bounds={bounds ? JSON.stringify(bounds) : undefined} />,
+}));
 
 const view = (id: string, en: string, status: ResortView['status']['status'] = 'open'): ResortView => ({
   resort: makeResort({ id, name: { ja: id, en } }),
@@ -81,6 +84,17 @@ describe('ResortList', () => {
     expect(container.querySelectorAll('.card--placeholder')).toHaveLength(12);
     expect(container.querySelector('.grid')?.getAttribute('aria-busy')).toBe('true');
     expect(screen.getByText('20 resorts')).toBeTruthy();
+  });
+
+  it('shows the Japan map beside the list on wide screens, without the list/map toggle', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: q === WIDE_QUERY, addEventListener: () => {}, removeEventListener: () => {},
+    }));
+    render(<ResortList {...props} state={{ status: 'ready', views: [view('f', 'Furano')] }} />);
+    expect(screen.getByTestId('map').dataset.bounds).toBe(JSON.stringify(JAPAN_BOUNDS));
+    expect(screen.getByRole('heading', { level: 2, name: 'Furano' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Map' })).toBeNull();
+    vi.unstubAllGlobals();
   });
 
   it('warns when weather is unavailable', () => {

@@ -36,6 +36,14 @@ describe('ResortDetail', () => {
     expect(screen.getByText('Mid-December 2026 until late March 2027')).toBeTruthy();
   });
 
+  it('says tomorrow rather than "in 1 days"', () => {
+    const { unmount } = render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-14" backHref="#/" />);
+    expect(screen.getByText('Opens tomorrow')).toBeTruthy();
+    unmount();
+    render(<ResortDetail weather={ready} view={view} lang="zh-TW" today="2027-03-30" backHref="#/" />);
+    expect(screen.getByText('明天關閉')).toBeTruthy();
+  });
+
   it('counts down to closing in season', () => {
     render(<ResortDetail weather={ready} view={view} lang="zh-TW" today="2027-03-21" backHref="#/" />);
     expect(screen.getByText('距離關閉還有 10 天')).toBeTruthy();

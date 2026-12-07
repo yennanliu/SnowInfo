@@ -6,6 +6,7 @@
   {
    "name": "ドラゴンリッジ",
    "nameEn": "Dragon Ridge",
+   "nameZhTW": "龍脊",
    "level": "intermediate",
    "lengthM": 840,
    "maxSlopeDeg": 32,
@@ -18,6 +19,7 @@
   {
    "name": "グローリー",
    "nameEn": "Glory",
+   "nameZhTW": "榮耀",
    "level": "expert",
    "lengthM": 520,
    "maxSlopeDeg": 25,
@@ -30,6 +32,7 @@
   {
    "name": "ショートストーリー",
    "nameEn": "Short Story",
+   "nameZhTW": "短篇故事",
    "level": "intermediate",
    "lengthM": 150,
    "maxSlopeDeg": 20,
@@ -42,6 +45,7 @@
   {
    "name": "ノーグラビティ",
    "nameEn": "No Gravity",
+   "nameZhTW": "無重力",
    "level": "advanced",
    "lengthM": 770,
    "maxSlopeDeg": 35,
@@ -54,6 +58,7 @@
   {
    "name": "ノーススター",
    "nameEn": "North Star",
+   "nameZhTW": "北極星",
    "level": "expert",
    "lengthM": 500,
    "maxSlopeDeg": 30,
@@ -66,6 +71,7 @@
   {
    "name": "シルキーウェイ",
    "nameEn": "Silky Way",
+   "nameZhTW": "絲滑之路",
    "level": "intermediate",
    "lengthM": 510,
    "maxSlopeDeg": 28,
@@ -78,6 +84,7 @@
   {
    "name": "ナチュラルテレイン",
    "nameEn": "Natural Terrain",
+   "nameZhTW": "自然地形",
    "level": "intermediate",
    "lengthM": 480,
    "maxSlopeDeg": 21,
@@ -90,6 +97,7 @@
   {
    "name": "パノラマリッジ",
    "nameEn": "Panorama Ridge",
+   "nameZhTW": "全景山脊",
    "level": "intermediate",
    "lengthM": 790,
    "maxSlopeDeg": 18,
@@ -102,6 +110,7 @@
   {
    "name": "プラチナベル",
    "nameEn": "Platinum Bell",
+   "nameZhTW": "白金鈴",
    "level": "beginner",
    "lengthM": 650,
    "maxSlopeDeg": 16,
@@ -114,6 +123,7 @@
   {
    "name": "シルバーベル",
    "nameEn": "Silver Bell",
+   "nameZhTW": "銀鈴",
    "level": "beginner",
    "lengthM": 3300,
    "maxSlopeDeg": 10,
@@ -126,6 +136,7 @@
   {
    "name": "アスペンバーン",
    "nameEn": "Aspen Bahn",
+   "nameZhTW": "白楊雪道",
    "level": "intermediate",
    "lengthM": 370,
    "maxSlopeDeg": 25,
@@ -138,6 +149,7 @@
   {
    "name": "ナスターコース",
    "nameEn": "Nastar",
+   "nameZhTW": "NASTAR 雪道",
    "level": "intermediate",
    "lengthM": 850,
    "maxSlopeDeg": 25,
@@ -150,6 +162,7 @@
   {
    "name": "クネクネフォレスト",
    "nameEn": "Kunekune Forest",
+   "nameZhTW": "蜿蜒森林",
    "level": "beginner",
    "lengthM": 1400,
    "maxSlopeDeg": 13,
@@ -162,6 +175,7 @@
   {
    "name": "エキシビジョン",
    "nameEn": "Exhibition",
+   "nameZhTW": "表演坡",
    "level": "intermediate",
    "lengthM": 1500,
    "maxSlopeDeg": 28,
@@ -174,6 +188,7 @@
   {
    "name": "ハイウェイコースター",
    "nameEn": "Highway Coaster",
+   "nameZhTW": "高速雲霄飛車",
    "level": "intermediate",
    "lengthM": 1450,
    "maxSlopeDeg": 28,
@@ -186,6 +201,7 @@
   {
    "name": "ビギナーズチョイス",
    "nameEn": "Beginner's Choice",
+   "nameZhTW": "初學者之選",
    "level": "beginner",
    "lengthM": 900,
    "maxSlopeDeg": 7,
@@ -198,6 +214,7 @@
   {
    "name": "森の迷路",
    "nameEn": "Forest Maze",
+   "nameZhTW": "森之迷宮",
    "level": "beginner",
    "lengthM": 250,
    "maxSlopeDeg": 9,
@@ -210,6 +227,7 @@
   {
    "name": "グランプリZ",
    "nameEn": "Grand Prix Z",
+   "nameZhTW": "大獎賽Z",
    "level": "advanced",
    "lengthM": 450,
    "maxSlopeDeg": 26,
@@ -222,6 +240,7 @@
   {
    "name": "ジェミニ",
    "nameEn": "Gemini",
+   "nameZhTW": "雙子座",
    "level": "intermediate",
    "lengthM": 540,
    "maxSlopeDeg": 23,
@@ -234,6 +253,7 @@
   {
    "name": "ヴィーナス",
    "nameEn": "Venus",
+   "nameZhTW": "維納斯",
    "level": "intermediate",
    "lengthM": 540,
    "maxSlopeDeg": 23,
@@ -246,6 +266,7 @@
   {
    "name": "ロードトゥゴンドラ",
    "nameEn": "Road to Gondola",
+   "nameZhTW": "纜車之路",
    "level": "beginner",
    "lengthM": 520,
    "maxSlopeDeg": 10,
@@ -258,6 +279,7 @@
   {
    "name": "ムーンシャイン",
    "nameEn": "Moonshine",
+   "nameZhTW": "月光",
    "level": "intermediate",
    "lengthM": 130,
    "maxSlopeDeg": 26,
@@ -270,6 +292,7 @@
   {
    "name": "サンシャイン",
    "nameEn": "Sunshine",
+   "nameZhTW": "陽光",
    "level": "beginner",
    "lengthM": 1600,
    "maxSlopeDeg": 13,
@@ -281,6 +304,7 @@
   {
    "name": "ハローニポコース",
    "nameEn": "Hello Nipo",
+   "nameZhTW": "Hello Nipo 雪道",
    "level": "beginner",
    "lengthM": 710,
    "maxSlopeDeg": 9,
@@ -293,6 +317,7 @@
   {
    "name": "フリーウェイ",
    "nameEn": "Freeway",
+   "nameZhTW": "自由之路",
    "level": "intermediate",
    "lengthM": 400,
    "maxSlopeDeg": 20,
@@ -305,6 +330,7 @@
   {
    "name": "バードウォッチャー（アカゲラの森）",
    "nameEn": "Bird Watcher",
+   "nameZhTW": "賞鳥者（赤啄木鳥之森）",
    "level": "intermediate",
    "lengthM": 160,
    "maxSlopeDeg": 15,
@@ -317,6 +343,7 @@
   {
    "name": "ホタルストリート",
    "nameEn": "Hotaru Street",
+   "nameZhTW": "螢火蟲街",
    "level": "beginner",
    "lengthM": 250,
    "maxSlopeDeg": 12,
@@ -329,6 +356,7 @@
   {
    "name": "フェアリーウッズ",
    "nameEn": "Fairy Woods",
+   "nameZhTW": "精靈森林",
    "level": "beginner",
    "lengthM": 710,
    "maxSlopeDeg": 15,
@@ -341,6 +369,7 @@
   {
    "name": "パインロード",
    "nameEn": "Pine Road",
+   "nameZhTW": "松林之路",
    "level": "beginner",
    "lengthM": 220,
    "maxSlopeDeg": 9,
@@ -417,5 +446,118 @@
    "en": "Counter prices. Online 1-day ¥9,200 adult / ¥7,200 child. Adult 12-59, child 7-11, senior 60+; 6 and under free. Season pass early-bird ¥76,000 (adult, Oct-Nov); youth 12-17 ¥72,000.",
    "zhTW": "櫃台價格。網路一日券大人9,200日圓、兒童7,200日圓。大人12-59歲，兒童7-11歲，長者60歲以上；6歲以下免費。季票早鳥（10-11月）大人76,000日圓；青少年（12-17歲）72,000日圓。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Hoshino Resorts Tomamu",
+     "zhTW": "星野度假村TOMAMU"
+    },
+    "from": {
+     "en": "JR Tomamu Station",
+     "zhTW": "JR Tomamu站"
+    },
+    "to": {
+     "en": "Tomamu The Tower",
+     "zhTW": "Tomamu The Tower"
+    },
+    "minutes": 5,
+    "note": {
+     "en": "Hotel shuttle meets trains; Risonare about 10 min",
+     "zhTW": "飯店接駁車接送列車，至RISONARE約10分鐘"
+    },
+    "url": "https://www.snowtomamu.jp/winter/access/"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Access Network",
+     "zhTW": "北海道Access Network"
+    },
+    "from": {
+     "en": "New Chitose Airport",
+     "zhTW": "新千歲機場"
+    },
+    "to": {
+     "en": "Tomamu",
+     "zhTW": "Tomamu"
+    },
+    "adult": 6000,
+    "child": 5000,
+    "reservation": true,
+    "note": {
+     "en": "Daily Dec 1 2026 – Mar 31 2027",
+     "zhTW": "2026/12/1至2027/3/31每日運行"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/chitose_tomamu.html"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Access Network",
+     "zhTW": "北海道Access Network"
+    },
+    "from": {
+     "en": "Sapporo city",
+     "zhTW": "札幌市區"
+    },
+    "to": {
+     "en": "Tomamu",
+     "zhTW": "Tomamu"
+    },
+    "adult": 7000,
+    "child": 6000,
+    "reservation": true,
+    "note": {
+     "en": "Daily Dec 1 2026 – Mar 31 2027",
+     "zhTW": "2026/12/1至2027/3/31每日運行"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_tomamu.html"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Access Network",
+     "zhTW": "北海道Access Network"
+    },
+    "from": {
+     "en": "Tokachi-Obihiro Airport",
+     "zhTW": "十勝帶廣機場"
+    },
+    "to": {
+     "en": "Tomamu",
+     "zhTW": "Tomamu"
+    },
+    "adult": 4500,
+    "child": 3500,
+    "reservation": true,
+    "note": {
+     "en": "Mon, Wed, Fri, Sun; Jan 1 – Mar 1 2027",
+     "zhTW": "週一、三、五、日運行；2027/1/1至3/1"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/obohiroairport_tomamu.html"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Access Network",
+     "zhTW": "北海道Access Network"
+    },
+    "from": {
+     "en": "Obihiro city",
+     "zhTW": "帶廣市區"
+    },
+    "to": {
+     "en": "Tomamu",
+     "zhTW": "Tomamu"
+    },
+    "free": true,
+    "reservation": true,
+    "note": {
+     "en": "Fri–Sun & holidays (daily Dec 25 – Jan 11), Dec 18 2026 – Apr 4 2027",
+     "zhTW": "週五至週日及假日（12/25至1/11每日），2026/12/18至2027/4/4"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/obihirocity_tomamu.html"
+   }
+  ],
+  "source": "https://www.snowtomamu.jp/winter/access/"
  }
 }

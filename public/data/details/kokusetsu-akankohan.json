@@ -6,6 +6,7 @@
   {
    "name": "レフトウィング",
    "nameEn": "Left Wing",
+   "nameZhTW": "左翼",
    "level": "intermediate",
    "lengthM": 900,
    "maxSlopeDeg": 20,
@@ -18,6 +19,7 @@
   {
    "name": "ライトウィング",
    "nameEn": "Right Wing",
+   "nameZhTW": "右翼",
    "level": "advanced",
    "lengthM": 1200,
    "maxSlopeDeg": 26,

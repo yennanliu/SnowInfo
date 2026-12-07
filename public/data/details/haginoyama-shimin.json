@@ -6,36 +6,43 @@
   {
    "name": "Aコース",
    "nameEn": "A Course",
+   "nameZhTW": "A 雪道",
    "level": "advanced"
   },
   {
    "name": "Bコース",
    "nameEn": "B Course",
+   "nameZhTW": "B 雪道",
    "level": "advanced"
   },
   {
    "name": "Cコース",
    "nameEn": "C Course",
+   "nameZhTW": "C 雪道",
    "level": "intermediate"
   },
   {
    "name": "Dコース",
    "nameEn": "D Course",
+   "nameZhTW": "D 雪道",
    "level": "intermediate"
   },
   {
    "name": "Eコース",
    "nameEn": "E Course",
+   "nameZhTW": "E 雪道",
    "level": "intermediate"
   },
   {
    "name": "ジャイアントコース",
    "nameEn": "Giant",
+   "nameZhTW": "巨人雪道",
    "level": "advanced"
   },
   {
    "name": "ダイナミックコース",
    "nameEn": "Dynamic",
+   "nameZhTW": "動感雪道",
    "level": "advanced"
   }
  ],

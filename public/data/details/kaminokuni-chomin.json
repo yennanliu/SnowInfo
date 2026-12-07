@@ -6,6 +6,7 @@
   {
    "name": "初心者コース",
    "nameEn": "Beginner course",
+   "nameZhTW": "初學者雪道",
    "level": "beginner",
    "lengthM": 100,
    "feature": {
@@ -16,6 +17,7 @@
   {
    "name": "中・上級者コース",
    "nameEn": "Intermediate/advanced course",
+   "nameZhTW": "中・高級雪道",
    "level": "advanced",
    "lengthM": 200,
    "feature": {

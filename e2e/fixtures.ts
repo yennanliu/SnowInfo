@@ -67,6 +67,13 @@ async function mockApis(page: Page, opts: { weatherFails?: boolean } = {}): Prom
     const body = lats.length === 1 ? forecastFor(lats[0]!) : lats.map(forecastFor);
     return route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
   });
+  // Resort pages compare with past seasons; an empty history keeps the tests offline and the page on forecast only.
+  await page.route('https://archive-api.open-meteo.com/**', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({ daily: { time: [], snowfall_sum: [], temperature_2m_max: [], temperature_2m_min: [] } }),
+    }),
+  );
   for (const host of ['https://tiles.opensnowmap.org/**', 'https://cyberjapandata.gsi.go.jp/**']) {
     await page.route(host, (route) => route.fulfill({ contentType: 'image/png', body: PNG }));
   }

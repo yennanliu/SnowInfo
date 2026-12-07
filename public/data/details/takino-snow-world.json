@@ -6,6 +6,7 @@
   {
    "name": "ファミリーゲレンデ",
    "nameEn": "Family",
+   "nameZhTW": "家庭滑雪區",
    "level": "beginner",
    "lengthM": 250,
    "avgSlopeDeg": 7,
@@ -89,5 +90,32 @@
    "en": "Child = junior high and under. Day and 4-hour passes are sold on weekends, holidays and Sapporo school winter break; weekdays have a cheaper 1-day pass. Visitors from outside Hokkaido can buy a ski rental + 1-day pass set (¥4,820/¥3,270).",
    "zhTW": "兒童為國中生以下。一日券及4小時券於週末、假日及札幌市小學寒假販售；平日另有較便宜的一日券。北海道外旅客可購買滑雪用具租借＋一日券套票（4,820/3,270日圓）。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus",
+     "zhTW": "北海道中央巴士"
+    },
+    "from": {
+     "en": "Makomanai Station",
+     "zhTW": "地下鐵真駒內站"
+    },
+    "to": {
+     "en": "Suzuran Park gates",
+     "zhTW": "鈴蘭公園各入口"
+    },
+    "minutes": 30,
+    "adult": 600,
+    "child": 300,
+    "note": {
+     "en": "Route Ma 106 (Takino Line); a nonstop winter service to the East Gate starts Dec 11, 2026",
+     "zhTW": "真106瀧野線；2026年12月11日起冬季新增直達東口班次"
+    },
+    "url": "https://takinopark.com/access/"
+   }
+  ],
+  "source": "https://takinopark.com/access/"
  }
 }

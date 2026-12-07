@@ -14,6 +14,7 @@
   {
    "name": "うさぎ平コース",
    "nameEn": "Usagidaira",
+   "nameZhTW": "兔平雪道",
    "level": "advanced",
    "lengthM": 840,
    "maxSlopeDeg": 35,
@@ -26,6 +27,7 @@
   {
    "name": "ダイナミックコース",
    "nameEn": "Dynamic",
+   "nameZhTW": "動感雪道",
    "level": "advanced",
    "lengthM": 290,
    "maxSlopeDeg": 37,
@@ -38,6 +40,7 @@
   {
    "name": "クリスタルコース",
    "nameEn": "Crystal",
+   "nameZhTW": "水晶雪道",
    "level": "intermediate",
    "lengthM": 470,
    "maxSlopeDeg": 28,
@@ -50,6 +53,7 @@
   {
    "name": "パノラマコース",
    "nameEn": "Panorama",
+   "nameZhTW": "全景雪道",
    "level": "intermediate",
    "lengthM": 800,
    "maxSlopeDeg": 24,
@@ -62,6 +66,7 @@
   {
    "name": "ファミリーゲレンデ",
    "nameEn": "Family",
+   "nameZhTW": "家庭滑雪區",
    "level": "beginner",
    "lengthM": 400,
    "maxSlopeDeg": 13,
@@ -74,6 +79,7 @@
   {
    "name": "フレンドリーゲレンデ",
    "nameEn": "Friendly",
+   "nameZhTW": "友善滑雪區",
    "level": "beginner",
    "lengthM": 300,
    "maxSlopeDeg": 12,
@@ -86,6 +92,7 @@
   {
    "name": "連絡路コース",
    "nameEn": "Connecting Route",
+   "nameZhTW": "連絡路雪道",
    "level": "beginner",
    "lengthM": 980,
    "maxSlopeDeg": 13,
@@ -98,6 +105,7 @@
   {
    "name": "観光道路コース",
    "nameEn": "Sightseeing Road",
+   "nameZhTW": "觀光道路雪道",
    "level": "beginner",
    "lengthM": 2620,
    "maxSlopeDeg": 7,
@@ -110,6 +118,7 @@
   {
    "name": "からまつコース",
    "nameEn": "Karamatsu",
+   "nameZhTW": "落葉松雪道",
    "level": "advanced",
    "lengthM": 800,
    "maxSlopeDeg": 38,
@@ -122,6 +131,7 @@
   {
    "name": "林間コース",
    "nameEn": "Forest",
+   "nameZhTW": "林間雪道",
    "level": "intermediate",
    "lengthM": 516,
    "maxSlopeDeg": 18,
@@ -226,5 +236,51 @@
    "en": "Window prices; web tickets are about ¥300 cheaper and Hokkaido residents get large discounts (1-day ¥4,700). Adult 16-64; senior 65+; child (junior) 4-15; 3 and under free.",
    "zhTW": "以上為窗口價格；網路購票約便宜300日圓，北海道居民另有大幅折扣（一日券4,700日圓）。大人16-64歲；長者65歲以上；兒童（少年）4-15歲；3歲以下免費。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Resort shuttle bus",
+     "zhTW": "滑雪場接駁巴士"
+    },
+    "from": {
+     "en": "Makomanai Station",
+     "zhTW": "地下鐵真駒內站"
+    },
+    "to": {
+     "en": "North slope",
+     "zhTW": "北坡"
+    },
+    "minutes": 15,
+    "adult": 1000,
+    "note": {
+     "en": "Daily Dec 20, 2026 to Mar 14, 2027; under 6 and Sapporo elementary pupils free; tickets online or cash",
+     "zhTW": "2026年12月20日至2027年3月14日每日行駛；未滿6歲及札幌市小學生免費；可網購或現金"
+    },
+    "url": "https://sapporo-moiwa.jp/access"
+   },
+   {
+    "operator": {
+     "en": "Jotetsu Bus",
+     "zhTW": "定鐵巴士"
+    },
+    "from": {
+     "en": "Makomanai Station (stop 6)",
+     "zhTW": "地下鐵真駒內站（6號乘車處）"
+    },
+    "to": {
+     "en": "Doro Kanri Jimusho (south slope)",
+     "zhTW": "道路管理事務所（南坡）"
+    },
+    "note": {
+     "en": "Route Minami 98 to the last stop; no ski rental at the south slope",
+     "zhTW": "搭南98至終點站；南坡不提供雪具租借"
+    },
+    "url": "https://www.jotetsu.co.jp/bus/ski_bus/qlqoi200000003ic.html"
+   }
+  ],
+  "source": "https://sapporo-moiwa.jp/access"
  }
 }

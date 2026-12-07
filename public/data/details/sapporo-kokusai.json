@@ -28,6 +28,7 @@
   {
    "name": "林間コース",
    "nameEn": "Forest",
+   "nameZhTW": "林間雪道",
    "level": "beginner",
    "lengthM": 1200,
    "maxSlopeDeg": 12,
@@ -40,6 +41,7 @@
   {
    "name": "メルヘンコース",
    "nameEn": "Märchen",
+   "nameZhTW": "童話雪道",
    "level": "beginner",
    "lengthM": 2400,
    "maxSlopeDeg": 12,
@@ -52,6 +54,7 @@
   {
    "name": "ウッディコース",
    "nameEn": "Woody",
+   "nameZhTW": "樹林雪道",
    "level": "intermediate",
    "lengthM": 1200,
    "maxSlopeDeg": 16,
@@ -64,6 +67,7 @@
   {
    "name": "スイングコース",
    "nameEn": "Swing",
+   "nameZhTW": "搖擺雪道",
    "level": "intermediate",
    "lengthM": 2000,
    "maxSlopeDeg": 28,
@@ -76,6 +80,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "intermediate",
    "lengthM": 1600,
    "maxSlopeDeg": 20,
@@ -88,6 +93,7 @@
   {
    "name": "エコーコース",
    "nameEn": "Echo",
+   "nameZhTW": "回聲雪道",
    "level": "advanced",
    "lengthM": 1000,
    "maxSlopeDeg": 22,
@@ -100,6 +106,7 @@
   {
    "name": "ダウンヒルコース",
    "nameEn": "Downhill",
+   "nameZhTW": "滑降雪道",
    "level": "advanced",
    "lengthM": 2200,
    "maxSlopeDeg": 30,
@@ -112,6 +119,7 @@
   {
    "name": "初心者・そりコース",
    "nameEn": "Beginner & sled area",
+   "nameZhTW": "初學者・雪橇雪道",
    "level": "beginner",
    "feature": {
     "en": "Free sledding area",
@@ -174,5 +182,113 @@
    "en": "Counter prices; web prices ¥300 less. Child = elementary; senior = 60+ (65+ ¥5,700). Junior high/high school 1-day ¥4,000. Preschoolers free. ¥500 IC card deposit.",
    "zhTW": "櫃台價格，網路購買便宜300日圓。兒童為小學生；長者為60歲以上（65歲以上5,700日圓）。國高中生一日券4,000日圓。學齡前兒童免費。IC卡押金500日圓。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus / Jotetsu Bus",
+     "zhTW": "北海道中央巴士／定鐵巴士"
+    },
+    "from": {
+     "en": "Sapporo Station area hotels (Keio Plaza to Tokyu REI)",
+     "zhTW": "札幌站周邊飯店（京王廣場至東急REI）"
+    },
+    "to": {
+     "en": "Sapporo Kokusai",
+     "zhTW": "札幌國際滑雪場"
+    },
+    "minutes": 97,
+    "adult": 2200,
+    "child": 1100,
+    "reservation": true,
+    "note": {
+     "en": "Ski bus Kokusai Line; no round-trip tickets; bus + lift set ¥9,800 adult",
+     "zhTW": "滑雪巴士國際滑雪場線；無來回票；巴士＋纜車套票大人9,800日圓"
+    },
+    "url": "https://teikan.chuo-bus.co.jp/ski_bus/sapporo-kokusai/"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus / Jotetsu Bus",
+     "zhTW": "北海道中央巴士／定鐵巴士"
+    },
+    "from": {
+     "en": "Makomanai Station",
+     "zhTW": "地下鐵真駒內站"
+    },
+    "to": {
+     "en": "Sapporo Kokusai",
+     "zhTW": "札幌國際滑雪場"
+    },
+    "minutes": 60,
+    "adult": 1900,
+    "child": 950,
+    "reservation": true,
+    "url": "https://teikan.chuo-bus.co.jp/ski_bus/sapporo-kokusai/"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus / Jotetsu Bus",
+     "zhTW": "北海道中央巴士／定鐵巴士"
+    },
+    "from": {
+     "en": "Jozankei Jinja-mae",
+     "zhTW": "定山溪神社前"
+    },
+    "to": {
+     "en": "Sapporo Kokusai",
+     "zhTW": "札幌國際滑雪場"
+    },
+    "minutes": 30,
+    "adult": 1400,
+    "child": 700,
+    "reservation": true,
+    "url": "https://teikan.chuo-bus.co.jp/ski_bus/sapporo-kokusai/"
+   },
+   {
+    "operator": {
+     "en": "JTB (Kokusai Direct)",
+     "zhTW": "JTB（國際滑雪場直達車）"
+    },
+    "from": {
+     "en": "Sapporo Station area",
+     "zhTW": "札幌站周邊"
+    },
+    "to": {
+     "en": "Sapporo Kokusai",
+     "zhTW": "札幌國際滑雪場"
+    },
+    "minutes": 80,
+    "reservation": true,
+    "note": {
+     "en": "Nonstop; late Dec 2026 to early Mar 2027; book by 7:00 on the day",
+     "zhTW": "直達不停靠；2026年12月下旬至2027年3月上旬；當日7:00前預約"
+    },
+    "url": "https://www.sapporo-kokusai.jp/access/"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Access Network (Resort Liner)",
+     "zhTW": "北海道Access Network（度假區巴士）"
+    },
+    "from": {
+     "en": "Sapporo city hotels",
+     "zhTW": "札幌市區飯店"
+    },
+    "to": {
+     "en": "Sapporo Kokusai",
+     "zhTW": "札幌國際滑雪場"
+    },
+    "reservation": true,
+    "note": {
+     "en": "Dec 2, 2026 to Mar 31, 2027; book by 18:00 the day before",
+     "zhTW": "2026年12月2日至2027年3月31日；前一天18:00前預約"
+    },
+    "url": "https://www.sapporo-kokusai.jp/access/"
+   }
+  ],
+  "source": "https://www.sapporo-kokusai.jp/access/"
  }
 }

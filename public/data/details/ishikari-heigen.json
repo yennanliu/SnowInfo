@@ -6,16 +6,19 @@
   {
    "name": "第1ゲレンデ",
    "nameEn": "Slope 1",
+   "nameZhTW": "第1滑雪區",
    "lengthM": 620
   },
   {
    "name": "第2ゲレンデ",
    "nameEn": "Slope 2",
+   "nameZhTW": "第2滑雪區",
    "lengthM": 300
   },
   {
    "name": "第3ゲレンデ",
    "nameEn": "Slope 3",
+   "nameZhTW": "第3滑雪區",
    "lengthM": 350
   }
  ],

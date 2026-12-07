@@ -1,7 +1,7 @@
 {
   "name": "SnowInfo — Japan Ski Resorts",
   "short_name": "SnowInfo",
-  "description": "Japan ski resorts: season dates, snow status, trail maps.",
+  "description": "Japan's ski resorts with live snow: snow depth, forecasts, season dates, trail maps, lift tickets and buses.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -76,5 +76,52 @@
    "en": "Adult = junior high and up; preschoolers ride free with an adult. Tickets cover the ropeway only and ski passes are sold only while the ungroomed courses are open (GPS device required). From 16 March the 4-hour pass is ¥4,500/¥3,200 and the 1-day pass ¥5,600/¥3,900.",
    "zhTW": "大人為國中生以上；學齡前兒童由大人陪同免費。票券僅限纜車，且只在非壓雪滑雪道開放期間販售（須攜帶GPS裝置）。3月16日起4小時券為4,500/3,200日圓，一日券為5,600/3,900日圓。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Asahikawa Denki Kidou",
+     "zhTW": "旭川電氣軌道"
+    },
+    "from": {
+     "en": "JR Asahikawa Station (stop 9)",
+     "zhTW": "JR旭川站（9號乘車處）"
+    },
+    "to": {
+     "en": "Asahidake",
+     "zhTW": "旭岳"
+    },
+    "minutes": 108,
+    "adult": 2300,
+    "note": {
+     "en": "Route 66 Ideyu-go via Asahikawa Airport, 4 a day",
+     "zhTW": "66路「いで湯號」，經旭川機場，每日4班"
+    },
+    "url": "https://www.asahikawa-denkikidou.jp/asahikawa-airport/"
+   },
+   {
+    "operator": {
+     "en": "Asahikawa Denki Kidou",
+     "zhTW": "旭川電氣軌道"
+    },
+    "from": {
+     "en": "Asahikawa Airport",
+     "zhTW": "旭川機場"
+    },
+    "to": {
+     "en": "Asahidake",
+     "zhTW": "旭岳"
+    },
+    "minutes": 63,
+    "adult": 1650,
+    "note": {
+     "en": "Route 66 Ideyu-go; does not wait for flights",
+     "zhTW": "66路「いで湯號」；不配合航班時刻"
+    },
+    "url": "https://www.asahikawa-denkikidou.jp/asahikawa-airport/"
+   }
+  ],
+  "source": "https://www.asahikawa-denkikidou.jp/asahikawa-airport/"
  }
 }

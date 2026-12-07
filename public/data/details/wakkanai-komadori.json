@@ -6,6 +6,7 @@
   {
    "name": "みはらしコース",
    "nameEn": "Miharashi",
+   "nameZhTW": "展望雪道",
    "level": "intermediate",
    "lengthM": 300,
    "avgSlopeDeg": 10,
@@ -17,6 +18,7 @@
   {
    "name": "スノーファンタジーコース",
    "nameEn": "Snow Fantasy",
+   "nameZhTW": "雪之幻想雪道",
    "level": "intermediate",
    "lengthM": 300,
    "avgSlopeDeg": 9,
@@ -28,6 +30,7 @@
   {
    "name": "レフティモンスターコース",
    "nameEn": "Lefty Monster",
+   "nameZhTW": "左撇子怪獸雪道",
    "level": "advanced",
    "lengthM": 400,
    "avgSlopeDeg": 15,

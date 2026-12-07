@@ -82,5 +82,61 @@
    "en": "General prices; Hokkaido residents with ID pay less (e.g. 1-day ¥6,300 adult). Child = junior high and younger; senior = 65+. Night pass is one price for all ages.",
    "zhTW": "為一般票價；北海道居民出示證件可享優惠（如成人一日券6,300日圓）。兒童為國中生以下；長者為65歲以上。夜間券不分年齡同價。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Bankei Bus",
+     "zhTW": "盤溪巴士"
+    },
+    "from": {
+     "en": "Maruyama-koen Station",
+     "zhTW": "地下鐵圓山公園站"
+    },
+    "to": {
+     "en": "Sapporo Bankei",
+     "zhTW": "札幌盤溪滑雪場"
+    },
+    "adult": 240,
+    "child": 120,
+    "note": {
+     "en": "Maruyama Line, flat fare; winter timetable Dec 20 to Mar 31",
+     "zhTW": "圓山線，均一票價；冬季時刻表12月20日至3月31日"
+    },
+    "url": "https://bankei-bus.com/route_bus/"
+   },
+   {
+    "operator": {
+     "en": "Bankei Bus",
+     "zhTW": "盤溪巴士"
+    },
+    "from": {
+     "en": "Hassamu-minami Station",
+     "zhTW": "地下鐵發寒南站"
+    },
+    "to": {
+     "en": "Sapporo Bankei",
+     "zhTW": "札幌盤溪滑雪場"
+    },
+    "url": "https://www.bankei.co.jp/access"
+   },
+   {
+    "operator": {
+     "en": "Bankei Bus",
+     "zhTW": "盤溪巴士"
+    },
+    "from": {
+     "en": "Makomanai Station",
+     "zhTW": "地下鐵真駒內站"
+    },
+    "to": {
+     "en": "Sapporo Bankei",
+     "zhTW": "札幌盤溪滑雪場"
+    },
+    "url": "https://www.bankei.co.jp/access"
+   }
+  ],
+  "source": "https://www.bankei.co.jp/access"
  }
 }

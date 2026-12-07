@@ -77,28 +77,39 @@ Source data from SnowJapan is used for the list, names and coordinates only; det
 
 ## Resort details (public/data/details/)
 
-Live cameras, courses, getting there and lift ticket prices, read from each resort's official site, one file per resort at `public/data/details/<id>.json`:
+Live cameras, courses, getting there, buses and lift ticket prices, read from each resort's official site, one file per resort at `public/data/details/<id>.json`:
 
 ```json
 { "id": "furano", "checkedAt": "2026-12-07",
   "liveCams": [{ "label": { "en": "Summit", "zhTW": "山頂" }, "url": "https://…" }],
-  "courses": [{ "name": "D1コース", "nameEn": "D1", "level": "beginner", "lengthM": 795, "maxSlopeDeg": 26, "avgSlopeDeg": 12,
+  "courses": [{ "name": "D1コース", "nameEn": "D1", "nameZhTW": "D1 雪道", "level": "beginner", "lengthM": 795, "maxSlopeDeg": 26, "avgSlopeDeg": 12,
                 "feature": { "en": "…", "zhTW": "…" } }],
   "coursesSource": "https://…",
   "access": { "car": { "en": "…", "zhTW": "…" }, "transit": …, "airport": …, "parking": …, "source": "https://…" },
   "tickets": { "season": "2026-27", "rows": [{ "type": "day", "label": { "en": "1-day pass", "zhTW": "一日券" }, "adult": 9000, "child": 4500 }],
-               "notes": { "en": "…", "zhTW": "…" }, "source": "https://…" } }
+               "notes": { "en": "…", "zhTW": "…" }, "source": "https://…" },
+  "bus": { "season": "2026-27", "source": "https://…",
+           "routes": [{ "operator": { "en": "Hokkaido Chuo Bus", "zhTW": "北海道中央巴士" },
+                        "from": { "en": "New Chitose Airport", "zhTW": "新千歲機場" }, "to": { "en": "…", "zhTW": "…" },
+                        "minutes": 213, "adult": 6000, "child": 3000, "reservation": true,
+                        "note": { "en": "…", "zhTW": "…" }, "url": "https://…" }] } }
 ```
 
 - Every part is optional; a course's `level` is left out when the site doesn't give one. `level` is `beginner`, `intermediate`, `advanced` or `expert` (初級, 中級, 上級, 最上級 / エキスパート; 初中級 counts as intermediate and 中上級 as advanced).
 - Prices are whole yen, tax included, the regular (not peak or early-bird) price; differences go in `notes`. `season` is left out when the site doesn't say which season the prices are for, and the page then says so.
-- Each part names the official page it came from (`coursesSource`, `access.source`, `tickets.source`).
+- Each part names the official page it came from (`coursesSource`, `access.source`, `tickets.source`, `bus.source`, and each bus route's `url`).
+- `nameZhTW` is this site's Traditional Chinese name for a course (the zh-TW page shows it, with the Japanese name under it). Translate meaning where it is clear (パノラマ → 全景), keep course codes (A1コース → A1 雪道), use the usual Chinese place names (ヒラフ → 比羅夫), and keep proper nouns with no clear meaning in Latin letters.
+- Bus routes come from the resort's or the operator's own page. `from` is where you board and `to` the stop at the resort; `minutes` is the one-way ride; `adult` and `child` are the fares per person as published (whole yen), left out when the page doesn't state them, never worked out; `free` marks free shuttles and `reservation` services that must be booked. First pass: 72 routes for 27 Hokkaido resorts, December 2026; several timetables were still 2025-26.
 - `src/data/details.ts` (`parseDetails`) checks the files, and `scripts/details.data.test.ts` runs it on every file in CI.
 - First pass: Hokkaido, read in December 2026; 90 resorts have something to show. Some sites still showed 2025-26 prices or no season. A few values look doubtful and are worth checking against the site before relying on them, for example Rusutsu's day pass price and Sahoro's N courses, which are all marked advanced.
 
 ## Weather data
 
 Saved by `.github/workflows/update-weather.yml` every 3 hours, or by `npm run weather` locally. The source is the [Open-Meteo](https://open-meteo.com/) forecast API (weather-model estimates, not resort reports), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Open-Meteo when you reuse the data.
+
+### Resort page outlook (live, not saved)
+
+Each resort page also fetches, from the visitor's browser: the Open-Meteo forecast for that spot (current weather, 14 past and 14 forecast days), and the Open-Meteo historical weather API (ERA5 reanalysis) for the last 10 seasons, October to May, to compute normals, plus this season so far. Normals are cached in the browser for 30 days, this season's history for a day and the forecast for an hour (`src/data/outlook.ts`). Normals are for the model grid, which is often lower than the slopes.
 
 ### public/data/conditions.json
 

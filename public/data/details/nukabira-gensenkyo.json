@@ -6,6 +6,7 @@
   {
    "name": "ダイナミックコース",
    "nameEn": "Dynamic",
+   "nameZhTW": "動感雪道",
    "lengthM": 800,
    "maxSlopeDeg": 33,
    "avgSlopeDeg": 11,
@@ -17,6 +18,7 @@
   {
    "name": "チャレンジコース",
    "nameEn": "Challenge",
+   "nameZhTW": "挑戰雪道",
    "lengthM": 900,
    "maxSlopeDeg": 24,
    "avgSlopeDeg": 14
@@ -24,6 +26,7 @@
   {
    "name": "第1高速コース",
    "nameEn": "No. 1 High-speed",
+   "nameZhTW": "第1高速雪道",
    "lengthM": 1560,
    "maxSlopeDeg": 27,
    "avgSlopeDeg": 11,
@@ -35,6 +38,7 @@
   {
    "name": "ワイドコース",
    "nameEn": "Wide",
+   "nameZhTW": "寬廣雪道",
    "lengthM": 850,
    "maxSlopeDeg": 21,
    "avgSlopeDeg": 13,
@@ -46,6 +50,7 @@
   {
    "name": "サーキットコース",
    "nameEn": "Circuit",
+   "nameZhTW": "賽道雪道",
    "lengthM": 1000,
    "maxSlopeDeg": 23,
    "avgSlopeDeg": 11,
@@ -57,6 +62,7 @@
   {
    "name": "道路コース",
    "nameEn": "Road",
+   "nameZhTW": "道路雪道",
    "level": "beginner",
    "feature": {
     "en": "Forest trail suited to beginners",
@@ -66,6 +72,7 @@
   {
    "name": "連絡コース",
    "nameEn": "Connector",
+   "nameZhTW": "連絡雪道",
    "feature": {
     "en": "Links the lifts",
     "zhTW": "連接各吊椅"

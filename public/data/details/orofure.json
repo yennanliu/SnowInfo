@@ -6,6 +6,7 @@
   {
    "name": "Aコース",
    "nameEn": "A course",
+   "nameZhTW": "A 雪道",
    "level": "advanced",
    "lengthM": 600,
    "maxSlopeDeg": 25,
@@ -18,6 +19,7 @@
   {
    "name": "Bコース",
    "nameEn": "B course",
+   "nameZhTW": "B 雪道",
    "level": "advanced",
    "lengthM": 200,
    "maxSlopeDeg": 25,
@@ -30,6 +32,7 @@
   {
    "name": "Cコース",
    "nameEn": "C course",
+   "nameZhTW": "C 雪道",
    "level": "intermediate",
    "lengthM": 500,
    "maxSlopeDeg": 15,
@@ -42,6 +45,7 @@
   {
    "name": "Dコース",
    "nameEn": "D course",
+   "nameZhTW": "D 雪道",
    "level": "intermediate",
    "lengthM": 800,
    "maxSlopeDeg": 10,
@@ -54,6 +58,7 @@
   {
    "name": "初心者練習用コース",
    "nameEn": "Beginner practice area",
+   "nameZhTW": "初學者練習雪道",
    "level": "beginner",
    "lengthM": 100,
    "maxSlopeDeg": 5,

@@ -6,26 +6,31 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "intermediate"
   },
   {
    "name": "スラロームコース",
    "nameEn": "Slalom",
+   "nameZhTW": "迴轉雪道",
    "level": "intermediate"
   },
   {
    "name": "パノラマコース",
    "nameEn": "Panorama",
+   "nameZhTW": "全景雪道",
    "level": "intermediate"
   },
   {
    "name": "センターコース",
    "nameEn": "Center",
+   "nameZhTW": "中央雪道",
    "level": "advanced"
   },
   {
    "name": "ダイナミックコース",
    "nameEn": "Dynamic",
+   "nameZhTW": "動感雪道",
    "level": "advanced"
   }
  ],

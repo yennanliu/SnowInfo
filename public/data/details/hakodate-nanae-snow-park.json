@@ -6,6 +6,7 @@
   {
    "name": "小沼コース",
    "nameEn": "Konuma",
+   "nameZhTW": "小沼雪道",
    "level": "beginner",
    "lengthM": 1000,
    "maxSlopeDeg": 11,
@@ -18,6 +19,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "beginner",
    "lengthM": 2000,
    "maxSlopeDeg": 15,
@@ -30,6 +32,7 @@
   {
    "name": "大沼コース",
    "nameEn": "Onuma",
+   "nameZhTW": "大沼雪道",
    "level": "beginner",
    "lengthM": 1000,
    "maxSlopeDeg": 11,
@@ -42,6 +45,7 @@
   {
    "name": "からまつコース",
    "nameEn": "Karamatsu",
+   "nameZhTW": "落葉松雪道",
    "level": "beginner",
    "lengthM": 2000,
    "maxSlopeDeg": 10,
@@ -54,6 +58,7 @@
   {
    "name": "しらかばコース",
    "nameEn": "Shirakaba",
+   "nameZhTW": "白樺雪道",
    "level": "beginner",
    "lengthM": 2000,
    "maxSlopeDeg": 18,
@@ -66,6 +71,7 @@
   {
    "name": "チャンピオンコース",
    "nameEn": "Champion",
+   "nameZhTW": "冠軍雪道",
    "level": "intermediate",
    "lengthM": 800,
    "maxSlopeDeg": 29,
@@ -78,6 +84,7 @@
   {
    "name": "チャレンジコース",
    "nameEn": "Challenge",
+   "nameZhTW": "挑戰雪道",
    "level": "intermediate",
    "lengthM": 2000,
    "maxSlopeDeg": 26,
@@ -90,6 +97,7 @@
   {
    "name": "とどまつコース",
    "nameEn": "Todomatsu",
+   "nameZhTW": "椴松雪道",
    "level": "advanced",
    "lengthM": 1000,
    "maxSlopeDeg": 24,
@@ -181,5 +189,52 @@
    "en": "Adult 16-59; senior (60+) and junior high students pay the senior price. Elementary school and younger ride free. Gondola uphill ¥2,000, round trip ¥2,500.",
    "zhTW": "成人16-59歲；長者（60歲以上）與國中生適用長者價。小學生以下免費搭乘。吊車單程2,000日圓、來回2,500日圓。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hakodate Nanae Snow Park",
+     "zhTW": "函館七飯滑雪公園"
+    },
+    "from": {
+     "en": "Shin-Hakodate-Hokuto Station (north exit)",
+     "zhTW": "新函館北斗站（北口）"
+    },
+    "to": {
+     "en": "Hakodate Nanae Snow Park",
+     "zhTW": "函館七飯滑雪公園"
+    },
+    "minutes": 35,
+    "free": true,
+    "note": {
+     "en": "Winter shuttle via Onuma-koen Station, daily",
+     "zhTW": "冬季接駁車，經大沼公園站，每日運行"
+    },
+    "url": "https://hakodate-nanae.jp/#bus"
+   },
+   {
+    "operator": {
+     "en": "Hakodate Nanae Snow Park",
+     "zhTW": "函館七飯滑雪公園"
+    },
+    "from": {
+     "en": "Onuma-koen Station",
+     "zhTW": "大沼公園站"
+    },
+    "to": {
+     "en": "Hakodate Nanae Snow Park",
+     "zhTW": "函館七飯滑雪公園"
+    },
+    "minutes": 15,
+    "free": true,
+    "note": {
+     "en": "Winter shuttle, daily",
+     "zhTW": "冬季接駁車，每日運行"
+    },
+    "url": "https://hakodate-nanae.jp/#bus"
+   }
+  ],
+  "source": "https://hakodate-nanae.jp/"
  }
 }

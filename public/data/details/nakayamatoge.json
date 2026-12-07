@@ -14,6 +14,7 @@
   {
    "name": "シルバーコース",
    "nameEn": "Silver",
+   "nameZhTW": "銀色雪道",
    "level": "intermediate",
    "lengthM": 700,
    "maxSlopeDeg": 24,
@@ -25,6 +26,7 @@
   {
    "name": "ダウンヒルコース",
    "nameEn": "Downhill",
+   "nameZhTW": "滑降雪道",
    "level": "advanced",
    "lengthM": 850,
    "maxSlopeDeg": 22,
@@ -110,5 +112,31 @@
    "en": "Senior = 60+ (ID required); preschoolers free. Spring pass is one price for all ages. The page does not state which season the prices are for.",
    "zhTW": "長者為60歲以上（需出示證件）；學齡前免費。春季季票不分年齡同價。官網未註明票價適用季度。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Donan Bus",
+     "zhTW": "道南巴士"
+    },
+    "from": {
+     "en": "Sapporo Station (stop 7)",
+     "zhTW": "札幌站前（7號乘車處）"
+    },
+    "to": {
+     "en": "Nakayama Toge",
+     "zhTW": "中山峠"
+    },
+    "minutes": 90,
+    "reservation": true,
+    "note": {
+     "en": "Sapporo-Toyako Line toward Toyako Onsen; book online by 2 h before departure; 15 min walk",
+     "zhTW": "札幌洞爺湖線（往洞爺湖溫泉）；需於發車2小時前網路預約；下車步行15分鐘"
+    },
+    "url": "https://www.donanbus.co.jp/map/sap_toyako/"
+   }
+  ],
+  "source": "https://nakayama-ski.com/access"
  }
 }

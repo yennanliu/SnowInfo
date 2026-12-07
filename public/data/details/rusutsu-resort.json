@@ -14,6 +14,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "beginner",
    "lengthM": 650,
    "maxSlopeDeg": 12,
@@ -26,6 +27,7 @@
   {
    "name": "ホワイトラバーコース",
    "nameEn": "White Rubber",
+   "nameZhTW": "White Rubber 雪道",
    "level": "beginner",
    "lengthM": 650,
    "maxSlopeDeg": 11,
@@ -38,6 +40,7 @@
   {
    "name": "バンビコース",
    "nameEn": "Bambi",
+   "nameZhTW": "小鹿雪道",
    "level": "intermediate",
    "lengthM": 650,
    "maxSlopeDeg": 21,
@@ -50,6 +53,7 @@
   {
    "name": "エバーコース",
    "nameEn": "Ever",
+   "nameZhTW": "Ever 雪道",
    "level": "intermediate",
    "lengthM": 650,
    "maxSlopeDeg": 21,
@@ -62,6 +66,7 @@
   {
    "name": "エリートコース",
    "nameEn": "Elite",
+   "nameZhTW": "菁英雪道",
    "level": "advanced",
    "lengthM": 600,
    "maxSlopeDeg": 26,
@@ -74,6 +79,7 @@
   {
    "name": "フォレストコース",
    "nameEn": "Forest",
+   "nameZhTW": "森林雪道",
    "level": "advanced",
    "lengthM": 750,
    "maxSlopeDeg": 26,
@@ -86,6 +92,7 @@
   {
    "name": "タイガーコース",
    "nameEn": "Tiger",
+   "nameZhTW": "老虎雪道",
    "level": "expert",
    "lengthM": 300,
    "maxSlopeDeg": 29,
@@ -98,6 +105,7 @@
   {
    "name": "レインボーコース",
    "nameEn": "Rainbow",
+   "nameZhTW": "彩虹雪道",
    "level": "beginner",
    "lengthM": 2000,
    "maxSlopeDeg": 13,
@@ -110,6 +118,7 @@
   {
    "name": "ダイナミックコース",
    "nameEn": "Dynamic",
+   "nameZhTW": "動感雪道",
    "level": "advanced",
    "lengthM": 650,
    "maxSlopeDeg": 25,
@@ -122,6 +131,7 @@
   {
    "name": "スカイコース",
    "nameEn": "Sky",
+   "nameZhTW": "天空雪道",
    "level": "advanced",
    "lengthM": 500,
    "maxSlopeDeg": 27,
@@ -134,6 +144,7 @@
   {
    "name": "ジャイアントコース",
    "nameEn": "Giant",
+   "nameZhTW": "巨人雪道",
    "level": "advanced",
    "lengthM": 1200,
    "maxSlopeDeg": 26,
@@ -146,6 +157,7 @@
   {
    "name": "イーストヴィヴァルディコース",
    "nameEn": "East Vivaldi",
+   "nameZhTW": "東韋瓦第雪道",
    "level": "intermediate",
    "lengthM": 2300,
    "maxSlopeDeg": 24,
@@ -158,6 +170,7 @@
   {
    "name": "イージートレイル",
    "nameEn": "Easy Trail",
+   "nameZhTW": "輕鬆小徑",
    "level": "beginner",
    "lengthM": 750,
    "maxSlopeDeg": 8,
@@ -170,6 +183,7 @@
   {
    "name": "フーボルコース",
    "nameEn": "Fuvol",
+   "nameZhTW": "Fuvol 雪道",
    "level": "beginner",
    "lengthM": 1200,
    "maxSlopeDeg": 16,
@@ -182,6 +196,7 @@
   {
    "name": "イーストティンヌコース",
    "nameEn": "East Tinnu",
+   "nameZhTW": "East Tinnu 雪道",
    "level": "intermediate",
    "lengthM": 2500,
    "maxSlopeDeg": 19,
@@ -194,6 +209,7 @@
   {
    "name": "スーパーイーストコース",
    "nameEn": "Super East",
+   "nameZhTW": "超級東雪道",
    "level": "expert",
    "lengthM": 500,
    "maxSlopeDeg": 40,
@@ -206,6 +222,7 @@
   {
    "name": "アクロスAコース",
    "nameEn": "Across A",
+   "nameZhTW": "橫越A雪道",
    "level": "advanced",
    "lengthM": 300,
    "maxSlopeDeg": 33,
@@ -218,6 +235,7 @@
   {
    "name": "アクロスBコース",
    "nameEn": "Across B",
+   "nameZhTW": "橫越B雪道",
    "level": "advanced",
    "lengthM": 200,
    "maxSlopeDeg": 33,
@@ -230,6 +248,7 @@
   {
    "name": "連絡コース",
    "nameEn": "Connecting",
+   "nameZhTW": "連絡雪道",
    "level": "beginner",
    "lengthM": 200,
    "maxSlopeDeg": 8,
@@ -242,6 +261,7 @@
   {
    "name": "ふりこ沢コース",
    "nameEn": "Furiko Sawa",
+   "nameZhTW": "振子澤雪道",
    "level": "beginner",
    "lengthM": 2100,
    "maxSlopeDeg": 10,
@@ -254,6 +274,7 @@
   {
    "name": "イゾラグランコース",
    "nameEn": "Isola Grand",
+   "nameZhTW": "Isola Grand 雪道",
    "level": "intermediate",
    "lengthM": 3500,
    "maxSlopeDeg": 20,
@@ -266,6 +287,7 @@
   {
    "name": "イゾラAコース",
    "nameEn": "Isola A",
+   "nameZhTW": "Isola A 雪道",
    "level": "expert",
    "lengthM": 1000,
    "maxSlopeDeg": 27,
@@ -278,6 +300,7 @@
   {
    "name": "イゾラBコース",
    "nameEn": "Isola B",
+   "nameZhTW": "Isola B 雪道",
    "level": "advanced",
    "lengthM": 800,
    "maxSlopeDeg": 25,
@@ -290,6 +313,7 @@
   {
    "name": "イゾラCコース",
    "nameEn": "Isola C",
+   "nameZhTW": "Isola C 雪道",
    "level": "intermediate",
    "lengthM": 550,
    "maxSlopeDeg": 25,
@@ -298,6 +322,7 @@
   {
    "name": "イゾラDコース",
    "nameEn": "Isola D",
+   "nameZhTW": "Isola D 雪道",
    "level": "intermediate",
    "lengthM": 800,
    "maxSlopeDeg": 21,
@@ -310,6 +335,7 @@
   {
    "name": "イゾラDバイパスコース",
    "nameEn": "Isola D Bypass",
+   "nameZhTW": "Isola D 迂迴雪道",
    "level": "beginner",
    "lengthM": 380,
    "maxSlopeDeg": 14,
@@ -318,6 +344,7 @@
   {
    "name": "イゾラサミットバイパスコース",
    "nameEn": "Isola Summit Bypass",
+   "nameZhTW": "Isola 山頂迂迴雪道",
    "level": "beginner",
    "lengthM": 350,
    "maxSlopeDeg": 10,
@@ -326,6 +353,7 @@
   {
    "name": "イゾラグランバイパスコース",
    "nameEn": "Isola Grand Bypass",
+   "nameZhTW": "Isola Grand 迂迴雪道",
    "level": "beginner",
    "lengthM": 690,
    "maxSlopeDeg": 16,
@@ -334,6 +362,7 @@
   {
    "name": "スチームボートAコース",
    "nameEn": "Steamboat A",
+   "nameZhTW": "蒸汽船A雪道",
    "level": "intermediate",
    "lengthM": 2200,
    "maxSlopeDeg": 26,
@@ -346,6 +375,7 @@
   {
    "name": "スチームボートBコース",
    "nameEn": "Steamboat B",
+   "nameZhTW": "蒸汽船B雪道",
    "level": "intermediate",
    "lengthM": 2100,
    "maxSlopeDeg": 26,
@@ -358,6 +388,7 @@
   {
    "name": "ルスツ No.1コース",
    "nameEn": "Rusutsu No.1",
+   "nameZhTW": "留壽都 No.1 雪道",
    "level": "expert",
    "lengthM": 380,
    "maxSlopeDeg": 35,
@@ -370,6 +401,7 @@
   {
    "name": "ヘブンリーキャニオンコース",
    "nameEn": "Heavenly Canyon",
+   "nameZhTW": "天堂峽谷雪道",
    "level": "advanced",
    "lengthM": 1850,
    "maxSlopeDeg": 29,
@@ -382,6 +414,7 @@
   {
    "name": "ヘブンリースピリットコース",
    "nameEn": "Heavenly Spirit",
+   "nameZhTW": "天堂之魂雪道",
    "level": "advanced",
    "lengthM": 550,
    "maxSlopeDeg": 22,
@@ -394,6 +427,7 @@
   {
    "name": "ヘブンリービューコース",
    "nameEn": "Heavenly View",
+   "nameZhTW": "天堂景觀雪道",
    "level": "intermediate",
    "lengthM": 2700,
    "maxSlopeDeg": 16,
@@ -406,6 +440,7 @@
   {
    "name": "ヘブンリーリッジAコース",
    "nameEn": "Heavenly Ridge A",
+   "nameZhTW": "天堂山脊A雪道",
    "level": "advanced",
    "lengthM": 1250,
    "maxSlopeDeg": 30,
@@ -418,6 +453,7 @@
   {
    "name": "ヘブンリーリッジBコース",
    "nameEn": "Heavenly Ridge B",
+   "nameZhTW": "天堂山脊B雪道",
    "level": "intermediate",
    "lengthM": 1000,
    "maxSlopeDeg": 20,
@@ -426,6 +462,7 @@
   {
    "name": "ヘブンリートレイルコース",
    "nameEn": "Heavenly Trail",
+   "nameZhTW": "天堂小徑雪道",
    "level": "intermediate",
    "lengthM": 350,
    "maxSlopeDeg": 18,
@@ -507,5 +544,122 @@
    "en": "Regular-season window prices (19 Dec-14 Mar); online prices are lower (1-day ¥13,200). Early season and spring 1-day passes cost ¥7,900-10,500. Adult 19-64; senior 65+; youth 13-18 pays the senior price; child 4-12; 3 and under free.",
    "zhTW": "以上為一般季（12月19日-3月14日）窗口價格；線上購買較便宜（一日券13,200日圓）。初滑季及春季一日券為7,900-10,500日圓。大人19-64歲；長者65歲以上；13-18歲與長者同價；兒童4-12歲；3歲以下免費。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Big Lands (Rusutsu Resort)",
+     "zhTW": "Big Lands號（留壽都度假村）"
+    },
+    "from": {
+     "en": "New Chitose Airport",
+     "zhTW": "新千歲機場"
+    },
+    "to": {
+     "en": "Rusutsu Resort",
+     "zhTW": "留壽都度假村"
+    },
+    "minutes": 120,
+    "adult": 5000,
+    "child": 5000,
+    "reservation": true,
+    "note": {
+     "en": "Online price; ¥5,500 if not booked online. 7 a day, Nov 28, 2026 to Mar 30, 2027",
+     "zhTW": "網路預約價；非網路預約5,500日圓。每天7班，2026年11月28日至2027年3月30日"
+    },
+    "url": "https://rusutsu.com/access-shuttle-bus-new-chitose-airport"
+   },
+   {
+    "operator": {
+     "en": "Rusutsu Express (Rusutsu Resort)",
+     "zhTW": "Rusutsu Express（留壽都度假村）"
+    },
+    "from": {
+     "en": "Kamori Building, Sapporo",
+     "zhTW": "札幌加森大樓"
+    },
+    "to": {
+     "en": "Rusutsu Resort",
+     "zhTW": "留壽都度假村"
+    },
+    "minutes": 105,
+    "adult": 3000,
+    "child": 3000,
+    "reservation": true,
+    "note": {
+     "en": "1 round trip a day (dep. 8:00); free with K-Winter Pass",
+     "zhTW": "每天1班來回（8:00發車）；持K-Winter Pass免費"
+    },
+    "url": "https://rusutsu.com/access-shuttle-bus-sapporo/"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Resort Liner",
+     "zhTW": "北海道Resort Liner"
+    },
+    "from": {
+     "en": "New Chitose Airport",
+     "zhTW": "新千歲機場"
+    },
+    "to": {
+     "en": "Rusutsu Resort",
+     "zhTW": "留壽都度假村"
+    },
+    "adult": 5500,
+    "child": 4500,
+    "reservation": true,
+    "note": {
+     "en": "Reservation required; daily, Dec 1, 2026 to Mar 30, 2027",
+     "zhTW": "需預約；2026年12月1日至2027年3月30日每日運行"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/101chitose_rusutsu_niseko.html"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Resort Liner",
+     "zhTW": "北海道Resort Liner"
+    },
+    "from": {
+     "en": "Sapporo city",
+     "zhTW": "札幌市區"
+    },
+    "to": {
+     "en": "Rusutsu Resort Hotel & Convention",
+     "zhTW": "留壽都度假飯店"
+    },
+    "adult": 5500,
+    "child": 4500,
+    "reservation": true,
+    "note": {
+     "en": "Reservation required; daily, Dec 2, 2026 to Mar 31, 2027",
+     "zhTW": "需預約；2026年12月2日至2027年3月31日每日運行"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_rusutsu_niseko.html"
+   },
+   {
+    "operator": {
+     "en": "Rusutsu Powder Day Trip",
+     "zhTW": "Rusutsu Powder Day Trip"
+    },
+    "from": {
+     "en": "Hirafu Welcome Center",
+     "zhTW": "比羅夫Welcome Center"
+    },
+    "to": {
+     "en": "Rusutsu East Mt.",
+     "zhTW": "留壽都East Mt."
+    },
+    "minutes": 45,
+    "reservation": true,
+    "note": {
+     "en": "Round trip only, ¥9,900; Jan 3 to Feb 28, 2027",
+     "zhTW": "僅售來回票9,900日圓；2027年1月3日至2月28日"
+    },
+    "url": "https://rusutsu.com/access-shuttle-bus-niseko/"
+   }
+  ],
+  "source": "https://rusutsu.com/access-shuttle-bus-new-chitose-airport"
  }
 }

@@ -6,28 +6,33 @@
   {
    "name": "バンビコース",
    "nameEn": "Bambi",
+   "nameZhTW": "小鹿雪道",
    "lengthM": 600,
    "maxSlopeDeg": 18
   },
   {
    "name": "第1ゲレンデ",
    "nameEn": "Slope 1",
+   "nameZhTW": "第1滑雪區",
    "lengthM": 1400,
    "maxSlopeDeg": 27
   },
   {
    "name": "大会コース",
    "nameEn": "Race course",
+   "nameZhTW": "比賽雪道",
    "lengthM": 1200,
    "maxSlopeDeg": 29
   },
   {
    "name": "トレーニングバーン",
-   "nameEn": "Training slope"
+   "nameEn": "Training slope",
+   "nameZhTW": "訓練雪道"
   },
   {
    "name": "第2ゲレンデ",
-   "nameEn": "Slope 2"
+   "nameEn": "Slope 2",
+   "nameZhTW": "第2滑雪區"
   }
  ],
  "coursesSource": "https://www.kamoidake.co.jp/"

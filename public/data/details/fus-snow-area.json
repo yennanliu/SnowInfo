@@ -14,6 +14,7 @@
   {
    "name": "ダイナミックコース",
    "nameEn": "Dynamic",
+   "nameZhTW": "動感雪道",
    "level": "advanced",
    "lengthM": 1200,
    "maxSlopeDeg": 38,
@@ -26,6 +27,7 @@
   {
    "name": "パノラマコース",
    "nameEn": "Panorama",
+   "nameZhTW": "全景雪道",
    "level": "advanced",
    "lengthM": 800,
    "maxSlopeDeg": 28,
@@ -38,6 +40,7 @@
   {
    "name": "クリスタルコース",
    "nameEn": "Crystal",
+   "nameZhTW": "水晶雪道",
    "level": "intermediate",
    "lengthM": 800,
    "maxSlopeDeg": 25,
@@ -50,6 +53,7 @@
   {
    "name": "ロマンスコース",
    "nameEn": "Romance",
+   "nameZhTW": "浪漫雪道",
    "level": "intermediate",
    "lengthM": 800,
    "maxSlopeDeg": 22,
@@ -62,6 +66,7 @@
   {
    "name": "マイルドコース",
    "nameEn": "Mild",
+   "nameZhTW": "溫和雪道",
    "level": "intermediate",
    "lengthM": 1800,
    "maxSlopeDeg": 22,
@@ -74,6 +79,7 @@
   {
    "name": "ファミリーコース",
    "nameEn": "Family",
+   "nameZhTW": "家庭雪道",
    "level": "beginner",
    "lengthM": 500,
    "maxSlopeDeg": 15,
@@ -176,5 +182,48 @@
    "en": "Adult = high school and older; child = elementary and junior high; senior = 60+. Preschoolers free. Web prices ¥100 cheaper. ¥500 refundable IC card deposit. Season pass for high school students ¥36,400.",
    "zhTW": "成人為高中生以上；兒童為國小及國中生；長者為60歲以上。學齡前兒童免費。網路購票便宜100日圓。另需500日圓IC卡押金（可退）。高中生季票36,400日圓。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Jotetsu Bus",
+     "zhTW": "定鐵巴士"
+    },
+    "from": {
+     "en": "JR Sapporo Station",
+     "zhTW": "JR札幌站前"
+    },
+    "to": {
+     "en": "Fujino 4-jo 11-chome",
+     "zhTW": "藤野4條11丁目"
+    },
+    "note": {
+     "en": "Buses for Fujino 4-11, Fujino-nishi-dori or Toyotaki; 5 min walk",
+     "zhTW": "搭往藤野4條11丁目、藤野西通或豐瀧方向；步行約5分鐘"
+    },
+    "url": "https://www.fujino-yagai-sports.jp/winter/access"
+   },
+   {
+    "operator": {
+     "en": "Jotetsu Bus",
+     "zhTW": "定鐵巴士"
+    },
+    "from": {
+     "en": "Makomanai Station",
+     "zhTW": "地下鐵真駒內站前"
+    },
+    "to": {
+     "en": "Fujino 4-jo 11-chome",
+     "zhTW": "藤野4條11丁目"
+    },
+    "note": {
+     "en": "Or get off at Fujino 3-jo 11-chome (Jozankei/Toyotaki buses), 15 min walk",
+     "zhTW": "或於藤野3條11丁目下車（定山溪／豐瀧方向），步行約15分鐘"
+    },
+    "url": "https://www.fujino-yagai-sports.jp/winter/access"
+   }
+  ],
+  "source": "https://www.fujino-yagai-sports.jp/winter/access"
  }
 }

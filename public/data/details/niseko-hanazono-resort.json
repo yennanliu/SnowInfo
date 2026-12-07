@@ -14,6 +14,7 @@
   {
    "name": "羊蹄サンセット",
    "nameEn": "Yotei Sunset",
+   "nameZhTW": "羊蹄夕陽",
    "level": "intermediate",
    "lengthM": 1238,
    "maxSlopeDeg": 29,
@@ -25,6 +26,7 @@
   {
    "name": "パラレルコース",
    "nameEn": "Parallel",
+   "nameZhTW": "平行雪道",
    "level": "intermediate",
    "lengthM": 575,
    "maxSlopeDeg": 20,
@@ -36,6 +38,7 @@
   {
    "name": "マンゴーサラダ",
    "nameEn": "Mango Salad",
+   "nameZhTW": "芒果沙拉",
    "level": "beginner",
    "lengthM": 800,
    "maxSlopeDeg": 8,
@@ -47,6 +50,7 @@
   {
    "name": "接続コース",
    "nameEn": "Connector",
+   "nameZhTW": "連接雪道",
    "level": "intermediate",
    "lengthM": 257,
    "maxSlopeDeg": 24,
@@ -58,6 +62,7 @@
   {
    "name": "ステアウェイ・トゥ・ヘブン",
    "nameEn": "Stairway to Heaven",
+   "nameZhTW": "天堂階梯",
    "level": "intermediate",
    "lengthM": 1200,
    "maxSlopeDeg": 26,
@@ -69,6 +74,7 @@
   {
    "name": "シルバードリーム",
    "nameEn": "Silver Dream",
+   "nameZhTW": "銀色夢想",
    "level": "intermediate",
    "lengthM": 2700,
    "maxSlopeDeg": 20,
@@ -80,6 +86,7 @@
   {
    "name": "クリスタルガーデン",
    "nameEn": "Crystal Garden",
+   "nameZhTW": "水晶花園",
    "level": "intermediate",
    "lengthM": 1047,
    "maxSlopeDeg": 17,
@@ -91,6 +98,7 @@
   {
    "name": "レジェンド・オブ・シンヤ",
    "nameEn": "Legend of Shinya",
+   "nameZhTW": "Legend of Shinya",
    "level": "advanced",
    "lengthM": 896,
    "maxSlopeDeg": 30,
@@ -102,6 +110,7 @@
   {
    "name": "コリーズフォリー",
    "nameEn": "Colly's Folly",
+   "nameZhTW": "Colly's Folly",
    "level": "intermediate",
    "lengthM": 550,
    "maxSlopeDeg": 22,
@@ -113,6 +122,7 @@
   {
    "name": "ジューシーフルーツ",
    "nameEn": "Juicy Fruit",
+   "nameZhTW": "多汁水果",
    "level": "beginner",
    "lengthM": 800,
    "maxSlopeDeg": 12,
@@ -124,6 +134,7 @@
   {
    "name": "ストンピンググラウンド",
    "nameEn": "Stomping Ground",
+   "nameZhTW": "Stomping Ground",
    "level": "intermediate",
    "lengthM": 624,
    "maxSlopeDeg": 25,
@@ -135,6 +146,7 @@
   {
    "name": "連絡コース",
    "nameEn": "Link",
+   "nameZhTW": "連絡雪道",
    "level": "beginner",
    "lengthM": 281,
    "maxSlopeDeg": 10,
@@ -243,5 +255,97 @@
    "en": "Regular-period window prices (Dec 12-23, Mar 1-22). Peak (Dec 24 - Feb 28) day pass ¥12,500; early and spring seasons cheaper. Online prices are about 5% lower. Child = 4-12 (3 and under free); senior price also applies to 65+ and junior high students.",
    "zhTW": "以上為一般期間（12/12-23、3/1-22）窗口價。旺季（12/24-2/28）一日券12,500日圓；初雪期與春雪期較便宜。網購約便宜5%。兒童為4-12歲（3歲以下免費）；長者價適用65歲以上及國中生。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "HANAZONO Shuttle",
+     "zhTW": "花園接駁巴士"
+    },
+    "from": {
+     "en": "Hirafu Welcome Center",
+     "zhTW": "比羅夫Welcome Center"
+    },
+    "to": {
+     "en": "HANAZONO 308",
+     "zhTW": "HANAZONO 308"
+    },
+    "minutes": 28,
+    "free": true,
+    "note": {
+     "en": "Free for everyone; 2 an hour; Nov 28, 2026 to Apr 11, 2027",
+     "zhTW": "所有人免費；每小時2班；2026年11月28日至2027年4月11日"
+    },
+    "url": "https://hanazononiseko.com/ja/winter/resort/access"
+   },
+   {
+    "operator": {
+     "en": "Park Hyatt Shuttle",
+     "zhTW": "柏悅酒店接駁巴士"
+    },
+    "from": {
+     "en": "JR Kutchan Station",
+     "zhTW": "JR俱知安站"
+    },
+    "to": {
+     "en": "Park Hyatt Niseko HANAZONO",
+     "zhTW": "二世谷花園柏悅酒店"
+    },
+    "minutes": 40,
+    "free": true,
+    "note": {
+     "en": "No reservation needed; about every 70 min",
+     "zhTW": "免預約；約每70分鐘一班"
+    },
+    "url": "https://hanazononiseko.com/ja/winter/resort/access"
+   },
+   {
+    "operator": {
+     "en": "Niseko Snow Express",
+     "zhTW": "Niseko Snow Express"
+    },
+    "from": {
+     "en": "New Chitose Airport",
+     "zhTW": "新千歲機場"
+    },
+    "to": {
+     "en": "Nikko Style Niseko HANAZONO",
+     "zhTW": "Nikko Style Niseko HANAZONO"
+    },
+    "minutes": 150,
+    "reservation": true,
+    "note": {
+     "en": "Daily, Jan 1 to Feb 28, 2027",
+     "zhTW": "2027年1月1日至2月28日每日運行"
+    },
+    "url": "https://hanazononiseko.com/ja/winter/resort/access"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Resort Liner",
+     "zhTW": "北海道Resort Liner"
+    },
+    "from": {
+     "en": "New Chitose Airport",
+     "zhTW": "新千歲機場"
+    },
+    "to": {
+     "en": "Hirafu (some trips direct to HANAZONO)",
+     "zhTW": "比羅夫（部分班次直達花園）"
+    },
+    "minutes": 210,
+    "adult": 6000,
+    "child": 5000,
+    "reservation": true,
+    "note": {
+     "en": "From Hirafu, change to the free HANAZONO Shuttle",
+     "zhTW": "於比羅夫轉乘免費花園接駁巴士"
+    },
+    "url": "https://www.access-n.jp/winter2026/skibus/detail/101chitose_rusutsu_niseko.html"
+   }
+  ],
+  "source": "https://hanazononiseko.com/ja/winter/resort/access"
  }
 }

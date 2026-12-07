@@ -1,11 +1,13 @@
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { markersFor } from '../components/mapMarkers';
-import { Courses, GettingThere, LiveCams, TicketPrices } from '../components/ResortExtras';
+import { BusRoutes, Courses, GettingThere, LiveCams, TicketPrices } from '../components/ResortExtras';
 import { ResortMap } from '../components/ResortMap';
 import { SnowChart } from '../components/SnowChart';
 import { SnowDepthMeter } from '../components/SnowDepthMeter';
 import { StatusBadge } from '../components/StatusBadge';
+import { WeatherOutlook, type OutlookState } from '../components/WeatherOutlook';
+import { loadOutlook, type OutlookDeps } from '../data/outlook';
 import { daysBetween } from '../date';
 import { coursesFromRuns, loadDetails, type ResortDetails } from '../data/details';
 import { LEGEND, legendKey, loadPistes, type Lift, type PisteData, type Run } from '../data/pistes';
@@ -15,6 +17,9 @@ import { displayName, formatFullDate, placeName, t, type Lang } from '../i18n';
 import type { Resort } from '../types';
 import type { WeatherState } from './ResortList';
 
+/** Same as <title> in index.html. */
+export const SITE_TITLE = 'SnowInfo — Japan Ski Resorts';
+
 interface Props {
   view: ResortView | undefined;
   weather: WeatherState;
@@ -23,7 +28,19 @@ interface Props {
   today: string;
   /** Link back to the list, keeping its filters. */
   backHref: string;
+  /** How the live outlook is fetched; tests pass their own. */
+  outlookDeps?: OutlookDeps;
 }
+
+function browserStorage(): Storage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+const defaultOutlookDeps = (): OutlookDeps => ({ fetchFn: (u) => fetch(u), storage: browserStorage(), now: () => new Date() });
 
 function countdown(resort: Resort, today: string, lang: Lang): string | null {
   const s = resort.season;
@@ -38,7 +55,7 @@ function countdown(resort: Resort, today: string, lang: Lang): string | null {
   return n === 1 ? t(lang, 'detail.closesTomorrow') : t(lang, 'detail.closesIn', { n });
 }
 
-export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
+export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps }: Props) {
   const markers = useMemo(() => (view ? markersFor([view], lang) : []), [view, lang]);
   const id = view?.resort.id;
   const [pisteData, setPisteData] = useState<PisteData | null>(null);
@@ -59,6 +76,31 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
       current = false;
     };
   }, [id]);
+  // The tab and bookmark title name the resort; the site title comes back on leaving.
+  const titleName = view ? displayName(view.resort, lang).primary : null;
+  useEffect(() => {
+    if (!titleName) return;
+    document.title = `${titleName} — SnowInfo`;
+    return () => {
+      document.title = SITE_TITLE;
+    };
+  }, [titleName]);
+  const lat = view?.resort.location.lat;
+  const lon = view?.resort.location.lon;
+  const [outlook, setOutlook] = useState<OutlookState>({ status: 'loading' });
+  useEffect(() => {
+    let current = true;
+    setOutlook({ status: 'loading' });
+    if (id && lat !== undefined && lon !== undefined) {
+      loadOutlook(id, { lat, lon }, today, outlookDeps ?? defaultOutlookDeps()).then(
+        (o) => current && setOutlook({ status: 'ready', outlook: o }),
+        () => current && setOutlook({ status: 'error' }),
+      );
+    }
+    return () => {
+      current = false;
+    };
+  }, [id, lat, lon, today, outlookDeps]);
   const osmCourses = useMemo(() => (pisteData ? coursesFromRuns(pisteData) : []), [pisteData]);
   const back = <a href={backHref} class="back-link">{t(lang, 'detail.back')}</a>;
   if (!view) {
@@ -151,6 +193,8 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
           )
         )}
 
+        <WeatherOutlook state={outlook} lang={lang} at={resort.location} />
+
         {details && details.liveCams.length > 0 && <LiveCams cams={details.liveCams} lang={lang} />}
 
         <section class="panel">
@@ -209,6 +253,9 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
         ) : (
           osmCourses.length > 0 && <Courses courses={osmCourses} lang={lang} />
         )}
+
+        {/* Wide table, so it sits in the main column rather than beside "Getting there". */}
+        {details?.bus && <BusRoutes bus={details.bus} lang={lang} today={today} />}
 
         {hasAbout && (
           <section class="panel">

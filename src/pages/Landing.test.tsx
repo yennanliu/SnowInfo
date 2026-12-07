@@ -1,10 +1,14 @@
-import { fireEvent, render, screen } from '@testing-library/preact';
+import { fireEvent, render, screen, within } from '@testing-library/preact';
 import { Landing } from './Landing';
 import type { ResortView } from '../filters';
 import { makeResort } from '../test/fixtures';
 import type { SnowStatus } from '../types';
 
-vi.mock('../components/ResortMap', () => ({ ResortMap: () => <div data-testid="map" /> }));
+vi.mock('../components/ResortMap', () => ({
+  ResortMap: ({ markers }: { markers: { title: string }[] }) => (
+    <div data-testid="map">{markers.map((m) => m.title).join(',')}</div>
+  ),
+}));
 
 const view = (id: string, en: string, status: SnowStatus, depth: number | null): ResortView => ({
   resort: makeResort({ id, name: { ja: id, en } }),
@@ -56,6 +60,30 @@ describe('Landing', () => {
     fireEvent.input(screen.getByRole('searchbox', { name: 'Find a resort' }), { target: { value: 'furano' } });
     fireEvent.submit(screen.getByRole('search'));
     expect(window.location.hash).toBe('#/resorts?q=furano');
+  });
+
+  it('filters the map by status and fresh snow, and links to the same view in the list', () => {
+    const fresh = { ...view('k', 'Kiroro', 'ready_to_open', 40), resort: makeResort({ id: 'k', name: { ja: 'k', en: 'Kiroro' }, region: 'tohoku' }) };
+    fresh.conditions!.snowfall7dCm = 30;
+    render(<Landing state={{ status: 'ready', views: [...views, fresh] }} weather={weather} lang="en" />);
+    const map = screen.getByTestId('map');
+    expect(map.textContent).toBe('Asahidake,Furano,Biei,Kiroro');
+    const filters = screen.getByRole('group', { name: 'Filter the map' });
+
+    fireEvent.click(within(filters).getByRole('button', { name: /^Open/ }));
+    expect(map.textContent).toBe('Asahidake,Furano');
+    expect(screen.getByText('Showing 2 of 4')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Open in the list/ }).getAttribute('href')).toBe('#/resorts?status=open&view=map');
+
+    fireEvent.click(within(filters).getByRole('button', { name: /^Open/ }));
+    fireEvent.click(within(filters).getByRole('button', { name: /Fresh snow/ }));
+    expect(map.textContent).toBe('Kiroro');
+
+    fireEvent.click(within(filters).getByRole('button', { name: /Fresh snow/ }));
+    fireEvent.change(within(filters).getByRole('combobox', { name: 'Region' }), { target: { value: 'hokkaido' } });
+    expect(map.textContent).toBe('Asahidake,Furano,Biei');
+    fireEvent.click(screen.getByRole('button', { name: 'Show all' }));
+    expect(map.textContent).toBe('Asahidake,Furano,Biei,Kiroro');
   });
 
   it('still shows the headline while resorts load', () => {

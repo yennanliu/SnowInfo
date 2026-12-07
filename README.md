@@ -4,6 +4,7 @@ A static, frontend-only website for Japan's ski resorts: season dates, snow stat
 
 - Design: [doc/design-doc.en.md](doc/design-doc.en.md) · [繁體中文](doc/design-doc.zh-tw.md)
 - Plan: [doc/plan.en.md](doc/plan.en.md) · [繁體中文](doc/plan.zh-tw.md)
+- Ideas for what to add next: [doc/roadmap.en.md](doc/roadmap.en.md) · [繁體中文](doc/roadmap.zh-tw.md)
 - Resort data: [data/resort-list.csv](data/resort-list.csv) ([how to maintain it](data/README.md))
 
 ## Develop
@@ -17,6 +18,7 @@ npm run lint           # ESLint
 npm run validate-data  # checks data/resort-list.csv and status-overrides.json
 npm run e2e            # Playwright smoke + accessibility tests (desktop and mobile)
 npm run build          # production build in dist/
+npm run og-image       # re-renders public/og-image.jpg (the link preview) from scripts/og/og-image.html
 ```
 
 `public/data/resorts.json` is generated from `data/resort-list.csv` before every `dev` and `build`; do not edit it by hand.

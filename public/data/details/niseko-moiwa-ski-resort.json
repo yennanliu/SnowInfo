@@ -6,6 +6,7 @@
   {
    "name": "Giant Run",
    "nameEn": "Giant Run",
+   "nameZhTW": "巨人雪道",
    "level": "advanced",
    "lengthM": 600,
    "feature": {
@@ -16,6 +17,7 @@
   {
    "name": "Expert Run",
    "nameEn": "Expert Run",
+   "nameZhTW": "高手雪道",
    "level": "advanced",
    "lengthM": 800,
    "feature": {
@@ -26,6 +28,7 @@
   {
    "name": "Shirakaba Slope (A)",
    "nameEn": "Shirakaba Slope (A)",
+   "nameZhTW": "白樺雪坡 (A)",
    "level": "advanced",
    "lengthM": 500,
    "feature": {
@@ -36,6 +39,7 @@
   {
    "name": "Shirakaba Slope (B)",
    "nameEn": "Shirakaba Slope (B)",
+   "nameZhTW": "白樺雪坡 (B)",
    "level": "advanced",
    "lengthM": 500,
    "feature": {
@@ -46,6 +50,7 @@
   {
    "name": "Forest Run",
    "nameEn": "Forest Run",
+   "nameZhTW": "森林雪道",
    "level": "intermediate",
    "lengthM": 600,
    "feature": {
@@ -56,6 +61,7 @@
   {
    "name": "Sky Slope",
    "nameEn": "Sky Slope",
+   "nameZhTW": "天空雪坡",
    "level": "intermediate",
    "lengthM": 2000,
    "feature": {
@@ -66,6 +72,7 @@
   {
    "name": "Main Burn",
    "nameEn": "Main Burn",
+   "nameZhTW": "主雪道",
    "level": "intermediate",
    "lengthM": 1200,
    "feature": {
@@ -76,6 +83,7 @@
   {
    "name": "Fairy Tale",
    "nameEn": "Fairy Tale",
+   "nameZhTW": "童話雪道",
    "level": "beginner",
    "lengthM": 400,
    "feature": {
@@ -86,6 +94,7 @@
   {
    "name": "Sky Slope",
    "nameEn": "Sky Slope (novice)",
+   "nameZhTW": "天空雪坡",
    "level": "beginner",
    "lengthM": 2000,
    "feature": {
@@ -183,5 +192,30 @@
    "en": "Regular-season prices (19 Dec-28 Feb). Early season (to 18 Dec) and spring (from 3 Mar) are cheaper; web prices about 10% off. Adult 19-64; senior 65+; child = 7-15 (season pass: 7-12); students 16-18 day pass ¥11,000. Preschoolers free.",
    "zhTW": "以上為一般期價格（12/19-2/28）。早季（至12/18）與春季（3/3起）較便宜；網路購票約九折。成人19-64歲；長者65歲以上；兒童為7-15歲（季票為7-12歲）；16-18歲學生一日券11,000日圓。學齡前兒童免費。"
   }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hokkaido Resort Liner",
+     "zhTW": "北海道Resort Liner"
+    },
+    "from": {
+     "en": "New Chitose Airport / Sapporo",
+     "zhTW": "新千歲機場／札幌"
+    },
+    "to": {
+     "en": "Hotel Kanronomori",
+     "zhTW": "甘露之森飯店"
+    },
+    "minutes": 180,
+    "note": {
+     "en": "Then about 3 min by taxi (15 min on foot)",
+     "zhTW": "再搭計程車約3分鐘（步行約15分鐘）"
+    },
+    "url": "https://niseko-moiwa.jp/about-moiwa/"
+   }
+  ],
+  "source": "https://niseko-moiwa.jp/about-moiwa/"
  }
 }

@@ -21,6 +21,14 @@ function row(over: Partial<Record<string, string>> = {}): Record<string, string>
     trail_map_image: '',
     trail_map_pdf: '',
     trail_map_page: '',
+    intro_en: '',
+    intro_zh_tw: '',
+    elevation_base_m: '',
+    elevation_top_m: '',
+    runs: '',
+    lifts: '',
+    longest_run_km: '',
+    facts_source: '',
     notes: '',
     checked_at: '2026-12-07',
   };
@@ -83,6 +91,23 @@ describe('rowToResort', () => {
     expect(rowToResort(row()).trailMap).toBeUndefined();
   });
 
+  it('maps the intro and whichever stats are known, with their sources', () => {
+    const r = rowToResort(row({
+      intro_en: 'Three peaks and 37 courses.',
+      intro_zh_tw: '橫跨三座山，共37條雪道。',
+      elevation_top_m: '994',
+      runs: '37',
+      longest_run_km: '3.5',
+      facts_source: 'https://rusutsu.com/trail-map/ https://rusutsu.com/x.jpg',
+    }));
+    expect(r.intro).toEqual({ en: 'Three peaks and 37 courses.', zhTW: '橫跨三座山，共37條雪道。' });
+    expect(r.elevation).toEqual({ top: 994 });
+    expect(r.stats).toEqual({ runs: 37, longestRunKm: 3.5 });
+    expect(r.factsSource).toEqual(['https://rusutsu.com/trail-map/', 'https://rusutsu.com/x.jpg']);
+    const bare = rowToResort(row());
+    expect([bare.intro, bare.elevation, bare.stats, bare.factsSource]).toEqual([undefined, undefined, undefined, undefined]);
+  });
+
   it('has no season dates when the resort is not operating', () => {
     const r = rowToResort(row({ season_2026_27: 'not_operating', season_note: 'Late December 2026 until March 2027' }));
     expect(r.season).toBeNull();
@@ -104,6 +129,23 @@ describe('validateRows', () => {
     );
     expect(errors.join('\n')).toMatch(/\(a\): trail_map_image must start with https/);
     expect(errors.join('\n')).toMatch(/\(b\): trail_map_page is required when trail_map_image or trail_map_pdf is set/);
+  });
+
+  it('checks intros come in both languages, stats are numbers, and facts have a source', () => {
+    const errors = validateRows(
+      [
+        row({ id: 'a', intro_en: 'Only English.', facts_source: 'https://x.jp/' }),
+        row({ id: 'b', name_ja: 'b', runs: 'many', lifts: '2.5', facts_source: 'https://x.jp/' }),
+        row({ id: 'c', name_ja: 'c', elevation_base_m: '900', elevation_top_m: '400', facts_source: 'https://x.jp/' }),
+        row({ id: 'd', name_ja: 'd', runs: '5' }),
+      ],
+      CSV_COLUMNS,
+    ).join('\n');
+    expect(errors).toMatch(/\(a\): intro_en and intro_zh_tw must both be set or both empty/);
+    expect(errors).toMatch(/\(b\): runs must be a whole number/);
+    expect(errors).toMatch(/\(b\): lifts must be a whole number/);
+    expect(errors).toMatch(/\(c\): elevation_top_m must be above elevation_base_m/);
+    expect(errors).toMatch(/\(d\): facts_source is required when an intro or stats are set/);
   });
 
   it('rejects a wrong header', () => {

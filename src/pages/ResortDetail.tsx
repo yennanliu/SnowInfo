@@ -1,3 +1,4 @@
+import { Fragment } from 'preact';
 import { useMemo } from 'preact/hooks';
 import { markersFor } from '../components/mapMarkers';
 import { ResortMap } from '../components/ResortMap';
@@ -6,7 +7,7 @@ import { SnowDepthMeter } from '../components/SnowDepthMeter';
 import { StatusBadge } from '../components/StatusBadge';
 import { daysBetween } from '../date';
 import type { ResortView } from '../filters';
-import { seasonSummary } from '../format';
+import { aboutFacts, hostOf, seasonSummary } from '../format';
 import { displayName, formatFullDate, placeName, t, type Lang } from '../i18n';
 import type { Resort } from '../types';
 import type { WeatherState } from './ResortList';
@@ -53,7 +54,12 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
   );
   const tm = resort.trailMap;
   const intro = resort.intro ? (lang === 'en' ? resort.intro.en : resort.intro.zhTW) : null;
-  const hasAbout = Boolean(intro || resort.elevation || resort.stats);
+  const facts = aboutFacts(resort);
+  // One link per site, even when several of its pages were used.
+  const sources = (resort.factsSource ?? []).filter(
+    (url, i, all) => all.findIndex((u) => hostOf(u) === hostOf(url)) === i,
+  );
+  const hasAbout = Boolean(intro || facts.length);
   const countdownText = countdown(resort, today, lang);
 
   return (
@@ -157,20 +163,24 @@ export function ResortDetail({ view, weather, lang, today, backHref }: Props) {
           <section class="panel">
             <h2>{t(lang, 'detail.about')}</h2>
             {intro && <p>{intro}</p>}
-            <dl class="stats">
-              {resort.elevation && (
-                <div><dt>{t(lang, 'detail.elevation')}</dt><dd>{`${resort.elevation.base}–${resort.elevation.top} m`}</dd></div>
-              )}
-              {resort.stats && (
-                <>
-                  <div><dt>{t(lang, 'detail.runs')}</dt><dd>{resort.stats.runs}</dd></div>
-                  <div><dt>{t(lang, 'detail.lifts')}</dt><dd>{resort.stats.lifts}</dd></div>
-                  {resort.stats.longestRunKm !== undefined && (
-                    <div><dt>{t(lang, 'detail.longest')}</dt><dd>{`${resort.stats.longestRunKm} km`}</dd></div>
-                  )}
-                </>
-              )}
-            </dl>
+            {facts.length > 0 && (
+              <dl class="stats">
+                {facts.map(([key, value]) => (
+                  <div key={key}><dt>{t(lang, key)}</dt><dd>{value}</dd></div>
+                ))}
+              </dl>
+            )}
+            {sources.length > 0 && (
+              <p class="muted">
+                {t(lang, 'detail.factsSource')}{' '}
+                {sources.map((url, i) => (
+                  <Fragment key={url}>
+                    {i > 0 && ' · '}
+                    <a href={url} target="_blank" rel="noopener">{hostOf(url)}</a>
+                  </Fragment>
+                ))}
+              </p>
+            )}
           </section>
         )}
 

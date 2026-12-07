@@ -33,6 +33,11 @@ Of the 126 Hokkaido rows, 112 have a planned season, 12 are unconfirmed, and 2 a
 | `trail_map_image` | No | Direct link to the official course map image on the resort's own site (linked, never copied) |
 | `trail_map_pdf` | No | Direct link to the official course map PDF |
 | `trail_map_page` | With either of the above | Official page that shows the course map |
+| `intro_en`, `intro_zh_tw` | No, but both or neither | One or two sentences about the ski area, written by us from its official site |
+| `elevation_base_m`, `elevation_top_m` | No | Base and summit elevation in metres, whole numbers; summit must be above base |
+| `runs`, `lifts` | No | Number of courses and lifts (rope tows count as lifts), whole numbers |
+| `longest_run_km` | No | Longest course in km |
+| `facts_source` | When any of the six above is set | Official page(s) the intro and numbers come from, separated by spaces |
 | `notes` | No | Anything a maintainer should check |
 | `checked_at` | Yes | Date the row was last checked, `YYYY-MM-DD` |
 
@@ -52,6 +57,8 @@ Trail map columns were filled on 2026-12-07 for 45 resorts, from official sites 
 - Keep romaji for kana-only names that have no standard Chinese form, e.g. Horotachi滑雪場.
 
 A native zh-TW speaker should review them once. Replace them with NAVITIME's names when NAVITIME rows are added.
+
+Intros and facts were filled on 2026-12-07 from official sites and town pages only: 102 rows have an intro, 62 a run count, 60 a lift count, 54 a longest run, 12 a summit and 7 a base elevation. Each value is copied as the site states it; a field is left empty when the site doesn't state it, rather than taken from another source. Some counts were read off the course map where the page gives no total. `consadole-niki-ski-park` has no intro because its site says too little. The 23 rows with no official site have no intro either. The zh-TW intros should get the same native review as the names.
 
 Rows with a `notes` value need a human check. Four Hokkaido rows have season text that says "January 2026" for the 2026–27 season, which is probably a typo for 2027.
 

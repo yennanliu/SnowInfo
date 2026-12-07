@@ -158,10 +158,11 @@ interface Resort {
   prefecture: string;               // 'Hokkaido'
   subRegion?: string;               // 後志、上川…
   location: { lat: number; lon: number };
-  elevation?: { base: number; top: number };   // 公尺
-  stats?: { runs: number; lifts: number; longestRunKm?: number };
+  elevation?: { base?: number; top?: number };   // 公尺
+  stats?: { runs?: number; lifts?: number; longestRunKm?: number };
   season: { plannedOpen: string; plannedClose: string };  // ISO 日期
-  intro: { en: string; zhTW: string };
+  intro?: { en: string; zhTW: string };
+  factsSource?: string[];          // official pages the intro and stats come from
   trailMap?: { imageUrl?: string; pdfUrl?: string; officialPage: string };
   website: string;
   listedOn: ('navitime' | 'snowjapan-hokkaido')[];   // 收錄依據
@@ -235,7 +236,7 @@ Open-Meteo 接受以逗號分隔的 `latitude`、`longitude` 清單。用戶端�
 | 雪季 | 預定開場／關閉日、倒數天數 |
 | 目前雪況 | 估計積雪、7 日降雪、未來 3 日預報降雪、氣溫；積雪與開場所需約 30 cm 的比較長條；每日降雪圖（過去 7 日、今天、未來 3 日）；資料時間 |
 | 雪道地圖 | 官方雪道圖（可放大）或官方 PDF 連結；下方為以雪場為中心、疊加 OpenSnowMap 雪道圖層的 Leaflet 地圖 |
-| 簡介 | 介紹、標高、雪道數、纜車數、最長雪道（有資料時） |
+| 簡介 | 介紹、山腳與山頂標高、垂直落差、雪道數、纜車數、最長雪道（各項有資料時才顯示）；附上資料來源的官網連結 |
 | 連結 | 官網、資料來源、最後檢查日期 |
 
 ### 設計原則

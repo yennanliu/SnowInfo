@@ -37,8 +37,11 @@ export interface Resort {
   checkedAt: string;
   /** Filled from official sites in data batches A and B; absent until then. */
   intro?: { en: string; zhTW: string };
-  elevation?: { base: number; top: number };
-  stats?: { runs: number; lifts: number; longestRunKm?: number };
+  /** Metres; either may be unknown. */
+  elevation?: { base?: number; top?: number };
+  stats?: { runs?: number; lifts?: number; longestRunKm?: number };
+  /** Official pages the intro, elevation and stats come from. */
+  factsSource?: string[];
   trailMap?: { imageUrl?: string; pdfUrl?: string; officialPage: string };
 }
 

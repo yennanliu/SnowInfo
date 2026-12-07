@@ -1,14 +1,19 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
-import type { LayerGroup, Map as LeafletMap, TileLayer } from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import { LIFT_STYLE, pisteBounds, RUN_STYLE, type Lift, type PisteData, type Run } from '../data/pistes';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { Map as MapLibreMap, Marker, Popup } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+// MapLibre loads its worker from next to its own module, which bundling breaks; ship it as an asset instead.
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import { pisteBounds, type Lift, type PisteData, type Run } from '../data/pistes';
 import type { Lang } from '../i18n';
 import { SNOW_STATUSES } from '../types';
+import { useDarkTheme } from '../useDarkTheme';
 import { chooseBasemaps, googleCopyright, GOOGLE_KEY, type Basemap } from './basemaps';
-import { flagHtml, MAP_TILES, type MarkerData } from './mapMarkers';
+import { flagHtml, type MarkerData } from './mapMarkers';
+import { buildStyle, pisteGeoJSON, type BaseKind } from './mapStyle';
 
-type Leaflet = typeof import('leaflet');
+type MapLibre = typeof import('maplibre-gl');
 export type Bounds = [[number, number], [number, number]];
+type Basemaps = { standard: Basemap; terrain: Basemap | null; photo: Basemap | null };
 
 interface Props {
   markers: MarkerData[];
@@ -17,8 +22,10 @@ interface Props {
   pisteData?: PisteData | null;
   runLabel?: (r: Run) => string;
   liftLabel?: (l: Lift) => string;
-  /** Names for the base-layer switch (standard / terrain). Without them there is no switch. */
+  /** Names for the base-map switch. Without them there is no switch. */
   layerNames?: { standard: string; photo: string; terrain: string };
+  /** Label for a 3D terrain toggle; without it there is none. */
+  threeD?: string;
   /** On touch screens, let one finger scroll the page until the map is tapped. */
   tapToMove?: string;
   /** Fixed view. */
@@ -33,13 +40,20 @@ interface Props {
   label: string;
   /** Flag colours to explain, e.g. on the list map. */
   legend?: { title: string; items: { status: string; label: string }[] };
-  /** Language of Google's map labels. */
+  /** Language of the map labels. */
   lang: Lang;
   class?: string;
 }
 
-/** Japan, roughly centred so Hokkaido to Kyushu fits. */
-const JAPAN: [number, number] = [38.5, 138.5];
+/** [[lat, lon], [lat, lon]] -> [[west, south], [east, north]]. */
+const lngLatBounds = (b: Bounds): [[number, number], [number, number]] => [
+  [Math.min(b[0][1], b[1][1]), Math.min(b[0][0], b[1][0])],
+  [Math.max(b[0][1], b[1][1]), Math.max(b[0][0], b[1][0])],
+];
+const markerBounds = (ms: MarkerData[]): Bounds => [
+  [Math.min(...ms.map((m) => m.lat)), Math.min(...ms.map((m) => m.lon))],
+  [Math.max(...ms.map((m) => m.lat)), Math.max(...ms.map((m) => m.lon))],
+];
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text = ''): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -63,179 +77,244 @@ function popupContent(m: MarkerData): HTMLElement {
 }
 
 const STATUS_RANK = Object.fromEntries(SNOW_STATUSES.map((s, i) => [s, i])) as Record<string, number>;
-
-const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-
-/** Keeps Google's required credit in step with the area on screen. */
-function trackGoogleCredit(map: LeafletMap, google: NonNullable<Basemap['google']>, isActive: () => boolean) {
-  let shown = '';
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const update = () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      const b = map.getBounds();
-      const box = { north: b.getNorth(), south: b.getSouth(), east: b.getEast(), west: b.getWest() };
-      void googleCopyright(google, Math.round(map.getZoom()), box, (u) => fetch(u)).then((text) => {
-        const next = text && isActive() ? escapeHtml(text) : '';
-        if (next === shown) return;
-        if (shown) map.attributionControl.removeAttribution(shown);
-        if (next) map.attributionControl.addAttribution(next);
-        shown = next;
-      }).catch(() => {});
-    }, 300);
-  };
-  map.on('moveend baselayerchange', update);
-  update();
-}
-
+const EMPTY_STYLE = { version: 8 as const, sources: {}, layers: [] };
 const isTouch = () => typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+const flagSize = (zoom: number) => (zoom < 7 ? 'small' : zoom < 9 ? 'medium' : 'large');
 
 export function ResortMap({
-  markers, pistes = false, pisteData = null, runLabel, liftLabel, layerNames, tapToMove,
+  markers, pistes = false, pisteData = null, runLabel, liftLabel, layerNames, threeD, tapToMove,
   center, zoom = 5, bounds, fitToMarkers = false, viewKey = '', label, legend, lang, class: className,
 }: Props) {
   const box = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState<{ L: Leaflet; map: LeafletMap; layer: LayerGroup; pisteLayer: LayerGroup; snowMap: TileLayer | null } | null>(null);
+  const [ready, setReady] = useState<{ ml: MapLibre; map: MapLibreMap } | null>(null);
+  const [maps, setMaps] = useState<Basemaps | null>(null);
+  const [kind, setKind] = useState<BaseKind>('standard');
+  const [tilted, setTilted] = useState(false);
+  const [styleTick, setStyleTick] = useState(0);
   const [locked, setLocked] = useState(false);
+  const [credit, setCredit] = useState('');
+  const dark = useDarkTheme();
   const boundsKey = bounds ? bounds.flat().join(',') : '';
 
-  // Create the map once per view setting; markers and runs are updated separately below.
+  // Create the map once per view setting; style, flags and runs are updated separately below.
   useEffect(() => {
     let cancelled = false;
-    let map: LeafletMap | null = null;
-    void import('leaflet').then((L) => {
+    let map: MapLibreMap | null = null;
+    void import('maplibre-gl').then((ml) => {
       if (cancelled || !box.current) return;
+      ml.setWorkerUrl(new URL(workerUrl, document.baseURI).href);
       const lock = Boolean(tapToMove) && isTouch();
-      // Quarter zoom steps let all of Japan fill the map instead of snapping to a wider view.
-      map = L.map(box.current, { preferCanvas: true, dragging: !lock, tapHold: false, zoomSnap: 0.25 });
-      if (center) map.setView(center, zoom);
-      else if (bounds) map.fitBounds(bounds);
-      else map.setView(JAPAN, 5);
-      const created = map;
-      // Google needs a session first; the map, flags and runs show while it loads.
-      void chooseBasemaps({ key: GOOGLE_KEY, lang, layers: Boolean(layerNames), fetchFn: (u, init) => fetch(u, init) }).then((maps) => {
-        if (cancelled) return;
-        const tiles = (b: Basemap) =>
-          L.tileLayer(b.url, {
-            attribution: b.attribution,
-            maxZoom: b.maxZoom,
-            ...(b.subdomains ? { subdomains: b.subdomains } : {}),
-            ...(b.minNativeZoom !== undefined ? { minNativeZoom: b.minNativeZoom } : {}),
-            ...(b.maxNativeZoom !== undefined ? { maxNativeZoom: b.maxNativeZoom } : {}),
-          });
-        const standard = tiles(maps.standard).addTo(created);
-        standard.bringToBack();
-        const terrain = maps.terrain ? tiles(maps.terrain) : null;
-        const photo = maps.photo ? tiles(maps.photo) : null;
-        if (layerNames && terrain && photo) {
-          L.control.layers(
-            { [layerNames.standard]: standard, [layerNames.photo]: photo, [layerNames.terrain]: terrain },
-            {},
-            { position: 'topright' },
-          ).addTo(created);
-        }
-        const google = maps.standard.google;
-        if (google) {
-          created.getContainer().classList.add('map--google');
-          trackGoogleCredit(created, google, () => created.hasLayer(standard) || Boolean(terrain && created.hasLayer(terrain)));
-        }
+      const created = new ml.Map({
+        container: box.current,
+        style: EMPTY_STYLE,
+        ...(center ? { center: [center[1], center[0]] as [number, number], zoom: zoom - 1 } : {}),
+        ...(!center && bounds ? { bounds: lngLatBounds(bounds) } : {}),
+        ...(!center && !bounds ? { center: [138.5, 38.5] as [number, number], zoom: 4 } : {}),
+        attributionControl: { compact: true },
+        dragRotate: false,
+        pitchWithRotate: false,
+        touchPitch: false,
+        maxPitch: 70,
+        renderWorldCopies: false,
+        dragPan: !lock,
       });
-      const snowMap = pistes
-        ? L.tileLayer(MAP_TILES.pistes.url, { attribution: MAP_TILES.pistes.attribution, maxZoom: MAP_TILES.pistes.maxZoom }).addTo(map)
-        : null;
+      map = created;
+      created.addControl(new ml.NavigationControl({ showCompass: false }), 'top-left');
+      created.touchZoomRotate.disableRotation();
+      if (lock) created.touchZoomRotate.disable();
       // Smaller flags when zoomed out, so a whole region's resorts don't pile up.
-      const sizeFlags = () => {
-        const z = created.getZoom();
-        created.getContainer().dataset.flags = z < 7 ? 'small' : z < 9 ? 'medium' : 'large';
-      };
+      const sizeFlags = () => { created.getContainer().dataset.flags = flagSize(created.getZoom()); };
       created.on('zoomend', sizeFlags);
       sizeFlags();
+      created.on('style.load', () => setStyleTick((n) => n + 1));
+      // Run and lift names on hover (or tap).
+      const hover = new ml.Popup({ closeButton: false, closeOnClick: false, className: 'map-hover', offset: 8 });
+      for (const layer of ['runs', 'runs-freeride', 'lifts']) {
+        created.on('mousemove', layer, (e) => {
+          const text = String(e.features?.[0]?.properties?.label ?? '');
+          created.getCanvas().style.cursor = 'pointer';
+          if (text) hover.setLngLat(e.lngLat).setText(text).addTo(created);
+        });
+        created.on('mouseleave', layer, () => {
+          created.getCanvas().style.cursor = '';
+          hover.remove();
+        });
+        created.on('click', layer, (e) => {
+          const text = String(e.features?.[0]?.properties?.label ?? '');
+          if (text) hover.setLngLat(e.lngLat).setText(text).addTo(created);
+        });
+      }
       setLocked(lock);
-      setReady({ L, map, layer: L.layerGroup().addTo(map), pisteLayer: L.layerGroup().addTo(map), snowMap });
+      setReady({ ml, map: created });
     });
     return () => {
       cancelled = true;
-      // Stop any zoom animation first: Leaflet errors if one ends after the map is gone.
-      map?.stop();
       map?.remove();
       setReady(null);
     };
-  }, [pistes, center?.[0], center?.[1], zoom, boundsKey, lang]);
+  }, [center?.[0], center?.[1], zoom, boundsKey]);
 
+  // Google when a key works, else the free maps.
   useEffect(() => {
-    if (!ready || !box.current) return;
-    const { L, map, layer } = ready;
-    layer.clearLayers();
-    for (const marker of markers) {
-      const icon = L.divIcon({
-        html: flagHtml(marker.status),
-        className: `flag-marker flag-marker--${marker.status}`,
-        iconSize: [30, 38],
-        iconAnchor: [7, 35],
-        popupAnchor: [8, -32],
-        tooltipAnchor: [16, -22],
-      });
-      L.marker([marker.lat, marker.lon], {
-        icon,
-        title: `${marker.title} · ${marker.statusLabel}`,
-        // Open resorts stand in front of closed ones where flags overlap.
-        zIndexOffset: (SNOW_STATUSES.length - (STATUS_RANK[marker.status] ?? 0)) * 100,
-        riseOnHover: true,
-      })
-        .bindPopup(() => popupContent(marker), { className: 'map-popup-wrap', minWidth: 180 })
-        .addTo(layer);
-    }
-    if (!center && !bounds) {
-      if (markers.length > 1) map.fitBounds(L.latLngBounds(markers.map((x) => [x.lat, x.lon])), { padding: [24, 24], maxZoom: 9 });
-      else if (markers[0]) map.setView([markers[0].lat, markers[0].lon], 10);
-    }
-  }, [ready, markers]);
+    let cancelled = false;
+    void chooseBasemaps({ key: GOOGLE_KEY, lang, layers: Boolean(layerNames), fetchFn: (u, init) => fetch(u, init) }).then((m) => {
+      if (!cancelled) setMaps(m);
+    });
+    return () => { cancelled = true; };
+  }, [lang, Boolean(layerNames)]);
 
-  // Runs and lifts from OpenStreetMap, replacing the raster overlay when present.
+  // Label functions are often recreated each render; the labels only change with the data or language.
+  const labels = useRef({ runLabel, liftLabel });
+  labels.current = { runLabel, liftLabel };
+  const pisteCollection = useMemo(
+    () => pisteGeoJSON(
+      pisteData ?? { runs: [], lifts: [] },
+      labels.current.runLabel ?? ((r) => r.name ?? ''),
+      labels.current.liftLabel ?? ((l) => l.name ?? ''),
+    ),
+    [pisteData, lang],
+  );
+
+  // The whole style: rebuilt when the base map, theme, language or runs change.
   useEffect(() => {
-    if (!ready) return;
-    const { L, map, pisteLayer, snowMap } = ready;
-    pisteLayer.clearLayers();
-    if (!pisteData) {
-      if (snowMap && !map.hasLayer(snowMap)) snowMap.addTo(map);
+    if (!ready || !maps) return;
+    let cancelled = false;
+    const options = { kind, maps, dark, lang, pistes: pisteCollection, snowMap: pistes && !pisteData };
+    const apply = (style: Awaited<ReturnType<typeof buildStyle>>) => { if (!cancelled) ready.map.setStyle(style, { diff: false }); };
+    void buildStyle(options, (u) => fetch(u))
+      .then(apply)
+      // OpenFreeMap unreachable: fall back to the GSI pale map.
+      .catch(() => buildStyle({ ...options, noVector: true }, (u) => fetch(u)).then(apply));
+    return () => { cancelled = true; };
+  }, [ready, maps, kind, dark, lang, pisteCollection, pistes]);
+
+  // 3D terrain: needs the elevation source, so it is set again after each style load.
+  useEffect(() => {
+    if (!ready || styleTick === 0) return;
+    const { map } = ready;
+    try {
+      map.setTerrain(tilted ? { source: 'dem', exaggeration: 1.4 } : null);
+    } catch {
+      // A new style is still loading; its 'style.load' runs this again.
       return;
     }
-    if (snowMap) map.removeLayer(snowMap);
-    for (const run of pisteData.runs) {
-      L.polyline(run.line, { ...RUN_STYLE[run.difficulty], lineCap: 'round', opacity: 0.9 })
-        .bindTooltip(runLabel ? runLabel(run) : (run.name ?? ''), { sticky: true })
-        .addTo(pisteLayer);
+    if (tilted) {
+      map.dragRotate.enable();
+      map.easeTo({ pitch: 62, duration: 900 });
+    } else {
+      map.dragRotate.disable();
+      map.easeTo({ pitch: 0, bearing: 0, duration: 600 });
     }
-    for (const lift of pisteData.lifts) {
-      L.polyline(lift.line, { ...LIFT_STYLE, opacity: 0.95 })
-        .bindTooltip(liftLabel ? liftLabel(lift) : (lift.name ?? ''), { sticky: true })
-        .addTo(pisteLayer);
+  }, [ready, tilted, styleTick]);
+
+  // Flags: one HTML marker per resort, coloured by status; open ones in front.
+  useEffect(() => {
+    if (!ready) return;
+    const { ml, map } = ready;
+    const added: Marker[] = [];
+    for (const m of markers) {
+      const node = el('div', `flag-marker flag-marker--${m.status}`);
+      node.innerHTML = flagHtml(m.status);
+      node.setAttribute('role', 'button');
+      node.setAttribute('tabindex', '0');
+      node.setAttribute('aria-label', `${m.title} · ${m.statusLabel}`);
+      node.title = `${m.title} · ${m.statusLabel}`;
+      node.style.zIndex = String((SNOW_STATUSES.length - (STATUS_RANK[m.status] ?? 0)) * 10);
+      const popup: Popup = new ml.Popup({ className: 'map-popup-wrap', offset: [8, -34], maxWidth: '260px' }).setDOMContent(popupContent(m));
+      const marker = new ml.Marker({ element: node, anchor: 'top-left', offset: [-7, -35] })
+        .setLngLat([m.lon, m.lat])
+        .setPopup(popup)
+        .addTo(map);
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          marker.togglePopup();
+        }
+      });
+      added.push(marker);
     }
+    if (!center && !bounds) {
+      if (markers.length > 1) map.fitBounds(lngLatBounds(markerBounds(markers)), { padding: 24, maxZoom: 8, animate: false });
+      else if (markers[0]) map.jumpTo({ center: [markers[0].lon, markers[0].lat], zoom: 9 });
+    }
+    return () => added.forEach((x) => x.remove());
+  }, [ready, markers]);
+
+  // Zoom to the drawn runs when they arrive.
+  useEffect(() => {
+    if (!ready || !pisteData) return;
     const b = pisteBounds(pisteData);
-    if (b) map.fitBounds(b, { padding: [20, 20], maxZoom: 16 });
+    if (b) ready.map.fitBounds(lngLatBounds(b), { padding: 20, maxZoom: 15.5, animate: false });
   }, [ready, pisteData]);
 
   useEffect(() => {
     if (!ready || center || !bounds) return;
-    const { L, map } = ready;
+    const { map } = ready;
     if (fitToMarkers && markers.length > 1) {
-      map.fitBounds(L.latLngBounds(markers.map((x) => [x.lat, x.lon])), { padding: [24, 24], maxZoom: 11, animate: false });
+      map.fitBounds(lngLatBounds(markerBounds(markers)), { padding: 24, maxZoom: 10, animate: false });
     } else if (fitToMarkers && markers[0]) {
-      map.setView([markers[0].lat, markers[0].lon], 11, { animate: false });
+      map.jumpTo({ center: [markers[0].lon, markers[0].lat], zoom: 10 });
     } else {
-      map.fitBounds(bounds, { animate: false });
+      map.fitBounds(lngLatBounds(bounds), { animate: false });
     }
     // Re-applied only on a new view request, not on every marker change.
   }, [ready, viewKey, fitToMarkers]);
 
+  // Google's required credit, kept in step with the area on screen.
+  const google = kind === 'photo' ? undefined : (kind === 'terrain' ? maps?.terrain : maps?.standard)?.google;
+  useEffect(() => {
+    if (!ready || !google) {
+      setCredit('');
+      return;
+    }
+    const { map } = ready;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const update = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const b = map.getBounds();
+        const area = { north: b.getNorth(), south: b.getSouth(), east: b.getEast(), west: b.getWest() };
+        void googleCopyright(google, Math.round(map.getZoom()), area, (u) => fetch(u)).then(setCredit).catch(() => {});
+      }, 300);
+    };
+    map.on('moveend', update);
+    update();
+    return () => {
+      clearTimeout(timer);
+      map.off('moveend', update);
+    };
+  }, [ready, google?.session]);
+
   const unlock = () => {
-    ready?.map.dragging.enable();
+    ready?.map.dragPan.enable();
+    ready?.map.touchZoomRotate.enable();
+    ready?.map.touchZoomRotate.disableRotation();
     setLocked(false);
   };
 
+  const kinds: BaseKind[] = ['standard', 'photo', 'terrain'];
   return (
     <div class="map-wrap">
       <div ref={box} class={className ? `map ${className}` : 'map'} role="region" aria-label={label} />
+      {(layerNames || threeD) && (
+        <div class="map-switch">
+          {layerNames && (
+            <div class="map-switch__group" role="group" aria-label={label}>
+              {kinds.map((k) => (
+                <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
+                  {layerNames[k]}
+                </button>
+              ))}
+            </div>
+          )}
+          {threeD && (
+            <button type="button" class="map-switch__3d" aria-pressed={tilted} onClick={() => setTilted(!tilted)}>
+              {threeD}
+            </button>
+          )}
+        </div>
+      )}
+      {google && <p class="map-credit"><strong>Google Maps</strong>{credit && ` · ${credit}`}</p>}
       {legend && legend.items.length > 0 && (
         <ul class="map-legend" aria-label={legend.title}>
           {legend.items.map((item) => (

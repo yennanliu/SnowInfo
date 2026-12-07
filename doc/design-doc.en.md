@@ -88,7 +88,7 @@ flowchart LR
   end
   subgraph Public["Public services"]
     M["Open-Meteo API (free tier)"]
-    T["Map tile servers<br/>Google Map Tiles or GSI, + OpenSnowMap"]
+    T["Map servers<br/>OpenFreeMap or Google, GSI photos,<br/>terrain tiles, OpenSnowMap"]
   end
   R --> L
   L -- coordinates --> W
@@ -106,7 +106,7 @@ The static host only serves files; the browser loads them, pulls weather and map
 | Build | Vite + TypeScript | Fast dev server, typed data model, static output |
 | UI | Preact (about 4 KB) + Preact Signals | Components and state without React's size; plain JSX |
 | Routing | Hash router (`#/`, `#/resort/:id`) | Works on any static host with no rewrite rules |
-| Map | Leaflet with Google Map Tiles API 2D tiles when a key is set at build time (`VITE_GOOGLE_MAPS_KEY`), else Japan GSI's pale map (地理院タイル, no key, credit only); a Map / Aerial photo (GSI) / Terrain (OpenTopoMap) switch on every map; OpenSnowMap piste overlay; one SVG flag per resort in its status colour | Leaflet keeps the drawn runs, lifts and flags the same on either base map; Google needs a billed key, so the site still works without one. Flags shrink when zoomed out so a region's resorts don't pile up (no clustering) |
+| Map | MapLibre GL with the OpenFreeMap vector map (liberty, or dark in dark mode; labels in English, or Japanese kanji for zh-TW since the tiles have no Traditional Chinese names); Google Map Tiles API tiles instead when a key is set at build time (`VITE_GOOGLE_MAPS_KEY`); a Standard / Aerial photo (GSI) / Terrain (hill shading from Mapzen terrain tiles) switch on every map and a 3D toggle on resort pages; runs and lifts drawn from saved OSM data, else the OpenSnowMap overlay; one HTML flag marker per resort in its status colour | No API key needed; vector labels follow the page language and theme; the same flags and runs on every base map. MapLibre (~300 kB gzipped) loads only when a map is shown. Flags shrink when zoomed out (no clustering). If OpenFreeMap is down, the GSI pale map is used |
 | Styling | Plain CSS with custom properties, light and dark themes | No CSS framework to learn or ship |
 | i18n | One typed dictionary per language (`en`, `zh-TW`) in `src/i18n.ts` | Two languages do not need a library; missing keys fail typecheck |
 | Tests | Vitest for status logic and data validation; Playwright smoke test | Status rules and data quality are the real risks |
@@ -244,7 +244,7 @@ On wide screens (1024 px and up) the season and links sit in a right-hand column
 | Hero | Name in three languages, prefecture, status badge with "Official" or "Estimated" label, "Visit official site" button when the official URL is known |
 | Season | Planned opening and closing dates, days until opening or closing |
 | Snow now | Estimated snow depth, 7-day snowfall, 3-day forecast snowfall, temperature; a meter of depth against the ~30 cm needed to open; a daily snowfall chart (7 past days, today, 3 forecast days); last-fetched time |
-| Trail map | Official trail map image (tap to zoom) or a link to the official PDF; below it, a Leaflet map of runs (coloured by difficulty: green beginner, red intermediate, black advanced) and lifts from OpenStreetMap, saved per resort by `npm run pistes`, with a legend and a map/terrain switch; resorts without saved runs fall back to the OpenSnowMap overlay. On touch screens one finger scrolls the page until the map is tapped |
+| Trail map | Official trail map image (tap to zoom) or a link to the official PDF; below it, a MapLibre map of runs (coloured by difficulty: green beginner, red intermediate, black advanced) and lifts from OpenStreetMap, saved per resort by `npm run pistes`, with a legend, a Standard / Aerial photo / Terrain switch and a 3D toggle; resorts without saved runs fall back to the OpenSnowMap overlay. On touch screens one finger scrolls the page until the map is tapped |
 | About | Short intro, base and summit elevation, vertical, runs, lifts, longest run, each only when known; links to the official pages they come from |
 | Links | Official website, source of the data, date last checked |
 

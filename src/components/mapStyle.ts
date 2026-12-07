@@ -1,0 +1,154 @@
+import type {
+  ExpressionSpecification, LayerSpecification, SourceSpecification, StyleSpecification,
+} from 'maplibre-gl';
+import { RUN_STYLE, LIFT_STYLE, type Lift, type PisteData, type Run } from '../data/pistes';
+import type { Lang } from '../i18n';
+import type { FeatureCollection, LineString } from 'geojson';
+import type { Basemap } from './basemaps';
+import { MAP_TILES } from './mapMarkers';
+
+export type BaseKind = 'standard' | 'photo' | 'terrain';
+
+/** OpenFreeMap vector styles: free, no key, OpenStreetMap data. */
+export const VECTOR_STYLES = {
+  light: 'https://tiles.openfreemap.org/styles/liberty',
+  dark: 'https://tiles.openfreemap.org/styles/dark',
+} as const;
+
+/** Mapzen terrain tiles on AWS Open Data: elevation for hill shading and 3D. */
+export const DEM_SOURCE: SourceSpecification = {
+  type: 'raster-dem',
+  tiles: ['https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png'],
+  encoding: 'terrarium',
+  tileSize: 256,
+  maxzoom: 14,
+  attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen terrain tiles</a>',
+};
+
+/** Label text in the reader's language, falling back to the local name. */
+export function labelField(lang: Lang): ExpressionSpecification {
+  return lang === 'en'
+    ? ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']]
+    : ['coalesce', ['get', 'name:zh-Hant'], ['get', 'name:ja'], ['get', 'name']];
+}
+
+/** Rewrites name labels (places, roads, peaks…) to `labelField`; refs and house numbers stay. */
+export function localize(style: StyleSpecification, lang: Lang): StyleSpecification {
+  const field = labelField(lang);
+  const layers = style.layers.map((layer) => {
+    if (layer.type !== 'symbol' || !layer.layout?.['text-field']) return layer;
+    const text = JSON.stringify(layer.layout['text-field']);
+    if (!text.includes('name') || /housenumber|ref/.test(text)) return layer;
+    return { ...layer, layout: { ...layer.layout, 'text-field': field } } as LayerSpecification;
+  });
+  return { ...style, layers };
+}
+
+export type PisteCollection = FeatureCollection<LineString, { kind: 'run' | 'lift'; difficulty: string; label: string }>;
+
+export function pisteGeoJSON(data: PisteData, runLabel: (r: Run) => string, liftLabel: (l: Lift) => string): PisteCollection {
+  const line = (points: [number, number][]): LineString => ({ type: 'LineString', coordinates: points.map(([lat, lon]) => [lon, lat]) });
+  return {
+    type: 'FeatureCollection',
+    features: [
+      ...data.runs.map((r) => ({ type: 'Feature' as const, properties: { kind: 'run' as const, difficulty: r.difficulty, label: runLabel(r) }, geometry: line(r.line) })),
+      ...data.lifts.map((l) => ({ type: 'Feature' as const, properties: { kind: 'lift' as const, difficulty: '', label: liftLabel(l) }, geometry: line(l.line) })),
+    ],
+  };
+}
+
+const byDifficulty = <T,>(pick: (s: (typeof RUN_STYLE)[keyof typeof RUN_STYLE]) => T, fallback: T): ExpressionSpecification =>
+  ['match', ['get', 'difficulty'], ...Object.entries(RUN_STYLE).flatMap(([d, s]) => [d, pick(s)]), fallback] as unknown as ExpressionSpecification;
+
+/** Runs (Japanese trail-map colours, white casing so they read on photos) and dashed lifts. */
+function pisteLayers(): LayerSpecification[] {
+  const isRun: ExpressionSpecification = ['==', ['get', 'kind'], 'run'];
+  const lineLayout = { 'line-cap': 'round', 'line-join': 'round' } as const;
+  return [
+    { id: 'runs-casing', type: 'line', source: 'pistes', filter: isRun, layout: lineLayout, paint: { 'line-color': '#ffffff', 'line-opacity': 0.85, 'line-width': ['+', byDifficulty((s) => s.weight, 3), 2.5] } },
+    { id: 'runs', type: 'line', source: 'pistes', filter: ['all', isRun, ['!=', ['get', 'difficulty'], 'freeride']], layout: lineLayout, paint: { 'line-color': byDifficulty((s) => s.color, '#6b7280'), 'line-width': byDifficulty((s) => s.weight, 3) } },
+    { id: 'runs-freeride', type: 'line', source: 'pistes', filter: ['all', isRun, ['==', ['get', 'difficulty'], 'freeride']], paint: { 'line-color': RUN_STYLE.freeride.color, 'line-width': RUN_STYLE.freeride.weight, 'line-dasharray': [2, 1.6] } },
+    { id: 'lifts', type: 'line', source: 'pistes', filter: ['==', ['get', 'kind'], 'lift'], paint: { 'line-color': LIFT_STYLE.color, 'line-width': LIFT_STYLE.weight, 'line-dasharray': [3, 2] } },
+  ];
+}
+
+function rasterSource(b: Basemap): SourceSpecification {
+  return {
+    type: 'raster',
+    tiles: [b.url],
+    tileSize: 256,
+    minzoom: b.minNativeZoom ?? 0,
+    maxzoom: b.maxNativeZoom ?? b.maxZoom,
+    attribution: b.attribution,
+  };
+}
+
+const rasterBase = (b: Basemap): StyleSpecification => ({
+  version: 8,
+  sources: { base: rasterSource(b) },
+  layers: [{ id: 'base', type: 'raster', source: 'base' }],
+});
+
+const styleCache = new Map<string, Promise<StyleSpecification>>();
+function loadVector(url: string, fetchFn: (u: string) => Promise<Response>): Promise<StyleSpecification> {
+  let p = styleCache.get(url);
+  if (!p) {
+    p = fetchFn(url).then((r) => {
+      if (!r.ok) throw new Error(`Map style ${url}: HTTP ${r.status}`);
+      return r.json() as Promise<StyleSpecification>;
+    });
+    p.catch(() => styleCache.delete(url));
+    styleCache.set(url, p);
+  }
+  return p;
+}
+
+export interface StyleOptions {
+  kind: BaseKind;
+  maps: { standard: Basemap; terrain: Basemap | null; photo: Basemap | null };
+  dark: boolean;
+  lang: Lang;
+  pistes: PisteCollection;
+  /** The OpenSnowMap raster overlay, for resorts without saved runs. */
+  snowMap: boolean;
+  /** Use the raster pale map instead of the vector map, e.g. when OpenFreeMap is unreachable. */
+  noVector?: boolean;
+}
+
+/** The full map style: base map, optional hill shading, then the piste overlays. */
+export async function buildStyle(o: StyleOptions, fetchFn: (u: string) => Promise<Response>): Promise<StyleSpecification> {
+  let base: StyleSpecification;
+  const google = o.kind === 'terrain' ? o.maps.terrain : o.maps.standard;
+  if (o.kind === 'photo' && o.maps.photo) base = rasterBase(o.maps.photo);
+  else if (google?.google) base = rasterBase(google);
+  else if (o.noVector) base = rasterBase(o.maps.standard);
+  else base = localize(await loadVector(o.dark ? VECTOR_STYLES.dark : VECTOR_STYLES.light, fetchFn), o.lang);
+
+  const layers = [...base.layers];
+  if (o.kind === 'terrain' && !google?.google && !o.noVector) {
+    // Under the first label layer, so names stay readable.
+    const firstLabel = layers.findIndex((l) => l.type === 'symbol');
+    const shade: LayerSpecification = {
+      id: 'hillshade', type: 'hillshade', source: 'dem',
+      paint: { 'hillshade-exaggeration': 0.55, 'hillshade-shadow-color': o.dark ? '#000000' : '#47566b' },
+    };
+    layers.splice(firstLabel === -1 ? layers.length : firstLabel, 0, shade);
+  }
+  if (o.snowMap) {
+    layers.push({ id: 'snowmap', type: 'raster', source: 'snowmap' });
+  }
+  layers.push(...pisteLayers());
+
+  return {
+    ...base,
+    sources: {
+      ...base.sources,
+      dem: DEM_SOURCE,
+      pistes: { type: 'geojson', data: o.pistes },
+      ...(o.snowMap
+        ? { snowmap: { type: 'raster', tiles: [MAP_TILES.pistes.url], tileSize: 256, maxzoom: MAP_TILES.pistes.maxZoom, attribution: MAP_TILES.pistes.attribution } }
+        : {}),
+    },
+    layers,
+  };
+}

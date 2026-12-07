@@ -18,10 +18,11 @@ type FetchFn = (url: string, init?: RequestInit) => Promise<Response>;
 const GSI_CREDIT = '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>';
 
 /**
- * Used when no Google Maps key is set, or Google refuses it. GSI (Japan's map
+ * Raster maps used alongside the OpenFreeMap vector map: aerial photos always,
+ * and the pale map as a fallback base. GSI (Japan's map
  * agency) tiles need only a credit, no key; see the footer for the full credit.
  */
-export const FREE_TILES: Record<BasemapKind, Basemap> = {
+export const FREE_TILES: Record<'standard' | 'photo', Basemap> = {
   standard: {
     url: 'https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',
     attribution: GSI_CREDIT,
@@ -35,11 +36,6 @@ export const FREE_TILES: Record<BasemapKind, Basemap> = {
     maxZoom: 19,
     minNativeZoom: 2,
     maxNativeZoom: 18,
-  },
-  terrain: {
-    url: 'https://tile.opentopomap.org/{z}/{x}/{y}.png',
-    attribution: 'Map data &copy; OpenStreetMap contributors, SRTM | Style &copy; <a href="https://opentopomap.org/">OpenTopoMap</a> (CC-BY-SA)',
-    maxZoom: 17,
   },
 };
 
@@ -77,7 +73,8 @@ export async function chooseBasemaps(opts: { key: string; lang: Lang; layers: bo
   photo: Basemap | null;
 }> {
   const photo = opts.layers ? FREE_TILES.photo : null;
-  const free = { standard: FREE_TILES.standard, terrain: opts.layers ? FREE_TILES.terrain : null, photo };
+  // Free terrain is the vector map with hill shading (see mapStyle), so no terrain tiles here.
+  const free = { standard: FREE_TILES.standard, terrain: null, photo };
   if (!opts.key) return free;
   try {
     const [standard, terrain] = await Promise.all([

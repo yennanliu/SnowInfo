@@ -26,8 +26,8 @@
   },
   {
    "name": "ホワイトラバーコース",
-   "nameEn": "White Rubber",
-   "nameZhTW": "White Rubber 雪道",
+   "nameEn": "White Lover",
+   "nameZhTW": "白色戀人雪道",
    "level": "beginner",
    "lengthM": 650,
    "maxSlopeDeg": 11,
@@ -52,8 +52,8 @@
   },
   {
    "name": "エバーコース",
-   "nameEn": "Ever",
-   "nameZhTW": "Ever 雪道",
+   "nameEn": "Eva",
+   "nameZhTW": "Eva 雪道",
    "level": "intermediate",
    "lengthM": 650,
    "maxSlopeDeg": 21,
@@ -182,8 +182,8 @@
   },
   {
    "name": "フーボルコース",
-   "nameEn": "Fuvol",
-   "nameZhTW": "Fuvol 雪道",
+   "nameEn": "Fuboru",
+   "nameZhTW": "Fuboru 雪道",
    "level": "beginner",
    "lengthM": 1200,
    "maxSlopeDeg": 16,
@@ -195,8 +195,8 @@
   },
   {
    "name": "イーストティンヌコース",
-   "nameEn": "East Tinnu",
-   "nameZhTW": "East Tinnu 雪道",
+   "nameEn": "East Tignes",
+   "nameZhTW": "East Tignes 雪道",
    "level": "intermediate",
    "lengthM": 2500,
    "maxSlopeDeg": 19,
@@ -247,7 +247,7 @@
   },
   {
    "name": "連絡コース",
-   "nameEn": "Connecting",
+   "nameEn": "Joint",
    "nameZhTW": "連絡雪道",
    "level": "beginner",
    "lengthM": 200,

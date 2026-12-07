@@ -7,7 +7,7 @@ describe('chooseBasemaps', () => {
   it('uses free tiles when no Google Maps key is configured, without calling Google', async () => {
     const fetchFn = vi.fn();
     const maps = await chooseBasemaps({ key: '', lang: 'en', layers: true, fetchFn });
-    expect(maps).toEqual({ standard: FREE_TILES.standard, terrain: FREE_TILES.terrain, photo: FREE_TILES.photo });
+    expect(maps).toEqual({ standard: FREE_TILES.standard, terrain: null, photo: FREE_TILES.photo });
     expect(fetchFn).not.toHaveBeenCalled();
   });
 
@@ -48,7 +48,7 @@ describe('chooseBasemaps', () => {
   it('falls back to free tiles when Google refuses the key', async () => {
     const fetchFn = vi.fn(async () => new Response('denied', { status: 403 }));
     const maps = await chooseBasemaps({ key: 'bad', lang: 'en', layers: true, fetchFn });
-    expect(maps).toEqual({ standard: FREE_TILES.standard, terrain: FREE_TILES.terrain, photo: FREE_TILES.photo });
+    expect(maps).toEqual({ standard: FREE_TILES.standard, terrain: null, photo: FREE_TILES.photo });
   });
 });
 

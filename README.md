@@ -25,13 +25,13 @@ CI runs data validation, typecheck, lint, unit tests, build and the Playwright t
 
 ## Google Maps (optional)
 
-Maps use the pale map and aerial photos from Japan's GSI (地理院タイル, no key needed) by default, with OpenTopoMap for terrain. To use Google Maps instead, set a Google Maps Platform key with the **Map Tiles API** enabled:
+Maps are drawn with MapLibre GL. By default they use the free OpenFreeMap vector map (OpenStreetMap data, no key, labels in English or Japanese kanji, a dark version for dark mode), aerial photos from Japan's GSI (地理院タイル), and hill shading and 3D terrain from the Mapzen terrain tiles on AWS Open Data. If OpenFreeMap is unreachable, the GSI pale map is used. To use Google Maps instead, set a Google Maps Platform key with the **Map Tiles API** enabled:
 
 1. In Google Cloud, create an API key, enable the Map Tiles API, and restrict the key to HTTP referrer `https://yennj12.js.org/*` and to the Map Tiles API. A billing account is required; check Google's current free monthly quota.
 2. In the GitHub repo: Settings → Secrets and variables → Actions → New repository secret, named `GOOGLE_MAPS_API_KEY`.
 3. Re-run the "Deploy to GitHub Pages" workflow.
 
-The key is built into the page as `VITE_GOOGLE_MAPS_KEY`, so it is visible to visitors; the referrer restriction is what protects it. Locally, put `VITE_GOOGLE_MAPS_KEY=...` in `.env.local`. When the key is missing or Google refuses it, the maps fall back to the GSI maps. Aerial photos always come from GSI. Runs, lifts and flags are drawn the same way on either base map.
+The key is built into the page as `VITE_GOOGLE_MAPS_KEY`, so it is visible to visitors; the referrer restriction is what protects it. Locally, put `VITE_GOOGLE_MAPS_KEY=...` in `.env.local`. When the key is missing or Google refuses it, the maps keep the free OpenFreeMap map. Aerial photos always come from GSI. Runs, lifts and flags are drawn the same way on either base map.
 
 ## Status overrides
 

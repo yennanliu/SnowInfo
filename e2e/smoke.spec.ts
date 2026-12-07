@@ -80,7 +80,7 @@ test.describe('resort list', () => {
     } else {
       // Wide screens: the Japan map sits beside the list.
       await page.goto('./#/resorts');
-      await expect(page.locator('.split__map .leaflet-container')).toBeVisible();
+      await expect(page.locator('.split__map .maplibregl-map')).toBeVisible();
       await expect(page.locator('.card').first()).toBeVisible();
       await expect(page.getByRole('button', { name: 'Map' })).toHaveCount(0);
     }
@@ -146,7 +146,7 @@ test.describe('resort detail', () => {
     await expect(page.getByRole('heading', { name: 'Snow now' })).toBeVisible();
     await expect(page.getByRole('meter', { name: 'Depth vs. needed to open' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Daily snowfall' })).toBeVisible();
-    await expect(page.locator('.detail .leaflet-container')).toBeVisible();
+    await expect(page.locator('.detail .maplibregl-map')).toBeVisible();
     await page.getByRole('link', { name: '← All resorts' }).click();
     await expect(page.getByRole('searchbox')).toHaveValue('furano');
     expect(consoleErrors).toEqual([]);
@@ -156,8 +156,22 @@ test.describe('resort detail', () => {
     void apis;
     await page.goto('./#/resort/kamui-ski-links');
     await expect(page.getByRole('list', { name: 'Runs and lifts on the map' })).toContainText('Beginner');
-    await expect(page.locator('.detail .leaflet-container canvas')).toBeVisible();
+    await expect(page.locator('.detail .maplibregl-canvas')).toBeVisible();
     await expect(page.getByText(/^Runs and lifts © OpenStreetMap contributors/)).toBeVisible();
+  });
+
+  test('switches base maps and tilts into 3D terrain', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./#/resort/kamui-ski-links');
+    const map = page.locator('.detail .map-wrap').last();
+    await expect(map.getByRole('button', { name: 'Standard', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await map.getByRole('button', { name: 'Aerial photo' }).click();
+    await expect(map.getByRole('button', { name: 'Aerial photo' })).toHaveAttribute('aria-pressed', 'true');
+    await map.getByRole('button', { name: 'Terrain' }).click();
+    await map.getByRole('button', { name: '3D' }).click();
+    await expect(map.getByRole('button', { name: '3D' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.detail .flag-marker')).toHaveCount(1);
+    expect(consoleErrors).toEqual([]);
   });
 
   test('unknown resort shows not found', async ({ page, apis }) => {
@@ -177,7 +191,7 @@ test.describe('accessibility', () => {
       await page.emulateMedia({ colorScheme });
       await page.goto(path);
       await expect(page.locator('.card, .detail h1, .hero h1').first()).toBeVisible();
-      const results = await new AxeBuilder({ page }).exclude('.leaflet-container').analyze();
+      const results = await new AxeBuilder({ page }).exclude('.maplibregl-map').analyze();
       const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
       expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
     });

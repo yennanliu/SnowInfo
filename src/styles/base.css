@@ -301,7 +301,7 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 .detail .map { height: 420px; box-shadow: none; }
 /* Touch screens: one finger scrolls the page until the map is tapped. */
 .map__unlock {
-  position: absolute; inset: auto 50% 14px auto; transform: translateX(50%); z-index: 500;
+  position: absolute; inset: auto 50% 14px auto; transform: translateX(50%); z-index: 3;
   font: inherit; font-size: 0.9rem; font-weight: 600; color: #fff; background: rgb(15 27 42 / 72%);
   border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer; white-space: nowrap;
 }
@@ -315,7 +315,7 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 :root[data-theme='dark'] .legend__line--advanced { border-color: #e6edf3; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .legend__line--advanced { border-color: #e6edf3; } }
 /* Flags: one per resort, coloured by status. The pole's foot marks the resort. */
-.flag-marker { background: none; border: 0; }
+.flag-marker { width: 30px; height: 38px; cursor: pointer; }
 .flag { display: block; overflow: visible; filter: drop-shadow(0 1px 1.5px rgb(15 27 42 / 35%)); transition: transform 0.15s; transform-origin: 7px 35px; }
 .flag__pole { stroke: #334155; stroke-width: 2; stroke-linecap: round; }
 .flag__knob { fill: #334155; }
@@ -329,17 +329,30 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 .flag-marker--season_ended .flag, .flag-marker--off_season .flag { opacity: 0.75; }
 
 /* Map chrome */
-.leaflet-container { font: inherit; }
-.leaflet-bar, .leaflet-control-layers {
-  border: 1px solid var(--border) !important; border-radius: 12px !important; overflow: hidden; box-shadow: var(--shadow) !important;
+.maplibregl-map { font: inherit; }
+.maplibregl-ctrl-group { border: 1px solid var(--border); border-radius: 12px !important; overflow: hidden; box-shadow: var(--shadow) !important; background: var(--surface); }
+.maplibregl-ctrl-group button { width: 34px; height: 34px; }
+.maplibregl-ctrl-attrib { font-size: 0.7rem; }
+.map-popup-wrap .maplibregl-popup-content { border-radius: 14px; box-shadow: var(--shadow-hover); background: var(--surface); color: var(--text); padding: 12px 16px; line-height: 1.4; }
+.map-popup-wrap .maplibregl-popup-close-button { font-size: 1.1rem; padding: 2px 8px; color: var(--muted); }
+.map-popup-wrap.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.map-popup-wrap.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.map-popup-wrap.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: var(--surface); }
+.map-popup-wrap.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.map-popup-wrap.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.map-popup-wrap.maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: var(--surface); }
+.map-hover .maplibregl-popup-content { padding: 4px 10px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.map-hover .maplibregl-popup-tip { display: none; }
+/* Base-map switch and 3D toggle */
+.map-switch { position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.map-switch__group, .map-switch__3d {
+  display: flex; padding: 3px; gap: 2px; background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow); backdrop-filter: blur(6px);
 }
-.leaflet-bar a { background: var(--surface); color: var(--text); border-color: var(--border); }
-.leaflet-bar a:hover { background: var(--surface-2); }
-.leaflet-control-layers { background: var(--surface); color: var(--text); }
-.leaflet-control-attribution { font-size: 0.7rem; border-radius: 8px 0 0 0; }
-.map-popup-wrap .leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: var(--shadow-hover); background: var(--surface); color: var(--text); }
-.map-popup-wrap .leaflet-popup-tip { background: var(--surface); }
-.map-popup-wrap .leaflet-popup-content { margin: 12px 16px; line-height: 1.4; }
+.map-switch button { font: inherit; font-size: 0.8rem; font-weight: 600; border: 0; background: transparent; color: var(--text); padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+.map-switch button[aria-pressed='true'], .map-switch__3d[aria-pressed='true'] { background: var(--accent-strong); color: #fff; }
+.map-switch__3d { font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--text); padding: 5px 12px; cursor: pointer; }
+.map-credit { position: absolute; right: 8px; bottom: 26px; z-index: 2; margin: 0; padding: 2px 8px; font-size: 0.7rem; background: rgb(255 255 255 / 85%); color: #1f2937; border-radius: 6px; }
 .map-popup { display: grid; gap: 3px; justify-items: start; }
 .map-popup__title { font-weight: 700; font-size: 1rem; text-decoration: none; }
 .map-popup__sub { color: var(--muted); font-size: 0.8rem; }
@@ -355,13 +368,8 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 .map-popup__status--off_season { --st: var(--st-off_season); }
 .map-popup__snow { font-size: 0.85rem; }
 .map-popup__more { margin-top: 4px; font-size: 0.85rem; font-weight: 600; text-decoration: none; }
-/* Dim light map tiles a little in dark mode so they don't glare. */
-:root[data-theme='dark'] .leaflet-tile-pane { filter: brightness(0.82) contrast(1.05) saturate(0.9); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .leaflet-tile-pane { filter: brightness(0.82) contrast(1.05) saturate(0.9); }
-}
 .map-legend {
-  position: absolute; left: 10px; bottom: 22px; z-index: 450; list-style: none; margin: 0; padding: 8px 12px;
+  position: absolute; left: 10px; bottom: 22px; z-index: 2; list-style: none; margin: 0; padding: 8px 12px;
   display: grid; gap: 3px; font-size: 0.78rem; background: color-mix(in srgb, var(--surface) 92%, transparent);
   border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); backdrop-filter: blur(6px);
 }
@@ -531,4 +539,10 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
   position: fixed; z-index: 1000; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
   width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); cursor: pointer;
   display: grid; place-items: center; color: #fff; background: var(--accent-strong); box-shadow: var(--shadow-hover);
+}
+
+/* MapLibre's control icons are dark; lighten them on dark surfaces. */
+:root[data-theme='dark'] .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) brightness(1.4); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) brightness(1.4); }
 }

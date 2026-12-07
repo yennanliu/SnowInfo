@@ -1,0 +1,46 @@
+name: Update weather normals
+
+# Fills public/data/normals/<id>.json: 10-season normals per resort from the
+# Open-Meteo historical weather API (ERA5). About 170 calls per resort, so each
+# run does at most 25 resorts (well under the free tier's 5,000 calls an hour)
+# and stops on a rate limit; daily runs finish all resorts within about a week,
+# and redo them when a new season starts in July.
+on:
+  schedule:
+    - cron: '43 19 * * *' # 04:43 JST, away from the 3-hourly weather runs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-normals
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run normals -- --max 25
+      - name: Commit and push if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/data/normals
+          if git diff --cached --quiet; then
+            echo 'No changes'
+            exit 0
+          fi
+          git commit -m "Update weather normals ($(TZ=Asia/Tokyo date '+%Y-%m-%d') JST)"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

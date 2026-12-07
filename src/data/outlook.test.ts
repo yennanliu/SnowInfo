@@ -2,6 +2,7 @@ import {
   buildOutlook, computeNormals, forecastUrl, historyUrl, loadOutlook, normalsRange, seasonDay, seasonStartYear,
   type ForecastResponse, type HistoryResponse,
 } from './outlook';
+import { toNormalsFile } from './normals';
 
 const addDays = (date: string, n: number) => new Date(Date.parse(date) + n * 864e5).toISOString().slice(0, 10);
 
@@ -134,6 +135,7 @@ describe('loadOutlook', () => {
   };
   const ok = (body: unknown) => Promise.resolve({ ok: true, json: () => Promise.resolve(body) } as Response);
   const fetchFn = vi.fn((url: string) => {
+    if (url.startsWith('./data/normals/')) return Promise.resolve({ ok: false, status: 404 } as Response);
     if (url.includes('api.open-meteo.com/v1/forecast')) return ok(forecast('2026-11-23', 2));
     return ok(url.includes('start_date=2016') ? tenSeasons : history('2026-10-01', '2026-12-05'));
   });
@@ -147,9 +149,24 @@ describe('loadOutlook', () => {
     const d = deps();
     const o = await loadOutlook('furano', { lat: 43.34, lon: 142.36 }, '2026-12-07', d);
     expect(o.season?.soFarCm).toBe(70);
-    expect(fetchFn).toHaveBeenCalledTimes(3);
+    // Saved normals (none here), then forecast, history and this season.
+    expect(fetchFn).toHaveBeenCalledTimes(4);
     await loadOutlook('furano', { lat: 43.34, lon: 142.36 }, '2026-12-07', d);
-    expect(fetchFn).toHaveBeenCalledTimes(3);
+    // Only the saved-normals check repeats; the rest come from the cache.
+    expect(fetchFn).toHaveBeenCalledTimes(5);
+  });
+
+  it('uses normals saved in the repo instead of fetching ten seasons', async () => {
+    const saved = toNormalsFile('furano', 2026, computeNormals(tenSeasons, 2026)!, '2026-12-01T00:00:00Z');
+    const calls: string[] = [];
+    const f = (url: string) => {
+      calls.push(url);
+      if (url === './data/normals/furano.json') return ok(saved);
+      return fetchFn(url);
+    };
+    const o = await loadOutlook('furano', { lat: 43.34, lon: 142.36 }, '2026-12-07', { ...deps(), fetchFn: f });
+    expect(o.normals?.seasons).toBe(10);
+    expect(calls.some((u) => u.includes('start_date=2016'))).toBe(false);
   });
 
   it('keeps the forecast when the history fails', async () => {

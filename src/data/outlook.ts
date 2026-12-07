@@ -6,6 +6,7 @@
  *   and this season so far.
  */
 import { daysBetween } from '../date';
+import { fromNormalsFile } from './normals';
 
 const FORECAST = 'https://api.open-meteo.com/v1/forecast';
 const ARCHIVE = 'https://archive-api.open-meteo.com/v1/archive';
@@ -341,10 +342,21 @@ async function cachedJson<T>(key: string, ttl: number, deps: OutlookDeps, load: 
   return data;
 }
 
+/** Normals saved in the repo (public/data/normals/<id>.json), or null when there are none for this season. */
+async function savedNormals(id: string, startYear: number, deps: OutlookDeps): Promise<Normals | null> {
+  try {
+    const res = await deps.fetchFn(`./data/normals/${id}.json`);
+    return res.ok ? fromNormalsFile(await res.json(), id, startYear) : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * The outlook for one place. Cached in localStorage: the forecast for an hour,
- * this season's history for a day, and the normals (computed from 10 seasons,
- * the one large request) for 30 days. Without history it still has the forecast.
+ * The outlook for one place. Normals come from the repo when saved there;
+ * otherwise from 10 seasons of history (the one large request), cached for 30
+ * days. Also cached in localStorage: the forecast for an hour and this
+ * season's history for a day. Without history it still has the forecast.
  */
 export async function loadOutlook(id: string, p: Point, today: string, deps: OutlookDeps): Promise<Outlook> {
   const startYear = seasonStartYear(today);
@@ -352,9 +364,13 @@ export async function loadOutlook(id: string, p: Point, today: string, deps: Out
   const seasonFrom = `${startYear}-10-01`;
   const [forecast, normals, season] = await Promise.all([
     cachedJson<ForecastResponse>(`snowinfo:outlook:${id}`, FORECAST_TTL_MS, deps, () => fetchJson(forecastUrl(p), deps)),
-    cachedJson<Normals | null>(`snowinfo:normals:${id}:${startYear}`, NORMALS_TTL_MS, deps, async () =>
-      computeNormals(await fetchJson<HistoryResponse>(historyUrl(p, from, to), deps), startYear),
-    ).catch(() => null),
+    savedNormals(id, startYear, deps).then(
+      (saved) =>
+        saved ??
+        cachedJson<Normals | null>(`snowinfo:normals:${id}:${startYear}`, NORMALS_TTL_MS, deps, async () =>
+          computeNormals(await fetchJson<HistoryResponse>(historyUrl(p, from, to), deps), startYear),
+        ).catch(() => null),
+    ),
     today >= seasonFrom
       ? cachedJson<HistoryResponse>(`snowinfo:season:${id}`, DAY_MS, deps, () => fetchJson(historyUrl(p, seasonFrom, today), deps)).catch(() => null)
       : Promise.resolve(null),

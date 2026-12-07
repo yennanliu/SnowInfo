@@ -111,6 +111,10 @@ Saved by `.github/workflows/update-weather.yml` every 3 hours, or by `npm run we
 
 Each resort page also fetches, from the visitor's browser: the Open-Meteo forecast for that spot (current weather, 14 past and 14 forecast days), and the Open-Meteo historical weather API (ERA5 reanalysis) for the last 10 seasons, October to May, to compute normals, plus this season so far. Normals are cached in the browser for 30 days, this season's history for a day and the forecast for an hour (`src/data/outlook.ts`). Normals are for the model grid, which is often lower than the slopes.
 
+### public/data/normals/<id>.json
+
+The normals, saved per resort so pages don't fetch 10 seasons each: one value per day from October 1 to May 31 (`snow`, `tMax`, `tMin`, and season-to-date snowfall `cumMean`, `cumMin`, `cumMax`), for the season named by `season` (2026 = normals from 2016-17 to 2025-26). `npm run normals` fills them; `.github/workflows/update-normals.yml` runs it daily for 25 resorts at a time (about 170 Open-Meteo calls each), and redoes every resort when a new season starts. Until a resort has a file, its page fetches the history live. `scripts/normals.data.test.ts` checks the files in CI.
+
 ### public/data/conditions.json
 
 The latest snapshot for every resort, also served with the site at `/data/conditions.json`. The app uses it when it is less than 4 hours old; otherwise the app calls Open-Meteo directly.

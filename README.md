@@ -17,8 +17,9 @@ npm run typecheck      # tsc --noEmit
 npm run lint           # ESLint
 npm run validate-data  # checks data/resort-list.csv and status-overrides.json
 npm run e2e            # Playwright smoke + accessibility tests (desktop and mobile)
-npm run build          # production build in dist/
+npm run build          # production build in dist/, plus resort share pages (resort/<id>/) and sitemap.xml
 npm run og-image       # re-renders public/og-image.jpg (the link preview) from scripts/og/og-image.html
+npm run normals        # saves 10-season weather normals (public/data/normals/), 25 resorts a run
 ```
 
 `public/data/resorts.json` is generated from `data/resort-list.csv` before every `dev` and `build`; do not edit it by hand.

@@ -2,6 +2,8 @@
 
 [繁體中文](roadmap.zh-tw.md)
 
+The latest list, with priorities, is [improve-list.en.md](improve-list.en.md).
+
 A list of ideas, written December 2026 after resort pages gained buses, the weather outlook, Chinese trail names and link previews. Each item gives what and why; the order within a group is a rough priority.
 
 ## Data coverage and accuracy

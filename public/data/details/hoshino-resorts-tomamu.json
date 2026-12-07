@@ -18,7 +18,7 @@
   },
   {
    "name": "グローリー",
-   "nameEn": "Glory",
+   "nameEn": "The Glory",
    "nameZhTW": "榮耀",
    "level": "expert",
    "lengthM": 520,
@@ -148,8 +148,8 @@
   },
   {
    "name": "ナスターコース",
-   "nameEn": "Nastar",
-   "nameZhTW": "NASTAR 雪道",
+   "nameEn": "Knaster",
+   "nameZhTW": "Knaster 雪道",
    "level": "intermediate",
    "lengthM": 850,
    "maxSlopeDeg": 25,
@@ -161,7 +161,7 @@
   },
   {
    "name": "クネクネフォレスト",
-   "nameEn": "Kunekune Forest",
+   "nameEn": "Twisting Forest",
    "nameZhTW": "蜿蜒森林",
    "level": "beginner",
    "lengthM": 1400,
@@ -342,7 +342,7 @@
   },
   {
    "name": "ホタルストリート",
-   "nameEn": "Hotaru Street",
+   "nameEn": "Hotalu Street",
    "nameZhTW": "螢火蟲街",
    "level": "beginner",
    "lengthM": 250,

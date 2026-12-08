@@ -9,9 +9,7 @@ playwright-report/
 # Local secrets, e.g. VITE_GOOGLE_MAPS_KEY
 .env*.local
 workspace
-trip-plans/*
-!trip-plans/2027-01-28_teine_v4.*
-!trip-plans/maps_v3/
+trip-plans/
 
 # AI eval answers (node evals/run.mjs)
 evals/results/

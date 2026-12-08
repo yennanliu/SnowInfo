@@ -6,6 +6,7 @@ describe('parseRoute', () => {
     expect(parseRoute('#/')).toEqual({ name: 'home' });
     expect(parseRoute('#/resorts')).toEqual({ name: 'list' });
     expect(parseRoute('#/ai')).toEqual({ name: 'ai' });
+    expect(parseRoute('#/plans')).toEqual({ name: 'plans' });
     expect(parseRoute('#/compare?ids=furano,teine')).toEqual({ name: 'compare', ids: ['furano', 'teine'] });
     expect(parseRoute('#/compare')).toEqual({ name: 'compare', ids: [] });
     expect(parseRoute('#/resorts?q=niseko')).toEqual({ name: 'list' });

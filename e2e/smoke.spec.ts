@@ -281,6 +281,40 @@ test.describe('resort detail', () => {
   });
 });
 
+test.describe('Trip plans page', () => {
+  test('lists the plans and opens one as its own page', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./');
+    await page.getByRole('navigation', { name: 'SnowInfo' }).getByRole('link', { name: 'Trip plans' }).click();
+    await expect(page).toHaveURL(/#\/plans$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trip plans');
+    const cards = page.locator('.plan');
+    await expect(cards).toHaveCount(2);
+    await expect(cards.first().getByText(/^v\d+$/)).toBeVisible();
+    const { scroll, client } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+    expect(scroll).toBeLessThanOrEqual(client);
+    await page.getByRole('link', { name: 'Sapporo Teine: 5 days of skiing' }).click();
+    await expect(page).toHaveURL(/\/plans\/sapporo-teine-2027-01-28\/index\.html$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Teine');
+    await expect(page.locator('#hotels table.sortable thead th button').first()).toBeVisible();
+    await page.getByRole('link', { name: '← 行程列表' }).click();
+    await expect(page).toHaveURL(/#\/plans$/);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`no serious axe violations on the trip plans page (${colorScheme})`, async ({ page, apis }) => {
+      void apis;
+      await page.emulateMedia({ colorScheme });
+      await page.goto('./#/plans');
+      await expect(page.locator('.plan').first()).toBeVisible();
+      const results = await new AxeBuilder({ page }).analyze();
+      const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+    });
+  }
+});
+
 test.describe('AI planner page', () => {
   test('explains the skill, runs the live demo and offers the download', async ({ page, request, apis, consoleErrors }) => {
     void apis;

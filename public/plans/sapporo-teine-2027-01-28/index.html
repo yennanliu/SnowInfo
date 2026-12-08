@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>札幌手稻 Sapporo Teine 5 天滑雪行程 v5（2027/1/28–2/3）</title>
+<script>
+  // Theme before first paint: saved choice, else the system setting.
+  (() => { const t = localStorage.getItem('plan-theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (t === 'dark') document.documentElement.classList.add('dark'); })();
+</script>
+<style>
+  :root {
+    --bg: #ffffff; --card: #ffffff; --soft: #f5f5f4; --ink: #0a0a0a; --text: #262626; --muted: #737373; --line: #e7e5e4;
+    --brand: #0a0a0a; --brand-ink: #ffffff; --brand-soft: #f5f5f4;
+    --ok: #15803d; --ok-soft: #ecfdf3; --warn: #b45309; --warn-soft: #fffbeb; --bad: #b91c1c; --bad-soft: #fef2f2;
+    --red: #d6453d; --purple: #7b4fc9; --radius: 12px;
+  }
+  /* Dark theme: html.dark, set by the toggle (or the system setting on first visit). Screen only; print stays light. */
+  @media screen {
+    :root.dark {
+      --bg: #0a0a0a; --card: #141414; --soft: #1c1c1c; --ink: #fafafa; --text: #e5e5e5; --muted: #a3a3a3; --line: #262626;
+      --brand: #fafafa; --brand-ink: #0a0a0a; --brand-soft: #1c1c1c;
+      --ok: #4ade80; --ok-soft: #10251a; --warn: #fbbf24; --warn-soft: #2a2110; --bad: #f87171; --bad-soft: #2c1414;
+    }
+    :root.dark .map img { filter: brightness(.9); }
+    :root.dark { color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.7 "PingFang TC", "Noto Sans TC", "Heiti TC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; letter-spacing: .01em; }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  a:hover { text-decoration-color: var(--ink); }
+  b, strong { font-weight: 600; color: var(--ink); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Nav */
+  nav.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+  nav.toc .links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+  .theme { flex: none; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .theme:hover { border-color: var(--ink); }
+  .theme svg { width: 15px; height: 15px; }
+  .theme .sun { display: none; } :root.dark .theme .sun { display: block; } :root.dark .theme .moon { display: none; }
+  nav.toc a { flex: none; font-size: 13.5px; color: var(--muted); padding: 5px 12px; border-radius: 999px; text-decoration: none; }
+  nav.toc a:hover { color: var(--ink); }
+  nav.toc a.on { background: var(--brand); color: var(--brand-ink); }
+
+  /* Header */
+  header.hero { padding: 56px 0 28px; }
+  .hero .kicker { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--muted); }
+  .hero h1 { font-size: 40px; line-height: 1.15; margin: 10px 0 18px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; color: var(--muted); font-size: 14px; }
+
+  /* Sections */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  section { margin: 64px 0; }
+  section > h2 { font-size: 24px; letter-spacing: -.01em; margin: 0 0 6px; color: var(--ink); display: flex; align-items: baseline; gap: 12px; }
+  section > h2 .n { font-size: 15px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 22px; }
+  section > .lead { color: var(--muted); margin: 0 0 20px; font-size: 14.5px; }
+  h3 { font-size: 16px; margin: 22px 0 10px; color: var(--ink); }
+  .muted { color: var(--muted); } .small { font-size: 13.5px; }
+  ul { padding-left: 18px; margin: 6px 0; } li { margin: 4px 0; } li::marker { color: var(--muted); }
+
+  /* Summary */
+  .summary { padding: 28px; }
+  .verdict { font-size: 18px; line-height: 1.75; margin: 0 0 24px; color: var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 26px; }
+  .stat { background: var(--card); padding: 14px 16px; }
+  .stat .k { font-size: 12.5px; color: var(--muted); }
+  .stat .v { font-size: 22px; font-weight: 700; line-height: 1.35; margin-top: 4px; color: var(--ink); letter-spacing: -.01em; }
+  .stat .s { font-size: 12.5px; color: var(--muted); }
+  .stat.warn .v { color: var(--bad); }
+
+  .budget { margin: 8px 0 26px; }
+  .budget .row { display: grid; grid-template-columns: 120px 1fr 120px; align-items: center; gap: 14px; margin: 12px 0; font-size: 13.5px; }
+  .budget .row .num { text-align: right; color: var(--muted); }
+  .track { position: relative; height: 8px; background: var(--soft); border-radius: 999px; }
+  .track .range { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+  .track .range.a { background: linear-gradient(90deg, var(--ink) 0 21.5%, var(--bad) 21.5% 100%); }
+  .track .range.b { background: linear-gradient(90deg, var(--ink) 0 94.6%, var(--bad) 94.6% 100%); }
+  .track .limit { position: absolute; top: -7px; bottom: -7px; width: 0; border-left: 1.5px dashed var(--muted); }
+  .row:first-child .track .limit::after { content: "預算 6 萬"; position: absolute; top: -20px; left: 0; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .axis { display: grid; grid-template-columns: 120px 1fr 120px; gap: 14px; font-size: 11px; color: var(--muted); }
+  .axis div:nth-child(2) { display: flex; justify-content: space-between; }
+  .budget-key { display: flex; gap: 18px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .budget-key i { display: inline-block; width: 14px; height: 6px; border-radius: 999px; margin-right: 6px; vertical-align: 2px; }
+
+  .picks { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+  .pick { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .pick.main { border: 1.5px solid var(--ink); }
+  .pick h3 { margin: 8px 0 6px; font-size: 17px; }
+  .pick ul { margin: 0; font-size: 14px; }
+
+  /* Badges */
+  .badge { display: inline-block; font-size: 12px; font-weight: 500; padding: 1px 9px; border-radius: 999px; line-height: 1.7; white-space: nowrap; vertical-align: 1px; border: 1px solid var(--line); color: var(--text); background: var(--card); }
+  .b-brand { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .b-mute { color: var(--muted); }
+  .b-ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+  .b-warn { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+  .b-bad { color: var(--bad); background: var(--bad-soft); border-color: transparent; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .dot.red { background: var(--red); } .dot.purple { background: var(--purple); }
+
+  /* Callouts */
+  details.changes { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+  details.changes summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink); list-style: none; }
+  details.changes summary::-webkit-details-marker { display: none; }
+  details.changes summary::after { content: "＋"; margin-left: 8px; color: var(--muted); }
+  details.changes[open] summary::after { content: "－"; }
+  details.changes h4 { margin: 14px 0 4px; font-size: 13.5px; color: var(--ink); }
+  details.changes .small, details.changes ul { color: var(--text); }
+  .note { border-left: 2px solid var(--warn); background: var(--warn-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 13.5px; margin-top: 10px; }
+
+  /* Tables */
+  .tbl { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; border-bottom: 1px solid var(--ink); }
+  td.r, th.r { text-align: right; }
+  tr.off td { color: var(--muted); }
+  tr.off .hotel-name { color: var(--muted); font-weight: 500; }
+  tr.top td { background: var(--soft); }
+  tr.total td { font-weight: 700; color: var(--ink); border-top: 1px solid var(--ink); border-bottom: 0; }
+  .hotel-name { font-weight: 600; color: var(--ink); }
+  /* Sortable tables: the header buttons sort the rows. */
+  table.sortable th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; white-space: nowrap; }
+  table.sortable th button::after { content: '↕'; margin-left: 4px; opacity: .35; }
+  table.sortable th[aria-sort="ascending"] button::after { content: '↑'; opacity: 1; }
+  table.sortable th[aria-sort="descending"] button::after { content: '↓'; opacity: 1; }
+  table.sortable th[aria-sort="ascending"], table.sortable th[aria-sort="descending"] { color: var(--ink); }
+  .book { margin-top: 4px; font-size: 12px; font-weight: 400; }
+  .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .fine b { color: var(--text); }
+
+  /* Sites */
+  .sites { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+  .site { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .site .t { font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .site .when { font-size: 12.5px; color: var(--muted); font-weight: 400; text-align: right; }
+  .site .links { margin-top: 4px; font-size: 14px; }
+
+  /* Checklist */
+  .progress { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+  .progress .bar { flex: 1; height: 4px; background: var(--soft); border-radius: 999px; overflow: hidden; }
+  .progress .bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .3s; }
+  .todo { display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 16px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); transition: opacity .2s; }
+  .todo:last-child { border-bottom: 1px solid var(--line); }
+  .todo input { appearance: none; width: 20px; height: 20px; margin: 3px 0 0; border: 1.5px solid var(--muted); border-radius: 6px; cursor: pointer; display: grid; place-items: center; }
+  .todo input:checked { background: var(--ink); border-color: var(--ink); }
+  .todo input:checked::after { content: ""; width: 5px; height: 10px; border: solid var(--bg); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+  .todo .title { font-weight: 600; font-size: 16px; color: var(--ink); }
+  .todo .what { font-size: 14px; margin-top: 2px; }
+  .todo .price { text-align: right; font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .todo .due { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; margin-top: 6px; align-items: center; }
+  .todo.done { opacity: .45; }
+  .todo.done .title { text-decoration: line-through; }
+
+  /* Cost */
+  .stack { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 4px 0 10px; gap: 2px; }
+  .stack span { display: block; height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .c1 { background: #0a0a0a; } .c2 { background: #404040; } :root.dark .c3 { background: #737373; } :root.dark .c4 { background: #a3a3a3; } .c5 { background: #c4c4c4; } .c6 { background: #e0e0e0; }
+  @media screen { :root.dark .c1 { background: #fafafa; } :root.dark .c2 { background: #c4c4c4; } :root.dark .c3 { background: #a3a3a3; } :root.dark .c4 { background: #737373; } :root.dark .c5 { background: #525252; } :root.dark .c6 { background: #3a3a3a; } }
+
+  /* Timeline */
+  .timeline { position: relative; }
+  .day { display: grid; grid-template-columns: 112px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .day:last-child { border-bottom: 1px solid var(--line); }
+  .day .date { font-weight: 700; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .day .dn { font-size: 12.5px; color: var(--muted); }
+  .day .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .day .body { font-size: 14.5px; }
+
+  /* Maps */
+  .map img { width: 100%; display: block; border-radius: 8px; cursor: zoom-in; border: 1px solid var(--line); }
+  .maps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 24px; }
+  .map { margin: 0; }
+  .hero-map { margin: 0 0 28px; }
+  .map figcaption { font-size: 13.5px; padding: 10px 2px 0; color: var(--text); }
+  dialog.lb { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  dialog.lb::backdrop { background: rgba(0,0,0,.88); }
+  dialog.lb img { max-width: 96vw; max-height: 90vh; display: block; border-radius: 6px; }
+  dialog.lb p { color: #e5e5e5; text-align: center; margin: 10px 0 0; font-size: 14px; }
+
+  /* Timetables */
+  .times { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .times span.last { color: var(--bad); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  footer { border-top: 1px solid var(--line); margin: 64px 0 80px; padding-top: 20px; font-size: 13px; color: var(--muted); line-height: 1.9; }
+  footer a { color: var(--muted); }
+  .fab { position: fixed; right: 24px; bottom: 24px; z-index: 20; border: 0; border-radius: 999px; padding: 11px 20px; font: inherit; font-size: 14px; font-weight: 600; color: var(--brand-ink); background: var(--brand); box-shadow: 0 8px 24px rgba(0,0,0,.18); cursor: pointer; }
+
+  @media screen and (max-width: 760px) {
+    body { font-size: 14.5px; }
+    .wrap { padding: 0 18px; }
+    header.hero { padding: 36px 0 20px; }
+    .hero h1 { font-size: 30px; }
+    .hero .meta { flex-direction: column; gap: 2px; }
+    .summary { padding: 20px; }
+    .verdict { font-size: 16.5px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .picks, .sites, .maps, .grid2 { grid-template-columns: 1fr; }
+    .budget .row, .axis { grid-template-columns: 84px 1fr; }
+    .budget .row .num, .axis div:nth-child(3) { display: none; }
+    .todo { grid-template-columns: 26px 1fr; }
+    .todo .price { grid-column: 2; text-align: left; }
+    .todo .due { grid-column: 2; }
+    .day { grid-template-columns: 1fr; gap: 6px; }
+    .day .dn { display: inline; margin-left: 8px; }
+    section { margin: 48px 0; }
+    .yen { display: none; }
+    .tbl.wide table { min-width: 860px; }
+    .swipe { display: block !important; margin: 0 0 6px; }
+    .fab { padding: 12px 14px; } .fab span { display: none; }
+  }
+  .swipe { display: none; }
+  .tbl.wide td:nth-child(2) { min-width: 150px; }
+
+  /* Print / PDF */
+  @page { size: A4; margin: 14mm 12mm; }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --soft: #f4f4f4; --ink: #000; --text: #1a1a1a; --muted: #666; --line: #ddd; --brand: #000; --brand-ink: #fff; }
+    body { font-size: 9.6pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    nav.toc, .fab, dialog, .swipe { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    header.hero { padding: 0 0 14px; }
+    .hero h1 { font-size: 22pt; margin: 4px 0 8px; }
+    .summary { padding: 16px 18px; }
+    section { margin: 26px 0; }
+    section > h2 { font-size: 15pt; break-after: avoid; }
+    .card, .todo, .day, .map, .site, tr, .pick, .stat, .stats { break-inside: avoid; }
+    .pb { break-before: page; }
+    table { font-size: 8.6pt; } th, td { padding: 5px 7px; }
+    .tbl { overflow: visible; }
+    table.sortable th button::after { content: none; }
+    table.sortable thead { display: table-row-group; }
+    .stat .v { font-size: 14pt; }
+    .todo { padding: 10px 0; }
+    .todo .title { text-decoration: none !important; } .todo.done { opacity: 1; }
+    .todo input:checked { background: none; } .todo input:checked::after { display: none; }
+    .map img { cursor: auto; }
+    footer { margin: 30px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="目錄">
+  <div class="wrap">
+    <div class="links"><a href="../../#/plans">← 行程列表</a>    <a href="#summary">總覽</a><a href="#todo">訂購清單</a><a href="#days">每日行程</a><a href="#cost">費用</a><a href="#hotels">住宿比較</a><a href="#sites">訂購網站</a><a href="#maps">地圖</a><a href="#transport">交通細節</a><a href="#trust">可信度</a></div>
+    <button class="theme" type="button" id="theme" aria-label="切換淺色／深色">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span id="theme-label">深色</span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">SAPPORO TEINE · 滑雪行程 v5</div>
+    <h1>札幌手稻 Teine 5 天滑雪行程</h1>
+    <div class="meta">
+      <span>2027/1/28（四）– 2/3（三）</span>
+      <span>兩人一間雙床房 · 6 晚</span>
+      <span>滑 5 天（1/29–2/2）</span>
+      <span>每人、新台幣 · ¥1 = NT$0.21</span>
+      <span id="countdown">資料查詢於 2026-12-08</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ Summary ============ -->
+<div class="card summary" id="summary">
+  <p class="verdict"><b>結論：</b>住 <b>新大谷 Inn 札幌</b>（ニューオータニイン札幌），在 Teine 滑 5 天。含機票每人大約 <b class="num">NT$55,800–75,400</b>。<b>只有機票和房價都在低價時才在六萬預算內</b>；都在高價的話，會超出約 NT$15,400。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">每人總花費（含機票）</div><div class="v num">5.6–7.5 萬</div><div class="s">不含機票 NT$45,800–54,400</div></div>
+    <div class="stat warn"><div class="k">預算 NT$60,000</div><div class="v">高價時超出</div><div class="s">低價剩 4,199／高價超出 15,369</div></div>
+    <div class="stat"><div class="k">最先要做</div><div class="v">訂房</div><div class="s">附近飯店已經有好幾晚訂滿</div></div>
+    <div class="stat"><div class="k">Big Runs 第一個截止日</div><div class="v num">1/19 18:00</div><div class="s">1/29 那班；搭車 10 天前</div></div>
+  </div>
+
+  <div class="budget" aria-label="每人總花費與預算">
+    <div class="row"><b>新大谷 Inn</b><div class="track"><div class="range a" style="left:69.75%;width:24.46%"></div><div class="limit" style="left:75%"></div></div><span class="num">55,801–75,369</span></div>
+    <div class="row"><b>plat hostel</b><div class="track"><div class="range b" style="left:61.33%;width:14.46%"></div><div class="limit" style="left:75%"></div></div><span class="num">49,060–60,627</span></div>
+    <div class="axis"><div></div><div><span>0</span><span>2 萬</span><span>4 萬</span><span>6 萬</span><span>8 萬</span></div><div></div></div>
+    <div class="budget-key"><span><i style="background:var(--ink)"></i>預算內</span><span><i style="background:var(--bad)"></i>超出預算</span><span>每人，含機票，NT$</span></div>
+  </div>
+
+  <div class="picks">
+    <div class="pick main">
+      <span class="badge b-brand">推薦</span>
+      <h3>新大谷 Inn 札幌</h3>
+      <ul>
+        <li><b>飯店本身就是 Big Runs 上車點</b>（4401 班第一站，7:55）。平日在大廳上車，直達雪場，不用轉車。</li>
+        <li>走約 11 分鐘到 JR 札幌站。週末夜滑的日子改搭 JR＋手稻山線，最晚一班 20:10 下山。</li>
+        <li>雙床房 24 m²；1/28–2/3 連續 6 晚，在樂天還訂得到。</li>
+      </ul>
+    </div>
+    <div class="pick">
+      <span class="badge b-ok">確定不超過預算</span>
+      <h3>plat hostel keikyu sapporo sky</h3>
+      <ul>
+        <li>含機票每人約 <b class="num">NT$49,100–60,600</b>（不含機票約 NT$39,100–39,600）。機票不超過約 NT$20,000 就在預算內。</li>
+        <li>房間只有 12 m²；走 6 分鐘到 Big Runs 上車點（MYSTAYS Premier Park，8:05）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="changes">
+    <summary>和上一版不一樣的地方</summary>
+    <h4>v5：版面</h4>
+    <p class="small" style="margin:0">內容和 v4 相同，只改了版面：摘要、可勾選的訂購清單、時間軸、預算條。</p>
+    <h4>v4 和 v3 不一樣的地方</h4>
+    <ul class="small">
+      <li><b>預算改成含機票來比。</b>v3 寫「不含機票，在六萬預算內」，但六萬預算本來就含機票。加上機票 NT$10,000–21,000 後，新大谷 Inn 高價時會超出預算。</li>
+      <li><b>補回住宿稅。</b>札幌市＋北海道，每人每晚 ¥300（房價每人每晚 ¥20,000 以上是 ¥400），v1 有算、v2 和 v3 漏掉了。</li>
+      <li><b>補上租借裝備晚上放哪。</b>Teine 官網沒寫連續租借可不可以把裝備寄放在雪場，見訂購清單 ③。</li>
+      <li>總金額改用 costs.mjs 計算；可信度一節的標題改成中文。</li>
+    </ul>
+    <h4>v3 和 v2 不一樣的地方</h4>
+    <p class="small" style="margin:0">原本推薦的 JR Inn 札幌北 2 條，在樂天上雙床房 1/28–1/31 都已經訂滿，只剩 2/1 一晚，所以 v3 改推新大谷 Inn。實際房價也比 v2 估的（一晚 ¥12,000–16,000）高很多，市區雙床房一晚多在 ¥26,000–50,000。<b>房間正在賣，越早訂越好</b>，請選可免費取消的方案。</p>
+  </details>
+</div>
+
+<!-- ============ Checklist ============ -->
+<section id="todo">
+  <h2><span class="n">01</span>訂購清單</h2>
+  <p class="lead">照順序做，以新大谷 Inn 為例。勾選會存在這台裝置的瀏覽器裡。</p>
+  <div class="progress"><span id="prog-text">0／7 完成</span><div class="bar"><i id="prog-bar"></i></div></div>
+
+  <div class="todo"><input type="checkbox" id="t1" aria-label="住宿">
+    <div><div class="title">① 住宿</div><div class="what">新大谷 Inn 札幌，入住 1/28、退房 2/3，6 晚，雙床房（Twin），選<b>可免費取消</b>的方案。<a href="https://www.newotanisapporo.com">官網</a>・<a href="https://www.jalan.net/yad321277/">じゃらん</a></div></div>
+    <div class="price num">¥26,600–40,000／房／晚</div>
+    <div class="due"><span class="badge b-bad">今天就訂</span><span class="muted">附近飯店已經有好幾晚訂滿</span></div>
+  </div>
+
+  <div class="todo"><input type="checkbox" id="t2" aria-label="機票">
+    <div><div class="title">② 機票</div><div class="what">TPE→CTS 1/28、CTS→TPE 2/3。<a href="https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20CTS%20on%202027-01-28%20through%202027-02-03">Google Flights</a>・<a href="https://www.skyscanner.com.tw/transport/flights/tpe/cts/270128/270203/">Skyscanner</a></div></div>
+    <div class="price num">來回 NT$10,000–21,000</div>
+    <div class="due"><span class="badge b-mute">依航空公司規定</span></div>
+  </div>
+
+  <div class="todo"><input type="checkbox" id="t3" aria-label="租借">
+    <div><div class="title">③ 租借</div><div class="what">大人單板組（板＋鞋）<b>3 日方案 1/29–1/31</b>＋<b>2 日方案 2/1–2/2</b>，取板地點選 Olympia（8:30–20:00）。<a href="https://rental.access-kamori.com/sapporo-teine/">租借預約</a>・<a href="https://sapporo-teine.com/snow/rental/general">價目表</a></div>
+      <div class="note"><b>晚上裝備放哪還沒確認：</b>官網沒寫連續方案能不能免費寄放在雪場，預約時請問租借店。不行的話：寄放在雪場的行李寄放處（官網寫每件 1 晚 ¥2,000，不確定是否適用租借裝備）；或每天帶回飯店（比較累，搭車能不能帶板也請先確認）。Olympia 3 樓的投幣置物櫃最大 60 cm 見方，放不下雪板。</div></div>
+    <div class="price num">¥25,600＋¥17,400／人</div>
+    <div class="due"><span class="badge b-ok">前 2 天取消免費</span><span class="muted">前一天 17:00 前 50%，之後 100%</span></div>
+  </div>
+
+  <div class="todo"><input type="checkbox" id="t4" aria-label="Big Runs 套票">
+    <div><div class="title">④ Big Runs 套票</div><div class="what">平日 <b>1/29、2/1、2/2</b>：搭 <b>4401 班</b>，在新大谷 Inn <b>7:55</b> 上車，方案選「來回巴士＋7 小時雪票」。回程 Olympia 16:10 發車，送回新大谷 Inn。<a href="https://bigruns.com/basu_group/%e5%86%ac%e5%ad%a3%e9%81%8b%e8%a1%8c-%e6%9c%ad%e5%b9%8c%e5%b8%82%e5%86%85%e6%8c%87%e5%ae%9a%e3%83%9b%e3%83%86%e3%83%ab-%e3%82%b5%e3%83%83%e3%83%9d%e3%83%ad%e3%83%86%e3%82%a4%e3%83%8d">預約頁</a></div></div>
+    <div class="price num">¥11,000／人／天</div>
+    <div class="due"><span class="badge b-warn">1/29 那天：1/19 18:00 前</span><span class="badge b-warn">2/1：1/22 18:00</span><span class="badge b-warn">2/2：1/23 18:00</span><span class="muted">取消費：7–2 天前 30%、前一天 40%、當天 50%</span></div>
+  </div>
+
+  <div class="todo"><input type="checkbox" id="t5" aria-label="雪票">
+    <div><div class="title">⑤ 雪票</div><div class="what">週末 <b>1/30、1/31</b>（夜滑日）：網路買大人一日券，可以用到夜場結束。<a href="https://teine.axess.shop/ja/Products/Tickets/">網路售票</a></div></div>
+    <div class="price num">¥8,800／人／天</div>
+    <div class="due"><span class="badge b-bad">不能退款</span><span class="muted">前 1–2 天看天氣再買</span></div>
+  </div>
+
+  <div class="todo"><input type="checkbox" id="t6" aria-label="IC 卡">
+    <div><div class="title">⑥ IC 卡</div><div class="what">Suica、Kitaca 或 SAPICA 都可以，各儲值約 ¥5,000（手稻山線只收現金或交通 IC 卡）</div></div>
+    <div class="price">—</div>
+    <div class="due"><span class="badge b-mute">到札幌當天處理</span></div>
+  </div>
+
+  <div class="todo"><input type="checkbox" id="t7" aria-label="保險">
+    <div><div class="title">⑦ 保險</div><div class="what">旅遊險要包含滑雪受傷</div></div>
+    <div class="price">—</div>
+    <div class="due"><span class="badge b-mute">出發前</span></div>
+  </div>
+</section>
+
+<!-- ============ Days ============ -->
+<section id="days">
+  <h2><span class="n">02</span>每日行程</h2>
+  <p class="lead">住新大谷 Inn。班表 A＝週末、B＝平日（手稻山線時刻表）。</p>
+  <div class="timeline">
+    <div class="day"><div><div class="date">1/28（四）</div><div class="dn">抵達</div></div><div><div class="body">抵達新千歲，搭 JR 快速 Airport 到札幌（¥1,230），走約 11 分鐘到新大谷 Inn。</div></div></div>
+    <div class="day"><div><div class="date">1/29（五）</div><div class="dn">第 1 天</div></div><div><div class="tags"><span class="badge b-mute">班表 B</span><span class="badge">Big Runs</span></div><div class="body">7:55 在新大谷 Inn 搭 <b>Big Runs 4401</b>，9:25 到 Olympia；回程 16:10。<a href="https://bigruns.com/basu_group/%e5%86%ac%e5%ad%a3%e9%81%8b%e8%a1%8c-%e6%9c%ad%e5%b9%8c%e5%b8%82%e5%86%85%e6%8c%87%e5%ae%9a%e3%83%9b%e3%83%86%e3%83%ab-%e3%82%b5%e3%83%83%e3%83%9d%e3%83%ad%e3%83%86%e3%82%a4%e3%83%8d">訂 Big Runs</a>（1/19 18:00 前）</div></div></div>
+    <div class="day"><div><div class="date">1/30（六）</div><div class="dn">第 2 天</div></div><div><div class="tags"><span class="badge b-mute">班表 A</span><span class="badge b-brand">夜滑</span></div><div class="body">走到 JR 札幌站，搭 JR 到手稻站，再搭手稻山線上山；回程 Olympia 前 19:15 或 20:10。</div></div></div>
+    <div class="day"><div><div class="date">1/31（日）</div><div class="dn">第 3 天</div></div><div><div class="tags"><span class="badge b-mute">班表 A</span><span class="badge b-brand">可夜滑</span></div><div class="body">可以夜滑（或者休息）。</div></div></div>
+    <div class="day"><div><div class="date">2/1（一）</div><div class="dn">第 4 天</div></div><div><div class="tags"><span class="badge b-mute">班表 B</span><span class="badge">Big Runs</span></div><div class="body">Big Runs 7:55。腿痠的話，這天改成下午才去：JR＋巴士，搭手稻站 12:30 那班。<a href="https://bigruns.com/basu_group/%e5%86%ac%e5%ad%a3%e9%81%8b%e8%a1%8c-%e6%9c%ad%e5%b9%8c%e5%b8%82%e5%86%85%e6%8c%87%e5%ae%9a%e3%83%9b%e3%83%86%e3%83%ab-%e3%82%b5%e3%83%83%e3%83%9d%e3%83%ad%e3%83%86%e3%82%a4%e3%83%8d">訂 Big Runs</a>（1/22 18:00 前）</div></div></div>
+    <div class="day"><div><div class="date">2/2（二）</div><div class="dn">第 5 天</div></div><div><div class="tags"><span class="badge b-mute">班表 B</span><span class="badge">Big Runs</span></div><div class="body">Big Runs 7:55。下午在 Olympia 還租借，搭 16:10 回程車。<a href="https://bigruns.com/basu_group/%e5%86%ac%e5%ad%a3%e9%81%8b%e8%a1%8c-%e6%9c%ad%e5%b9%8c%e5%b8%82%e5%86%85%e6%8c%87%e5%ae%9a%e3%83%9b%e3%83%86%e3%83%ab-%e3%82%b5%e3%83%83%e3%83%9d%e3%83%ad%e3%83%86%e3%82%a4%e3%83%8d">訂 Big Runs</a>（1/23 18:00 前）</div></div></div>
+    <div class="day"><div><div class="date">2/3（三）</div><div class="dn">回程</div></div><div><div class="body">搭 JR 到新千歲，回台灣。</div></div></div>
+  </div>
+</section>
+
+<!-- ============ Cost ============ -->
+<section id="cost">
+  <h2><span class="n">03</span>費用</h2>
+  <p class="lead">每人，以新大谷 Inn 為例。比例用高價計算。</p>
+  <div class="stack" aria-hidden="true"><span class="c1" style="width:27.9%"></span><span class="c2" style="width:34.1%"></span><span class="c3" style="width:14.1%"></span><span class="c4" style="width:12%"></span><span class="c5" style="width:2.2%"></span><span class="c6" style="width:9.7%"></span></div>
+  <div class="legend"><span><i class="c1"></i>機票 28%</span><span><i class="c2"></i>住宿＋稅 34%</span><span><i class="c3"></i>巴士＋雪票 14%</span><span><i class="c4"></i>租借 12%</span><span><i class="c5"></i>交通 2%</span><span><i class="c6"></i>餐費 10%</span></div>
+  <div class="tbl"><table>
+    <tr><th>項目</th><th>算法</th><th class="r yen">日圓</th><th class="r">NT$</th></tr>
+    <tr><td>機票</td><td>TPE⇄CTS 來回（搜尋 2026-12-08）</td><td class="r num yen">—</td><td class="r num">10,000–21,000</td></tr>
+    <tr><td>住宿</td><td>一晚 ¥26,600–40,000 × 6 晚 ÷ 2 人</td><td class="r num yen">79,800–120,000</td><td class="r num">16,758–25,200</td></tr>
+    <tr><td>住宿稅</td><td>札幌市＋北海道 ¥300–400 × 6 晚（每人）</td><td class="r num yen">1,800–2,400</td><td class="r num">378–504</td></tr>
+    <tr><td>Big Runs 套票（平日）</td><td>¥11,000 × 3 天（1/29、2/1、2/2）</td><td class="r num yen">33,000</td><td class="r num">6,930</td></tr>
+    <tr><td>雪票（週末）</td><td>網購一日券 ¥8,800 × 2 天</td><td class="r num yen">17,600</td><td class="r num">3,696</td></tr>
+    <tr><td>板＋鞋</td><td>3 日方案 ¥25,600 ＋ 2 日方案 ¥17,400</td><td class="r num yen">43,000</td><td class="r num">9,030</td></tr>
+    <tr><td>交通</td><td>週末 JR ¥720＋手稻山線 ¥2,000，× 2 天；機場 JR ¥1,230 × 2</td><td class="r num yen">7,900</td><td class="r num">1,659</td></tr>
+    <tr><td>餐費</td><td>¥5,000 × 7 天</td><td class="r num yen">35,000</td><td class="r num">7,350</td></tr>
+    <tr class="total"><td>合計（含機票）</td><td></td><td class="r num yen">¥218,100–258,900＋機票</td><td class="r num">55,801–75,369</td></tr>
+    <tr><td>預算 NT$60,000</td><td colspan="3">機票和房價都在低價時 <span class="badge b-ok">剩 4,199</span>；都在高價時 <span class="badge b-bad">超出 15,369</span></td></tr>
+  </table></div>
+  <ul class="fine">
+    <li><b>不含：</b>保險，以及另外租的裝備：雪衣褲 1 天 ¥7,300（建議自己帶）、安全帽 1 天 ¥3,300、手套＋帽子＋護目鏡一套 1 天 ¥3,500。</li>
+    <li>雪票、Big Runs、租借、JR 都是 2026-27 官網價格。房價和機票是 2026-12-08 查到的價格，餐費是估的。合計用 costs.mjs 計算（每一列先四捨五入再加總）。</li>
+    <li>住宿稅：<a href="https://www.city.sapporo.jp/citytax/shukuhakuzei/index.html">札幌市宿泊税</a>（2026/4/1 起，含北海道的部分），通常在飯店現場付。</li>
+  </ul>
+</section>
+
+<!-- ============ Hotels ============ -->
+<section id="hotels">
+  <h2><span class="n">04</span>住宿比較</h2>
+  <p class="lead">10 間，依「到雪場巴士站多近」與價格排序。點表頭可以依價格、房間大小、步行時間、評分或空房排序。灰色是有幾晚已經訂滿的。</p>
+  <p class="swipe small muted">← 表格可以左右滑動 →</p><div class="tbl wide"><table class="sortable">
+    <thead><tr><th data-sort="num">#</th><th data-sort="text">飯店</th><th class="r" data-sort="num">雙床房</th><th class="r" data-sort="num">一晚（整間）</th><th class="r" data-sort="num">6 晚／人</th><th class="r" data-sort="num">全趟／人</th><th data-sort="num">到 Big Runs 上車點</th><th>到 JR／地鐵（夜滑日）</th><th class="r" data-sort="num">評分</th><th data-sort="num">空房</th></tr></thead><tbody>
+    <tr class="top"><td>1</td><td><span class="hotel-name">新大谷 Inn 札幌</span> <span class="badge b-brand">推薦</span><div class="book"><a href="https://www.newotanisapporo.com">官網</a>・<a href="https://www.booking.com/searchresults.html?ss=New%20Otani%20Inn%20Sapporo&amp;checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com（搜尋）</a></div></td><td class="r num">24 m²</td><td class="r num">¥26,600–40,000</td><td class="r num">16,800–25,200</td><td class="r num"><b>45,400–53,900</b></td><td data-v="0"><b>就是上車點</b><br><span class="dot red"></span>紅 1，7:55</td><td>JR 札幌站 步行 11 分</td><td class="r">4.1</td><td data-v="6"><span class="badge b-ok">6 晚可訂</span></td></tr>
+    <tr><td>2</td><td><span class="hotel-name">plat hostel keikyu sapporo sky</span> <span class="badge b-ok">省錢</span><div class="book"><a href="https://plat-hostel-keikyu.com/hostel/sapporo-sky/">官網</a>・<a href="https://www.booking.com/hotel/jp/plat-hostel-keikyu-sapporo-sky.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">12 m²</td><td class="r num">¥15,900–16,800</td><td class="r num">10,000–10,600</td><td class="r num"><b>38,700–39,200</b></td><td data-v="6">走 6 分到 Premier Park<br><span class="dot purple"></span>紫 2，8:05</td><td>地鐵豐水薄野站 3 分</td><td class="r">3.9</td><td data-v="6"><span class="badge b-ok">6 晚可訂</span></td></tr>
+    <tr><td>3</td><td><span class="hotel-name">MYSTAYS 札幌 Aspen</span><div class="book"><a href="https://www.mystays.com/hotel-mystays-sapporo-aspen-hokkaido/">官網</a>・<a href="https://www.booking.com/hotel/jp/sapporo-aspen.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">22–29 m²</td><td class="r num">¥34,600–42,000<br><span class="small muted">含早</span></td><td class="r num">21,800–26,500</td><td class="r num">50,500–55,100</td><td data-v="0">就是上車點<br><span class="dot red"></span>紅 3，8:10</td><td>JR 札幌站北口 6 分</td><td class="r">4.0</td><td data-v="6"><span class="badge b-ok">6 晚可訂</span></td></tr>
+    <tr><td>4</td><td><span class="hotel-name">ANA 皇冠假日 札幌</span><div class="book"><a href="https://www.anacpsapporo.com">官網</a>・<a href="https://www.booking.com/hotel/jp/ana-sapporo.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">21 m²</td><td class="r num">¥35,200–53,400</td><td class="r num">22,200–33,600</td><td class="r num">50,800–62,300</td><td data-v="0">就是上車點<br><span class="dot red"></span>紅 2，8:00</td><td>JR 札幌站 9 分</td><td class="r">4.2</td><td data-v="6"><span class="badge b-ok">6 晚可訂</span></td></tr>
+    <tr><td>5</td><td><span class="hotel-name">MYSTAYS Premier 札幌 Park</span><div class="book"><a href="https://www.mystays.com/hotel-mystays-premier-sapporo-park-hokkaido/">官網</a>・<a href="https://www.booking.com/hotel/jp/art-hotels-sapporo.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">27 m²</td><td class="r num">¥37,500–52,000<br><span class="small muted">含早</span></td><td class="r num">23,600–32,800</td><td class="r num">52,300–61,400</td><td data-v="0">就是上車點<br><span class="dot purple"></span>紫 2，8:05</td><td>地鐵中島公園站 4 分</td><td class="r">4.3</td><td data-v="6"><span class="badge b-ok">6 晚可訂</span></td></tr>
+    <tr><td>6</td><td><span class="hotel-name">京王廣場 札幌</span><div class="book"><a href="https://www.keioplaza-sapporo.co.jp">官網</a>・<a href="https://www.booking.com/hotel/jp/keio-plaza-sapporo.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">24–33 m²</td><td class="r num">¥35,400–66,900</td><td class="r num">22,300–42,100</td><td class="r num">51,000–70,800</td><td data-v="0">就是上車點<br><span class="dot red"></span>紅 4，8:20</td><td>JR 札幌站 約 10–14 分</td><td class="r">4.5</td><td data-v="6"><span class="badge b-ok">6 晚可訂</span></td></tr>
+    <tr><td>7</td><td><span class="hotel-name">札幌 Excel 東急</span><div class="book"><a href="https://www.tokyuhotels.co.jp/sapporo-e/">官網</a>・<a href="https://www.booking.com/hotel/jp/sapporo-excel-tokyu.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">30 m²</td><td class="r num">¥45,000–54,300</td><td class="r num">28,400–34,200</td><td class="r num">57,000–62,900</td><td data-v="0">就是上車點<br><span class="dot purple"></span>紫 1，7:55</td><td>地鐵中島公園站 7 分</td><td class="r">4.4</td><td data-v="6"><span class="badge b-ok">6 晚可訂</span></td></tr>
+    <tr class="off"><td>8</td><td><span class="hotel-name">Fairfield by Marriott 札幌</span><div class="book"><a href="https://www.jalan.net/yad350195/">じゃらん</a>・<a href="https://www.booking.com/hotel/jp/fairfield-by-marriott-sapporo.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">24 m²</td><td class="r num">¥26,600–46,000</td><td class="r num">16,800–29,000</td><td class="r num">45,400–57,600</td><td data-v="0">就是上車點<br><span class="dot purple"></span>紫 3，8:15</td><td>地鐵豐水薄野站 7 分</td><td class="r">4.9</td><td data-v="4"><span class="badge b-bad">1/28、1/29 已滿</span></td></tr>
+    <tr class="off"><td>9</td><td><span class="hotel-name">札幌東急 REI</span><div class="book"><a href="https://www.tokyuhotels.co.jp/sapporo-r/">官網</a>・<a href="https://www.booking.com/searchresults.html?ss=Sapporo%20Tokyu%20REI%20Hotel&amp;checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com（搜尋）</a></div></td><td class="r num">18–22 m²</td><td class="r num">¥17,300–23,000</td><td class="r num">10,900–14,500</td><td class="r num">39,600–43,200</td><td data-v="0">就是上車點<br><span class="dot purple"></span>紫 4，8:25</td><td>地鐵薄野站 3 分</td><td class="r">4.0</td><td data-v="1"><span class="badge b-bad">只剩 2/1</span></td></tr>
+    <tr class="off"><td>10</td><td><span class="hotel-name">手稻 Station Hotel</span><div class="book"><a href="https://www.station-hotel.co.jp">官網</a>・<a href="https://www.booking.com/searchresults.html?ss=Teine%20Station%20Hotel%20Sapporo&amp;checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com（搜尋）</a></div></td><td class="r num">17 m²</td><td class="r num">¥14,400–18,700</td><td class="r num">9,100–11,800</td><td class="r num">37,400–40,100</td><td data-v="">沒有 Big Runs；手稻山線巴士站走 1 分</td><td>就在 JR 手稻站南口</td><td class="r">4.3</td><td data-v="3"><span class="badge b-bad">1/29、1/30、2/1 已滿</span></td></tr>
+  </tbody></table></div>
+  <ul class="fine">
+    <li><b>房價</b>：2026-12-08 在樂天トラベル查的雙床房價格（兩人一間、含稅）。能連訂 6 晚的取 6 晚平均；否則是單晚價。只是查詢當下的價格，不是報價。</li>
+    <li><b>空房</b>：只看樂天的房量。樂天「已滿」不一定代表飯店全滿，可以再查官網。</li>
+    <li><b>評分</b>：じゃらん（滿分 5）。Booking 評分沒能自動讀取。</li>
+    <li><b>步行時間</b>：用 OpenStreetMap 路網算的步行路線，下雪天請多抓幾分鐘。</li>
+    <li><b>全趟</b>：住宿加上費用一節的其他費用（每人約 NT$28,700；手稻 Station Hotel 每天只搭巴士，約 NT$28,300）。<b>不含機票和住宿稅</b>（住宿稅每人 6 晚約 NT$380–500）。住薄野一帶的話，夜滑日另外要搭地鐵到札幌站，這筆沒有算進去。</li>
+    <li><b>沒列入</b>：JR Inn 北 2 條（只剩 2/1）、Hotel Abest 札幌（只剩 2/1）。</li>
+  
+    <li><b>排序</b>：價格區間用低價排序；沒算到的步行時間排在最後。<b>訂房連結</b>：官網，以及已經帶入日期和人數的 Booking.com 頁面；標「搜尋」的是 Booking.com 上搜尋飯店名稱的結果，請確認是同一間。</li>
+  </ul>
+</section>
+
+<!-- ============ Sites ============ -->
+<section id="sites">
+  <h2><span class="n">05</span>訂購網站一覽</h2>
+  <p class="lead">每一項要去哪裡訂、什麼時候訂。</p>
+  <div class="sites">
+    <div class="site"><div class="t">機票<span class="when">比價後，到航空公司官網訂</span></div><div class="links"><a href="https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20CTS%20on%202027-01-28%20through%202027-02-03">Google Flights</a>・<a href="https://www.skyscanner.com.tw/transport/flights/tpe/cts/270128/270203/">Skyscanner</a></div></div>
+    <div class="site"><div class="t">住宿<span class="when"><b>現在就訂</b>，選可免費取消的方案</span></div><div class="links">推薦：<a href="https://www.newotanisapporo.com">新大谷 Inn 官網</a>・<a href="https://www.jalan.net/yad321277/">じゃらん</a><br>省錢：<a href="https://plat-hostel-keikyu.com/hostel/sapporo-sky/">plat hostel sky 官網</a>・<a href="https://www.jalan.net/yad370264/">じゃらん</a></div></div>
+    <div class="site"><div class="t">Big Runs 巴士<span class="when">搭車 <b>10 天前 18:00</b> 以前訂</span></div><div class="links"><a href="https://bigruns.com/basu_group/%e5%86%ac%e5%ad%a3%e9%81%8b%e8%a1%8c-%e6%9c%ad%e5%b9%8c%e5%b8%82%e5%86%85%e6%8c%87%e5%ae%9a%e3%83%9b%e3%83%86%e3%83%ab-%e3%82%b5%e3%83%83%e3%83%9d%e3%83%ad%e3%83%86%e3%82%a4%e3%83%8d">預約頁（札幌市內指定飯店⇄Teine）</a><br>說明：<a href="https://sapporo-teine.com/snow/plan/bus-pack">Teine 官網 巴士套票頁</a>｜電話 011-223-5901（9:00–18:00，每人加 ¥500）</div></div>
+    <div class="site"><div class="t">手稻山線巴士<span class="when">當天上車，付現金或交通 IC 卡</span></div><div class="links">不用、也不能預約。<a href="https://sapporo-teine.com/snow/wp-content/uploads/2026/11/JRBusTimeTable_JP.pdf">時刻表 PDF</a>・<a href="https://sapporo-teine.com/snow/access/other">交通頁</a></div></div>
+    <div class="site"><div class="t">雪票<span class="when">前 1–2 天買（不能退款）</span></div><div class="links"><a href="https://teine.axess.shop/ja/Products/Tickets/">Teine 網路售票</a>（要註冊）・<a href="https://sapporo-teine.com/snow/lift-time">票價頁</a></div></div>
+    <div class="site"><div class="t">租借<span class="when">現在可以訂，前 2 天取消免費</span></div><div class="links"><a href="https://rental.access-kamori.com/sapporo-teine/">Teine 租借預約</a>・<a href="https://sapporo-teine.com/snow/rental/general">價目表</a></div></div>
+    <div class="site"><div class="t">JR<span class="when">當天在車站買票或刷 IC 卡</span></div><div class="links"><a href="https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html">JR 北海道</a></div></div>
+    <div class="site"><div class="t">雪況<span class="when">出發前一週，以及每天早上</span></div><div class="links"><a href="https://sapporo-teine.com/">Teine 官網</a>・<a href="https://yennj12.js.org/SnowInfo/resort/sapporo-teine/">SnowInfo</a></div></div>
+  </div>
+</section>
+
+<!-- ============ Maps ============ -->
+<section id="maps" class="pb">
+  <h2><span class="n">06</span>地圖</h2>
+  <p class="lead">點地圖可以放大。© OpenStreetMap contributors。路線是用 OpenStreetMap 路網算的示意圖，巴士實際走哪條路由巴士公司決定（可能會走高速公路）。JR 線是示意直線。</p>
+
+  <h3>巴士從飯店開到雪場</h3>
+  <figure class="map hero-map"><img src="maps_v3/city-stops.png" alt="Big Runs 上車點地圖">
+    <figcaption><span class="dot red"></span><b>紅＝Big Runs 4401 班</b>：新大谷 Inn 7:55 → ANA 皇冠 8:00 → MYSTAYS Aspen 8:10 → 京王廣場 8:20 → 札幌王子 8:35<br><span class="dot purple"></span><b>紫＝Big Runs 4403 班</b>：Excel 東急 7:55 → MYSTAYS Premier Park 8:05 → Fairfield 8:15 → 東急 REI 8:25 → Abest 8:35</figcaption></figure>
+  <div class="maps">
+    <figure class="map"><img src="maps_v3/route-jr.png" alt="JR＋手稻山線"><figcaption><b>JR＋手稻山線（夜滑日用）</b>：JR 札幌站 → 手稻站約 11 分（¥360）；南口 3 號乘車處搭巴士 → Olympia 前 16 分、Highland 28 分（¥1,000）。</figcaption></figure>
+    <figure class="map"><img src="maps_v3/route-4401.png" alt="Big Runs 4401"><figcaption><span class="dot red"></span><b>Big Runs 4401 班</b>：札幌站周邊 5 間飯店 → Teine Olympia 9:25。路網算出來約 22 km。</figcaption></figure>
+    <figure class="map"><img src="maps_v3/route-4403.png" alt="Big Runs 4403"><figcaption><span class="dot purple"></span><b>Big Runs 4403 班</b>：薄野、中島公園周邊 5 間飯店 → Teine Olympia 9:25。約 21 km。</figcaption></figure>
+  </div>
+
+  <h3>從飯店走到上車點</h3>
+  <p class="small muted">🟠 飯店　🔴 紅點線＝走到 Big Runs 上車點　🔵 藍點線＝走到 JR／地鐵站（週末夜滑走 JR＋手稻山線用）。時間是 OpenStreetMap 步行路線的估計。</p>
+  <div class="maps">
+    <figure class="map"><img src="maps_v3/h01.png" alt="新大谷 Inn"><figcaption><b>1 新大谷 Inn</b> <span class="badge b-brand">推薦</span>：飯店門口就是 Big Runs（紅 1，7:55）。到 JR 札幌站約 840 m，走 11 分。</figcaption></figure>
+    <figure class="map"><img src="maps_v3/h02.png" alt="plat hostel sky"><figcaption><b>2 plat hostel sky</b> <span class="badge b-ok">省錢</span>：走約 470 m（6 分）到 MYSTAYS Premier Park 搭 Big Runs（紫 2，8:05）。到地鐵豐水薄野站 3 分，坐東豐線到さっぽろ站，再轉 JR。</figcaption></figure>
+    <figure class="map"><img src="maps_v3/h03.png" alt="MYSTAYS Aspen"><figcaption><b>3 MYSTAYS Aspen</b>：飯店就是上車點（紅 3，8:10）。到 JR 札幌站北口約 480 m，走 6 分。</figcaption></figure>
+    <figure class="map"><img src="maps_v3/h04.png" alt="ANA 皇冠"><figcaption><b>4 ANA 皇冠</b>：飯店就是上車點（紅 2，8:00）。到 JR 札幌站約 700 m，走 9 分。</figcaption></figure>
+    <figure class="map"><img src="maps_v3/h05.png" alt="MYSTAYS Premier Park"><figcaption><b>5 MYSTAYS Premier Park</b>：飯店就是上車點（紫 2，8:05）。到地鐵中島公園站 4 分，坐南北線到さっぽろ站。</figcaption></figure>
+    <figure class="map"><img src="maps_v3/h06.png" alt="京王廣場"><figcaption><b>6 京王廣場</b>：飯店就是上車點（紅 4，8:20）。到 JR 札幌站約 10–14 分，車站西側出入口比較近。</figcaption></figure>
+    <figure class="map"><img src="maps_v3/h07.png" alt="Excel 東急"><figcaption><b>7 Excel 東急</b>：飯店就是上車點（紫 1，7:55）。到地鐵中島公園站 7 分。</figcaption></figure>
+    <figure class="map"><img src="maps_v3/h08.png" alt="Fairfield"><figcaption><b>8 Fairfield</b> <span class="badge b-bad">1/28、1/29 已滿</span>：飯店就是上車點（紫 3，8:15）。到地鐵豐水薄野站 7 分。</figcaption></figure>
+    <figure class="map"><img src="maps_v3/h09.png" alt="東急 REI"><figcaption><b>9 東急 REI</b> <span class="badge b-bad">只剩 2/1</span>：飯店就是上車點（紫 4，8:25）。到地鐵薄野站 3 分。</figcaption></figure>
+    <figure class="map"><img src="maps_v3/h10.png" alt="手稻 Station Hotel"><figcaption><b>10 手稻 Station Hotel</b> <span class="badge b-bad">3 晚已滿</span>：走 1 分到手稻站南口 3 號乘車處，搭手稻山線上山。沒有 Big Runs 停靠。</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ Transport ============ -->
+<section id="transport">
+  <h2><span class="n">07</span>交通細節</h2>
+
+  <div class="card">
+    <h3 style="margin-top:0">JR＋手稻山線 <span class="badge b-mute">JR 北海道巴士・不用預約</span></h3>
+    <p class="small" style="margin:0 0 12px">JR 札幌 → 手稻約 11 分鐘，¥360。手稻站南口 3 號乘車處搭巴士，全程 ¥1,000。<b>只收現金或交通 IC 卡</b>，JR Pass、信用卡都不能用。運行期間 2026/12/5–2027/3/28。紅色是最後一班。</p>
+    <div class="grid2">
+      <div><b>班表 A</b> <span class="badge b-warn">1/30、1/31</span>
+        <p class="small muted" style="margin:8px 0 4px">手稻站南口 → 雪場</p>
+        <div class="times"><span>8:15</span><span>8:35</span><span>8:55</span><span>9:15</span><span>9:35</span><span>9:55</span><span>10:20</span><span>10:50</span><span>11:20</span><span>11:50</span><span>12:30</span><span>14:25</span><span class="last">15:20</span></div>
+        <p class="small muted" style="margin:10px 0 4px">Olympia 前 → 手稻站</p>
+        <div class="times"><span>13:15</span><span>14:50</span><span>15:15</span><span>15:45</span><span>16:10</span><span>16:25</span><span>16:40</span><span>16:55</span><span>17:20</span><span>17:45</span><span>18:25</span><span class="last">19:15</span><span class="last">20:10</span></div>
+      </div>
+      <div><b>班表 B</b> <span class="badge b-mute">1/29、2/1、2/2</span>
+        <p class="small muted" style="margin:8px 0 4px">手稻站南口 → 雪場</p>
+        <div class="times"><span>8:15</span><span>8:35</span><span>9:15</span><span>9:35</span><span>10:20</span><span>11:20</span><span>12:30</span><span>14:25</span><span class="last">15:20</span></div>
+        <p class="small muted" style="margin:10px 0 4px">Olympia 前 → 手稻站</p>
+        <div class="times"><span>13:15</span><span>15:15</span><span>15:45</span><span>16:10</span><span>16:40</span><span>16:55</span><span>17:20</span><span>18:25</span><span class="last">20:10</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h3 style="margin-top:0">Big Runs 直達巴士 <span class="badge b-warn">要預約</span></h3>
+      <p class="small" style="margin:0 0 8px"><b>訂位：</b><a href="https://bigruns.com/basu_group/%e5%86%ac%e5%ad%a3%e9%81%8b%e8%a1%8c-%e6%9c%ad%e5%b9%8c%e5%b8%82%e5%86%85%e6%8c%87%e5%ae%9a%e3%83%9b%e3%83%86%e3%83%ab-%e3%82%b5%e3%83%83%e3%83%9d%e3%83%ad%e3%83%86%e3%82%a4%e3%83%8d">Big Runs 預約頁（札幌市內指定飯店⇄Teine）</a>，搭車 10 天前 18:00 截止。</p>
+      <div class="tbl" style="border:0"><table>
+        <tr><th>方案</th><th class="r">大人</th><th class="r">兒童（4 歲以上）</th></tr>
+        <tr class="top"><td>來回巴士＋7 小時雪票套票 <span class="badge b-brand">本行程用</span></td><td class="r num">¥11,000</td><td class="r num">¥7,500</td></tr>
+        <tr><td>純來回巴士（只能網購）</td><td class="r num">¥8,000</td><td class="r num">¥6,000</td></tr>
+        <tr><td>純單程巴士（只能網購）</td><td class="r num">¥4,000</td><td class="r num">¥3,000</td></tr>
+      </table></div>
+      <ul class="small">
+        <li><b>回程</b>：Highland 16:00、Olympia 16:10 發車，17:10–18:10 送回各飯店。搭 Big Runs 的日子不能夜滑。</li>
+        <li><b>預約</b>：搭車 10 天前 18:00 以前訂。還有空位的話，可以訂到 2 天前 9:00。請提早 10 分鐘到上車點。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">夜滑</h3>
+      <ul class="small">
+        <li>夜場在 Olympia 區，16:00–20:00，最後一班纜車 19:40。</li>
+        <li>手稻站上山最後一班 15:20；Olympia 前下山最後一班 20:10（週末多一班 19:15）。</li>
+        <li>錯過 20:10 的話，計程車到手稻站約 ¥3,000–4,000，到札幌約 ¥8,000–10,000。這是估的，晚上不一定叫得到車。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Trust ============ -->
+<section id="trust">
+  <h2><span class="n">08</span>可信度</h2>
+  <p class="lead">哪些是官網確定的，哪些是估計，出發前要再確認什麼。</p>
+  <div class="tbl"><table>
+    <tr><th>項目</th><th>可信度</th><th>說明</th></tr>
+    <tr><td>雪票、租借、Big Runs、手稻山線</td><td><span class="badge b-ok">高</span></td><td>2026-27 Teine 官網和官方時刻表 PDF，2026-12-08 讀取</td></tr>
+    <tr><td>住宿稅</td><td><span class="badge b-ok">高</span></td><td>札幌市官網，2026-12-08 讀取；稅額以每人每晚房價分級，房價剛好在 ¥20,000 附近時可能是 ¥400</td></tr>
+    <tr><td>飯店是否營業、地址、房間大小</td><td><span class="badge b-ok">高</span>／<span class="badge b-warn">中</span></td><td>官網和樂天、じゃらん</td></tr>
+    <tr><td>步行時間、巴士路線圖</td><td><span class="badge b-warn">中</span></td><td>OpenStreetMap 路網估算；巴士路線是示意</td></tr>
+    <tr><td>雪場有沒有開、雪深</td><td><span class="badge b-warn">中</span></td><td>預定 2026/11 下旬–2027/5/5 營業；雪深是模型估計，出發前看官網</td></tr>
+    <tr><td>房價、空房</td><td><span class="badge b-warn">中</span>／<span class="badge b-bad">低</span></td><td>樂天 2026-12-08 的查詢結果，會變動，訂房時再確認</td></tr>
+    <tr><td>機票</td><td><span class="badge b-bad">低</span></td><td>搜尋結果的價格範圍，不是報價</td></tr>
+    <tr><td>計程車費、餐費</td><td><span class="badge b-bad">低</span></td><td>估計</td></tr>
+    <tr><td>租借裝備可否在雪場過夜</td><td><span class="badge b-mute">未確認</span></td><td>官網沒寫，預約時問租借店</td></tr>
+  </table></div>
+</section>
+
+<footer>
+  <b>出處</b><br>
+  Teine 官網：<a href="https://sapporo-teine.com/snow/lift-time">雪票</a>、<a href="https://sapporo-teine.com/snow/access/other">交通</a>、<a href="https://sapporo-teine.com/snow/wp-content/uploads/2026/11/JRBusTimeTable_JP.pdf">手稻山線時刻表</a>、<a href="https://sapporo-teine.com/snow/plan/bus-pack">Big Runs 套票</a>、<a href="https://sapporo-teine.com/snow/rental/general">租借</a>。<br>
+  飯店官網：<a href="https://www.newotanisapporo.com">新大谷 Inn</a>、<a href="https://plat-hostel-keikyu.com/hostel/sapporo-sky/">plat hostel sky</a>、<a href="https://www.mystays.com/hotel-mystays-sapporo-aspen-hokkaido/">MYSTAYS Aspen</a>、<a href="https://www.anacpsapporo.com">ANA 皇冠</a>、<a href="https://www.mystays.com/hotel-mystays-premier-sapporo-park-hokkaido/">MYSTAYS Premier Park</a>、<a href="https://www.keioplaza-sapporo.co.jp">京王廣場</a>、<a href="https://www.tokyuhotels.co.jp/sapporo-e/">Excel 東急</a>、<a href="https://www.jalan.net/yad350195/">Fairfield（じゃらん）</a>、<a href="https://www.tokyuhotels.co.jp/sapporo-r/">東急 REI</a>、<a href="https://www.station-hotel.co.jp">手稻 Station Hotel</a>。<br>
+  房價：樂天トラベル。住宿稅：<a href="https://www.city.sapporo.jp/citytax/shukuhakuzei/index.html">札幌市宿泊税</a>。地圖：OpenStreetMap，路線由 routing.openstreetmap.de 計算。<a href="https://yennj12.js.org/SnowInfo/resort/sapporo-teine/">SnowInfo Teine</a>
+</footer>
+
+</main>
+
+<button class="fab" type="button" onclick="window.print()" aria-label="列印／存成 PDF">列印／PDF</button>
+<dialog class="lb" id="lb"><img alt=""><p></p></dialog>
+
+<script>
+  // Checklist: remember ticks in this browser.
+  const KEY = 'teine-2027-checklist';
+  const boxes = [...document.querySelectorAll('.todo input')];
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const update = () => {
+    const done = boxes.filter((b) => b.checked).length;
+    document.getElementById('prog-text').textContent = `${done}／${boxes.length} 完成`;
+    document.getElementById('prog-bar').style.width = `${(done / boxes.length) * 100}%`;
+  };
+  boxes.forEach((b) => {
+    b.checked = !!saved[b.id];
+    b.closest('.todo').classList.toggle('done', b.checked);
+    b.addEventListener('change', () => {
+      saved[b.id] = b.checked;
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      b.closest('.todo').classList.toggle('done', b.checked);
+      update();
+    });
+  });
+  update();
+
+  // Light / dark toggle.
+  const themeBtn = document.getElementById('theme');
+  const showTheme = () => { const dark = document.documentElement.classList.contains('dark');
+    document.getElementById('theme-label').textContent = dark ? '淺色' : '深色'; themeBtn.setAttribute('aria-pressed', dark); };
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('plan-theme', dark ? 'dark' : 'light'); showTheme();
+  });
+  showTheme();
+
+  // Days to departure.
+  const days = Math.ceil((new Date('2027-01-28T00:00:00+09:00') - new Date()) / 86400000);
+  if (days > 0) document.getElementById('countdown').textContent = `距出發 ${days} 天・資料查詢於 2026-12-08`;
+
+  // Click a map to enlarge it.
+  const lb = document.getElementById('lb');
+  document.querySelectorAll('.map img').forEach((img) => img.addEventListener('click', () => {
+    lb.querySelector('img').src = img.src;
+    lb.querySelector('p').textContent = img.closest('figure').querySelector('figcaption')?.textContent ?? '';
+    lb.showModal();
+  }));
+  lb.addEventListener('click', () => lb.close());
+
+  // Highlight the section in view.
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${e.target.id}`));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('#summary, main section').forEach((s) => io.observe(s));
+
+  // Print with the "what changed" box open.
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.dataset.was = d.open, d.open = true)));
+  addEventListener('afterprint', () => document.querySelectorAll('details').forEach((d) => (d.open = d.dataset.was === 'true')));
+  // Sortable tables: click a header to sort, click again to reverse. A cell's data-v,
+  // if set, is what it sorts by; otherwise its first number. Empty values go last.
+  document.querySelectorAll('table.sortable').forEach((table) => {
+    const heads = [...table.tHead.rows[0].cells];
+    const value = (row, i) => {
+      const cell = row.cells[i];
+      const raw = cell.dataset.v ?? cell.textContent;
+      if (heads[i].dataset.sort === 'text') return raw.trim();
+      const n = raw.replace(/,/g, '').match(/\d+(\.\d+)?/);
+      return n ? Number(n[0]) : null;
+    };
+    heads.forEach((th, i) => {
+      if (!th.dataset.sort) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.append(...th.childNodes);
+      th.append(btn);
+      th.setAttribute('aria-sort', 'none');
+      btn.addEventListener('click', () => {
+        const dir = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+        heads.forEach((h) => h.dataset.sort && h.setAttribute('aria-sort', 'none'));
+        th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+        const rows = [...table.tBodies[0].rows].map((r, j) => ({ r, v: value(r, i), j }));
+        rows.sort((a, b) => (a.v === null) - (b.v === null)
+          || (a.v === null ? 0 : dir * (typeof a.v === 'string' ? a.v.localeCompare(b.v) : a.v - b.v))
+          || a.j - b.j);
+        table.tBodies[0].append(...rows.map((x) => x.r));
+      });
+    });
+  });
+</script>
+</body>
+</html>

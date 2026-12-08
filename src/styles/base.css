@@ -608,7 +608,8 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
   .site-header > div:first-child .muted { display: none; }
   .site-header { gap: 8px; }
   .site-nav { order: 3; flex-basis: 100%; margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
-  .site-nav a { flex: 1; text-align: center; }
+  /* Five tabs: let them share the row and shrink, so the page never scrolls sideways. */
+  .site-nav a { flex: 1 1 0; min-width: 0; text-align: center; padding: 6px 4px; font-size: 0.85rem; line-height: 1.25; overflow-wrap: anywhere; display: grid; place-items: center; }
   .stats-row { grid-template-columns: 1fr 1fr; gap: 10px; }
   .stat { padding: 12px 14px; }
   .stat__value { font-size: 1.2rem; }
@@ -974,3 +975,33 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 .compare__list { margin: 0; padding-left: 1.1em; }
 .compare__note { margin-top: 12px; font-size: 0.85rem; }
 body:has(.compare-tray) main { padding-bottom: 88px; }
+
+/* Trip plans */
+.plans { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
+.plans__lead { max-width: 65ch; color: var(--muted); }
+.plans__list { display: grid; gap: 14px; margin: 18px 0 24px; padding: 0; list-style: none; }
+.plan { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+.plan__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.plan__title { margin: 0; font-size: 1.2rem; }
+.plan__title a { color: inherit; }
+.plan__status { font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); }
+.plan__status--ready { color: color-mix(in srgb, var(--st-open) 55%, var(--text)); border-color: color-mix(in srgb, var(--st-open) 45%, transparent); }
+.plan__status--booked { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.plan__status--draft, .plan__status--done { color: var(--muted); }
+.plan__resorts { margin: 4px 0 12px; font-size: 0.9rem; }
+.plan__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 0; }
+.plan__fact--wide { grid-column: span 2; }
+@media (min-width: 560px) {
+  .plan__facts { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 960px) {
+  .plan__facts { grid-template-columns: 1.9fr 1.9fr 1.4fr 0.6fr 1fr 1fr; }
+  .plan__fact--wide { grid-column: auto; }
+}
+.plan__facts dt { font-size: 0.78rem; color: var(--muted); }
+.plan__facts dd { margin: 2px 0 0; font-size: 0.92rem; }
+.plan__facts .muted { font-size: 0.82rem; }
+.plan__num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.plan__over { color: color-mix(in srgb, var(--st-no_snow) 55%, var(--text)); }
+.plan__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.85rem; }
+.plan__open { font-weight: 600; }

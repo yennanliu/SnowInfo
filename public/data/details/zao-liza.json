@@ -1,0 +1,122 @@
+{
+ "id": "zao-liza",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.zaoliza.co.jp/wntr/access/",
+  "car": {
+   "en": "From Kaminoyama-Onsen IC (Tohoku-Chuo Expressway) or Yamagata-Zao IC via Route 13 and Kaminoyama.",
+   "zhTW": "從東北中央自動車道かみのやま溫泉IC，或山形蔵王IC經國道13號、上山前往。"
+  },
+  "transit": {
+   "en": "Take the Yamagata Shinkansen to Kaminoyama-Onsen Station, then about 30 minutes by bus or taxi; the free White Echo shuttle runs twice daily from Kaminoyama Onsen.",
+   "zhTW": "搭山形新幹線至かみのやま溫泉站，再搭巴士或計程車約30分鐘；每天有兩班從上山溫泉出發的免費接駁巴士「White Echo號」。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5000,
+    "child": 3500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Liza U22 1-day pass (age 22 and under, includes 1,000-yen meal voucher)",
+     "zhTW": "Liza U22 一日券（22歲以下，含1,000日圓餐券）"
+    },
+    "adult": 3500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 1000,
+    "child": 300
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Coupon book (11 single rides)",
+     "zhTW": "回數券（11張單次券）"
+    },
+    "adult": 8000,
+    "child": 2700
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 38000,
+    "child": 13000
+   }
+  ],
+  "source": "https://www.zaoliza.co.jp/wntr/lift/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school pupils and younger; children buy the U22 day pass (3,500 yen). Pre-school children free with a guardian. Senior (60+) day pass 4,800 yen. Parking is 1,000 yen on 28 busy weekend/holiday days, otherwise free.",
+   "zhTW": "兒童為小學生以下；兒童一日券適用 U22 價格（3,500 日圓）。學齡前兒童由監護人陪同免費。60歲以上一日券 4,800 日圓。停車場在28個週末假日收費 1,000 日圓，其餘免費。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Zao Liza World (White Echo shuttle)",
+     "zhTW": "藏王Liza World（White Echo號）"
+    },
+    "from": {
+     "en": "Kaminoyama Onsen Tourist Information Center",
+     "zhTW": "かみのやま溫泉觀光案內所"
+    },
+    "url": "https://www.zaoliza.co.jp/wntr/access/",
+    "to": {
+     "en": "Zao Liza World (Liza Restaurant)",
+     "zhTW": "藏王Liza World（Liza餐廳）"
+    },
+    "note": {
+     "en": "Free 26-seat microbus, two round trips daily from 11 Dec 2026 to 28 Mar 2027; no reservations.",
+     "zhTW": "免費26人座小巴，2026/12/11至2027/3/28每天兩趟來回；不接受預約。"
+    },
+    "minutes": 31,
+    "free": true,
+    "reservation": false
+   },
+   {
+    "operator": {
+     "en": "Yamagata Kotsu (Zao Shuttle Bus)",
+     "zhTW": "山形交通（藏王接駁巴士）"
+    },
+    "from": {
+     "en": "Kaminoyama Onsen Tourist Information Center",
+     "zhTW": "かみのやま溫泉觀光案內所"
+    },
+    "url": "https://www.zaoliza.co.jp/wntr/access/",
+    "to": {
+     "en": "Zao Liza World",
+     "zhTW": "藏王Liza World"
+    },
+    "note": {
+     "en": "Paid reservation-only shuttle, booked through the Kaminoyama tourism association.",
+     "zhTW": "需預約的付費接駁巴士，透過上山市觀光物產協會預約。"
+    },
+    "minutes": 35,
+    "adult": 1500,
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.zaoliza.co.jp/wntr/access/",
+  "season": "2026-27"
+ }
+}

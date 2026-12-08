@@ -1,0 +1,53 @@
+{
+ "id": "washigatake",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://ski.washigatake.jp/access/",
+  "car": {
+   "en": "About 3 km (5 minutes) from Takasu IC on the Tokai-Hokuriku Expressway.",
+   "zhTW": "從東海北陸自動車道高鷲IC約3公里，車程約5分鐘。"
+  },
+  "transit": {
+   "en": "Take a Gifu Bus highway bus from Nagoya to Hirugano Kogen, then the Takasu Snow Shuttle bus to the resort.",
+   "zhTW": "從名古屋搭岐阜巴士高速巴士至蛭野高原，再轉乘Takasu Snow Shuttle接駁巴士前往。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (Washigatake only)",
+     "zhTW": "一日券（僅鷲岳）"
+    },
+    "adult": 5900,
+    "child": 2200
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 5000,
+    "child": 2000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-22:30)",
+     "zhTW": "夜間券（16:00～22:30）"
+    },
+    "adult": 3900,
+    "child": 1200
+   }
+  ],
+  "source": "https://ski.washigatake.jp/charge/",
+  "notes": {
+   "en": "Adult = junior high school and older; child = elementary school pupils. A ¥500 IC card deposit is extra. The page mixes 2025-26 and 2026-27 wording.",
+   "zhTW": "大人為國中生以上，兒童為小學生。另需IC卡押金500日圓。此頁面混有2025-26與2026-27季的文字。"
+  }
+ }
+}

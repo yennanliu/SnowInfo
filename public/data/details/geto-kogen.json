@@ -1,0 +1,92 @@
+{
+ "id": "geto-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.getokogen.com/winter/05access/index.html",
+  "car": {
+   "en": "About 25 minutes from Kitakami-Nishi IC (Akita Expressway), 30 minutes from Kitakami-Kanegasaki IC or 40 minutes from Kitakami-Esashi IC.",
+   "zhTW": "從秋田自動車道北上西IC約25分鐘，北上金崎IC約30分鐘，北上江釣子IC約40分鐘。"
+  },
+  "transit": {
+   "en": "From JR Kitakami Station (Tohoku Shinkansen) take the resort shuttle bus from the East Exit, about 50 minutes; from 2026-27 it costs 1,000 yen, cash only.",
+   "zhTW": "從JR北上站（東北新幹線）東口搭滑雪場接駁巴士約50分鐘；自2026-27季起車資1,000日圓，僅收現金。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (8 consecutive hours)",
+     "zhTW": "一日券（連續8小時）"
+    },
+    "adult": 6900,
+    "child": 3500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 6500,
+    "child": 3100
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-20:00)",
+     "zhTW": "夜間券（16:00-20:00）"
+    },
+    "adult": 2700,
+    "child": 1500
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Early/spring-season 1-day pass (to 4 Dec and from 29 Mar)",
+     "zhTW": "初滑／春季一日券（至12/4及3/29起）"
+    },
+    "adult": 5300,
+    "child": 3100
+   }
+  ],
+  "source": "https://www.getokogen.com/winter/02service/index.html",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = ages 6-12 (elementary school); separate senior and ages 13-18 prices. Age 61 skiers ride free (Yuki-Oji 61 campaign).",
+   "zhTW": "兒童為6至12歲（小學生）；另有長者與13至18歲價格。61歲者免費搭乘（雪大叔61活動）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Seihoku Kotsu (Geto Kogen shuttle)",
+     "zhTW": "西北交通（夏油高原接駁巴士）"
+    },
+    "from": {
+     "en": "JR Kitakami Station East Exit",
+     "zhTW": "JR北上站東口"
+    },
+    "url": "https://www.getokogen.com/winter/05access/index.html",
+    "to": {
+     "en": "Geto Kogen Ski Resort",
+     "zhTW": "夏油高原滑雪場"
+    },
+    "note": {
+     "en": "Paid from 2026-27: 1,000 yen from Kitakami area stops, 500 yen from stops between Santa House and Semi Onsen; cash only. Not running while ski operations are suspended.",
+     "zhTW": "2026-27季起收費：北上市區各站1,000日圓，Santa House至瀨美溫泉區間500日圓；僅收現金。滑雪場暫停營業期間停駛。"
+    },
+    "minutes": 50,
+    "adult": 1000,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.getokogen.com/winter/05access/index.html",
+  "season": "2026-27"
+ }
+}

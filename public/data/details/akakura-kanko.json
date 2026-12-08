@@ -1,0 +1,89 @@
+{
+ "id": "akakura-kanko",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://akr-ski.com/access/",
+  "car": {
+   "en": "About 8 minutes from Myoko-Kogen IC on the Joshin-etsu Expressway.",
+   "zhTW": "從上信越自動車道妙高高原IC約8分鐘。"
+  },
+  "transit": {
+   "en": "Take the Hokuriku Shinkansen to Nagano or Joetsu-Myoko and change to Myoko-Kogen Station; a free AKAKAN shuttle links Akakura Onsen town with the Sky Cable base.",
+   "zhTW": "搭北陸新幹線至長野站或上越妙高站，轉乘至妙高高原站；AKAKAN免費接駁巴士往返赤倉溫泉街與Sky Cable山麓站。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Resort 1-day pass",
+     "zhTW": "度假村一日券"
+    },
+    "adult": 7000,
+    "child": 5200
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 5400,
+    "child": 3800
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Resort 2-day pass (consecutive)",
+     "zhTW": "度假村二日券（連續）"
+    },
+    "adult": 12300,
+    "child": 8700
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Spring 1-day pass (23 Mar - 5 May)",
+     "zhTW": "春季一日券（3/23至5/5）"
+    },
+    "adult": 4000,
+    "child": 2500
+   }
+  ],
+  "source": "https://akr-ski.com/slope/",
+  "notes": {
+   "en": "Prices valid opening - 22 Mar. Child = age 12 and under (elementary); preschoolers free. Junior-high and senior 1-day 6,000 yen.",
+   "zhTW": "價格適用於開幕至3/22。兒童為12歲以下（小學生），學齡前免費。國中生及長者一日券6,000日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Akakura Kanko Resort (AKAKAN)",
+     "zhTW": "赤倉觀光度假村（AKAKAN）"
+    },
+    "from": {
+     "en": "Akakura Onsen town (Wakui Hotel / Bus Terminal)",
+     "zhTW": "赤倉溫泉街（Wakui Hotel前／巴士總站）"
+    },
+    "url": "https://akr-ski.com/access/",
+    "to": {
+     "en": "Myoko Kogen Sky Cable",
+     "zhTW": "妙高高原Sky Cable"
+    },
+    "note": {
+     "en": "Runs daily 19 Dec - 22 Mar (planned), 8:00-16:40; for ski area guests.",
+     "zhTW": "12/19至3/22（預定）每日運行，8:00-16:40，限滑雪場遊客。"
+    },
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://akr-ski.com/access/",
+  "season": "2026-27"
+ }
+}

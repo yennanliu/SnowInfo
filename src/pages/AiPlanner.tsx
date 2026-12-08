@@ -43,7 +43,7 @@ const COPY: Record<Lang, Copy> = {
     lead: 'SnowInfo comes with a free skill for Claude, Codex and Gemini. It lets an assistant answer ski-trip questions from this site’s data: which resorts suit you, how to get there, what a day costs and where to stay. It also says how sure it is about each fact.',
     can: [
       { icon: '🎿', title: 'Find the right resorts', text: 'By level, features (night skiing, powder, family…), snow, price and distance from where you stay.' },
-      { icon: '🚌', title: 'Transport and day cost', text: 'Ski buses from Sapporo, the airport and towns, with fares and booking notes, plus the cost of a day: pass and return bus.' },
+      { icon: '🚌', title: 'Transport and day cost', text: 'Ski buses and shuttles from cities, stations and airports across Japan (Sapporo, Tokyo, Echigo-Yuzawa, Nagano, Osaka…), with fares and booking notes, plus the cost of a day: pass and return bus.' },
       { icon: '🏨', title: 'Hotels', text: 'Searches live for stays on or near the slopes, or in a city base on the ski-bus route, with the source and date.' },
       { icon: '🗓', title: 'Day-by-day plan', text: 'Checks that your dates are in season, the typical snow that week, a backup for bad weather, and what to book now.' },
       { icon: '💡', title: 'Suggestions', text: 'Points out what you didn’t ask about: cheaper web tickets, night skiing on arrival day, a closer resort with similar runs.' },
@@ -113,6 +113,8 @@ const COPY: Record<Lang, Copy> = {
       'Is Sapporo Teine open now, and how sure is that?',
       'Plan 5 days in Niseko in late January for a family with kids; find hotels near the lifts.',
       'Where is the best chance of powder near Asahikawa in the next 3 days?',
+      'A weekend from Tokyo by shinkansen in February: Yuzawa or Hakuba, and what will it cost?',
+      'Which resorts near Osaka or Kyoto can a beginner reach by bus for a day trip?',
     ],
     limitsTitle: 'Good to know',
     limits: [
@@ -128,7 +130,7 @@ const COPY: Record<Lang, Copy> = {
     lead: 'SnowInfo 提供免費的 AI 技能，可用於 Claude、Codex 與 Gemini。助理會根據本站資料回答滑雪行程問題：哪些雪場適合你、怎麼去、一天花多少、住哪裡，並說明每項資訊有多可靠。',
     can: [
       { icon: '🎿', title: '找到適合的雪場', text: '依程度、特色（夜間滑雪、粉雪、親子…）、雪況、價格，以及與住宿地點的距離篩選。' },
-      { icon: '🚌', title: '交通與一日花費', text: '從札幌、機場與各城鎮出發的滑雪巴士，附票價與預約須知；並算出一日花費（纜車票加來回巴士）。' },
+      { icon: '🚌', title: '交通與一日花費', text: '從日本各地城市、車站與機場（札幌、東京、越後湯澤、長野、大阪…）出發的滑雪巴士與接駁車，附票價與預約須知；並算出一日花費（纜車票加來回巴士）。' },
       { icon: '🏨', title: '住宿', text: '即時搜尋雪場內、雪場附近，或滑雪巴士沿線城市的住宿，並註明來源與日期。' },
       { icon: '🗓', title: '每日行程', text: '確認日期在雪季內、那一週的常年降雪，安排壞天氣的備案，並列出該先預訂的項目。' },
       { icon: '💡', title: '建議', text: '提醒你沒想到的事：網路購票較便宜、抵達當天可滑夜場、較近且雪道相似的雪場。' },
@@ -198,6 +200,8 @@ const COPY: Record<Lang, Copy> = {
       '手稻現在有開嗎？這個資訊有多可靠？',
       '一月下旬帶小孩在二世谷玩 5 天，幫我排行程並找離纜車近的住宿。',
       '未來三天旭川附近哪裡最有機會滑到粉雪？',
+      '二月從東京搭新幹線去滑雪兩天，湯澤還是白馬好？大概要花多少？',
+      '大阪或京都出發、搭巴士一日來回，有哪些適合初學者的雪場？',
     ],
     limitsTitle: '注意事項',
     limits: [

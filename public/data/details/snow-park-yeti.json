@@ -1,0 +1,122 @@
+{
+ "id": "snow-park-yeti",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.yeti-resort.com/access/bus.html",
+  "transit": {
+   "en": "Fujikyu route buses run from JR Gotemba Station (change at Jurigi), JR Mishima Station and JR Susono Station; weekend buses from JR Fuji Station.",
+   "zhTW": "富士急路線巴士從JR御殿場站（於十里木轉乘）、JR三島站及JR裾野站出發；週末假日另有從JR富士站出發的班次。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (valid until 22:00)",
+     "zhTW": "一日券（至22:00有效）"
+    },
+    "adult": 4300,
+    "child": 3300
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (Mon-Thu)",
+     "zhTW": "夜間券（週一至週四）"
+    },
+    "adult": 2900,
+    "child": 2400
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Spectator admission",
+     "zhTW": "參觀入場券"
+    },
+    "adult": 1700,
+    "child": 1200
+   }
+  ],
+  "source": "https://www.yeti-resort.com/service/",
+  "notes": {
+   "en": "Entry-ticket system: the 1-day ticket covers unlimited lifts. Weekday prices; weekends, holidays and 28 Dec-4 Jan 1-day 5,300/4,300 yen; night pass Fri-Sun and holidays 3,200/2,700 yen. Child = age 3 to elementary school; seniors (60+) as child. Parking free.",
+   "zhTW": "採入場券制，一日券含吊椅無限搭乘。上列為平日價；週末假日及12/28～1/4一日券5,300／4,300日圓；週五至週日及假日夜間券3,200／2,700日圓。兒童為3歲至小學生，60歲以上長者同兒童價。停車免費。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Fujikyu Mobility",
+     "zhTW": "富士急Mobility"
+    },
+    "from": {
+     "en": "JR Gotemba Station",
+     "zhTW": "JR御殿場站"
+    },
+    "url": "https://www.yeti-resort.com/access/bus.html",
+    "to": {
+     "en": "Snow Park Yeti",
+     "zhTW": "Snow Park Yeti"
+    },
+    "note": {
+     "en": "Change at Jurigi; from 23 Oct 2026 until the end of the season.",
+     "zhTW": "於十里木轉乘；2026/10/23起行駛至雪季結束。"
+    },
+    "minutes": 57,
+    "adult": 1840,
+    "free": false,
+    "reservation": false
+   },
+   {
+    "operator": {
+     "en": "Fujikyu City Bus",
+     "zhTW": "富士急City Bus"
+    },
+    "from": {
+     "en": "JR Mishima Station (South Exit)",
+     "zhTW": "JR三島站南口"
+    },
+    "url": "https://www.yeti-resort.com/access/bus.html",
+    "to": {
+     "en": "Snow Park Yeti",
+     "zhTW": "Snow Park Yeti"
+    },
+    "note": {
+     "en": "Also from JR Susono Station (1,910 yen); from 23 Oct 2026 until the end of the season.",
+     "zhTW": "亦可從JR裾野站搭乘（1,910日圓）；2026/10/23起行駛至雪季結束。"
+    },
+    "adult": 2150,
+    "free": false,
+    "reservation": false
+   },
+   {
+    "operator": {
+     "en": "Fujikyu Shizuoka Bus",
+     "zhTW": "富士急靜岡巴士"
+    },
+    "from": {
+     "en": "JR Fuji Station",
+     "zhTW": "JR富士站"
+    },
+    "url": "https://www.yeti-resort.com/access/bus.html",
+    "to": {
+     "en": "Snow Park Yeti",
+     "zhTW": "Snow Park Yeti"
+    },
+    "note": {
+     "en": "Weekends and holidays only (not 31 Dec-1 Jan); also from Yoshiwara-Chuo Station (2,000 yen).",
+     "zhTW": "僅週末假日行駛（12/31～1/1停駛）；亦可從吉原中央站搭乘（2,000日圓）。"
+    },
+    "adult": 2200,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.yeti-resort.com/access/bus.html",
+  "season": "2026-27"
+ }
+}

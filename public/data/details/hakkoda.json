@@ -1,0 +1,90 @@
+{
+ "id": "hakkoda",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://hakkoda-ropeway.jp/access/",
+  "car": {
+   "en": "About 19 km from Aomori-Chuo IC via National Route 103.",
+   "zhTW": "從青森中央IC經國道103號約19公里。"
+  },
+  "transit": {
+   "en": "JR Bus from Aomori Station to Hakkoda Ropeway-eki-mae takes about 80 minutes in winter.",
+   "zhTW": "冬季從青森站搭JR巴士至八甲田纜車站前約80分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "single",
+    "label": {
+     "en": "Ropeway one-way",
+     "zhTW": "空中纜車單程票"
+    },
+    "adult": 1550,
+    "child": 450
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Ropeway round trip",
+     "zhTW": "空中纜車來回票"
+    },
+    "adult": 2500,
+    "child": 700
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Ropeway 6-ride ticket",
+     "zhTW": "空中纜車6次券"
+    },
+    "adult": 7050,
+    "child": 2150
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Snow-season pass (1 Dec - 5 May)",
+     "zhTW": "雪季季票（12/1-5/5）"
+    },
+    "adult": 72500,
+    "child": 21000
+   }
+  ],
+  "source": "https://hakkoda-ropeway.jp/fare_time/",
+  "notes": {
+   "en": "Adult = junior-high age and over; child = elementary school. Fares revised from 1 August 2026. The adjacent Hakkoda Kokusai Ski Area sells its own lift tickets (1-day adult 5,000 yen, child 3,500 yen for Dec 2026 - May 2027 per its own site).",
+   "zhTW": "大人為國中生以上，兒童為小學生。票價自2026年8月1日起調整。相鄰的八甲田國際滑雪場另售吊椅票（其官網載2026年12月至2027年5月一日券大人5,000日圓、兒童3,500日圓）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "JR Bus Tohoku",
+     "zhTW": "JR巴士東北"
+    },
+    "from": {
+     "en": "Aomori Station",
+     "zhTW": "青森站"
+    },
+    "url": "https://hakkoda-ropeway.jp/access/",
+    "to": {
+     "en": "Hakkoda Ropeway-eki-mae",
+     "zhTW": "八甲田纜車站前"
+    },
+    "note": {
+     "en": "Winter timing; in winter the route runs only between Aomori and Sukayu Onsen because of road closures.",
+     "zhTW": "冬季所需時間；冬季因道路封閉僅行駛青森至酸湯溫泉區間。"
+    },
+    "minutes": 80,
+    "adult": 1290,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://hakkoda-ropeway.jp/access/"
+ }
+}

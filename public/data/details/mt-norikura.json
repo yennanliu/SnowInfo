@@ -1,0 +1,71 @@
+{
+ "id": "mt-norikura",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.brnorikura.jp/access/",
+  "car": {
+   "en": "About 1 hour from Matsumoto IC on the Nagano Expressway via Route 158; about 830 free parking spaces.",
+   "zhTW": "從長野自動車道松本交流道經國道158號約1小時，約830個免費停車位。"
+  },
+  "transit": {
+   "en": "From Matsumoto take the Alpico Kamikochi Line to Shin-Shimashima (30 min), then an Alpico bus (about 1 hour).",
+   "zhTW": "從松本搭Alpico上高地線到新島島站（30分鐘），再轉乘Alpico巴士約1小時。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (regular season B)",
+     "zhTW": "一日券（一般季B）"
+    },
+    "adult": 4700
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 800
+   }
+  ],
+  "source": "https://www.brnorikura.jp/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Four price seasons: 1-day adult ¥6,200 (S peak), ¥5,800 (A high), ¥4,700 (B regular), ¥3,700 (C off-peak); the regular-season price is shown. Lift tickets are free for ages 18 and under (photo ID needed for high school age and up).",
+   "zhTW": "票價分四個時段：大人一日券S尖峰6,200日圓、A旺季5,800日圓、B一般季4,700日圓、C淡季3,700日圓，上表為一般季價格。18歲以下纜車券免費（高中生以上需出示附照片證件）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Mt. Norikura Snow Resort (booked via Alpico Kotsu)",
+     "zhTW": "Mt.乘鞍滑雪度假村（經Alpico交通預約）"
+    },
+    "from": {
+     "en": "Matsumoto Bus Terminal (stop 9)",
+     "zhTW": "松本巴士總站（9號乘車處）"
+    },
+    "url": "https://www.brnorikura.jp/access/",
+    "to": {
+     "en": "Mt. Norikura Snow Resort Yamaboushi parking",
+     "zhTW": "Mt.乘鞍滑雪度假村 Yamaboushi停車場"
+    },
+    "note": {
+     "en": "Weekends only, 16 Jan–21 Feb 2027; departs 7:40, returns 15:40. Book each direction by 17:00 on the Friday of the week. Also stops at Shin-Shimashima Station.",
+     "zhTW": "僅2027年1月16日至2月21日週末運行；7:40發車，回程15:40。需於當週週五17:00前分別預約去回程，途經新島島站。"
+    },
+    "minutes": 100,
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.brnorikura.jp/access/",
+  "season": "2026-27"
+ }
+}

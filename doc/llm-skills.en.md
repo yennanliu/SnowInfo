@@ -20,6 +20,7 @@ It is one folder in the open [Agent Skills](https://agentskills.io) format:
   references/data.md     SnowInfo's files, fields and how accurate each is
   references/planning.md Choosing resorts, transport, hotels, costs, plan layout
   scripts/snowinfo.mjs   Helper that queries the live data (Node 18+, no install)
+  scripts/costs.mjs      Adds up a trip's costs (unit price × quantity, yen → your currency)
 ```
 
 ## Use it
@@ -56,9 +57,21 @@ node scripts/snowinfo.mjs audit --all
 | `find` | Resorts matching level, features, distance, price and season, sorted by snow, fresh snow, distance, price, cost or size. Each row has today's status, snow now, straight-line distance, the cheapest bus from the base, the day pass and a day cost (pass + return bus). |
 | `resort` | Everything about one resort. With `--date` it adds whether the date is in season and the typical snow for that week (10-season normals). |
 | `audit` | A confidence rating for each fact (high, medium, low or missing), with the reason and the page to check. |
-| `bases` | Places to measure from: Sapporo, New Chitose, Niseko, Furano, Asahikawa… or any "lat,lon". |
+| `bases` | Places to measure from: Sapporo, New Chitose, Niseko, Furano, Asahikawa, Tokyo, Echigo-Yuzawa, Nagano, Hakuba, Sendai, Osaka… or any "lat,lon". |
+| `transfers` | Airport and shinkansen fares from the operators' pages: New Chitose ↔ Sapporo, Tokyo ↔ Echigo-Yuzawa / Nagano / Karuizawa / Morioka / Yamagata, Nagano ↔ Hakuba, Narita and Haneda ↔ Tokyo. |
 
 By default it reads the live site (`https://yennj12.js.org/SnowInfo/data/`). In this repository, `--data public/data` uses the local files instead; run `npm run data` first.
+
+### Booking-ready plans and costs
+
+Ask for a plan you can book from ("so I can just follow it and book") and the assistant writes a checklist: for each item the booking page, what to pick (date, bus run and stop, ticket, rental plan), the price, the deadline and the cancellation fees, checked on the operators' own pages. `references/planning.md` ("Booking-ready plans") has the rules, including how to make a PDF.
+
+`scripts/costs.mjs` adds up the costs from a small JSON plan, unit price × quantity, with yen converted at your exchange rate:
+
+```bash
+node scripts/costs.mjs plan.json --lang zh-TW
+node scripts/costs.mjs plan.json --rate 0.205
+```
 
 ## What the skill does not know
 
@@ -75,3 +88,21 @@ The skill tells the assistant to end each plan with a "How sure is this" table. 
 - The website's AI page imports the same helper (`src/components/SkillDemo.tsx`), so the demo always matches what assistants run. The build writes the download to `dist/snowinfo-trip-planner.zip` (`scripts/build-skill-zip.ts`).
 - The helper follows the website's status rules. The test `scripts/snowinfo.test.mjs` compares the two and fails if they drift apart. It runs with `npm test`.
 - When the data gains a field, add it to `references/data.md`, and to the helper if plans need it.
+
+## Answer-quality evals
+
+`evals/` checks how well an assistant answers with the skill. `evals/questions.json` holds 14 fixed questions, half in English and half in Traditional Chinese: a day trip from Sapporo, a budget, Niseko powder, a family trip, night skiing, what is open now, a two-resort comparison, the airport, a data audit, cheap small resorts, a five-day plan, a shinkansen weekend from Tokyo to Yuzawa, and Hakuba versus Nozawa Onsen.
+
+`node evals/run.mjs` (or `npm run evals`) asks each one through Claude Code (`claude -p`) in this repository, saves the answers to `evals/results/`, and grades them. Use `--agent codex` for Codex CLI, `--only <id>,<id>` for a few questions, and `--grade <folder>` to regrade saved answers without asking again. It exits with an error when any answer fails. The **AI evals** workflow in GitHub Actions runs it by hand; it needs the `ANTHROPIC_API_KEY` secret.
+
+The grading (`evals/grade.mjs`) uses fixed rules, not another model:
+
+| Check | Passes when |
+|---|---|
+| language | The answer is in the language of the question. Japanese names are fine. |
+| reliability | There is a "how sure is this" table, as the skill asks. |
+| links | It links at least one SnowInfo resort page, and every linked resort exists. |
+| resorts | It names at least one resort the question is about (for questions that name a place). |
+| prices | Every lift ticket or bus price it states is in the data, or worked out from it: an adult day pass or fare times 2–6, or a pass plus one or two fares. Totals, budgets, hotels and rentals are not checked, nor are prices the answer itself marks as unsure ("not confirmed", or a Low row in its reliability table). |
+
+`evals/grade.test.mjs` tests the grader on sample answers and runs with `npm test`.

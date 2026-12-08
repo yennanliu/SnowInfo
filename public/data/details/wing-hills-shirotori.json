@@ -1,0 +1,47 @@
+{
+ "id": "wing-hills-shirotori",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://winghills.net/access/",
+  "car": {
+   "en": "About 30 minutes from Shirotori IC or Takasu IC (about 1 hour 30 minutes from Nagoya).",
+   "zhTW": "從白鳥IC或高鷲IC約30分鐘（從名古屋約1小時30分鐘）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5200,
+    "child": 2300
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (from 12:00)",
+     "zhTW": "午後券（12:00起）"
+    },
+    "adult": 4700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4700
+   }
+  ],
+  "source": "https://winghills.net/snow/lift/",
+  "notes": {
+   "en": "Adult prices are weekday; weekends, holidays and New Year cost ¥6,200 (1-day) and ¥5,700 (afternoon / 4-hour). Adult = 19-54; child = age 3 to elementary school. A ¥500 IC card deposit is extra.",
+   "zhTW": "大人價格為平日；週末、假日及年末年始一日券6,200日圓，午後券／4小時券5,700日圓。大人為19～54歲，兒童為3歲至小學生。另需IC卡押金500日圓。"
+  }
+ }
+}

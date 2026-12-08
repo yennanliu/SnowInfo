@@ -1,0 +1,93 @@
+{
+ "id": "tanigawadake-tenjindaira",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://tanigawadake-joch.com/mt-t/route/",
+  "transit": {
+   "en": "Take the Joetsu Shinkansen to Jomo-Kogen Station (about 75 min from Tokyo), then the early-morning direct bus to Mt.T (about 35 min); return by local route bus.",
+   "zhTW": "搭上越新幹線至上毛高原站（東京出發約75分鐘），再轉乘早晨直達巴士至Mt.T（約35分鐘）；回程請搭路線巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (19 Dec-8 Jan, 1-9 Mar)",
+     "zhTW": "一日券（12/19-1/8、3/1-3/9）"
+    },
+    "adult": 9000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Ultimate 1-day pass (9 Jan-28 Feb, 150 people/day, booking required)",
+     "zhTW": "Ultimate一日券（1/9-2/28，每日限150人，需預約）"
+    },
+    "adult": 14000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass",
+     "zhTW": "午後券"
+    },
+    "adult": 6000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Spring pass (10 Mar-4 Apr)",
+     "zhTW": "春季券（3/10-4/4）"
+    },
+    "adult": 6000
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Elementary school pupils (all season)",
+     "zhTW": "小學生（全季）"
+    },
+    "child": 2000
+   }
+  ],
+  "source": "https://tanigawadake-joch.com/mt-t/",
+  "season": "2026-27",
+  "notes": {
+   "en": "From 9 Jan to 28 Feb only the reservation-only Ultimate pass (14,000 yen, 150 people a day) is sold; elementary pupils must also book then. Skiers and riders riding the ropeway need a lift ticket.",
+   "zhTW": "1/9至2/28僅販售需預約的Ultimate一日券（14,000日圓，每日限150人），小學生同期間也需預約。攜帶雪具搭乘纜車者須購買上述票券。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Mt.T early-morning direct bus",
+     "zhTW": "Mt.T早晨直達巴士"
+    },
+    "from": {
+     "en": "Jomo-Kogen Station",
+     "zhTW": "上毛高原站"
+    },
+    "url": "https://tanigawadake-joch.com/mt-t/event/directbus/",
+    "to": {
+     "en": "Mt.T",
+     "zhTW": "Mt.T"
+    },
+    "note": {
+     "en": "Runs 5 Dec 2026-4 Apr 2027, one departure 7:58 (arr. 8:33), outbound only; connects with the 6:36 Shinkansen from Tokyo.",
+     "zhTW": "2026/12/5至2027/4/4運行，每日一班7:58發（8:33到），僅去程；銜接東京6:36發的新幹線。"
+    },
+    "minutes": 35,
+    "adult": 2000,
+    "child": 1000,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://tanigawadake-joch.com/mt-t/event/directbus/",
+  "season": "2026-27"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "id": "meiho",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.meihoski.co.jp/winter/access/",
+  "car": {
+   "en": "From Gujo-Hachiman IC with no congestion; about 1 hour 15 minutes from Ichinomiya. Parking for 3,500 cars (1,000 yen on weekends, free on weekdays).",
+   "zhTW": "由郡上八幡IC下交流道即可抵達；一宮出發約1小時15分鐘。停車場3,500台（週末假日1,000日圓，平日免費）。"
+  },
+  "transit": {
+   "en": "A free reservation-only shuttle runs from Gujo-Hachiman to the ski area from mid-December to late March.",
+   "zhTW": "12月中旬至3月下旬有從郡上八幡出發的免費接駁巴士（需預約）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5300,
+    "child": 2500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass",
+     "zhTW": "午後券"
+    },
+    "adult": 4500,
+    "child": 2500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "1-point ride ticket",
+     "zhTW": "1點回數券"
+    },
+    "adult": 650
+   }
+  ],
+  "source": "https://www.meihoski.co.jp/winter/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Weekday prices; weekends, holidays and New Year 1-day 6,300 yen (February 6,500 yen). Adult = 18-59; seniors 60+ 4,800 yen; junior/high-school 4,300 yen; child = age 4 to elementary school. 500 yen IC card deposit.",
+   "zhTW": "上列為平日價；週末假日及年末年始一日券6,300日圓（2月為6,500日圓）。成人為18～59歲；60歲以上長者4,800日圓；國高中生4,300日圓；兒童為4歲至小學生。IC卡押金500日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Meiho Ski Resort",
+     "zhTW": "明寶滑雪場"
+    },
+    "from": {
+     "en": "Gujo-Hachiman",
+     "zhTW": "郡上八幡"
+    },
+    "url": "https://www.meihoski.co.jp/winter/access/",
+    "to": {
+     "en": "Meiho Ski Resort",
+     "zhTW": "明寶滑雪場"
+    },
+    "note": {
+     "en": "First stop Fairfield by Marriott Gifu Gujo; about 75 minutes from there. Mid-December to late March.",
+     "zhTW": "首站為Fairfield by Marriott岐阜郡上，由該站出發約75分鐘。12月中旬至3月下旬行駛。"
+    },
+    "minutes": 75,
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.meihoski.co.jp/winter/access/"
+ }
+}

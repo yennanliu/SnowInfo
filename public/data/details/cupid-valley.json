@@ -1,0 +1,89 @@
+{
+ "id": "cupid-valley",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.yukidaruma-kogen.com/winter/access.html",
+  "car": {
+   "en": "About 33 km from Joetsu IC or Kakizaki IC (Hokuriku Expressway); about 60 km from Muikamachi IC (Kan-etsu).",
+   "zhTW": "從北陸自動車道上越IC或柿崎IC約33公里；從關越道六日町IC約60公里。"
+  },
+  "transit": {
+   "en": "Take the Hokuhoku Line to Mushigawa-Osugi Station (via Echigo-Yuzawa or Naoetsu), then the free shuttle bus (reservation, set days only) or a taxi.",
+   "zhTW": "經越後湯澤站或直江津站轉乘北北線至虫川大杉站，再搭免費接駁巴士（需預約，僅特定日）或計程車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5700,
+    "child": 3300
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 5000,
+    "child": 2800
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (12:00-16:00)",
+     "zhTW": "午後券（12:00-16:00）"
+    },
+    "adult": 3500,
+    "child": 2000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-20:00)",
+     "zhTW": "夜間券（16:00-20:00）"
+    },
+    "adult": 1500
+   }
+  ],
+  "source": "https://www.yukidaruma-kogen.com/winter/lift-rental.html",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary pupils; junior/senior-high 1-day 4,200 yen. 18-year-olds ski free on 1-day and night passes. Closed 23-26 Mar 2027; night skiing only on 2 & 16 Jan, 6 & 20 Feb.",
+   "zhTW": "兒童為小學生；國高中生一日券4,200日圓。18歲者一日券及夜間券免費。2027年3/23至3/26休業；夜間僅1/2、1/16、2/6、2/20營業。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Cupid Valley",
+     "zhTW": "Cupid Valley滑雪場"
+    },
+    "from": {
+     "en": "Mushigawa-Osugi Station",
+     "zhTW": "虫川大杉站"
+    },
+    "url": "https://www.yukidaruma-kogen.com/winter/access.html",
+    "to": {
+     "en": "Cupid Valley Center House",
+     "zhTW": "Cupid Valley中心小屋"
+    },
+    "note": {
+     "en": "Runs on specified days only.",
+     "zhTW": "僅特定日運行。"
+    },
+    "minutes": 25,
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.yukidaruma-kogen.com/winter/access.html"
+ }
+}

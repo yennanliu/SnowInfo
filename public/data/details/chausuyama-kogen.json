@@ -1,0 +1,32 @@
+{
+ "id": "chausuyama-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Lift & conveyor 1-day pass",
+     "zhTW": "纜車＋輸送帶一日券"
+    },
+    "adult": 2500,
+    "child": 1000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "Lift & conveyor 4-hour pass",
+     "zhTW": "纜車＋輸送帶4小時券"
+    },
+    "adult": 2000
+   }
+  ],
+  "source": "https://www.chausuyama.jp/exercise/2014022119103644.html",
+  "notes": {
+   "en": "Weekday prices; weekends and holidays the 1-day pass is ¥3,000 adult / ¥2,500 child.",
+   "zhTW": "以上為平日價格；週末及假日一日券大人3,000日圓、兒童2,500日圓。"
+  }
+ }
+}

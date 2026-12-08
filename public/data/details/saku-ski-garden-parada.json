@@ -1,0 +1,89 @@
+{
+ "id": "saku-ski-garden-parada",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.saku-parada.jp/ski/",
+  "car": {
+   "en": "About 5 minutes from Sakudaira Smart IC or 10 minutes from Saku IC on the Joshinetsu Expressway.",
+   "zhTW": "從上信越自動車道佐久平Smart IC約5分鐘，佐久IC約10分鐘。"
+  },
+  "transit": {
+   "en": "A free shuttle bus runs from JR Sakudaira Station (Hokuriku Shinkansen) to North Parada.",
+   "zhTW": "從JR佐久平站（北陸新幹線）有免費接駁車到北Parada。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekdays)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 5600,
+    "child": 3200
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends & holidays)",
+     "zhTW": "一日券（週末及假日）"
+    },
+    "adult": 5900,
+    "child": 3500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (from 11:30, weekdays)",
+     "zhTW": "午後券（11:30起，平日）"
+    },
+    "adult": 5200,
+    "child": 3000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (17:00-22:00)",
+     "zhTW": "夜間券（17:00～22:00）"
+    },
+    "adult": 2300,
+    "child": 1500
+   }
+  ],
+  "source": "https://www.saku-parada.jp/ski/",
+  "notes": {
+   "en": "Adult = high school and older; child = elementary and junior high school pupils. Afternoon pass on weekends/holidays 5,500 / 3,300 yen.",
+   "zhTW": "大人為高中生以上，兒童為國中小學生。週末及假日午後券5,500／3,300日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Saku Ski Garden Parada",
+     "zhTW": "佐久滑雪花園Parada"
+    },
+    "from": {
+     "en": "JR Sakudaira Station",
+     "zhTW": "JR佐久平站"
+    },
+    "url": "https://www.saku-parada.jp/ski/shuttlebus.html?20231227",
+    "to": {
+     "en": "North Parada",
+     "zhTW": "北Parada"
+    },
+    "note": {
+     "en": "Planned 19 Dec-22 Mar; extra runs on weekends, holidays and New Year.",
+     "zhTW": "預定12/19～3/22運行，週末、假日及年末年始加班。"
+    },
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.saku-parada.jp/ski/shuttlebus.html?20231227",
+  "season": "2026-27"
+ }
+}

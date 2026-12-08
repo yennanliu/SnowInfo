@@ -21,7 +21,7 @@ export const FEATURES = ['night', 'powder', 'moguls', 'forest', 'park', 'longRun
 
 /** Places people stay or arrive at. `bus` matches the start of a bus route ("from"). */
 export const BASES = {
-  sapporo: { name: 'Sapporo Station', lat: 43.0687, lon: 141.3508, bus: /sapporo|札幌|susukino|odori|makomanai/i },
+  sapporo: { name: 'Sapporo Station', lat: 43.0687, lon: 141.3508, bus: /sapporo|札幌|susukino|すすきの|odori|大通|makomanai|真駒内/i },
   'new-chitose': { name: 'New Chitose Airport', lat: 42.7752, lon: 141.6923, bus: /chitose|airport|空港/i },
   otaru: { name: 'Otaru Station', lat: 43.1979, lon: 140.994, bus: /otaru|小樽/i },
   jozankei: { name: 'Jozankei Onsen', lat: 42.9676, lon: 141.1663, bus: /jozankei|定山渓/i },
@@ -33,6 +33,29 @@ export const BASES = {
   hakodate: { name: 'Hakodate Station', lat: 41.7737, lon: 140.7266, bus: /hakodate|函館/i },
   obihiro: { name: 'Obihiro Station', lat: 42.9173, lon: 143.2045, bus: /obihiro|帯広/i },
   kushiro: { name: 'Kushiro Station', lat: 42.99, lon: 144.382, bus: /kushiro|釧路/i },
+  // Honshu, Shikoku and Kyushu: the same gateway points as the website's compare page (src/data/hubs.ts), plus resort towns.
+  aomori: { name: 'Aomori Station', lat: 40.8286, lon: 140.7346, bus: /aomori|青森/i },
+  morioka: { name: 'Morioka Station', lat: 39.7016, lon: 141.1365, bus: /morioka|盛岡/i },
+  sendai: { name: 'Sendai Station', lat: 38.2601, lon: 140.8822, bus: /sendai|仙台/i },
+  yamagata: { name: 'Yamagata Station', lat: 38.2484, lon: 140.3276, bus: /yamagata station|山形駅/i },
+  niigata: { name: 'Niigata Station', lat: 37.9122, lon: 139.0611, bus: /niigata station|新潟駅/i },
+  'echigo-yuzawa': { name: 'Echigo-Yuzawa Station', lat: 36.9357, lon: 138.8094, bus: /echigo[- ]yuzawa|越後湯沢|越後湯澤/i },
+  tokyo: { name: 'Tokyo Station', lat: 35.6812, lon: 139.7671, bus: /tokyo|東京|shinjuku|新宿|ikebukuro|池袋|shibuya|渋谷|澀谷|haneda|羽田/i },
+  haneda: { name: 'Haneda Airport', lat: 35.5494, lon: 139.7798, bus: /haneda|羽田/i },
+  narita: { name: 'Narita Airport', lat: 35.772, lon: 140.3929, bus: /narita|成田/i },
+  karuizawa: { name: 'Karuizawa Station', lat: 36.3428, lon: 138.6351, bus: /karuizawa|軽井沢|輕井澤/i },
+  nagano: { name: 'Nagano Station', lat: 36.6431, lon: 138.1886, bus: /nagano station|長野駅|長野站/i },
+  iiyama: { name: 'Iiyama Station', lat: 36.8452, lon: 138.3594, bus: /iiyama|飯山/i },
+  hakuba: { name: 'Hakuba (Happo bus terminal)', lat: 36.6982, lon: 137.8566, bus: /hakuba|白馬/i },
+  matsumoto: { name: 'Matsumoto Station', lat: 36.2309, lon: 137.9645, bus: /matsumoto|松本/i },
+  kanazawa: { name: 'Kanazawa Station', lat: 36.5781, lon: 136.6476, bus: /kanazawa|金沢|金澤/i },
+  nagoya: { name: 'Nagoya Station', lat: 35.1709, lon: 136.8815, bus: /nagoya|名古屋/i },
+  kyoto: { name: 'Kyoto Station', lat: 34.9858, lon: 135.7588, bus: /kyoto|京都/i },
+  osaka: { name: 'Osaka Station (Umeda)', lat: 34.7025, lon: 135.4959, bus: /osaka|大阪|umeda|梅田|namba|難波/i },
+  'kansai-airport': { name: 'Kansai Airport', lat: 34.4338, lon: 135.2263, bus: /kansai airport|関西空港|關西機場/i },
+  hiroshima: { name: 'Hiroshima Station', lat: 34.3976, lon: 132.4754, bus: /hiroshima|広島|廣島/i },
+  matsuyama: { name: 'Matsuyama Station', lat: 33.8338, lon: 132.7516, bus: /matsuyama|松山/i },
+  fukuoka: { name: 'Hakata Station', lat: 33.5897, lon: 130.4207, bus: /fukuoka|福岡|hakata|博多/i },
 };
 
 /* ---------- small helpers ---------- */
@@ -191,6 +214,7 @@ export function makeLoader(base = DEFAULT_DATA, fetchFn = globalThis.fetch) {
     details: (id) => get(`details/${id}.json`),
     normals: (id) => get(`normals/${id}.json`),
     pistes: (id) => get(`pistes/${id}.json`),
+    transfers: () => get('transfers.json'),
   };
 }
 
@@ -280,7 +304,7 @@ export async function resort(load, id, opts = {}) {
     statusToday: computeStatus(r, c, override, today),
     onDate: opts.date ? seasonOn(r, opts.date) : null,
     typicalOnDate: opts.date ? typicalOn(normals, opts.date) : null,
-    snowNow: c ? { ...c, daily: undefined, fetchedAt: cond.fetchedAt, note: 'Open-Meteo model estimate at the resort coordinates, not a measurement' } : null,
+    snowNow: c ? { ...c, daily: undefined, fetchedAt: cond.fetchedAt, note: 'Open-Meteo model estimate at the resort coordinates, not a measurement. base and summit, when present, are estimates at the height of the lowest and highest lift stations: use the summit for the snow up top.' } : null,
     forecastDaily: c?.daily ?? [],
     elevation: r.elevation ?? null, stats: r.stats ?? null, profile: r.profile ?? null,
     from: from ? { name: from.name, straightKm: Math.round(distanceKm(from, r.location)), buses: busesFrom(details, from) } : null,
@@ -397,6 +421,25 @@ export function findMarkdown(res) {
   return lines.join('\n');
 }
 
+/** Airport and city transfers (public/data/transfers.json), optionally only those touching one base. */
+export async function transfers(load, opts = {}) {
+  const file = (await load.transfers?.()) ?? { checkedAt: null, routes: [] };
+  const routes = opts.from ? file.routes.filter((r) => r.from === opts.from || r.to === opts.from) : file.routes;
+  return { checkedAt: file.checkedAt, routes };
+}
+
+export function transfersMarkdown(t) {
+  const yen = (n) => (n ? `¥${n.toLocaleString('en-US')}` : '–');
+  if (!t.routes.length) return 'No transfers saved for that place. Search the operators\' own pages, and say the fare is from a search.';
+  return [
+    `Transfers from the official pages, checked ${t.checkedAt}. One-way fares.`, '',
+    table(['From → to', 'How', 'Stops', 'Adult', 'Child', 'Note', 'Source'], t.routes.map((r) => [
+      `${BASES[r.from]?.name ?? r.from} → ${BASES[r.to]?.name ?? r.to}`, r.operator.en, r.stops.en,
+      r.reserved ? `${yen(r.adult)} (reserved ${yen(r.reserved)})` : yen(r.adult), yen(r.child), r.note.en, r.sources.join(' '),
+    ])),
+  ].join('\n');
+}
+
 export function auditMarkdown(a) {
   return [
     `Data audit for ${a.name} (\`${a.id}\`), ${a.today}, season ${a.season}. Overall confidence ${a.overall}/100 (fields with data).`, '',
@@ -413,6 +456,7 @@ Commands
   resort    Everything about one resort: <id>
   audit     How trustworthy one resort's data is: <id>, or --all for coverage
   bases     Places you can use with --from
+  transfers Airport and city transfer fares (bus, train); --from <base> to filter
 
 Options
   --from <base|lat,lon>     Distance, buses and day cost from here (see \`bases\`)
@@ -423,7 +467,7 @@ Options
   --max-day-pass N          Adult day pass at most ¥N
   --open                    Open or about to open today (or in season on --date)
   --q text                  Name or town contains text (any language)
-  --region hokkaido         Region
+  --region <name>           hokkaido, tohoku, kanto, chubu, kansai, chugoku, shikoku, kyushu
   --sort snow|fresh|distance|price|cost|size
   --limit N                 Rows to show (default 15)
   --data <url|dir>          Data location (default: the live site; a repo's public/data also works)
@@ -454,6 +498,7 @@ async function main(argv) {
   const load = makeLoader(opts.data ?? DEFAULT_DATA);
   const print = (x, md) => console.log(opts.json ? JSON.stringify(x, null, 2) : md(x));
   if (cmd === 'bases') return print(BASES, (b) => table(['--from', 'Place', 'Lat, lon'], Object.entries(b).map(([k, v]) => [k, v.name, `${v.lat}, ${v.lon}`])));
+  if (cmd === 'transfers') return print(await transfers(load, opts), transfersMarkdown);
   if (cmd === 'find') return print(await find(load, opts), findMarkdown);
   if (cmd === 'resort') {
     if (!arg) throw new Error('resort needs an id; use `find --q <name>` to look one up');

@@ -890,3 +890,42 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
   .audit-list__item { grid-template-columns: 3.2em 1fr; }
   .audit-list__why { grid-column: 2; }
 }
+
+/* Base and summit weather */
+.levels { margin: 12px 0; }
+.levels__table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.levels__table caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+.levels__table th, .levels__table td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+.levels__table th[scope='row'] { text-align: left; font-weight: 400; color: var(--muted); }
+.levels__note { font-size: 0.85rem; margin: 6px 0 0; }
+
+/* Compare resorts */
+.compare-button {
+  position: relative; z-index: 1; /* above the card's full-size link */
+  font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; min-height: 36px;
+  color: var(--accent); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
+}
+.card .compare-button { margin-top: 8px; }
+.compare-button--on { color: #fff; background: var(--accent-strong); border-color: var(--accent-strong); }
+.compare-button:disabled { cursor: not-allowed; color: var(--muted); }
+.compare-tray {
+  position: fixed; z-index: 999; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
+  max-width: calc(100vw - 96px); display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 8px 6px 6px; box-shadow: var(--shadow-hover);
+}
+.compare { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+.compare__controls { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; }
+.compare__add, .compare__from { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0 12px; flex-wrap: wrap; max-width: 100%; }
+.compare__add select, .compare__from select { font: inherit; width: 18rem; max-width: 100%; min-width: 0; }
+.compare__scroll { position: relative; }
+.compare__table { width: 100%; min-width: 640px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.compare__table th, .compare__table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.compare__table thead th { font-size: 1rem; }
+.compare__table thead th a { display: block; }
+.compare__table th[scope='row'] { font-weight: 500; color: var(--muted); width: 22%; }
+.compare__best { font-weight: 700; }
+.compare__star { color: var(--accent); }
+.compare__sub { display: block; font-size: 0.8rem; font-weight: 400; }
+.compare__list { margin: 0; padding-left: 1.1em; }
+.compare__note { margin-top: 12px; font-size: 0.85rem; }
+body:has(.compare-tray) main { padding-bottom: 88px; }

@@ -1,0 +1,50 @@
+{
+ "id": "kusatsu-onsen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.932-onsen.com/common/access/",
+  "transit": {
+   "en": "Highway buses run from Tokyo/Shinjuku, Shibuya and Yokohama to Kusatsu Onsen, and local buses from Naganohara-Kusatsuguchi Station and Karuizawa; a free town shuttle links the onsen town and the ski area.",
+   "zhTW": "有從東京／新宿、澀谷、橫濱開往草津溫泉的高速巴士，以及從長野原草津口站和輕井澤出發的路線巴士；溫泉街與滑雪場間有町營免費接駁車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6000,
+    "child": 2000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 5300,
+    "child": 2000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:30-20:00)",
+     "zhTW": "夜間券（16:30-20:00）"
+    },
+    "adult": 2000,
+    "child": 1000
+   }
+  ],
+  "source": "https://www.932-onsen.com/winter/ryokin/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = junior ticket (age 4 to elementary); seniors 60+ and junior/senior high 5,200 yen; 3 and under free. Opening days (18-25 Dec) and spring (23 Mar-4 Apr) day pass 3,500 yen. Night skiing on Saturdays 29 Dec-21 Mar plus 29 Dec-3 Jan, 10 Jan and 21 Mar.",
+   "zhTW": "兒童為Junior票（4歲至小學生）；60歲以上與國高中生5,200日圓；3歲以下免費。開幕期（12/18-25）與春雪期（3/23-4/4）一日券3,500日圓。夜間滑雪於12/29至3/21的週六，以及12/29-1/3、1/10、3/21營業。"
+  }
+ }
+}

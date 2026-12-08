@@ -1,0 +1,79 @@
+{
+ "id": "iwate-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://iwatekogen.jp/",
+  "car": {
+   "en": "About 35 minutes from Morioka IC on the Tohoku Expressway; free parking for 2,800 cars.",
+   "zhTW": "從東北自動車道盛岡IC約35分鐘；免費停車場可停2,800輛。"
+  },
+  "transit": {
+   "en": "From Morioka Station (Tohoku Shinkansen) the resort's free shuttle from the West Exit bus terminal takes about 45 minutes; book by phone two days ahead.",
+   "zhTW": "從盛岡站（東北新幹線）西口巴士總站搭滑雪場免費接駁車約45分鐘，需於前兩天電話預約。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (open to 17:00)",
+     "zhTW": "一日券（營業至17:00）"
+    },
+    "adult": 5800
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "1DAY free pass (open to close, incl. night)",
+     "zhTW": "1DAY通行券（全天含夜間）"
+    },
+    "adult": 7300
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 5300
+   }
+  ],
+  "source": "https://iwatekogen.jp/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Elementary school pupils and younger ride free every day. Senior and junior-high prices are lower (1-day 4,600 yen).",
+   "zhTW": "小學生以下每天免費。長者與國中生價格較低（一日券4,600日圓）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Iwate Kogen Snow Park shuttle",
+     "zhTW": "岩手高原雪樂園接駁車"
+    },
+    "from": {
+     "en": "Morioka Station West Exit bus terminal",
+     "zhTW": "盛岡站西口巴士總站"
+    },
+    "url": "https://iwatekogen.jp/",
+    "to": {
+     "en": "Iwate Kogen Snow Park",
+     "zhTW": "岩手高原雪樂園"
+    },
+    "note": {
+     "en": "Daily in season; reserve by phone (019-693-4000) at least two days before; seats limited.",
+     "zhTW": "雪季每日行駛；需於兩天前電話預約（019-693-4000），座位有限。"
+    },
+    "minutes": 45,
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://iwatekogen.jp/",
+  "season": "2026-27"
+ }
+}

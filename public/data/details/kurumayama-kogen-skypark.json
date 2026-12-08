@@ -1,0 +1,47 @@
+{
+ "id": "kurumayama-kogen-skypark",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://winter.kurumayama-skypark.com/access",
+  "car": {
+   "en": "From Suwa IC (Chuo Expressway).",
+   "zhTW": "由中央道諏訪IC前往。"
+  },
+  "transit": {
+   "en": "From JR Chino Station take the route bus to Kurumayama Kogen (about 60 minutes), or a taxi (about 40 minutes).",
+   "zhTW": "從JR茅野站搭路線巴士至車山高原（約60分鐘），或搭計程車（約40分鐘）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Miyaura Kanko Bus",
+     "zhTW": "宮浦觀光巴士"
+    },
+    "from": {
+     "en": "Ueno Koen Iriguchi (near Ueno Station)",
+     "zhTW": "上野公園入口（上野站旁）"
+    },
+    "url": "https://winter.kurumayama-skypark.com/access-ueno/",
+    "to": {
+     "en": "Kurumayama Kogen SKYPARK",
+     "zhTW": "車山高原SKYPARK"
+    },
+    "note": {
+     "en": "Departs Ueno 7:00 and arrives 10:50 on set dates; round trip ¥7,700 (child ¥3,850); runs if at least 10 passengers book.",
+     "zhTW": "指定日期7:00自上野出發、10:50抵達；來回7,700日圓（兒童3,850日圓）；預約滿10人才發車。"
+    },
+    "minutes": 230,
+    "adult": 4400,
+    "child": 2200,
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://winter.kurumayama-skypark.com/access-ueno/",
+  "season": "2026-27"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "adatara-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.adatara-resort.com/green/access/index.html",
+  "transit": {
+   "en": "Nearest station is JR Nihonmatsu Station; a weekday-only route bus runs via Dake Onsen to Okudake Tozanguchi in about 45 minutes, or take a taxi.",
+   "zhTW": "最近車站為JR二本松站，可搭僅平日行駛的路線巴士經岳溫泉至奧岳登山口，約45分鐘，或搭計程車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 3600,
+    "child": 2300
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 3400,
+    "child": 2100
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass",
+     "zhTW": "午後券"
+    },
+    "adult": 3100,
+    "child": 1800
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 35000,
+    "child": 20000
+   }
+  ],
+  "source": "https://www.adatara-resort.com/ski/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Weekday prices. Weekends, holidays and 30 Dec-5 Jan cost more (1-day pass 4,500 yen adult, 2,800 yen child). Adult = junior-high to 59; child = elementary school and younger; seniors 60+ pay 3,200 yen weekdays. Closed on some Wednesdays.",
+   "zhTW": "平日價格。週末、國定假日及12/30至1/5較貴（一日券大人4,500日圓、兒童2,800日圓）。大人為國中生至59歲，兒童為小學生以下；60歲以上長者平日一日券3,200日圓。部分週三休館。"
+  }
+ }
+}

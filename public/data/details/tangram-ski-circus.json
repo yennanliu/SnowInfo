@@ -1,0 +1,92 @@
+{
+ "id": "tangram-ski-circus",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.tangram.jp/ski/access/train.php",
+  "car": {
+   "en": "From Shinano-machi IC take Route 18 toward Myoko Kogen, turn right at the Nojiriko junction and follow the signs.",
+   "zhTW": "由信濃町IC沿國道18號往妙高高原方向，於「野尻湖」路口右轉後依指標前往。"
+  },
+  "transit": {
+   "en": "From Iiyama Station (Hokuriku Shinkansen) take the Nagaden route bus to Tangram Madarao (about 45 minutes, ¥1,200).",
+   "zhTW": "從北陸新幹線飯山站搭長電路線巴士至Tangram斑尾（約45分鐘，1,200日圓）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (Tangram only)",
+     "zhTW": "一日券（僅Tangram）"
+    },
+    "adult": 7000,
+    "child": 4500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 6000,
+    "child": 4200
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Madarao all-mountain 1-day pass (Tangram + Madarao Kogen)",
+     "zhTW": "斑尾全山共通一日券（Tangram＋斑尾高原）"
+    },
+    "adult": 9000,
+    "child": 6000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (Tangram)",
+     "zhTW": "季票（Tangram）"
+    },
+    "adult": 60000,
+    "child": 30000
+   }
+  ],
+  "source": "https://www.tangram.jp/ski/ski/ticket.php",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school pupils; senior (55+) 1-day ¥6,500; preschoolers ¥1,000. Some tickets need a ¥500 IC card deposit.",
+   "zhTW": "兒童為小學生；長者（55歲以上）一日券6,500日圓；學齡前兒童1,000日圓。部分票種另收IC卡押金500日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Nagaden Bus",
+     "zhTW": "長電巴士"
+    },
+    "from": {
+     "en": "Iiyama Station (Chikumagawa exit, stop 1)",
+     "zhTW": "飯山站（千曲川口1號乘車處）"
+    },
+    "url": "https://www.tangram.jp/ski/access/train.php",
+    "to": {
+     "en": "Tangram Madarao (Hotel Tangram entrance)",
+     "zhTW": "Tangram斑尾（Tangram飯店正門）"
+    },
+    "note": {
+     "en": "Runs 19 Dec 2026 - 31 Mar 2027; children 12 and under pay half fare.",
+     "zhTW": "2026年12月19日至2027年3月31日運行；12歲以下兒童半價。"
+    },
+    "minutes": 45,
+    "adult": 1200,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.tangram.jp/ski/access/train.php",
+  "season": "2026-27"
+ }
+}

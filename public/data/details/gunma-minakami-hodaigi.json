@@ -1,0 +1,75 @@
+{
+ "id": "gunma-minakami-hodaigi",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://hodaigi.jp/access/",
+  "transit": {
+   "en": "About 45 min by bus or taxi from Jomo-Kogen Station (Joetsu Shinkansen), or about 30 min from JR Minakami Station; a free shuttle runs on operating days.",
+   "zhTW": "從上越新幹線上毛高原站搭巴士或計程車約45分鐘，從JR水上站約30分鐘；營運日有免費接駁車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekdays)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 7100,
+    "child": 4400
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends, holidays, New Year)",
+     "zhTW": "一日券（週末、假日、年末年初）"
+    },
+    "adult": 7400,
+    "child": 4700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 6900
+   }
+  ],
+  "source": "https://hodaigi.jp/lift-price/",
+  "notes": {
+   "en": "Child = elementary pupils; junior/senior high 5,400 (weekdays) / 5,700 yen; seniors 55+ 6,500 / 6,800 yen; preschoolers free. The kids' land needs a separate 1,500 yen ticket.",
+   "zhTW": "兒童為小學生；國高中生平日5,400／假日5,700日圓；55歲以上6,500／6,800日圓；學齡前免費。兒童雪地樂園需另購1,500日圓入場券。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hodaigi free shuttle bus",
+     "zhTW": "寶台樹免費接駁車"
+    },
+    "from": {
+     "en": "Jomo-Kogen Station",
+     "zhTW": "上毛高原站"
+    },
+    "url": "https://hodaigi.jp/shuttle-bus/",
+    "to": {
+     "en": "Hodaigi Ski Resort",
+     "zhTW": "寶台樹滑雪場"
+    },
+    "note": {
+     "en": "Via Kamimoku, Minakami Station etc.; morning run 8:15 from Jomo-Kogen (8:55 from Minakami, arr. 9:40) and a midday run. On some days only one run each way operates and booking is required.",
+     "zhTW": "經上牧、水上站等地；上午班上毛高原8:15發（水上站8:55，9:40到），另有中午班。部分日期每天僅一班往返且須預約。"
+    },
+    "minutes": 85,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://hodaigi.jp/shuttle-bus/"
+ }
+}

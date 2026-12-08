@@ -1,0 +1,35 @@
+{
+ "id": "shizukuishi",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.princehotels.co.jp/ski/shizukuishi/winter/access/",
+  "car": {
+   "en": "About 20 km (30 minutes) from Morioka IC on the Tohoku Expressway via Route 46; 1,000 free parking spaces.",
+   "zhTW": "從東北自動車道盛岡IC經國道46號約20公里（約30分鐘）；免費停車位1,000個。"
+  },
+  "transit": {
+   "en": "About 20 minutes by taxi (approx. 4,000 yen) from Shizukuishi Station on the Akita Shinkansen, or 40 minutes (approx. 8,000 yen) from Morioka Station.",
+   "zhTW": "從秋田新幹線雫石站搭計程車約20分鐘（約4,000日圓），或從盛岡站約40分鐘（約8,000日圓）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Ropeway & lift 1-day pass",
+     "zhTW": "空中纜車與吊椅一日券"
+    },
+    "adult": 6800
+   }
+  ],
+  "source": "https://www.princehotels.co.jp/ski/shizukuishi/winter/lift/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Children up to elementary school ride free (collect a free ticket at the counter). Senior/junior-high 6,200 yen; Seibu Prince Global Rewards members pay 6,300 yen (adult). Cheaper advance tickets online.",
+   "zhTW": "小學生以下免費（需在售票處領取免費券）。長者／國中生6,200日圓；西武王子會員大人6,300日圓。網路預購較便宜。"
+  }
+ }
+}

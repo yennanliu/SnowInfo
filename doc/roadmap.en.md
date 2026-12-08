@@ -8,7 +8,7 @@ A list of ideas, written December 2026 after resort pages gained buses, the weat
 
 ## Data coverage and accuracy
 
-1. **Resorts outside Hokkaido.** Details (courses, tickets, buses) exist for Hokkaido only. Next: Tohoku and Nagano/Niigata (Hakuba, Nozawa Onsen, Myoko, Zao, Appi), which most visitors from Taiwan ask about.
+1. **Resorts outside Hokkaido: the next pass.** 162 main resorts were added on 2026-12-08 with tickets, access and buses where the official site states them. Still to do: official course lists (their level fit now comes from OpenStreetMap), closing dates for the 64 `unconfirmed` rows once resorts publish them, and the rows whose `notes` flag doubtful values or sites that could not be read (Amihari, Heavens Sonohara, Takanbo, Pilatus, Nomugitoge, Hanawa).
 2. **Buses for the remaining resorts, and a yearly refresh.** 27 resorts have routes. Several timetables are still 2025-26 and some fares were unreadable (PDF or image only). Add a season check in CI that lists bus and ticket data older than the current season.
 3. **Check the doubtful values** noted in `data/README.md` (for example Rusutsu's day pass and Sahoro's N courses).
 4. **Official snow reports.** Many resorts publish a daily snow depth and lift status. Linking them per resort (`snowReportUrl` in the details file) would show the resort's own figure next to the model's.

@@ -1,0 +1,124 @@
+{
+ "id": "zao-onsen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://zaomountainresort.com/parking/",
+  "car": {
+   "en": "From Yamagata-Kaminoyama IC (Tohoku-Chuo Expressway) via Prefectural Road 21, or from Yamagata-Zao IC via the Nishi-Zao Kogen Line (about 51 minutes from Murata JCT).",
+   "zhTW": "從東北中央自動車道山形上山IC經縣道21號，或從山形蔵王IC經西藏王高原線前往（從村田JCT約51分鐘）。"
+  },
+  "transit": {
+   "en": "From JR Yamagata Station (Yamagata Shinkansen) take the bus from stop 1 to Zao Onsen Bus Terminal, about 40 minutes. A reservation-only expressway bus also runs from Sendai Station East Exit.",
+   "zhTW": "從JR山形站（山形新幹線）1號乘車處搭巴士到藏王溫泉巴士總站，約40分鐘。另有從仙台站東口出發、需預約的高速巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (regular season)",
+     "zhTW": "一日券（一般季）"
+    },
+    "adult": 8000,
+    "child": 4000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass (regular season)",
+     "zhTW": "4小時券（一般季）"
+    },
+    "adult": 6600,
+    "child": 3300
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass (regular season)",
+     "zhTW": "兩日券（一般季）"
+    },
+    "adult": 15900,
+    "child": 7900
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (Uenodai, 17:00-21:00)",
+     "zhTW": "夜間券（上の台，17:00-21:00）"
+    },
+    "adult": 3000,
+    "child": 1500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 98000,
+    "child": 50000
+   }
+  ],
+  "source": "https://zaomountainresort.com/chrage/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = junior high school and younger. Regular season 19-25 Dec, 4-29 Jan and 1-14 Mar; peak season (26 Dec-3 Jan, 30 Jan-28 Feb) day pass 9,000 / 4,500 yen; spring (15-31 Mar) 7,000 / 3,500 yen; open and final seasons 4,800 / 2,400 yen. Seniors (60+) and high school students 7,200 yen regular.",
+   "zhTW": "兒童為國中生以下。一般季為12/19-25、1/4-29、3/1-14；旺季（12/26-1/3、1/30-2/28）一日券 9,000／4,500 日圓；春季（3/15-31）7,000／3,500 日圓；開幕期與閉幕期 4,800／2,400 日圓。60歲以上與高中生一般季 7,200 日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Yamagata Kotsu / Miyagi Kotsu",
+     "zhTW": "山形交通／宮城交通"
+    },
+    "from": {
+     "en": "Sendai Station East Exit (stop 76)",
+     "zhTW": "仙台站東口（76號乘車處）"
+    },
+    "url": "https://zaomountainresort.com/parking/",
+    "to": {
+     "en": "Zao Onsen Bus Terminal",
+     "zhTW": "藏王溫泉巴士總站"
+    },
+    "note": {
+     "en": "Runs 19 Dec 2026 - 14 Mar 2027, 3-4 departures a day; bookings from one month ahead.",
+     "zhTW": "2026/12/19至2027/3/14行駛，每天3-4班；一個月前開始受理預約。"
+    },
+    "minutes": 85,
+    "adult": 2800,
+    "child": 1400,
+    "free": false,
+    "reservation": true
+   },
+   {
+    "operator": {
+     "en": "Yamako Bus",
+     "zhTW": "山交巴士"
+    },
+    "from": {
+     "en": "Yamagata Station (stop 1)",
+     "zhTW": "山形站（1號乘車處）"
+    },
+    "url": "https://zaomountainresort.com/parking/",
+    "to": {
+     "en": "Zao Onsen Bus Terminal",
+     "zhTW": "藏王溫泉巴士總站"
+    },
+    "note": {
+     "en": "Regular route bus; fare not shown on the resort page.",
+     "zhTW": "一般路線巴士；滑雪場網頁未列票價。"
+    },
+    "minutes": 40,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://zaomountainresort.com/parking/",
+  "season": "2026-27"
+ }
+}

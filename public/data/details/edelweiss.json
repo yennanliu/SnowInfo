@@ -1,0 +1,59 @@
+{
+ "id": "edelweiss",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 3500,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass",
+     "zhTW": "半日券"
+    },
+    "adult": 2700,
+    "child": 2700
+   }
+  ],
+  "source": "https://edelsnow.com/information/fee.php",
+  "notes": {
+   "en": "Weekday prices. Weekends, holidays and 26 Dec-3 Jan: 1-day 6,000 yen adult / 4,300 yen child, half-day 5,000 / 3,400 yen. Adult = junior-high age and up; child = age 3 to elementary school; seniors are 55+. Half-day = 8:30-12:30 or 12:00-16:10. Season passes are not sold.",
+   "zhTW": "平日價格。週末、國定假日及12/26至1/3：一日券大人6,000日圓／兒童4,300日圓，半日券5,000／3,400日圓。大人為國中生以上，兒童為3歲至小學生；長者為55歲以上。半日券為8:30-12:30或12:00-16:10。不販售季票。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Edelweiss Ski Resort free shuttle",
+     "zhTW": "Edelweiss滑雪度假村免費接駁車"
+    },
+    "from": {
+     "en": "Kinugawa Line-kudari (river boat) entrance",
+     "zhTW": "鬼怒川遊船入口"
+    },
+    "url": "https://edelsnow.com/access/",
+    "to": {
+     "en": "Edelweiss Ski Resort",
+     "zhTW": "Edelweiss滑雪度假村"
+    },
+    "note": {
+     "en": "Weekends and holidays only. Leaves 9:00, Ryuokyo 9:10; returns from the resort 16:00. Up to two bookings per person per month.",
+     "zhTW": "僅週末及假日行駛。9:00發車、龍王峽9:10；回程雪場16:00發。每人每月最多預約兩次。"
+    },
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://edelsnow.com/topics/"
+ }
+}

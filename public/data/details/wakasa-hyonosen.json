@@ -1,0 +1,88 @@
+{
+ "id": "wakasa-hyonosen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://hyounosen-ski.jp/access",
+  "car": {
+   "en": "About 1 hour from Tottori via Kawahara IC (Tottori Expressway), Route 29 and Route 482.",
+   "zhTW": "由鳥取自動車道河原交流道經國道29號、482號，自鳥取約1小時。"
+  },
+  "transit": {
+   "en": "JR to Koge Station, Wakasa Railway to Wakasa Station, then a route bus to the ski area (about 1 hour from Tottori Station in all).",
+   "zhTW": "搭JR至郡家站，轉若櫻鐵道至若櫻站，再搭路線巴士至滑雪場（自鳥取站約1小時）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekday)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 3500,
+    "child": 2500
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends/holidays)",
+     "zhTW": "一日券（週末及假日）"
+    },
+    "adult": 4500,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning (8:00-13:00) or afternoon (12:00-17:00) pass, weekends/holidays",
+     "zhTW": "上午券（8:00～13:00）或下午券（12:00～17:00），週末及假日"
+    },
+    "adult": 3500,
+    "child": 2000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 350
+   }
+  ],
+  "source": "https://hyounosen-ski.jp/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = up to 6th grade of elementary school; preschoolers free. Weekend/holiday prices apply on all days 26 Dec 2026-3 Jan 2027. Senior (60+) and Under-22 prices and LINE weekday discounts also available.",
+   "zhTW": "兒童為小學六年級以下，學齡前免費。2026/12/26～2027/1/3每日皆適用假日票價。另有60歲以上長者、22歲以下優惠及LINE平日折扣。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Nihon Kotsu",
+     "zhTW": "日本交通"
+    },
+    "from": {
+     "en": "Namba (Osaka)",
+     "zhTW": "難波（大阪）"
+    },
+    "url": "https://hyounosen-ski.jp/access",
+    "to": {
+     "en": "Wakasa",
+     "zhTW": "若櫻"
+    },
+    "note": {
+     "en": "Special Wakasa-routed highway bus on weekends/holidays in December and January and 27 Dec-5 Jan: Namba 16:00 to Wakasa 18:48; return Wakasa 6:57 to Namba 9:45. Stops in Wakasa town, not at the slopes.",
+     "zhTW": "12月、1月週末假日及12/27～1/5特別加開經若櫻的高速巴士：難波16:00發、18:48抵若櫻；回程若櫻6:57發、9:45抵難波。停靠若櫻町內，非雪場門口。"
+    },
+    "minutes": 168,
+    "reservation": true
+   }
+  ],
+  "source": "https://hyounosen-ski.jp/access"
+ }
+}

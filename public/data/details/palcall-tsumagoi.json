@@ -1,0 +1,41 @@
+{
+ "id": "palcall-tsumagoi",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://palcallresort.com/access/",
+  "transit": {
+   "en": "No ski shuttle. From Karuizawa Station (north exit) take the Seibu Kogen bus towards Kusatsu Onsen to Manza-Kazawaguchi Station (about 70 min), then a taxi (about 20 min); a hotel-guest shuttle is available.",
+   "zhTW": "無滑雪接駁車。從輕井澤站北口搭西武高原巴士（往草津溫泉）至萬座鹿澤口站約70分鐘，再轉計程車約20分鐘；住宿客另有專用接駁車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6800,
+    "child": 3500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Sunrise gondola (6:30-8:00)",
+     "zhTW": "日出纜車（6:30-8:00）"
+    },
+    "adult": 3500,
+    "child": 2500
+   }
+  ],
+  "source": "https://palcallresort.com/lifttickets/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular on-site price; online early-bird and in-season web prices are lower (web 6,000 / 2,500 yen). Child = ages 6-12; preschoolers ride free. Price includes the IC card fee.",
+   "zhTW": "現場定價；線上早鳥及季中網路價較低（網路價6,000／2,500日圓）。兒童為6至12歲，學齡前免費。價格含IC卡費用。"
+  }
+ }
+}

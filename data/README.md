@@ -2,18 +2,31 @@
 
 ## resort-list.csv
 
-The master list of resorts in scope for SnowInfo v1: every resort on NAVITIME's ski page plus every ski area in Hokkaido. One row per resort. `npm run data` turns it into `public/data/resorts.json`, the file the app loads; that file is generated, never edited by hand.
+The master list of resorts in scope for SnowInfo: every ski area in Hokkaido, plus the main resorts in the rest of Japan (see [Main resorts outside Hokkaido](#main-resorts-outside-hokkaido)), plus anything on NAVITIME's ski page. One row per resort. `npm run data` turns it into `public/data/resorts.json`, the file the app loads; that file is generated, never edited by hand.
 
-Status as of 2026-12-07:
+Status as of 2026-12-08 (288 rows):
 
 | Source | Rows | State |
 | --- | --- | --- |
 | [SnowJapan, Hokkaido](https://www.snowjapan.com/ski-areas-in-japan/hokkaido) | 126 | Imported 2026-12-07 |
+| Main resorts outside Hokkaido (`japan-main`) | 162 | Imported 2026-12-08 |
 | [NAVITIME ski page](https://japantravel.navitime.com/zh-tw/area/jp/feature/skiSnowboard) | 0 | Waiting: the site blocks automated fetches, so its list must be copied by hand |
 
 Of the 126 Hokkaido rows, 112 have a planned season, 12 are unconfirmed, and 2 are not operating in 2026–27 (`asahi`, `inosawa-shimin`).
 
 103 rows have an `official_url`, each checked on 2026-12-07 to load and to name the ski area. The resort's own site comes first; small town-run hills link to their page on the municipality's site. Aggregators and blogs are never used. The other 23 are empty because no such page was found, or the only page was a news post, a closure notice or an http-only site; their `notes` say which.
+
+### Main resorts outside Hokkaido
+
+162 rows, `listed_on = japan-main`, added 2026-12-08: Tohoku 33, Kanto 19 (Gunma 16), Chubu 90 (Nagano 40, Niigata 26), Kansai 9, Chugoku 9, Shikoku 1, Kyushu 1.
+
+**What counts as main.** Start from every ski area listed as operating in Japanese Wikipedia's [日本のスキー場一覧](https://ja.wikipedia.org/wiki/日本のスキー場一覧) outside Hokkaido (396 in December 2026). Take those whose article infobox gives at least 3 lifts and at least 300 m of vertical (126), then add the best-known resorts that fall below that bar or have no infobox, so that every region with skiing has its main areas: Naeba, Kagura, Iwappara, NASPA, Yuzawa Nakazato, Hakuba Norikura, Karuizawa Prince, Fujiten, Biwako Valley, Hakodateyama, Snow Park Yeti, Hakkoda, Daisen and others (40). Two candidates that have closed for good were left out (Mount Jeans Nasu, closed March 2024; Gokase Highland, closed July 2026). Wikipedia is used to choose the list only; nothing shown in the app comes from it.
+
+**Coordinates** are the centre of the ski area as mapped in OpenStreetMap (`landuse=winter_sports`), or the Wikipedia article's coordinates where OSM has no match. Each was checked with the GSI reverse geocoder (国土地理院) to fall in the right prefecture; `municipality_ja` comes from that lookup, or from the article's address inside national forest land where GSI has no answer.
+
+**Everything else** (names, season, official site, intro, numbers, trail map, details) was read from each resort's official site on 2026-12-08, by the same rules as the Hokkaido rows. Many resorts had announced an opening date but no closing date: those rows are `unconfirmed` until a closing date is published (98 planned, 64 unconfirmed). Renamed resorts use their current name in `name_ja`, with the old name in `notes`. Every row has a `notes` value with what to check, for example season dates read from ticket-price periods, prices still marked 2025-26, or lift counts taken from a lift-status list.
+
+Coverage: 157 have an `official_url`, 156 an intro, 104 a lift count, 98 a run count; 95 a trail map image and 24 more a PDF or page only.
 
 ### Columns
 
@@ -27,7 +40,7 @@ Of the 126 Hokkaido rows, 112 have a planned season, 12 are unconfirmed, and 2 a
 | `lat`, `lon` | Yes | Base area, 5 decimal places |
 | `season_2026_27` | Yes | `planned`, `unconfirmed` or `not_operating` |
 | `season_note` | No | Season text as the source states it, e.g. "Late December 2026 until mid-March 2027" |
-| `listed_on` | Yes | Why the row is in scope: `navitime`, `snowjapan-hokkaido`, or both joined by `\|` |
+| `listed_on` | Yes | Why the row is in scope: `navitime`, `snowjapan-hokkaido`, `japan-main` (main resort outside Hokkaido), or several joined by `\|` |
 | `navitime_url`, `snowjapan_url` | When listed there | Source page for the row |
 | `official_url` | Later | The resort's official website |
 | `trail_map_image` | No | Direct link to the official course map image on the resort's own site (linked, never copied) |
@@ -103,7 +116,25 @@ Live cameras, courses, getting there, buses and lift ticket prices, read from ea
 - `nameZhTW` is this site's Traditional Chinese name for a course (the zh-TW page shows it, with the Japanese name under it). Translate meaning where it is clear (パノラマ → 全景), keep course codes (A1コース → A1 雪道), use the usual Chinese place names (ヒラフ → 比羅夫), and keep proper nouns with no clear meaning in Latin letters.
 - Bus routes come from the resort's or the operator's own page. `from` is where you board and `to` the stop at the resort; `minutes` is the one-way ride; `adult` and `child` are the fares per person as published (whole yen), left out when the page doesn't state them, never worked out; `free` marks free shuttles and `reservation` services that must be booked. `fareType: "package"` marks prices sold as a tour package (旅行代金), such as Hokkaido Resort Liner and Hokkaido Access Network buses; their booking pages sell each direction separately (片道), so these too are one-way. First pass: 72 routes for 27 Hokkaido resorts, December 2026; several timetables were still 2025-26. Re-checked the same month: Resort Liner and Access Network fares (one-way package prices), Asahidake (fares unchanged on the 1 Dec 2026 table; child fares added), Bankei (2026-27 winter timetable). Still unconfirmed: Nayoro Piyashiri (only a 2025-26 timetable), Sounkyo and Pippu (Dohoku Bus site unreachable), Fus (no fares published), Takino's new winter nonstop bus (fare not yet published).
 - `src/data/details.ts` (`parseDetails`) checks the files, and `scripts/details.data.test.ts` runs it on every file in CI.
+- Main resorts outside Hokkaido, read 8 December 2026: 155 have a file (tickets 152, of which 85 are marked 2026-27; access 134; buses 80 resorts, 98 routes, of which 45 resorts' are marked 2026-27). These files have no course lists yet, so their level fit comes from the OpenStreetMap runs. Children who ride free are written as no child price, with the rule in `notes`.
 - First pass: Hokkaido, read in December 2026; 90 resorts have something to show. Some sites still showed 2025-26 prices or no season. A few values look doubtful and are worth checking against the site before relying on them, for example Rusutsu's day pass price and Sahoro's N courses, which are all marked advanced.
+- **Season check.** `npm run season-check` lists the ticket and bus data not marked for the current season, with each official page to re-read. CI runs it on every build and puts the list in the run's summary; it never fails the build (`--strict` makes it fail). Set `season` only when the page itself shows the season (a season heading, a dated price list, or a 2026-27 opening notice next to the prices); a page that shows no season gets none, and one that still says last season keeps last season's label. Re-checked 7 December 2026 for the 54 resorts that were not marked 2026-27: no prices had changed; 15 parts were newly marked 2026-27 (tickets 10, buses 5) and 9 existing 2026-27 ticket labels confirmed; the rest still show last season or no season. Afterwards: tickets 44 of 78 resorts current, buses 19 of 27. Found then, to check: Fu's sells a new web-only FLEX15 pass, Saroma has a season pass not in the file, Nakayama Pass lists only spring skiing for 2026-27, Horotachi's own site no longer resolves, and Higashigaoka's page still says its lift is suspended.
+
+## Airport transfers (public/data/transfers.json)
+
+Fares for the main legs to the ski areas, read from the operators' own pages, for trip plans and the AI skill (`snowinfo.mjs transfers`). `from` and `to` are the skill's base ids. New Chitose ↔ Sapporo, checked 7 December 2026:
+
+- Airport limousine bus (Hokkaido Chuo Bus, Hokuto Kotsu): ¥1,500 adult, ¥750 child, one way, to or from Sapporo Station, Susukino and Odori-area hotels. Both operators reorganise the routes and stops from 11 December 2026 (Hokuto's notice: 運賃（変更なし）).
+- JR Rapid Airport: ¥1,230 one way, ¥2,230 with a reserved seat; children 6–11 half price.
+
+Honshu, checked 8 December 2026:
+
+- Shinkansen from Tokyo to Echigo-Yuzawa, Nagano, Karuizawa (non-reserved and reserved), Morioka and Yamagata (reserved; Hayabusa and the E8 Tsubasa are all-reserved). JR East publishes station-to-station prices only as eki-net e-ticket tables; the paper-ticket price is worked out from them with JR East's stated rules (e-ticket reserved seat ¥200 less; non-reserved = reserved charge − ¥530; children half of each part). Each note gives the e-ticket price too.
+- Alpico Nagano–Hakuba express bus (winter fare, booking required) and the Nozawa Onsen Liner from Iiyama Station.
+- Keisei Skyliner Narita ↔ Ueno/Nippori and Tokyo Monorail Haneda ↔ Hamamatsucho.
+- Left out: Kansai Airport (the only JR West price found is a foreign-visitor discount ticket) and Keikyu (site refused requests).
+
+Ride times are left out where the operator doesn't state one plainly. Check these each season, like ticket prices.
 
 ## Weather data
 
@@ -129,13 +160,21 @@ The latest snapshot for every resort, also served with the site at `/data/condit
     "<resort id>": {
       "snowDepthCm": 20, "snowfall7dCm": 18.1, "forecast3dCm": 7.8, "tempC": -1.5,
       "fetchedAt": "…",
-      "daily": [{ "date": "2026-12-07", "cm": 0.4, "kind": "today" }]
+      "daily": [{ "date": "2026-12-07", "cm": 0.4, "kind": "today" }],
+      "base":   { "elevationM": 351,  "snowDepthCm": 40, "snowfall7dCm": 12.5, "forecast3dCm": 4,   "tempC": -3.2 },
+      "summit": { "elevationM": 1023, "snowDepthCm": 95, "snowfall7dCm": 30,   "forecast3dCm": 9.5, "tempC": -10.4 }
     }
   }
 }
 ```
 
 `daily` holds 7 past days, today, then 3 forecast days. `kind` is `past`, `today` or `forecast`.
+
+`base` and `summit` are only there for resorts in `levels.json` (below): the same figures at the lowest and highest lift station, with Open-Meteo told their height. The top-level figures are for the resort's map point, whose model grid cell is often lower than the slopes. The resort page shows both levels side by side.
+
+### public/data/levels.json
+
+The base and summit point of each resort with at least 80 m of vertical (about 80 resorts): the lowest and highest end of its lifts in `public/data/pistes/` (or of its runs, when OpenStreetMap has no lifts), with heights from the Open-Meteo elevation model (90 m DEM). The weather job uses the official base and top heights from `resort-list.csv` instead, where they are filled in, because the DEM smooths peaks. Rerun `npm run levels` after `npm run pistes`. `scripts/levels.data.test.ts` checks the file in CI.
 
 ### data/history/YYYY-MM.csv
 

@@ -1,0 +1,111 @@
+{
+ "id": "snow-park-oze-tokura",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.ozetokura.co.jp/pages/cource",
+  "car": {
+   "en": "About 1 hour from Numata IC on the Kan-etsu Expressway; free parking for 900 cars.",
+   "zhTW": "從關越自動車道沼田交流道約1小時；免費停車場可停900輛。"
+  },
+  "transit": {
+   "en": "Kan-etsu Kotsu route bus to 'Snow Park Oze Tokura': about 2 hours from Jomo-Kogen Station (Joetsu Shinkansen) or 1 hr 30 min from JR Numata Station. The Katashina Snow Express highway bus from Busta Shinjuku connects at Michi-no-Eki Oze Katashina with a free resort shuttle (about 4 hours in all).",
+   "zhTW": "搭關越交通路線巴士至「Snow Park尾瀨戶倉」：從上毛高原站（上越新幹線）約2小時，從JR沼田站約1小時30分。從Busta新宿搭片品Snow Express高速巴士，於道之驛尾瀨片品轉乘免費接駁車，全程約4小時。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4700,
+    "child": 3900
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning / afternoon pass",
+     "zhTW": "上午／下午券"
+    },
+    "adult": 3900,
+    "child": 3000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 800,
+    "child": 600
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 58000,
+    "child": 28000
+   }
+  ],
+  "source": "https://www.ozetokura.co.jp/",
+  "notes": {
+   "en": "Weekday prices; child = elementary school pupils. Weekends, holidays and New Year: 1-day 5,400 yen adult (child 3,900), half-day 4,600 / 3,100 yen. Seniors 60+ pay 4,200 yen weekdays. Under-school-age children ride free with a guardian. Season pass is the 2026-27 regular price.",
+   "zhTW": "平日價格；兒童為小學生。週末、國定假日及年末年始一日券大人5,400日圓（兒童3,900日圓），半日券4,600／3,100日圓。60歲以上長者平日4,200日圓。學齡前兒童由家長陪同可免費搭乘。季票為2026-27季一般價格。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kan-etsu Kotsu",
+     "zhTW": "關越交通"
+    },
+    "from": {
+     "en": "Jomo-Kogen Station",
+     "zhTW": "上毛高原站"
+    },
+    "url": "https://kan-etsu.net/publics/index/22/",
+    "to": {
+     "en": "Snow Park Oze Tokura",
+     "zhTW": "尾瀨戶倉雪上樂園"
+    },
+    "note": {
+     "en": "Local route bus; from JR Numata Station about 90 minutes.",
+     "zhTW": "路線巴士；從JR沼田站約90分鐘。"
+    },
+    "minutes": 120,
+    "free": false,
+    "reservation": false
+   },
+   {
+    "operator": {
+     "en": "Katashina Snow Express (Kan-etsu Kotsu)",
+     "zhTW": "片品Snow Express（關越交通）"
+    },
+    "from": {
+     "en": "Busta Shinjuku",
+     "zhTW": "Busta新宿"
+    },
+    "url": "https://kan-etsu.net/publics/index/82/",
+    "to": {
+     "en": "Snow Park Oze Tokura (free transfer from Michi-no-Eki Oze Katashina)",
+     "zhTW": "尾瀨戶倉雪上樂園（於道之驛尾瀨片品轉乘免費接駁）"
+    },
+    "note": {
+     "en": "Highway bus to Michi-no-Eki Oze Katashina, then the resort's free shuttle; about 4 hours in total. Fare on the operator's page.",
+     "zhTW": "高速巴士至道之驛尾瀨片品，再轉搭雪場免費接駁車，全程約4小時。票價請見業者網頁。"
+    },
+    "minutes": 240,
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.ozetokura.co.jp/pages/cource"
+ }
+}

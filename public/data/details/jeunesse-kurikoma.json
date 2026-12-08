@@ -1,0 +1,70 @@
+{
+ "id": "jeunesse-kurikoma",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.jeunesse-ski.com/05_annai/kotuannai.html",
+  "car": {
+   "en": "From Jumonji IC on the Akita Expressway via Routes 13, 342 and 397; about 90 minutes from Kitakami and 85 minutes from Akita-Minami IC.",
+   "zhTW": "從秋田自動車道十文字IC經國道13、342、397號前往；從北上約90分鐘，從秋田南IC約85分鐘。"
+  },
+  "transit": {
+   "en": "Take the Tohoku Shinkansen to Kitakami, change for Yokote and then the Ou Line to Jumonji Station, then a taxi. From Akita Airport the reservation-only Akita Airport Liner (Kurikoma) takes about 115 minutes.",
+   "zhTW": "搭東北新幹線至北上，經橫手轉奧羽本線至十文字站，再搭計程車。從秋田機場可搭需預約的秋田機場接駁巴士（栗駒號），約115分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4400,
+    "child": 2000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass (morning 9:00-13:00 or afternoon 12:00-16:00)",
+     "zhTW": "半日券（上午 9:00-13:00 或下午 12:00-16:00）"
+    },
+    "adult": 4000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 700,
+    "child": 450
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Parent-and-child pass (1 adult + 1 elementary pupil, No. 1 Pair Lift only)",
+     "zhTW": "親子券（大人1名＋小學生1名，限第1雙人吊椅）"
+    },
+    "adult": 4500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 44000,
+    "child": 30000
+   }
+  ],
+  "source": "https://www.jeunesse-ski.com/05_annai/index.html",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = junior high school and older; child = elementary school pupils. Pre-school children with skis ride free. Lifts run 9:00-16:00.",
+   "zhTW": "大人為國中生以上；兒童為小學生。學齡前兒童穿著雪板免費。吊椅運行時間 9:00-16:00。"
+  }
+ }
+}

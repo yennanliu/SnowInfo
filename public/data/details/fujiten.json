@@ -1,0 +1,86 @@
+{
+ "id": "fujiten",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.fujiten.net/access/",
+  "transit": {
+   "en": "Take a highway bus from Shinjuku to Kawaguchiko Station (about 1 h 45 min-2 h), then the reservation-only paid shuttle to the resort (about 30 min).",
+   "zhTW": "從新宿搭高速巴士至河口湖站（約1小時45分至2小時），再轉乘需預約的付費接駁車至雪場（約30分鐘）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekdays)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 5800,
+    "child": 4000
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends, holidays, New Year)",
+     "zhTW": "一日券（週末、假日、年末年初）"
+    },
+    "adult": 6800,
+    "child": 5500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass (weekdays)",
+     "zhTW": "4小時券（平日）"
+    },
+    "adult": 4800,
+    "child": 3500
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-21:00)",
+     "zhTW": "夜間券（16:00-21:00）"
+    },
+    "adult": 3000,
+    "child": 3000
+   }
+  ],
+  "source": "https://www.fujiten.net/charges/",
+  "notes": {
+   "en": "Child = junior (age 4 to elementary); seniors 60+. Set peak days (9, 10 Jan, 11, 13, 20, 21, 23 Feb) are 500 yen higher. Night skiing 26 Dec 2026-7 Mar 2027 on weekends, holidays and New Year. 500 yen IC card deposit.",
+   "zhTW": "兒童為Junior（4歲至小學生）；60歲以上為長者價。指定日（1/9、1/10、2/11、2/13、2/20、2/21、2/23）加價500日圓。夜間滑雪2026/12/26至2027/3/7的週末、假日及年末年初營業。另收IC卡押金500日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Fuji Kanko Kaihatsu (Fujiten shuttle bus)",
+     "zhTW": "富士觀光開發（富士天接駁車）"
+    },
+    "from": {
+     "en": "Kawaguchiko Station (Fuji Kanko Kaihatsu Building)",
+     "zhTW": "河口湖站（富士觀光開發大樓）"
+    },
+    "url": "https://www.fujikanko-travel.jp/fujiten_bus/",
+    "to": {
+     "en": "Fujiten Snow Resort",
+     "zhTW": "富士天滑雪場"
+    },
+    "note": {
+     "en": "Runs 25 Dec 2026-28 Feb 2027. Fare 4,400 yen round trip (age 4 and over); no one-way fare published.",
+     "zhTW": "運行2026/12/25至2027/2/28。票價來回4,400日圓（4歲以上），未公布單程票價。"
+    },
+    "minutes": 30,
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://mount-fuji.jp/en/fujiten_shuttlebus/",
+  "season": "2026-27"
+ }
+}

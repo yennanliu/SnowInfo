@@ -1,5 +1,5 @@
 import {
-  buildForecastUrl, CACHE_KEY, CACHE_TTL_MS, chunk, fetchConditions, loadConditions, parseLocation,
+  buildForecastUrl, CACHE_KEY, CACHE_TTL_MS, chunk, fetchConditions, fetchLevelConditions, loadConditions, parseLocation,
   type OpenMeteoLocation,
 } from './weather';
 
@@ -185,5 +185,30 @@ describe('loadConditions', () => {
       expect(Object.keys(result)).toEqual(['a', 'b']);
       expect(openMeteoCalls(fetchFn)).toBe(1);
     }
+  });
+});
+
+describe('weather at the base and summit', () => {
+  it('passes each point’s height to Open-Meteo', () => {
+    const url = new URL(buildForecastUrl([{ lat: 43.1, lon: 141.1, elevation: 350 }, { lat: 43.2, lon: 141.2, elevation: 990 }]));
+    expect(url.searchParams.get('elevation')).toBe('350,990');
+    expect(new URL(buildForecastUrl([{ lat: 1, lon: 2 }])).searchParams.has('elevation')).toBe(false);
+  });
+
+  it('fetches the base points and the summit points, one request each', async () => {
+    const urls: string[] = [];
+    const fetchFn = vi.fn(async (u: string) => {
+      urls.push(u);
+      const summit = new URL(u).searchParams.get('elevation') === '990';
+      return new Response(JSON.stringify([location({ current: { time: '2026-12-07T09:30', temperature_2m: summit ? -11 : -3 } })]));
+    });
+    const levels = { base: { lat: 43.1, lon: 141.1, m: 350 }, summit: { lat: 43.07, lon: 141.19, m: 990 } };
+    const out = await fetchLevelConditions([{ id: 'teine', levels }], { fetchFn, storage: null, now: () => NOW });
+    expect(urls).toHaveLength(2);
+    expect(out.teine).toEqual({
+      base: { elevationM: 350, snowDepthCm: 42, snowfall7dCm: 24.4, forecast3dCm: 16.6, tempC: -3 },
+      summit: { elevationM: 990, snowDepthCm: 42, snowfall7dCm: 24.4, forecast3dCm: 16.6, tempC: -11 },
+    });
+    expect(await fetchLevelConditions([], { fetchFn, storage: null, now: () => NOW })).toEqual({});
   });
 });

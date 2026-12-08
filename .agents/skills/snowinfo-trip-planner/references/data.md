@@ -7,7 +7,7 @@ to build `resorts.json`, then pass `--data public/data` to the helper.
 
 ## Files
 
-### `resorts.json`: one entry per resort (126, Hokkaido first)
+### `resorts.json`: one entry per resort (288: every Hokkaido ski area, and 162 main resorts in the rest of Japan)
 
 | Field | Meaning |
 | --- | --- |
@@ -33,7 +33,13 @@ to build `resorts.json`, then pass `--data public/data` to the helper.
 days), `forecast3dCm` (next 3 days), `tempC` and `daily` (7 past days, today, 3
 forecast days; `kind` is `past`, `today` or `forecast`). Source: Open-Meteo.
 
-### `details/<id>.json`: facts read from the official site (about 90 resorts)
+About 80 resorts with enough vertical also have `base` and `summit`: the same
+figures (`snowDepthCm`, `snowfall7dCm`, `forecast3dCm`, `tempC`) at the lowest
+and highest lift station, at their height (`elevationM`). The main figures are
+for the resort's map point, often in a lower grid cell; quote the summit for
+snow up top and the base for the bottom. All are model estimates.
+
+### `details/<id>.json`: facts read from the official site (about 245 resorts)
 
 - `checkedAt`: when the site was read.
 - `courses[]`: `name` (Japanese), `nameEn`, `nameZhTW`, `level` (`beginner`,
@@ -60,6 +66,17 @@ reanalysis via Open-Meteo. About 24 resorts so far; more are added daily.
 For a date: index = days from October 1 of the season's first year (for
 2027-02-10 that is October 1, 2026). Sum `snow` over the 7 days around it
 for a typical week.
+
+### `transfers.json`: airport and city transfers
+
+`checkedAt`, then `routes[]`: `from` and `to` (base ids, as in `bases`),
+`mode` (`bus` or `train`), `operator`, `stops`, `note` (each `{en, zhTW}`),
+`adult`, `child` and `reserved` (one-way yen, left out when the page doesn't
+state them), and `sources` (official pages). Now: New Chitose ↔ Sapporo by
+airport bus and by JR Rapid Airport; Tokyo ↔ Echigo-Yuzawa, Nagano, Karuizawa,
+Morioka and Yamagata by shinkansen; Nagano ↔ Hakuba and Iiyama ↔ Nozawa Onsen by
+bus; Narita and Haneda ↔ Tokyo. Shinkansen fares are worked out from JR East's
+e-ticket tables and fare rules (the note says how).
 
 ### `status-overrides.json`
 

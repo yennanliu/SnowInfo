@@ -1,0 +1,82 @@
+{
+ "id": "ryuoo",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://ryuoo.com/access/",
+  "car": {
+   "en": "16 km from Shinshu-Nakano IC (Joshinetsu Expressway).",
+   "zhTW": "距上信越道信州中野IC 16公里。"
+  },
+  "transit": {
+   "en": "Free shuttle bus from Yudanaka Station (Nagano Electric Railway), about 30 minutes.",
+   "zhTW": "從長野電鐵湯田中站搭免費接駁巴士，約30分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekday)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 6000,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (12:00-17:00)",
+     "zhTW": "下午券（12:00至17:00）"
+    },
+    "adult": 4600,
+    "child": 2000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (from 17:00)",
+     "zhTW": "夜間券（17:00起）"
+    },
+    "adult": 2600,
+    "child": 1600
+   }
+  ],
+  "source": "https://ryuoo.com/winter/price_w/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular period 19 Dec 2026 - 22 Mar 2027; weekend/holiday 1-day pass ¥6,200 / ¥3,200; early and spring season cheaper. Adult = junior high school and older; child = age 4 and older. ¥500 IC card deposit (cash).",
+   "zhTW": "一般期間為2026年12月19日至2027年3月22日；週末及假日一日券6,200／3,200日圓；初滑與春季期間較便宜。成人為國中生以上；兒童為4歲以上。另收IC卡押金500日圓（現金）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Ryuoo Ski Park",
+     "zhTW": "龍王滑雪公園"
+    },
+    "from": {
+     "en": "Yudanaka Station",
+     "zhTW": "湯田中站"
+    },
+    "url": "https://ryuoo.com/access/",
+    "to": {
+     "en": "Ryuoo Ski Park",
+     "zhTW": "龍王滑雪公園"
+    },
+    "note": {
+     "en": "Free shuttle, 19 Dec 2026 - 28 Mar 2027.",
+     "zhTW": "免費接駁，2026年12月19日至2027年3月28日運行。"
+    },
+    "minutes": 30,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://ryuoo.com/access/",
+  "season": "2026-27"
+ }
+}

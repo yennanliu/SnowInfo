@@ -1,0 +1,79 @@
+{
+ "id": "minakami-kogen-ski-resort",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.minakami-ski.jp/access/",
+  "transit": {
+   "en": "From Jomo-Kogen Station (Joetsu Shinkansen) or Minakami Station take the paid, reservation-only Minakami Kogen Liner to the hotel (about 70 min from Jomo-Kogen).",
+   "zhTW": "從上越新幹線上毛高原站或水上站搭乘付費、全預約制的「水上高原Liner」至飯店（上毛高原出發約70分鐘）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5500,
+    "child": 3600
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass (morning or afternoon)",
+     "zhTW": "半日券（上午或下午）"
+    },
+    "adult": 4500,
+    "child": 3100
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 700,
+    "child": 700
+   }
+  ],
+  "source": "https://www.minakami-ski.jp/price/",
+  "notes": {
+   "en": "Prices for 26 Dec-28 Mar. Opening week (18-25 Dec) and final week (29 Mar-4 Apr) day pass 2,500 yen (1,000 yen for hotel guests). Child = elementary pupils; preschoolers free. Kids' parks need a separate ticket.",
+   "zhTW": "適用12/26至3/28。開幕週（12/18-25）與最終週（3/29-4/4）一日券2,500日圓（住宿客1,000日圓）。兒童為小學生，學齡前免費。兒童樂園需另購票。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kan-etsu Kotsu (Minakami Kogen Liner)",
+     "zhTW": "關越交通（水上高原Liner）"
+    },
+    "from": {
+     "en": "Jomo-Kogen Station",
+     "zhTW": "上毛高原站"
+    },
+    "url": "https://www.minakami-ski.jp/access/",
+    "to": {
+     "en": "Minakami Kogen Hotel 200",
+     "zhTW": "水上高原飯店200"
+    },
+    "note": {
+     "en": "Advance card fare: 1,000 yen weekdays, 1,200 yen weekends/holidays and 30 Dec-3 Jan (child 500/600); 1,500 yen cash on board if seats remain. Book online by 17:00 the day before. Runs 18 Dec 2026-4 Apr 2027 (no service 13, 18, 21, 28 Jan); some runs also stop at Minakami Station.",
+     "zhTW": "事前刷卡購票：平日1,000日圓、週末假日及12/30-1/3為1,200日圓（兒童500/600日圓）；有空位時車上現金1,500日圓。須於前一天17:00前上網預約。運行2026/12/18至2027/4/4（1/13、18、21、28停駛），部分班次停靠水上站。"
+    },
+    "minutes": 70,
+    "adult": 1000,
+    "child": 500,
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.minakami-ski.jp/access/",
+  "season": "2026-27"
+ }
+}

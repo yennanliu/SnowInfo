@@ -1,0 +1,270 @@
+{
+ "checkedAt": "2026-12-07",
+ "routes": [
+  {
+   "from": "new-chitose",
+   "to": "sapporo",
+   "mode": "bus",
+   "operator": {
+    "en": "Airport limousine bus (Hokkaido Chuo Bus, Hokuto Kotsu)",
+    "zhTW": "機場聯絡巴士（北海道中央巴士、北都交通）"
+   },
+   "stops": {
+    "en": "Sapporo Station, Susukino and Odori-area hotels",
+    "zhTW": "札幌站、薄野與大通一帶飯店"
+   },
+   "adult": 1500,
+   "child": 750,
+   "note": {
+    "en": "One way, either direction. Routes and stops change from 11 December 2026 (three routes, including a new airport-bound Susukino direct bus of about 1 h 2 min); fares stay the same.",
+    "zhTW": "單程，往返同價。2026 年 12 月 11 日起路線與站點重整（共三條路線，新增從薄野直達機場、約 1 小時 2 分鐘的班次），票價不變。"
+   },
+   "sources": [
+    "https://www.chuo-bus.co.jp/airport/timetable/?ope=det&n=34&o=1&t=14",
+    "https://www.hokto.co.jp/information/49138/"
+   ]
+  },
+  {
+   "from": "new-chitose",
+   "to": "sapporo",
+   "mode": "train",
+   "operator": {
+    "en": "JR Hokkaido Rapid Airport",
+    "zhTW": "JR 北海道快速 Airport 列車"
+   },
+   "stops": {
+    "en": "New Chitose Airport Station to Sapporo Station",
+    "zhTW": "新千歲機場站至札幌站"
+   },
+   "adult": 1230,
+   "reserved": 2230,
+   "note": {
+    "en": "One way, non-reserved seat; ¥2,230 with a reserved seat (car 4). Children 6–11 pay half.",
+    "zhTW": "單程自由座；指定席（4 號車）¥2,230。6–11 歲兒童半價。"
+   },
+   "sources": [
+    "https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html"
+   ]
+  },
+  {
+   "from": "tokyo",
+   "to": "echigo-yuzawa",
+   "mode": "train",
+   "operator": {
+    "en": "JR East Joetsu Shinkansen (Toki, Tanigawa)",
+    "zhTW": "JR 東日本上越新幹線（朱鷺號、谷川號）"
+   },
+   "stops": {
+    "en": "Tokyo Station to Echigo-Yuzawa Station",
+    "zhTW": "東京站至越後湯澤站"
+   },
+   "adult": 6370,
+   "reserved": 6900,
+   "child": 3180,
+   "note": {
+    "en": "One way, either direction, base fare ¥3,520 plus a non-reserved seat; ¥6,900 with a reserved seat on regular-season days (¥6,700 as a Shinkansen e-Ticket on eki-net); children 6–11 pay half of each part, rounded down to ¥10.",
+    "zhTW": "單程，往返同價，基本車資 ¥3,520 加自由席特急費；平常期指定席 ¥6,900（在 eki-net 購買新幹線 e 車票為 ¥6,700）；6–11 歲兒童各項半價，未滿 10 圓捨去。"
+   },
+   "sources": [
+    "https://www.eki-net.com/top/e-ticket/pdf/pr_joetsu_normal.pdf",
+    "https://www.eki-net.com/top/e-ticket/",
+    "https://www.jreast.co.jp/kippu/1203.html",
+    "https://www.jreast.co.jp/kippu/06.html"
+   ]
+  },
+  {
+   "from": "tokyo",
+   "to": "nagano",
+   "mode": "train",
+   "operator": {
+    "en": "JR East Hokuriku Shinkansen (Kagayaki, Hakutaka, Asama)",
+    "zhTW": "JR 東日本北陸新幹線（光輝號、白鷹號、淺間號）"
+   },
+   "stops": {
+    "en": "Tokyo Station to Nagano Station",
+    "zhTW": "東京站至長野站"
+   },
+   "adult": 7920,
+   "reserved": 8450,
+   "child": 3960,
+   "note": {
+    "en": "One way, either direction, base fare ¥4,180 plus a non-reserved seat; ¥8,450 with a reserved seat on regular-season days (¥8,250 as a Shinkansen e-Ticket on eki-net); children 6–11 pay half of each part, rounded down to ¥10.",
+    "zhTW": "單程，往返同價，基本車資 ¥4,180 加自由席特急費；平常期指定席 ¥8,450（在 eki-net 購買新幹線 e 車票為 ¥8,250）；6–11 歲兒童各項半價，未滿 10 圓捨去。"
+   },
+   "sources": [
+    "https://www.eki-net.com/top/e-ticket/pdf/pr_hokuriku_normal.pdf",
+    "https://www.eki-net.com/top/e-ticket/",
+    "https://www.jreast.co.jp/kippu/1203.html",
+    "https://www.jreast.co.jp/kippu/06.html"
+   ]
+  },
+  {
+   "from": "tokyo",
+   "to": "karuizawa",
+   "mode": "train",
+   "operator": {
+    "en": "JR East Hokuriku Shinkansen (Kagayaki, Hakutaka, Asama)",
+    "zhTW": "JR 東日本北陸新幹線（光輝號、白鷹號、淺間號）"
+   },
+   "stops": {
+    "en": "Tokyo Station to Karuizawa Station",
+    "zhTW": "東京站至輕井澤站"
+   },
+   "adult": 5600,
+   "reserved": 6130,
+   "child": 2790,
+   "note": {
+    "en": "One way, either direction, base fare ¥2,750 plus a non-reserved seat; ¥6,130 with a reserved seat on regular-season days (¥5,930 as a Shinkansen e-Ticket on eki-net); children 6–11 pay half of each part, rounded down to ¥10.",
+    "zhTW": "單程，往返同價，基本車資 ¥2,750 加自由席特急費；平常期指定席 ¥6,130（在 eki-net 購買新幹線 e 車票為 ¥5,930）；6–11 歲兒童各項半價，未滿 10 圓捨去。"
+   },
+   "sources": [
+    "https://www.eki-net.com/top/e-ticket/pdf/pr_hokuriku_normal.pdf",
+    "https://www.eki-net.com/top/e-ticket/",
+    "https://www.jreast.co.jp/kippu/1203.html",
+    "https://www.jreast.co.jp/kippu/06.html"
+   ]
+  },
+  {
+   "from": "tokyo",
+   "to": "morioka",
+   "mode": "train",
+   "operator": {
+    "en": "JR East Tohoku Shinkansen (Hayabusa)",
+    "zhTW": "JR 東日本東北新幹線（隼號）"
+   },
+   "stops": {
+    "en": "Tokyo Station to Morioka Station",
+    "zhTW": "東京站至盛岡站"
+   },
+   "adult": 15450,
+   "child": 7720,
+   "note": {
+    "en": "One way, either direction, reserved seat on the all-reserved Hayabusa on regular-season days (base fare ¥9,020 plus seat; ¥15,250 as a Shinkansen e-Ticket on eki-net); children 6–11 pay half of each part, rounded down to ¥10.",
+    "zhTW": "單程，往返同價，全車指定席的隼號平常期指定席價（基本車資 ¥9,020 加特急費；在 eki-net 購買新幹線 e 車票為 ¥15,250）；6–11 歲兒童各項半價，未滿 10 圓捨去。"
+   },
+   "sources": [
+    "https://www.eki-net.com/top/e-ticket/pdf/pr_tohoku_hokkaido_hayabusa_normal.pdf",
+    "https://www.eki-net.com/top/e-ticket/",
+    "https://www.jreast.co.jp/kippu/06.html"
+   ]
+  },
+  {
+   "from": "tokyo",
+   "to": "yamagata",
+   "mode": "train",
+   "operator": {
+    "en": "JR East Yamagata Shinkansen (Tsubasa)",
+    "zhTW": "JR 東日本山形新幹線（翼號）"
+   },
+   "stops": {
+    "en": "Tokyo Station to Yamagata Station",
+    "zhTW": "東京站至山形站"
+   },
+   "adult": 11670,
+   "child": 5830,
+   "note": {
+    "en": "One way, either direction, reserved seat on regular-season days (base fare ¥6,270 plus seat; ¥11,470 as a Shinkansen e-Ticket on eki-net); children 6–11 pay half of each part, rounded down to ¥10.",
+    "zhTW": "單程，往返同價，平常期指定席價（基本車資 ¥6,270 加特急費；在 eki-net 購買新幹線 e 車票為 ¥11,470）；6–11 歲兒童各項半價，未滿 10 圓捨去。"
+   },
+   "sources": [
+    "https://www.eki-net.com/top/e-ticket/pdf/pr_yamagata_normal.pdf",
+    "https://www.eki-net.com/top/e-ticket/",
+    "https://www.jreast.co.jp/en/train/shinkan/e8.html",
+    "https://www.jreast.co.jp/kippu/06.html"
+   ]
+  },
+  {
+   "from": "nagano",
+   "to": "hakuba",
+   "mode": "bus",
+   "operator": {
+    "en": "Alpico Kotsu limited express bus, Nagano–Hakuba Line",
+    "zhTW": "Alpico 交通特急巴士「長野－白馬線」"
+   },
+   "stops": {
+    "en": "Nagano Station East Exit to Hakuba Station, Hakuba Happo Bus Terminal, Iwatake (¥3,800 to Tsugaike Kogen, Norikura, Cortina)",
+    "zhTW": "長野站東口至白馬站、白馬八方巴士總站、岩岳（至栂池高原、乘鞍、Cortina 為 ¥3,800）"
+   },
+   "adult": 3500,
+   "child": 1750,
+   "note": {
+    "en": "One way, winter timetable 12 December 2026 – 26 March 2027, seats must be booked ahead (about 70–75 min to Hakuba Happo Bus Terminal by timetable); children 6–11 pay half, rounded up to ¥10.",
+    "zhTW": "單程，冬季時刻表 2026 年 12 月 12 日至 2027 年 3 月 26 日，須事先訂位（依時刻表至白馬八方巴士總站約 70–75 分鐘）；6–11 歲兒童半價，未滿 10 圓進位。"
+   },
+   "sources": [
+    "https://www.alpico.co.jp/traffic/express/nagano_hakuba/",
+    "https://www.alpico.co.jp/traffic/datas/files/2026/11/12/89b93bedcc9c552023565774d2c5f783fdf495ce.pdf",
+    "https://www.alpico.co.jp/traffic/datas/files/2026/11/12/d735030155c6b582e23e0982f7cfb11d135e4de1.pdf"
+   ]
+  },
+  {
+   "from": "iiyama",
+   "to": "nozawa-onsen",
+   "mode": "bus",
+   "operator": {
+    "en": "Nozawa Onsen Liner (Nozawa Onsen Kotsu)",
+    "zhTW": "野澤溫泉 Liner（野澤溫泉交通）"
+   },
+   "stops": {
+    "en": "Iiyama Station (Hokuriku Shinkansen) to Nozawa Onsen Central Terminal",
+    "zhTW": "飯山站（北陸新幹線）至野澤溫泉中央巴士總站"
+   },
+   "adult": 600,
+   "child": 300,
+   "note": {
+    "en": "One way, either direction, no reservation needed, pay by Suica (one person per card) or a ticket from the machine, about 25 min; children 7–12 pay ¥300.",
+    "zhTW": "單程，往返同價，免預約，可用 Suica（一卡限一人）或售票機車票付款，約 25 分鐘；7–12 歲兒童 ¥300。"
+   },
+   "sources": [
+    "https://nozawaonsen.info/nozawa-onsen-liner/",
+    "https://nozawakanko.jp/access/"
+   ]
+  },
+  {
+   "from": "narita",
+   "to": "tokyo",
+   "mode": "train",
+   "operator": {
+    "en": "Keisei Skyliner",
+    "zhTW": "京成 Skyliner"
+   },
+   "stops": {
+    "en": "Narita Airport Terminal 1 / Terminal 2·3 to Nippori and Keisei-Ueno",
+    "zhTW": "成田機場第 1／第 2·3 航廈站至日暮里、京成上野"
+   },
+   "adult": 2580,
+   "child": 1290,
+   "note": {
+    "en": "One way, either direction, all seats reserved: ¥1,280 fare (paper ticket) plus ¥1,300 Skyliner ticket, from 36 min to Nippori and 41 min to Ueno; children pay ¥640 + ¥650.",
+    "zhTW": "單程，往返同價，全車指定席：車資 ¥1,280（紙本車票）加 Skyliner 特急券 ¥1,300，至日暮里最快 36 分鐘、至上野 41 分鐘；兒童 ¥640 + ¥650。"
+   },
+   "sources": [
+    "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/skyliner/purchase.php",
+    "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/"
+   ]
+  },
+  {
+   "from": "haneda",
+   "to": "tokyo",
+   "mode": "train",
+   "operator": {
+    "en": "Tokyo Monorail",
+    "zhTW": "東京單軌電車"
+   },
+   "stops": {
+    "en": "Haneda Airport Terminal 1, 2 or 3 to Monorail Hamamatsucho (change to JR Yamanote Line)",
+    "zhTW": "羽田機場第 1、2、3 航廈站至單軌浜松町站（轉乘 JR 山手線）"
+   },
+   "adult": 520,
+   "child": 260,
+   "note": {
+    "en": "One way, either direction, paper ticket (¥519 by IC card), same fare on every train type, Haneda Express 13 min from Terminal 3 and 16–18 min from Terminals 1–2.",
+    "zhTW": "單程，往返同價，紙本車票（IC 卡 ¥519），各車種同價，羽田特快自第 3 航廈 13 分鐘、自第 1–2 航廈 16–18 分鐘。"
+   },
+   "sources": [
+    "https://www.tokyo-monorail.co.jp/english/guidance/train_info.html",
+    "https://www.tokyo-monorail.co.jp/sp/english/haneda/access_hamamatucho.html"
+   ]
+  }
+ ]
+}

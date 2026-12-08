@@ -1,0 +1,85 @@
+{
+ "id": "snow-resort-romance-no-kamisama",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://kijimadaira-ski.com/access",
+  "transit": {
+   "en": "Free daily shuttle from Iiyama Station on the Hokuriku Shinkansen (about 20 min); about 2 hours from Tokyo by Shinkansen.",
+   "zhTW": "從北陸新幹線飯山站每天有免費接駁車（約20分鐘）；從東京搭新幹線約2小時。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekdays)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 5500,
+    "child": 3000
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends/holidays)",
+     "zhTW": "一日券（週末假日）"
+    },
+    "adult": 6200,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (from 12:00)",
+     "zhTW": "午後券（12:00起）"
+    },
+    "adult": 5000,
+    "child": 3000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 700,
+    "child": 700
+   }
+  ],
+  "source": "https://kijimadaira-ski.com/charge",
+  "notes": {
+   "en": "Adult = junior high and older; child = elementary pupils; seniors 60+ 5,000 / 5,700 yen. Preschoolers free (500 yen IC card deposit).",
+   "zhTW": "大人為國中生以上；兒童為小學生；60歲以上平日5,000／假日5,700日圓。學齡前免費（IC卡押金500日圓）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Romance no Kamisama free shuttle",
+     "zhTW": "浪漫之神免費接駁車"
+    },
+    "from": {
+     "en": "Iiyama Station (Chikumagawa exit, stop 4)",
+     "zhTW": "飯山站（千曲川口廣場4號乘車處）"
+    },
+    "url": "https://kijimadaira-ski.com/access",
+    "to": {
+     "en": "Snow Resort Romance no Kamisama",
+     "zhTW": "浪漫之神滑雪度假村"
+    },
+    "note": {
+     "en": "Daily; departures from Iiyama 8:40, 10:05, 11:00, 15:30.",
+     "zhTW": "每天運行；飯山站發車8:40、10:05、11:00、15:30。"
+    },
+    "minutes": 20,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://kijimadaira-ski.com/access"
+ }
+}

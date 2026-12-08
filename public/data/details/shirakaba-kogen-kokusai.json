@@ -1,0 +1,49 @@
+{
+ "id": "shirakaba-kogen-kokusai",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends and holidays)",
+     "zhTW": "一日券（週末及假日）"
+    },
+    "adult": 6400,
+    "child": 3520
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekdays)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 5760
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 5760
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon B pass (from 14:00)",
+     "zhTW": "下午B券（14:00起）"
+    },
+    "adult": 4160
+   }
+  ],
+  "source": "https://whitebirch.co.jp/winter-season/ski-price2023-24/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Shared with Shirakaba 2in1. Adult = age 23-59; child = 12 and under; separate youth (13-22), middle (60-69) and senior (70+) prices. ¥500 IC card deposit.",
+   "zhTW": "與白樺2in1共通。成人為23至59歲；兒童為12歲以下；另有青年（13至22歲）、中高齡（60至69歲）與長者（70歲以上）價格。另收IC卡押金500日圓。"
+  }
+ }
+}

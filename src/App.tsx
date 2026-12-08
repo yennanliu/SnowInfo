@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { withTimeout } from './async';
 import { Attribution } from './components/Attribution';
 import { BackToTop } from './components/BackToTop';
+import { CompareTray } from './components/CompareButton';
+import { CompareContext, type CompareSelection } from './compareContext';
+import { compareHref, COMPARE_PATH, readCompare, toggleCompare, writeCompare } from './data/compare';
 import { LangSwitch } from './components/LangSwitch';
 import { ThemeSwitch } from './components/ThemeSwitch';
 import { loadOverrides } from './data/loadOverrides';
@@ -11,6 +14,7 @@ import { loadConditions } from './data/weather';
 import { filtersToQuery, queryToFilters, type Filters, type ResortView } from './filters';
 import { detectLang, t, type Lang } from './i18n';
 import { AiPlanner } from './pages/AiPlanner';
+import { Compare } from './pages/Compare';
 import { Landing } from './pages/Landing';
 import { ResortDetail } from './pages/ResortDetail';
 import { ResortList, type LoadState, type WeatherState } from './pages/ResortList';
@@ -45,6 +49,7 @@ export function App() {
   const [data, setData] = useState<DataState>({ status: 'loading' });
   const [conditions, setConditions] = useState<Record<string, Conditions>>({});
   const [weather, setWeather] = useState<WeatherState>({ status: 'loading' });
+  const [compareIds, setCompareIds] = useState<string[]>(() => readCompare(safeStorage()));
   const route = useHashRoute();
 
   useEffect(() => {
@@ -81,6 +86,28 @@ export function App() {
 
   useEffect(() => window.scrollTo?.(0, 0), [route.name]);
 
+  // A shared comparison link becomes the selection; on the compare page the link follows the selection.
+  const linkIds = route.name === 'compare' ? route.ids.join(',') : null;
+  useEffect(() => {
+    if (linkIds) setCompareIds(linkIds.split(','));
+  }, [linkIds]);
+  useEffect(() => {
+    writeCompare(safeStorage(), compareIds);
+    if (route.name !== 'compare') return;
+    const next = compareHref(compareIds);
+    if (next !== window.location.hash) history.replaceState(null, '', next);
+  }, [compareIds, route.name]);
+  // Drop ids of resorts that are not in the data (an old or mistyped link).
+  useEffect(() => {
+    if (data.status !== 'ready') return;
+    const known = new Set(data.resorts.map((r) => r.id));
+    setCompareIds((ids) => (ids.every((id) => known.has(id)) ? ids : ids.filter((id) => known.has(id))));
+  }, [data, linkIds]);
+  const compare: CompareSelection = useMemo(
+    () => ({ ids: compareIds, toggle: (id) => setCompareIds((ids) => toggleCompare(ids, id)), set: setCompareIds }),
+    [compareIds],
+  );
+
 
   useEffect(() => {
     Promise.all([loadResorts(), loadOverrides()])
@@ -115,6 +142,8 @@ export function App() {
     page = <Landing state={state} weather={weather} lang={lang} />;
   } else if (route.name === 'ai') {
     page = <AiPlanner lang={lang} />;
+  } else if (route.name === 'compare' && state.status === 'ready') {
+    page = <Compare views={state.views} lang={lang} />;
   } else if (route.name === 'list') {
     page = <ResortList state={state} weather={weather} filters={filters} onFiltersChange={setFilters} lang={lang} />;
   } else if (state.status !== 'ready') {
@@ -133,7 +162,7 @@ export function App() {
   );
 
   return (
-    <>
+    <CompareContext.Provider value={compare}>
       <header class="site-header">
         <div>
           {route.name === 'list' ? (
@@ -147,6 +176,7 @@ export function App() {
           <a href="#/" aria-current={route.name === 'home' ? 'page' : undefined}>{t(lang, 'nav.home')}</a>
           <a href={listHref} aria-current={route.name === 'list' ? 'page' : undefined}>{t(lang, 'nav.resorts')}</a>
           <a href={AI_PATH} aria-current={route.name === 'ai' ? 'page' : undefined}>{t(lang, 'nav.ai')}</a>
+          <a href={compareIds.length ? compareHref(compareIds) : COMPARE_PATH} aria-current={route.name === 'compare' ? 'page' : undefined}>{t(lang, 'nav.compare')}</a>
         </nav>
         <div class="site-header__controls">
           <ThemeSwitch theme={theme} onChange={setTheme} lang={lang} />
@@ -157,7 +187,8 @@ export function App() {
         {page}
       </main>
       <Attribution lang={lang} />
+      {route.name !== 'compare' && <CompareTray lang={lang} />}
       <BackToTop lang={lang} />
-    </>
+    </CompareContext.Provider>
   );
 }

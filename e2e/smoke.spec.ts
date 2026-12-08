@@ -1,11 +1,12 @@
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, mockApis, test } from './fixtures';
 
 test.describe('resort list', () => {
   test('loads every resort with a status, in at most 3 weather requests', async ({ page, apis, consoleErrors }) => {
     await page.goto('./#/resorts');
-    await expect(page.getByText(/^\d+ resorts$/)).toHaveText('126 resorts');
-    await expect(page.locator('.overview__total')).toHaveText('of 126 resorts');
+    await expect(page.getByText(/^\d+ resorts$/)).toHaveText('288 resorts');
+    await expect(page.locator('.overview__total')).toHaveText('of 288 resorts');
     await expect(page.locator('.overview__open')).toHaveText(/^\d+$/);
     await expect(page.getByText(/^Weather updated \w{3} \d+, \d\d:\d\d JST$/)).toBeVisible();
     await expect(page.getByRole('link', { name: 'Resort list (CSV)' })).toBeVisible();
@@ -38,7 +39,7 @@ test.describe('resort list', () => {
     await expect(page).toHaveURL(/#\/resorts\?q=tomamu$/);
     await tokens.getByRole('button', { name: 'Clear all' }).click();
     await expect(page.getByRole('group', { name: 'Active filters' })).toHaveCount(0);
-    await expect(page.locator('.list-bar__count')).toHaveText('126 resorts');
+    await expect(page.locator('.list-bar__count')).toHaveText('288 resorts');
   });
 
   test('filters by level and features, saved in the URL', async ({ page, apis }) => {
@@ -63,7 +64,7 @@ test.describe('resort list', () => {
   test('the list fits a phone screen without zooming out', async ({ page, apis }) => {
     void apis;
     await page.goto('./#/resorts');
-    await expect(page.locator('.list-bar__count')).toHaveText('126 resorts');
+    await expect(page.locator('.list-bar__count')).toHaveText('288 resorts');
     const { scroll, client } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
     expect(scroll).toBeLessThanOrEqual(client);
   });
@@ -71,7 +72,7 @@ test.describe('resort list', () => {
   test('search works in English, Japanese and Traditional Chinese', async ({ page, apis }) => {
     void apis;
     await page.goto('./#/resorts');
-    for (const q of ['kamui', 'カムイ', '神居', 'かむい']) {
+    for (const q of ['kamui ski', 'カムイスキー', '神居', 'かむいすきー']) {
       await page.getByRole('combobox', { name: 'Search by name or town' }).fill(q);
       await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Kamui Ski Links']);
     }
@@ -103,10 +104,10 @@ test.describe('resort list', () => {
     void apis;
     await page.goto('./#/resorts');
     await page.getByRole('button', { name: '繁中' }).click();
-    await expect(page.locator('.list-bar__count')).toHaveText('共 126 個雪場');
+    await expect(page.locator('.list-bar__count')).toHaveText('共 288 個雪場');
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
     await page.reload();
-    await expect(page.locator('.list-bar__count')).toHaveText('共 126 個雪場');
+    await expect(page.locator('.list-bar__count')).toHaveText('共 288 個雪場');
   });
 
   test('map view draws the resorts', async ({ page, apis, consoleErrors, isMobile }) => {
@@ -124,7 +125,7 @@ test.describe('resort list', () => {
       await expect(page.getByRole('button', { name: 'Map' })).toHaveCount(0);
     }
     // One flag per resort, coloured by status, with a legend for the colours.
-    await expect(page.locator('.flag-marker')).toHaveCount(126);
+    await expect(page.locator('.flag-marker')).toHaveCount(288);
     await expect(page.getByRole('list', { name: 'Flag colours' })).toBeVisible();
     expect(consoleErrors).toEqual([]);
   });
@@ -155,13 +156,13 @@ test.describe('landing page', () => {
     void apis;
     await page.goto('./');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Japan’s ski resorts, with live snow');
-    await expect(page.locator('.stat', { hasText: 'Ski areas' }).locator('.stat__value')).toHaveText('126');
+    await expect(page.locator('.stat', { hasText: 'Ski areas' }).locator('.stat__value')).toHaveText('288');
     await expect(page.locator('.landing .flag-marker').first()).toBeAttached();
     await page.getByRole('link', { name: 'See what’s open' }).click();
     await expect(page).toHaveURL(/#\/resorts\?status=open$/);
     await expect(page.getByRole('button', { name: /^Open ?\(\d+\)$/ })).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('link', { name: 'Home' }).click();
-    await page.getByRole('searchbox', { name: 'Find a resort' }).fill('kamui');
+    await page.getByRole('searchbox', { name: 'Find a resort' }).fill('kamui ski');
     await page.getByRole('button', { name: 'Search' }).click();
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Kamui Ski Links']);
     expect(consoleErrors).toEqual([]);
@@ -291,6 +292,68 @@ test.describe('AI planner page', () => {
       await page.goto('./#/ai');
       await page.locator('.demo__table').getByRole('button', { name: 'Audit' }).first().click();
       await expect(page.locator('.audit-list')).toBeVisible();
+      const results = await new AxeBuilder({ page }).analyze();
+      const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+    });
+  }
+});
+
+test('shows the weather at the base and summit from the saved snapshot', async ({ page, apis, consoleErrors }) => {
+  void apis;
+  await page.route('**/data/conditions.json', async (route) => {
+    const snap = (await (await route.fetch()).json()) as { fetchedAt: string; conditions: Record<string, Record<string, unknown>> };
+    snap.fetchedAt = '2027-01-10T00:00:00Z';
+    const level = (elevationM: number, snowDepthCm: number, tempC: number) => ({ elevationM, snowDepthCm, snowfall7dCm: 20, forecast3dCm: 5, tempC });
+    snap.conditions.furano = { ...snap.conditions.furano, base: level(235, 40, -4), summit: level(1074, 110, -12) };
+    // The app uses a snapshot only when it covers every resort: fill any the saved file doesn't have yet.
+    const resorts = JSON.parse(readFileSync('public/data/resorts.json', 'utf-8')) as { id: string }[];
+    for (const { id } of resorts) snap.conditions[id] ??= { ...snap.conditions.furano, base: undefined, summit: undefined };
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(snap) });
+  });
+  await page.goto('./#/resort/furano');
+  const table = page.getByRole('table', { name: 'Base and summit' });
+  await expect(table.getByRole('columnheader')).toHaveText(['Base 235 m', 'Summit 1,074 m']);
+  await expect(table.getByRole('row', { name: /Snow depth/ })).toContainText('110 cm');
+  // The snapshot was used: no live fetch of every resort's snow depth.
+  expect(apis.openMeteoCalls.filter((u) => u.includes('hourly=snow_depth'))).toEqual([]);
+  const results = await new AxeBuilder({ page }).include('.levels').analyze();
+  expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});
+
+test.describe('compare page', () => {
+  test('picks resorts from the list, compares them and keeps the link', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./#/resorts?q=furano');
+    await page.getByRole('button', { name: /Compare: Furano Ski Area/ }).click();
+    await page.goto('./#/resort/sapporo-teine');
+    await page.getByRole('button', { name: /Compare: Sapporo Teine/ }).click();
+    await page.getByRole('link', { name: 'Compare 2 resorts →' }).click();
+    await expect(page).toHaveURL(/#\/compare\?ids=furano,sapporo-teine$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Compare resorts');
+    const table = page.locator('.compare__table');
+    await expect(table.getByRole('columnheader')).toHaveCount(2);
+    await expect(table.getByRole('row', { name: /Adult day pass/ })).toContainText('¥');
+    await page.reload();
+    await expect(table.getByRole('columnheader')).toHaveCount(2);
+    await table.getByRole('button', { name: 'Remove: Furano Ski Area' }).click();
+    await expect(page).toHaveURL(/#\/compare\?ids=sapporo-teine$/);
+    // A link naming a resort that doesn't exist drops it.
+    await page.goto('./#/compare?ids=furano,no-such-resort');
+    await expect(page).toHaveURL(/#\/compare\?ids=furano$/);
+    await expect(table.getByRole('columnheader')).toHaveCount(1);
+    const { scroll, client } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+    expect(scroll).toBeLessThanOrEqual(client);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`no serious axe violations on the compare page (${colorScheme})`, async ({ page, apis }) => {
+      void apis;
+      await page.emulateMedia({ colorScheme });
+      await page.goto('./#/compare?ids=furano,sapporo-teine,kiroro');
+      await expect(page.locator('.compare__table')).toBeVisible();
       const results = await new AxeBuilder({ page }).analyze();
       const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
       expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);

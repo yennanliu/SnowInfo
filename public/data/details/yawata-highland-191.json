@@ -1,0 +1,80 @@
+{
+ "id": "yawata-highland-191",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://yawata191.com/access2/",
+  "car": {
+   "en": "About 29 km / 38 minutes from Togouchi IC (Chugoku Expressway) via Route 191; about 56 minutes from Masuda.",
+   "zhTW": "由中國自動車道戶河內交流道經國道191號約29公里、38分鐘；自益田約56分鐘。"
+  },
+  "transit": {
+   "en": "Iwami Kotsu highway bus between Hiroshima Station (Shinkansen exit) and Masuda; get off at Yawatahara (about 1 hour 53 minutes from Hiroshima).",
+   "zhTW": "搭石見交通往返廣島站（新幹線口）與益田的巴士，於八幡原下車（自廣島約1小時53分鐘）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5000,
+    "child": 2500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (on sale from 12:30)",
+     "zhTW": "午後券（12:30起販售）"
+    },
+    "adult": 4000,
+    "child": 2000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500,
+    "child": 500
+   }
+  ],
+  "source": "https://yawata191.com/charge/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = high school age and over; child (junior) = junior high school and under; senior (60+) 4,000 yen day pass. Used adult day passes give a discount on the next visit. 27 Dec-4 Jan treated as weekends/holidays.",
+   "zhTW": "大人為高中生以上；兒童（青少年）為國中生以下；60歲以上長者一日券4,000日圓。使用過的大人一日券可作為下次購票折價券。12/27～1/4視同週末假日。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Iwami Kotsu",
+     "zhTW": "石見交通"
+    },
+    "from": {
+     "en": "Hiroshima Station (Shinkansen exit)",
+     "zhTW": "廣島站（新幹線口）"
+    },
+    "url": "https://yawata191.com/access2/",
+    "to": {
+     "en": "Yawatahara",
+     "zhTW": "八幡原"
+    },
+    "note": {
+     "en": "Hiroshima-Masuda route; departures from Hiroshima 10:50, 13:20, 16:30. Unreserved seating; fare not stated on the resort page.",
+     "zhTW": "廣島—益田路線；廣島發車10:50、13:20、16:30。全車自由座；雪場頁面未列票價。"
+    },
+    "minutes": 113,
+    "reservation": false
+   }
+  ],
+  "source": "https://yawata191.com/access2/"
+ }
+}

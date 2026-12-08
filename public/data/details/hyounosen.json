@@ -1,0 +1,40 @@
+{
+ "id": "hyounosen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.hyounosen.jp/access/",
+  "transit": {
+   "en": "JR Yoka Station, then Zentan Bus bound for Hachibuseguchi, about 50 minutes.",
+   "zhTW": "在JR八鹿站下車，轉搭全但巴士往「鉢伏口」約50分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4200,
+    "child": 2200
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass",
+     "zhTW": "午後券"
+    },
+    "adult": 3200
+   }
+  ],
+  "source": "https://www.hyounosen.jp/charge/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Weekday prices; weekends/holidays are ¥4,800 or ¥5,300 adult (¥2,500/¥3,000 child) depending on the calendar. Child = elementary school; under school age free. Women ride free on Wednesdays (not holidays).",
+   "zhTW": "以上為平日價格；週末假日依日曆為大人4,800或5,300日圓（兒童2,500／3,000日圓）。兒童為小學生，學齡前免費。每週三女性免費（假日除外）。"
+  }
+ }
+}

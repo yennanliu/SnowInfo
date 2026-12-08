@@ -1,0 +1,50 @@
+{
+ "id": "hakuba-goryu",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.hakubagoryu.jp/faq/",
+  "transit": {
+   "en": "Nearest station is JR Kamishiro (Oito Line), about 1.6 km away, with a free shuttle bus from mid-December to the end of March; Alpico buses from Nagano Station take about 1 hr 15 min.",
+   "zhTW": "最近車站為JR大糸線神城站，距離約1.6公里，12月中旬至3月底有免費接駁巴士；從長野站搭Alpico巴士約1小時15分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 10000,
+    "child": 4500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass (AM/PM)",
+     "zhTW": "半日券（上午／下午）"
+    },
+    "adult": 8500,
+    "child": 3900
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 6500,
+    "child": 3000
+   }
+  ],
+  "source": "https://www.hakubagoryu.jp/ski/pricing/lift-tickets/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Ticket-window prices, valid at Hakuba47 too (except night pass); include a 500-yen refundable IC deposit. Adult 23–64, youth 13–22 6,500 yen, child 6–12. Online prices are lower (1-day 9,500 yen).",
+   "zhTW": "窗口價格，可同時使用Hakuba47（夜間券除外）；含500日圓IC卡押金（可退）。大人23～64歲，青年13～22歲6,500日圓，兒童6～12歲。網路購買較便宜（一日券9,500日圓）。"
+  }
+ }
+}

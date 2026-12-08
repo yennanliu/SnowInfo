@@ -1,0 +1,89 @@
+{
+ "id": "yuzawa-nakazato",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.yuzawa-nakazato.com/winter/access/",
+  "car": {
+   "en": "About 5 km (10 minutes) from Yuzawa IC on the Kan-Etsu Expressway; parking free on weekdays, 500 yen on weekends and holidays.",
+   "zhTW": "距關越自動車道湯澤IC約5公里（約10分鐘）；平日停車免費，週末假日每日500日圓。"
+  },
+  "transit": {
+   "en": "Joetsu Shinkansen to Echigo-Yuzawa Station (about 70 minutes from Tokyo), then a free shuttle bus (about 15 minutes); or JR Joetsu Line to Echigo-Nakazato Station, which connects directly to the ski center.",
+   "zhTW": "搭上越新幹線至越後湯澤站（東京出發約70分鐘），再轉免費接駁巴士約15分鐘；或搭JR上越線至越後中里站，車站與滑雪中心直接相連。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6700,
+    "child": 3400
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 5400,
+    "child": 2600
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 650
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Angel slope snow-escalator pass",
+     "zhTW": "Angel滑道雪地手扶梯券"
+    },
+    "adult": 2500
+   }
+  ],
+  "source": "https://www.yuzawa-nakazato.com/winter/fee/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school pupils; junior/high-school students pay 5,500 yen (1-day) / 4,400 yen (5-hour) with photo ID. One preschool child per paying adult rides free. Smile Kids Park entry is a separate 1,500 yen.",
+   "zhTW": "兒童為小學生；國高中生出示附照片證件為一日券5,500日圓、5小時券4,400日圓。每位持券成人可帶一名學齡前兒童免費搭乘。Smile兒童樂園入場另收1,500日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Yuzawa Nakazato Snow Resort",
+     "zhTW": "湯澤中里滑雪度假村"
+    },
+    "from": {
+     "en": "Echigo-Yuzawa Station (West Exit, Angel Grandia shuttle desk)",
+     "zhTW": "越後湯澤站西口（Angel Grandia接駁巴士服務處）"
+    },
+    "url": "https://www.yuzawa-nakazato.com/winter/access/",
+    "to": {
+     "en": "Yuzawa Nakazato Snow Resort",
+     "zhTW": "湯澤中里滑雪度假村"
+    },
+    "note": {
+     "en": "Every 20 minutes, more often when busy; runs during the ski season.",
+     "zhTW": "每20分鐘一班，尖峰時段加開；於雪季營業期間行駛。"
+    },
+    "minutes": 15,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.yuzawa-nakazato.com/winter/access/",
+  "season": "2026-27"
+ }
+}

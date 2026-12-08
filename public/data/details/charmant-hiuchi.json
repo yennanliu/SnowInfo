@@ -1,0 +1,88 @@
+{
+ "id": "charmant-hiuchi",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://charmant-hiuchi.jp/access/",
+  "car": {
+   "en": "About 30 minutes from Nou IC on the Hokuriku Expressway.",
+   "zhTW": "從北陸自動車道能生IC約30分鐘。"
+  },
+  "transit": {
+   "en": "From Nou Station (Echigo Tokimeki Railway) take the route bus to Tamugidaira, then the free shuttle bus to the ski area (weekends, holidays and winter break).",
+   "zhTW": "從能生站（越後心動鐵道）搭路線巴士至田麥平，再轉乘免費接駁巴士至滑雪場（週末、假日及寒假運行）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5000,
+    "child": 3500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning pass (8:30-12:30)",
+     "zhTW": "上午券（8:30-12:30）"
+    },
+    "adult": 4300,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (from 12:00)",
+     "zhTW": "午後券（12:00起）"
+    },
+    "adult": 3500,
+    "child": 2400
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Spring 1-day pass (1 Apr - close)",
+     "zhTW": "春季一日券（4/1至閉園）"
+    },
+    "adult": 4500,
+    "child": 3300
+   }
+  ],
+  "source": "https://charmant-hiuchi.jp/price/",
+  "notes": {
+   "en": "Child = age 3 to junior-high. Senior (60+) 1-day 4,000 yen.",
+   "zhTW": "兒童為3歲至國中生。60歲以上長者一日券4,000日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Route bus + Charmant Hiuchi shuttle",
+     "zhTW": "路線巴士＋Charmant火打接駁車"
+    },
+    "from": {
+     "en": "Nou Station",
+     "zhTW": "能生站"
+    },
+    "url": "https://charmant-hiuchi.jp/access/",
+    "to": {
+     "en": "Charmant Hiuchi (change at Tamugidaira)",
+     "zhTW": "Charmant火打滑雪場（於田麥平轉乘）"
+    },
+    "note": {
+     "en": "550 yen one way on the route bus to Tamugidaira, then a free shuttle; runs weekends/holidays and daily 24 Dec - 7 Jan (not 1-2 Jan).",
+     "zhTW": "路線巴士至田麥平單程550日圓，再轉免費接駁車；週末假日及12/24至1/7每日運行（1/1、1/2停駛）。"
+    },
+    "adult": 550,
+    "reservation": false
+   }
+  ],
+  "source": "https://charmant-hiuchi.jp/access/"
+ }
+}

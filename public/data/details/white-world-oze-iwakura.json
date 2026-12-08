@@ -1,0 +1,74 @@
+{
+ "id": "white-world-oze-iwakura",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.oze-iwakura.co.jp/ski/access/",
+  "car": {
+   "en": "About 2 hr 30 min from Tokyo via the Kan-etsu Expressway and Numata IC. Weekday parking is free.",
+   "zhTW": "從東京經關越自動車道沼田交流道約2小時30分。平日停車免費。"
+  },
+  "transit": {
+   "en": "Katashina Snow Express highway bus from Busta Shinjuku to Michi-no-Eki Oze Katashina, then a free transfer bus (book together with the highway bus).",
+   "zhTW": "從Busta新宿搭片品Snow Express高速巴士至道之驛尾瀨片品，再轉搭免費接駁車（須與高速巴士一併預約）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6000,
+    "child": 4000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "連續5小時券"
+    },
+    "adult": 5600,
+    "child": 3600
+   }
+  ],
+  "source": "https://www.oze-iwakura.co.jp/ski/price/",
+  "notes": {
+   "en": "Weekday ticket-window prices (web prices are a little lower). Child = elementary school pupils; high-school and junior-high students pay 5,000 yen and seniors 60+ 5,500 yen for a weekday day pass. Weekends 6,700 yen (child 4,700); peak days 7,200 yen (child 5,200). Preschoolers ride free (500-yen IC card deposit).",
+   "zhTW": "平日窗口價格（網路購票略便宜）。兒童為小學生；國高中生平日一日券5,000日圓，60歲以上長者5,500日圓。週末6,700日圓（兒童4,700日圓），特定日7,200日圓（兒童5,200日圓）。學齡前免費（IC卡押金500日圓）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kan-etsu Kotsu (Katashina Snow Express)",
+     "zhTW": "關越交通（片品Snow Express）"
+    },
+    "from": {
+     "en": "Busta Shinjuku",
+     "zhTW": "Busta新宿"
+    },
+    "url": "https://kan-etsu.net/",
+    "to": {
+     "en": "White World Oze Iwakura (free transfer from Michi-no-Eki Oze Katashina)",
+     "zhTW": "尾瀨岩鞍White World（於道之驛尾瀨片品轉乘免費接駁）"
+    },
+    "note": {
+     "en": "Busta Shinjuku 7:35 to Michi-no-Eki Oze Katashina 11:15; return 16:00 (resort transfer leaves 15:00). Round trip 8,000 yen (child 4,000). Reserved seats, sold via Kan-etsu Kotsu.",
+     "zhTW": "Busta新宿7:35發，11:15抵道之驛尾瀨片品；回程16:00發（雪場接駁15:00出發）。來回8,000日圓（兒童4,000日圓）。對號座，經關越交通售票。"
+    },
+    "minutes": 220,
+    "adult": 4500,
+    "child": 2250,
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.oze-iwakura.co.jp/ski/access/",
+  "season": "2025-26"
+ }
+}

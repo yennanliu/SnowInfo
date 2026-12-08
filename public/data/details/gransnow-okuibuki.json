@@ -1,0 +1,45 @@
+{
+ "id": "gransnow-okuibuki",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.okuibuki.co.jp/access/",
+  "car": {
+   "en": "About 50 minutes from Nagoya, 80 from Kyoto and 100 from Osaka by car.",
+   "zhTW": "開車從名古屋約50分鐘、京都約80分鐘、大阪約100分鐘。"
+  },
+  "transit": {
+   "en": "Nearest station is JR Maibara (Tokaido Shinkansen); a dedicated shuttle bus runs daily from the station to the resort.",
+   "zhTW": "最近車站為JR米原站（東海道新幹線），每天有專用接駁巴士從車站直達雪場。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4200,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass",
+     "zhTW": "午後券"
+    },
+    "adult": 3200,
+    "child": 2000
+   }
+  ],
+  "source": "https://www.okuibuki.co.jp/charge/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Date-based pricing: adult prices are the lowest weekday rate ('from'); weekends from ¥6,500 (1-day) / ¥5,500 (afternoon). Child = up to elementary school, with lower prices for 2nd-5th child. Includes kids' park and moving walkway.",
+   "zhTW": "依日期浮動定價：大人為平日最低價（起），週末一日券6,500日圓起、午後券5,500日圓起。兒童為小學生以下，第2～5位兒童更便宜。含兒童公園及移動步道。"
+  }
+ }
+}

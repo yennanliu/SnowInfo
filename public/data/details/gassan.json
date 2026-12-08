@@ -1,0 +1,107 @@
+{
+ "id": "gassan",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://mt-gassan.com/snow/access/",
+  "car": {
+   "en": "About 20 minutes from Gassan IC on the Yamagata Expressway (about 40 minutes from Sagae IC) to Ubasawa car park, then about 15 minutes on foot to the lift.",
+   "zhTW": "從山形自動車道月山IC約20分鐘（寒河江IC約40分鐘）到姥澤停車場，再步行約15分鐘到吊椅。"
+  },
+  "transit": {
+   "en": "Take an expressway bus from Sendai or Yamagata Station to the Nishikawa bus stop, walk to Nishikawa IC, then take the Nishikawa Town route bus to Ubasawa car park (about 50 minutes).",
+   "zhTW": "從仙台站或山形站搭高速巴士到西川巴士站，步行至西川IC，再搭西川町路線巴士到姥澤停車場（約50分鐘）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5800,
+    "child": 3500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning (until 13:00) or afternoon (from 12:00) pass",
+     "zhTW": "上午券（至13:00）或下午券（12:00起）"
+    },
+    "adult": 4600,
+    "child": 2100
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 1200,
+    "child": 600
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Return ride",
+     "zhTW": "來回券"
+    },
+    "adult": 1800,
+    "child": 900
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "7-ride coupon book",
+     "zhTW": "7次回數券"
+    },
+    "adult": 5300,
+    "child": 3000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "T-bar lift, one ride (cash)",
+     "zhTW": "T型拖牽單次（現金）"
+    },
+    "adult": 200
+   }
+  ],
+  "source": "https://mt-gassan.com/snow/info/",
+  "season": "2025-26",
+  "notes": {
+   "en": "Prices for the spring 2026 season. Child = elementary school pupils; pre-school children free. Senior (60+) day pass 5,400 yen. Parking contribution 1,000 yen per car per day.",
+   "zhTW": "為2026年春季價格。兒童為小學生；學齡前兒童免費。60歲以上一日券 5,400 日圓。停車場每車每日需付協力金 1,000 日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Nishikawa Town route bus",
+     "zhTW": "西川町路線巴士"
+    },
+    "from": {
+     "en": "Nishikawa IC",
+     "zhTW": "西川IC"
+    },
+    "url": "https://mt-gassan.com/snow/access/",
+    "to": {
+     "en": "Ubasawa car park",
+     "zhTW": "姥澤停車場"
+    },
+    "note": {
+     "en": "Connects with expressway buses from Sendai and Yamagata at the Nishikawa bus stop; fare not shown.",
+     "zhTW": "於西川巴士站與仙台、山形出發的高速巴士銜接；未列票價。"
+    },
+    "minutes": 50,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://mt-gassan.com/snow/access/"
+ }
+}

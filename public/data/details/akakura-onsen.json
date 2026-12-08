@@ -1,0 +1,62 @@
+{
+ "id": "akakura-onsen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://akakura-ski.com/access/",
+  "car": {
+   "en": "About 8 minutes from Myoko-Kogen IC on the Joshin-etsu Expressway.",
+   "zhTW": "從上信越自動車道妙高高原IC開車約8分鐘。"
+  },
+  "transit": {
+   "en": "Nearest station is Myoko-Kogen Station; a shuttle bus runs from the station.",
+   "zhTW": "最近車站為妙高高原站，有接駁巴士從車站出發。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7000,
+    "child": 2500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "1-day passport (incl. night, 8:30-21:00)",
+     "zhTW": "一日通行證（含夜間，8:30-21:00）"
+    },
+    "adult": 8500,
+    "child": 2500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 6500,
+    "child": 1500
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 3500,
+    "child": 1100
+   }
+  ],
+  "source": "https://akakura-ski.com/",
+  "notes": {
+   "en": "Child = up to 6th grade (preschoolers free). Senior (60+) and junior-high 1-day 5,600 yen. Akakura all-mountain 1-day pass (with Akakura Kanko) 10,000 yen.",
+   "zhTW": "兒童為小學六年級以下（學齡前免費）。60歲以上及國中生一日券5,600日圓。赤倉全山共通一日券（含赤倉觀光）10,000日圓。"
+  }
+ }
+}

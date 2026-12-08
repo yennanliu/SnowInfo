@@ -1,0 +1,54 @@
+{
+ "id": "shiga-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.shigakogen-ski.or.jp/access/index.html",
+  "car": {
+   "en": "From Shinshu-Nakano IC (Joshinetsu Expressway) take Route 292; about 3.5 hours from Tokyo.",
+   "zhTW": "由上信越道信州中野IC經國道292號前往；從東京約3.5小時。"
+  },
+  "transit": {
+   "en": "From JR Nagano Station take the Nagano Electric Railway to Yudanaka and change to a route bus, or take the direct Nagaden bus from Nagano Station's east exit.",
+   "zhTW": "從JR長野站搭長野電鐵至湯田中站轉乘路線巴士，或在長野站東口搭長電直達巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (all 18 areas)",
+     "zhTW": "一日券（18區共通）"
+    },
+    "adult": 9500,
+    "child": 4000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 7500,
+    "child": 3000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 18500,
+    "child": 7500
+   }
+  ],
+  "source": "https://www.shigakogen-ski.or.jp/ticket/index.html",
+  "season": "2026-27",
+  "notes": {
+   "en": "Window prices. Child = age 0 to elementary school; junior/high school students (13-18) ¥6,500 for 1 day; seniors (60+) ¥8,000. Children ride free on 'Ski Children's Day' (third Sunday of each month, Dec-Apr).",
+   "zhTW": "窗口售價。兒童為未就學至小學生；國高中生（13至18歲）一日券6,500日圓；長者（60歲以上）8,000日圓。12月至4月每月第三個星期日「滑雪兒童日」小學生以下免費。"
+  }
+ }
+}

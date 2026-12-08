@@ -184,6 +184,17 @@ order. Each step names:
 - **the deadline** (count it from the trip date, such as "10 days before,
   18:00") and the **cancellation fees**.
 
+**Every hotel** in the comparison gets two links: its official booking page and
+one booking site (Booking.com or Agoda) with the dates and guests in the URL.
+Find the hotel's own page with a web search (`booking.com/hotel/jp/<name>.html`);
+if there is none, link a search for its name instead
+(`https://www.booking.com/searchresults.html?ss=<name>&checkin=…&checkout=…&group_adults=2&no_rooms=1`).
+Never guess a page address.
+
+**Every bus** that needs booking gets its booking page wherever the plan
+mentions it: the checklist, the day it is used, the transport section and the
+table of websites. A reader should not have to scroll to find where to book.
+
 Start with one table of every website (flights, hotel, bus, lift tickets,
 rental, trains, snow report) and when to use it.
 
@@ -245,6 +256,9 @@ language, fill every `{{...}}` and delete the blocks you don't need. It gives:
 - a booking checklist the user can tick (saved in their browser), a day-by-day
   list, the cost table, hotels, booking sites, maps, transport and "How sure is
   this", with a menu that follows the page;
+- a hotel table the reader can sort by clicking a header (price, room size,
+  walk to the bus, rating, nights free). A range sorts by its low end; give a
+  cell `data-v` to sort by something else, and `data-v=""` when it is not known;
 - black as the main colour, red, orange and green only for status; a light /
   dark button; layouts for phones and for A4 print.
 

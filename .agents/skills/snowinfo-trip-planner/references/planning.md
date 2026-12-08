@@ -149,7 +149,10 @@ Check these yourself; each one has gone wrong in a real plan:
    end of every range, not the low end. Never write "within budget" when only
    the low end is.
 2. **Totals come from `scripts/costs.mjs`**, ranges included, not from mental
-   arithmetic.
+   arithmetic. Without a shell, use a calculator tool with the same rules
+   (unit × qty ÷ split, both ends of each range, each row rounded once to the
+   home currency, then added up), and say in the plan that the script was not
+   run.
 3. **Dates.** Work out each date's weekday with a tool, not from memory, and
    each booking deadline from the trip date.
 4. **Every night of every hotel** you name is free, or the plan says it is not.

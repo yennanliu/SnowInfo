@@ -63,13 +63,16 @@ export function costTable(plan) {
     if (!(Number.isInteger(it.qty) && it.qty > 0)) throw new Error(`${name}: qty must be a positive whole number`);
     const split = it.split ?? 1;
     if (!(Number.isInteger(split) && split > 0)) throw new Error(`${name}: split must be a positive whole number`);
-    const share = (unit) => Math.round((unit * it.qty) / split);
+    // Unrounded unit × qty ÷ split; each subtotal is rounded once, from this value.
+    const share = (unit) => (unit * it.qty) / split;
+    // The yen column stays as before for unshared items; a shared one is rounded to whole yen.
+    const yenOf = (v) => (split === 1 ? v : Math.round(v));
     if (it.yen !== undefined) {
       const [lo, hi] = priceRange(it.yen, name).map(share);
-      return { ...it, yenSubtotal: lo, yenSubtotalHigh: hi, homeSubtotal: Math.round(lo * rate), homeSubtotalHigh: Math.round(hi * rate) };
+      return { ...it, yenSubtotal: yenOf(lo), yenSubtotalHigh: yenOf(hi), homeSubtotal: Math.round(lo * rate), homeSubtotalHigh: Math.round(hi * rate) };
     }
     if (it.home !== undefined) {
-      const [lo, hi] = priceRange(it.home, name).map(share);
+      const [lo, hi] = priceRange(it.home, name).map(share).map(Math.round);
       return { ...it, yenSubtotal: null, yenSubtotalHigh: null, homeSubtotal: lo, homeSubtotalHigh: hi };
     }
     throw new Error(`${name}: give a "yen" or a "home" price`);

@@ -108,6 +108,16 @@ describe('price ranges and shared rooms', () => {
     expect(costsMarkdown(v3, 'zh-TW')).toContain('預算 NT$60,000：低價時剩 4,577，高價時超出 14,865');
   });
 
+  it('rounds each subtotal once, from the unrounded share', () => {
+    const t = costTable({ ...v3, items: [
+      { cat: 'A', label: 'fraction', yen: 1230.6, qty: 1 },
+      { cat: 'A', label: 'odd split', yen: 26601, qty: 1, split: 2 },
+      { cat: 'A', label: 'home split', home: 1001, qty: 1, split: 2 },
+    ] });
+    expect(t.rows.map((r) => r.homeSubtotal)).toEqual([258, 2793, 501]);
+    expect(t.rows.map((r) => r.yenSubtotal)).toEqual([1230.6, 13301, null]);
+  });
+
   it('rejects a bad range or split', () => {
     expect(() => costTable({ ...v3, items: [{ cat: 'A', label: 'r', yen: [5, 1], qty: 1 }] })).toThrow(/r: a price range/);
     expect(() => costTable({ ...v3, items: [{ cat: 'A', label: 's', yen: 5, qty: 1, split: 0 }] })).toThrow(/s: split/);

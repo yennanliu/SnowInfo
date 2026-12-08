@@ -225,6 +225,25 @@ test.describe('resort detail', () => {
     expect(consoleErrors).toEqual([]);
   });
 
+  test('sums up the season and compares November to March with past seasons', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./#/resort/furano');
+    const summary = page.locator('.summary');
+    await expect(summary.getByRole('heading', { name: 'Season at a glance' })).toBeVisible();
+    await expect(summary.locator('.summary__lead')).toHaveText('The season is under way; planned to close on May 5. The model’s snow has been 30 cm deep or more since Dec 15. Snowfall so far is 100% of the same date in the last 3 seasons: about usual.');
+    await expect(summary).toContainText('2025-26: Dec 15 · 2024-25: Dec 15 · 2023-24: Dec 15');
+    const winter = page.locator('.winter');
+    await expect(winter.getByRole('img', { name: 'Snowfall since November 1, in cm, Nov–Mar' })).toBeVisible();
+    await winter.getByRole('button', { name: 'Snow depth' }).click();
+    await winter.getByRole('checkbox', { name: '2023-24' }).uncheck();
+    await winter.getByRole('combobox', { name: 'From' }).selectOption({ label: 'Dec' });
+    const chart = winter.getByRole('img', { name: 'Snow depth (model), in cm, Dec–Mar' });
+    await chart.hover({ position: { x: 60, y: 80 } });
+    await expect(winter.locator('.chart__readout')).toContainText('2025-26');
+    await expect(winter.locator('.chart__readout')).not.toContainText('2023-24');
+    expect(consoleErrors).toEqual([]);
+  });
+
   test('a resort without details still offers directions', async ({ page, apis, consoleErrors }) => {
     void apis;
     await page.goto('./#/resort/mount-racey');

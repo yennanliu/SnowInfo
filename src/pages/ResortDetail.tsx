@@ -11,15 +11,14 @@ import { ShareButton } from '../components/ShareButton';
 import { SkillFitView } from '../components/SkillFitView';
 import { StatusBadge } from '../components/StatusBadge';
 import { skillFit } from '../data/skill';
+import { countdown } from '../components/SeasonSummary';
 import { WeatherOutlook, type OutlookState } from '../components/WeatherOutlook';
 import { loadOutlook, type OutlookDeps } from '../data/outlook';
-import { daysBetween } from '../date';
 import { coursesFromRuns, loadDetails, runsForCourse, type Course, type ResortDetails } from '../data/details';
 import { LEGEND, legendKey, loadPistes, type Lift, type PisteData, type Run } from '../data/pistes';
 import type { ResortView } from '../filters';
 import { aboutFacts, hostOf, seasonSummary } from '../format';
 import { displayName, formatFullDate, placeName, t, type Lang } from '../i18n';
-import type { Resort } from '../types';
 import type { WeatherState } from './ResortList';
 import { SITE_TITLE } from '../site';
 
@@ -48,19 +47,6 @@ const defaultOutlookDeps = (): OutlookDeps => ({ fetchFn: (u) => fetch(u), stora
 
 /** The course name a reader of this language sees first. */
 const courseName = (c: Course, lang: Lang) => (lang === 'en' ? c.nameEn ?? c.name : c.nameZhTW ?? c.name);
-
-function countdown(resort: Resort, today: string, lang: Lang): string | null {
-  const s = resort.season;
-  if (!s || resort.availability === 'not_operating' || today > s.plannedClose) return null;
-  if (today < s.plannedOpen) {
-    const n = daysBetween(today, s.plannedOpen);
-    return n === 1 ? t(lang, 'detail.opensTomorrow') : t(lang, 'detail.opensIn', { n });
-  }
-  if (today === s.plannedOpen) return t(lang, 'detail.opensToday');
-  const n = daysBetween(today, s.plannedClose);
-  if (n === 0) return t(lang, 'detail.closesToday');
-  return n === 1 ? t(lang, 'detail.closesTomorrow') : t(lang, 'detail.closesIn', { n });
-}
 
 export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps }: Props) {
   const markers = useMemo(() => (view ? markersFor([view], lang) : []), [view, lang]);
@@ -216,7 +202,7 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
           )
         )}
 
-        <WeatherOutlook state={outlook} lang={lang} at={resort.location} />
+        <WeatherOutlook state={outlook} lang={lang} at={resort.location} resort={resort} today={today} />
 
         {details && details.liveCams.length > 0 && <LiveCams cams={details.liveCams} lang={lang} />}
 

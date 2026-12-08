@@ -137,6 +137,8 @@ describe('loadOutlook', () => {
   const fetchFn = vi.fn((url: string) => {
     if (url.startsWith('./data/normals/')) return Promise.resolve({ ok: false, status: 404 } as Response);
     if (url.includes('api.open-meteo.com/v1/forecast')) return ok(forecast('2026-11-23', 2));
+    const winter = /start_date=(\d{4})-11-01/.exec(url);
+    if (winter) return ok(history(`${winter[1]}-11-01`, `${Number(winter[1]) + 1}-03-31`, () => 3));
     return ok(url.includes('start_date=2016') ? tenSeasons : history('2026-10-01', '2026-12-05'));
   });
   const deps = (storage = store()) => ({ fetchFn, storage, now: () => new Date('2026-12-07T05:00:00Z') });
@@ -149,11 +151,14 @@ describe('loadOutlook', () => {
     const d = deps();
     const o = await loadOutlook('furano', { lat: 43.34, lon: 142.36 }, '2026-12-07', d);
     expect(o.season?.soFarCm).toBe(70);
-    // Saved normals (none here), then forecast, history and this season.
-    expect(fetchFn).toHaveBeenCalledTimes(4);
+    // Saved normals (none here), then forecast, history, this season and the last three seasons' winters.
+    expect(fetchFn).toHaveBeenCalledTimes(7);
+    expect(o.history?.past.map((s) => s.startYear)).toEqual([2025, 2024, 2023]);
+    expect(o.history?.past[0]?.snowCm[0]).toBe(3);
+    expect(fetchFn).toHaveBeenCalledWith(expect.stringContaining('start_date=2023-11-01&end_date=2024-03-31'));
     await loadOutlook('furano', { lat: 43.34, lon: 142.36 }, '2026-12-07', d);
     // Only the saved-normals check repeats; the rest come from the cache.
-    expect(fetchFn).toHaveBeenCalledTimes(5);
+    expect(fetchFn).toHaveBeenCalledTimes(8);
   });
 
   it('uses normals saved in the repo instead of fetching ten seasons', async () => {

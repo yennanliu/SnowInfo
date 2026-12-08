@@ -7,6 +7,9 @@
  */
 import { daysBetween } from '../date';
 import { fromNormalsFile } from './normals';
+import {
+  buildSeasonHistory, PAST_SEASONS, parseSeason, seasonHistoryUrl, windowRange, type SeasonHistory, type SeasonSeries,
+} from './seasonHistory';
 
 const FORECAST = 'https://api.open-meteo.com/v1/forecast';
 const ARCHIVE = 'https://archive-api.open-meteo.com/v1/archive';
@@ -88,6 +91,8 @@ export interface ForecastResponse {
 
 export interface HistoryResponse {
   daily: { time: string[]; snowfall_sum: Num[]; temperature_2m_max: Num[]; temperature_2m_min: Num[] };
+  /** Snow depth in metres, when asked for (seasonHistoryUrl). */
+  hourly?: { time: string[]; snow_depth: Num[] };
 }
 
 export interface CurrentWeather {
@@ -149,6 +154,8 @@ export interface Outlook {
   /** Totals over the window: last 14 days and next 14 days, each with their normal. */
   past: { snowCm: number; normalCm: number | null };
   next: { snowCm: number; normalCm: number | null };
+  /** November to March, this season and the last three; null without any history. */
+  history: SeasonHistory | null;
 }
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -244,7 +251,9 @@ const addDays = (date: string, n: number) => new Date(Date.parse(date) + n * 864
  * @param normals from computeNormals, or null when the history couldn't be loaded
  * @param season this season's daily history so far (October 1 to today), if any
  */
-export function buildOutlook(forecast: ForecastResponse, normals: Normals | null, season: HistoryResponse | null, today: string): Outlook {
+export function buildOutlook(
+  forecast: ForecastResponse, normals: Normals | null, season: HistoryResponse | null, today: string, past: SeasonSeries[] = [],
+): Outlook {
   const { current, days } = parseForecast(forecast);
   const startYear = seasonStartYear(today);
   const normalOn = (date: string): DayNormal | undefined => {
@@ -269,6 +278,10 @@ export function buildOutlook(forecast: ForecastResponse, normals: Normals | null
     season: normals ? seasonSoFar(season, days, normals, startYear, today) : null,
     past: { snowCm: total(pastDays), normalCm: normalTotal(pastDays) },
     next: { snowCm: total(nextDays), normalCm: normalTotal(nextDays) },
+    history:
+      season || past.length
+        ? buildSeasonHistory(season ? parseSeason(season, startYear) : null, past, normals, withNormals, startYear, today)
+        : null,
   };
 }
 
@@ -355,14 +368,15 @@ async function savedNormals(id: string, startYear: number, deps: OutlookDeps): P
 /**
  * The outlook for one place. Normals come from the repo when saved there;
  * otherwise from 10 seasons of history (the one large request), cached for 30
- * days. Also cached in localStorage: the forecast for an hour and this
- * season's history for a day. Without history it still has the forecast.
+ * days. Also cached in localStorage: the forecast for an hour, this
+ * season's history for a day, and the last three seasons' November to March
+ * for 30 days. Without history it still has the forecast.
  */
 export async function loadOutlook(id: string, p: Point, today: string, deps: OutlookDeps): Promise<Outlook> {
   const startYear = seasonStartYear(today);
   const [from, to] = normalsRange(today);
   const seasonFrom = `${startYear}-10-01`;
-  const [forecast, normals, season] = await Promise.all([
+  const [forecast, normals, season, past] = await Promise.all([
     cachedJson<ForecastResponse>(`snowinfo:outlook:${id}`, FORECAST_TTL_MS, deps, () => fetchJson(forecastUrl(p), deps)),
     savedNormals(id, startYear, deps).then(
       (saved) =>
@@ -372,8 +386,26 @@ export async function loadOutlook(id: string, p: Point, today: string, deps: Out
         ).catch(() => null),
     ),
     today >= seasonFrom
-      ? cachedJson<HistoryResponse>(`snowinfo:season:${id}`, DAY_MS, deps, () => fetchJson(historyUrl(p, seasonFrom, today), deps)).catch(() => null)
+      ? cachedJson<HistoryResponse>(`snowinfo:season:v2:${id}`, DAY_MS, deps, () => fetchJson(seasonHistoryUrl(p, seasonFrom, today), deps)).catch(() => null)
       : Promise.resolve(null),
+    pastSeasons(id, p, startYear, deps),
   ]);
-  return buildOutlook(forecast, normals, season, today);
+  return buildOutlook(forecast, normals, season, today, past);
+}
+
+/** The last three seasons' November to March, one request each; a season that fails or is empty is left out. */
+async function pastSeasons(id: string, p: Point, startYear: number, deps: OutlookDeps): Promise<SeasonSeries[]> {
+  const years = Array.from({ length: PAST_SEASONS }, (_, k) => startYear - 1 - k);
+  const loaded = await Promise.all(
+    years.map((y) =>
+      cachedJson<SeasonSeries>(`snowinfo:winter:${id}:${y}`, NORMALS_TTL_MS, deps, async () => {
+        const [from, to] = windowRange(y);
+        const s = parseSeason(await fetchJson<HistoryResponse>(seasonHistoryUrl(p, from, to), deps), y);
+        // Don't cache an empty answer for a month.
+        if (!s.snowCm.some((v) => v !== null)) throw new Error('no data');
+        return s;
+      }).catch(() => null),
+    ),
+  );
+  return loaded.filter((s): s is SeasonSeries => s !== null);
 }

@@ -30,7 +30,9 @@ describe('WeatherOutlook', () => {
     expect(season.textContent).toBe('Season snowfall so far70 cmNormal 68 cm≈ 103% of normal');
     const next = screen.getByText('Next 14 days').closest('.compare')!;
     expect(within(next as HTMLElement).getByText('▲ 200% of normal')).toBeTruthy();
-    expect(screen.getByRole('img', { name: 'Snowfall since October 1, against the last 10 seasons' })).toBeTruthy();
+    // With this season's history, the November to March chart replaces the October 1 one.
+    expect(screen.getByRole('img', { name: 'Snowfall since November 1, in cm, Nov–Mar' })).toBeTruthy();
+    expect(screen.queryByRole('img', { name: /since October 1/ })).toBeNull();
     expect(screen.getByText('Calm', { exact: false })).toBeTruthy();
     expect(screen.getByText('Clear')).toBeTruthy();
   });
@@ -41,6 +43,22 @@ describe('WeatherOutlook', () => {
     fireEvent.click(screen.getByRole('button', { name: '顯示 14 天預報表' }));
     expect(screen.getAllByRole('row')).toHaveLength(1 + 15);
     expect(screen.getAllByText('大雪').length).toBe(15);
+  });
+
+  it('falls back to the October 1 chart when there is only the normals', () => {
+    const noHistory = { ...outlook, history: null };
+    render(<WeatherOutlook state={{ status: 'ready', outlook: noHistory }} lang="en" at={at} />);
+    expect(screen.getByRole('img', { name: 'Snowfall since October 1, against the last 10 seasons' })).toBeTruthy();
+    expect(screen.queryByText('Season at a glance')).toBeNull();
+  });
+
+  it('sums up the coming days above each chart and reads out a day from the keyboard', () => {
+    render(<WeatherOutlook state={{ status: 'ready', outlook }} lang="en" at={at} />);
+    expect(screen.getByText('Next 14 days: about 30 cm of snow forecast, the most on Today (2 cm).')).toBeTruthy();
+    expect(screen.getByText('Coming days: highs of -1° to -1°, lows down to -8°; 15 of 15 days stay below freezing all day.')).toBeTruthy();
+    const chart = screen.getByRole('img', { name: 'Daily snowfall, last 14 days and next 14' });
+    fireEvent.keyDown(chart, { key: 'ArrowRight' });
+    expect(screen.getByText('Dec 8: 2 cm (normal 1 cm) · Forecast')).toBeTruthy();
   });
 
   it('shows loading and still offers official links', () => {

@@ -3,6 +3,9 @@
  * plan is a self-contained HTML page under public/plans/<id>/index.html.
  */
 
+export const PLAN_SPORTS = ['ski', 'snowboard', 'both'] as const;
+export type PlanSport = (typeof PLAN_SPORTS)[number];
+
 export const PLAN_STATUSES = ['draft', 'ready', 'booked', 'done'] as const;
 export type PlanStatus = (typeof PLAN_STATUSES)[number];
 
@@ -14,7 +17,12 @@ export interface TripPlan {
   start: string;
   end: string;
   skiDays: number;
+  /** The trip's conditions: skis or snowboard, the first and last day on the slopes (YYYY-MM-DD), how many people, and whether they share one room. */
+  sport: PlanSport;
+  skiStart: string;
+  skiEnd: string;
   people: number;
+  sharedRoom: boolean;
   base: { en: string; zhTW: string };
   /** Total per person, in the plan's currency, from its cost table. */
   costPerPerson: { low: number; high: number; budget?: number; currency: string; withFlights: boolean };
@@ -67,8 +75,13 @@ export function validatePlans(data: unknown, resortIds: ReadonlySet<string>, has
     if (!isText(p.base)) fail('base needs en and zhTW');
     if (!Array.isArray(p.resortIds) || p.resortIds.length === 0) fail('resortIds must list at least one resort');
     else for (const r of p.resortIds) if (!resortIds.has(String(r))) fail(`unknown resort "${String(r)}"`);
-    for (const k of ['start', 'end', 'created', 'updated', 'checked'] as const) if (!isDate(p[k])) fail(`${k} must be YYYY-MM-DD`);
+    for (const k of ['start', 'end', 'skiStart', 'skiEnd', 'created', 'updated', 'checked'] as const) if (!isDate(p[k])) fail(`${k} must be YYYY-MM-DD`);
     if (isDate(p.start) && isDate(p.end) && p.end < p.start) fail('end is before start');
+    if (isDate(p.skiStart) && isDate(p.skiEnd) && isDate(p.start) && isDate(p.end) && !(p.start <= p.skiStart && p.skiStart <= p.skiEnd && p.skiEnd <= p.end)) {
+      fail('skiStart and skiEnd must be in order, within start and end');
+    }
+    if (!(PLAN_SPORTS as readonly unknown[]).includes(p.sport)) fail(`sport must be one of ${PLAN_SPORTS.join(', ')}`);
+    if (typeof p.sharedRoom !== 'boolean') fail('sharedRoom must be true or false');
     if (isDate(p.created) && isDate(p.updated) && p.updated < p.created) fail('updated is before created');
     for (const k of ['skiDays', 'people', 'version'] as const) if (!isCount(p[k])) fail(`${k} must be a whole number above 0`);
     const c = p.costPerPerson;

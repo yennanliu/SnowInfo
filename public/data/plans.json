@@ -1,14 +1,28 @@
 [
   {
     "id": "sapporo-kokusai-2027-01-28",
-    "title": { "en": "Sapporo Kokusai: 5 days of skiing", "zhTW": "札幌國際 Kokusai 5 天滑雪行程" },
-    "resortIds": ["sapporo-kokusai"],
+    "title": {
+      "en": "Sapporo Kokusai: 5 days of skiing",
+      "zhTW": "札幌國際 Kokusai 5 天滑雪行程"
+    },
+    "resortIds": [
+      "sapporo-kokusai"
+    ],
     "start": "2027-01-28",
     "end": "2027-02-03",
     "skiDays": 5,
     "people": 2,
-    "base": { "en": "Sapporo, New Otani Inn", "zhTW": "札幌，新大谷 Inn" },
-    "costPerPerson": { "low": 52643, "high": 72211, "budget": 60000, "currency": "TWD", "withFlights": true },
+    "base": {
+      "en": "Sapporo, New Otani Inn",
+      "zhTW": "札幌，新大谷 Inn"
+    },
+    "costPerPerson": {
+      "low": 52643,
+      "high": 72211,
+      "budget": 60000,
+      "currency": "TWD",
+      "withFlights": true
+    },
     "version": 1,
     "created": "2026-12-08",
     "updated": "2026-12-08",
@@ -19,14 +33,28 @@
   },
   {
     "id": "sapporo-teine-2027-01-28",
-    "title": { "en": "Sapporo Teine: 5 days of skiing", "zhTW": "札幌手稻 Teine 5 天滑雪行程" },
-    "resortIds": ["sapporo-teine"],
+    "title": {
+      "en": "Sapporo Teine: 5 days of skiing",
+      "zhTW": "札幌手稻 Teine 5 天滑雪行程"
+    },
+    "resortIds": [
+      "sapporo-teine"
+    ],
     "start": "2027-01-28",
     "end": "2027-02-03",
     "skiDays": 5,
     "people": 2,
-    "base": { "en": "Sapporo, New Otani Inn", "zhTW": "札幌，新大谷 Inn" },
-    "costPerPerson": { "low": 55801, "high": 75369, "budget": 60000, "currency": "TWD", "withFlights": true },
+    "base": {
+      "en": "Sapporo, New Otani Inn",
+      "zhTW": "札幌，新大谷 Inn"
+    },
+    "costPerPerson": {
+      "low": 55801,
+      "high": 75369,
+      "budget": 60000,
+      "currency": "TWD",
+      "withFlights": true
+    },
     "version": 5,
     "created": "2026-12-07",
     "updated": "2026-12-08",
@@ -34,5 +62,69 @@
     "status": "ready",
     "lang": "zh-TW",
     "path": "plans/sapporo-teine-2027-01-28/"
+  },
+  {
+    "id": "kamui-ski-links-2027-01-28",
+    "title": {
+      "en": "Kamui Ski Links: 5 days of skiing",
+      "zhTW": "旭川神居 Kamui 5 天滑雪行程"
+    },
+    "resortIds": [
+      "kamui-ski-links"
+    ],
+    "start": "2027-01-28",
+    "end": "2027-02-03",
+    "skiDays": 5,
+    "people": 2,
+    "base": {
+      "en": "Asahikawa, Tabist Asahikawa Station Hotel",
+      "zhTW": "旭川，Tabist 旭川 Station Hotel"
+    },
+    "costPerPerson": {
+      "low": 48109,
+      "high": 62083,
+      "budget": 60000,
+      "currency": "TWD",
+      "withFlights": true
+    },
+    "version": 1,
+    "created": "2026-12-08",
+    "updated": "2026-12-08",
+    "checked": "2026-12-08",
+    "status": "ready",
+    "lang": "zh-TW",
+    "path": "plans/kamui-ski-links-2027-01-28/"
+  },
+  {
+    "id": "kagura-2027-01-28",
+    "title": {
+      "en": "Kagura: 5 days of skiing",
+      "zhTW": "神樂 Kagura 5 天滑雪行程"
+    },
+    "resortIds": [
+      "kagura"
+    ],
+    "start": "2027-01-28",
+    "end": "2027-02-03",
+    "skiDays": 5,
+    "people": 2,
+    "base": {
+      "en": "Yuzawa (Mitsumata), Kagura Mitsumata Cottage",
+      "zhTW": "湯沢町三俣，Kagura Mitsumata Cottage"
+    },
+    "costPerPerson": {
+      "low": 50439,
+      "high": 65366,
+      "budget": 60000,
+      "currency": "TWD",
+      "withFlights": true
+    },
+    "version": 1,
+    "created": "2026-12-08",
+    "updated": "2026-12-08",
+    "checked": "2026-12-08",
+    "status": "ready",
+    "lang": "zh-TW",
+    "path": "plans/kagura-2027-01-28/"
   }
 ]

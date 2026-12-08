@@ -289,7 +289,8 @@ test.describe('Trip plans page', () => {
     await expect(page).toHaveURL(/#\/plans$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trip plans');
     const cards = page.locator('.plan');
-    await expect(cards).toHaveCount(2);
+    await expect(cards.first()).toBeVisible();
+    expect(await cards.count()).toBeGreaterThanOrEqual(2);
     await expect(cards.first().getByText(/^v\d+$/)).toBeVisible();
     const { scroll, client } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
     expect(scroll).toBeLessThanOrEqual(client);

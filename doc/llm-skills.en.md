@@ -64,9 +64,9 @@ By default it reads the live site (`https://yennj12.js.org/SnowInfo/data/`). In 
 
 ### Booking-ready plans and costs
 
-Ask for a plan you can book from ("so I can just follow it and book") and the assistant writes a checklist: for each item the booking page, what to pick (date, bus run and stop, ticket, rental plan), the price, the deadline and the cancellation fees, checked on the operators' own pages. `references/planning.md` ("Booking-ready plans") has the rules, including how to make a PDF.
+Ask for a plan you can book from ("so I can just follow it and book") and the assistant writes a checklist: for each item the booking page, what to pick (date, bus run and stop, ticket, rental plan), the price, the deadline and the cancellation fees, checked on the operators' own pages. `references/planning.md` ("Booking-ready plans") has the rules, including how to make a PDF. Before handing a plan over, the assistant checks the budget with flights and the high end of every price, the weekdays and deadlines, that each hotel is free every night, and that a new version has not dropped anything ("Before you hand a plan over").
 
-`scripts/costs.mjs` adds up the costs from a small JSON plan, unit price × quantity, with yen converted at your exchange rate:
+`scripts/costs.mjs` adds up the costs from a small JSON plan, unit price × quantity, with yen converted at your exchange rate. A price can be a range (`[low, high]`, such as a hotel rate that changes by night) and `split` shares an item such as a twin room, so the budget line says what is left at both the low and the high end:
 
 ```bash
 node scripts/costs.mjs plan.json --lang zh-TW

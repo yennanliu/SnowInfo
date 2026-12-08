@@ -2,10 +2,14 @@
  * Saves 10-season weather normals per resort in public/data/normals/<id>.json,
  * from the Open-Meteo historical weather API (ERA5), so resort pages don't fetch them.
  *
- * Ten seasons are about 170 Open-Meteo calls per resort (one call per 2 weeks of
- * data), so a run fills at most --max resorts (default 25), pausing between
- * requests, and stops cleanly on a rate limit; the next run carries on. Files are
- * for one season and are redone when the next season starts.
+ * Ten seasons are 10 requests per resort, which Open-Meteo counts as about 170
+ * calls (one per 2 weeks of data), so a run fills at most --max resorts (default
+ * 25), pausing between requests, and stops cleanly on a rate limit; the next run
+ * carries on. Each request has a timeout and is retried on network and server
+ * errors. After 3 resorts in a row fail the run stops, since the API is then
+ * unreachable rather than one resort broken. The run exits with an error when it
+ * had resorts to do but saved none, so a broken job shows up as a failed run.
+ * Files are for one season and are redone when the next season starts.
  *
  *   npm run normals                      # next 25 resorts that need it
  *   npm run normals -- --max 5 furano    # just these
@@ -16,6 +20,7 @@ import { todayInJapan } from '../src/data/status';
 import { resortsToUpdate, seasonRanges, toNormalsFile, type NormalsFile } from '../src/data/normals';
 import { computeNormals, historyUrl, seasonStartYear, type HistoryResponse } from '../src/data/outlook';
 import { rowToResort } from '../src/data/resortList';
+import { errorDetail, fetchWithRetry } from './fetchRetry';
 import { loadResortList } from './loadResortList';
 
 const path = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -49,7 +54,7 @@ class RateLimited extends Error {}
 async function history(lat: number, lon: number): Promise<HistoryResponse> {
   const merged: HistoryResponse = { daily: { time: [], snowfall_sum: [], temperature_2m_max: [], temperature_2m_min: [] } };
   for (const [from, to] of seasonRanges(season)) {
-    const res = await fetch(historyUrl({ lat, lon }, from, to));
+    const res = await fetchWithRetry(historyUrl({ lat, lon }, from, to), { log: (m) => console.warn(`  ${from}..${to}: ${m}`) });
     if (res.status === 429) throw new RateLimited(await res.text());
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${from}..${to}`);
     const d = ((await res.json()) as HistoryResponse).daily;
@@ -61,7 +66,9 @@ async function history(lat: number, lon: number): Promise<HistoryResponse> {
   return merged;
 }
 
+const MAX_FAILS_IN_A_ROW = 3;
 const savedIds: string[] = [];
+let failsInARow = 0;
 for (const id of todo) {
   const r = resorts.find((x) => x.id === id)!;
   try {
@@ -73,14 +80,23 @@ for (const id of todo) {
     const file = toNormalsFile(id, season, normals, new Date().toISOString());
     writeFileSync(`${DIR}${id}.json`, `${JSON.stringify(file)}\n`);
     savedIds.push(id);
+    failsInARow = 0;
     console.log(`${id}: ${normals.seasons} seasons`);
   } catch (e) {
     if (e instanceof RateLimited) {
       console.warn(`Open-Meteo rate limit reached; stopping. ${e.message.slice(0, 200)}`);
       break;
     }
-    console.warn(`${id}: ${(e as Error).message}`);
+    console.warn(`${id}: ${errorDetail(e)}`);
+    if (++failsInARow >= MAX_FAILS_IN_A_ROW) {
+      console.warn(`${MAX_FAILS_IN_A_ROW} resorts in a row failed; stopping.`);
+      break;
+    }
   }
 }
 const left = resortsToUpdate(resorts.map((r) => r.id), new Map([...existing, ...savedIds.map((id) => [id, season] as const)]), season, preferred, Infinity).length;
 console.log(`Saved normals for ${savedIds.length} resorts (season ${season}-${String((season + 1) % 100).padStart(2, '0')}); ${left} still to do.`);
+if (todo.length && !savedIds.length) {
+  console.error(`Saved nothing out of ${todo.length} resorts to do; see the errors above.`);
+  process.exitCode = 1;
+}

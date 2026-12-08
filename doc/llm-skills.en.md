@@ -21,6 +21,7 @@ It is one folder in the open [Agent Skills](https://agentskills.io) format:
   references/planning.md Choosing resorts, transport, hotels, costs, plan layout
   scripts/snowinfo.mjs   Helper that queries the live data (Node 18+, no install)
   scripts/costs.mjs      Adds up a trip's costs (unit price × quantity, yen → your currency)
+  scripts/plan-maps.mjs  Draws a plan's maps: hotels, walks to the bus, routes (OpenStreetMap)
   templates/trip-plan.html  Page for a plan: checklist, days, costs, light/dark, PDF
 ```
 
@@ -65,7 +66,7 @@ By default it reads the live site (`https://yennj12.js.org/SnowInfo/data/`). In 
 
 ### Booking-ready plans and costs
 
-Ask for a plan you can book from ("so I can just follow it and book") and the assistant writes a checklist: for each item the booking page (for every hotel and every bus that needs booking), what to pick (date, bus run and stop, ticket, rental plan), the price, the deadline and the cancellation fees, checked on the operators' own pages. `references/planning.md` ("Booking-ready plans") has the rules, including how to make a PDF. Plans written as a page start from `templates/trip-plan.html`: the answer and the budget first, a checklist you can tick, a day-by-day list, the costs, a hotel table you can sort by price, room size or walk to the bus (each hotel with its official page and Booking.com or Agoda), a light / dark button, and layouts for phones and A4 print. Before handing a plan over, the assistant checks the budget with flights and the high end of every price, the weekdays and deadlines, that each hotel is free every night, and that a new version has not dropped anything ("Before you hand a plan over").
+Ask for a plan you can book from ("so I can just follow it and book") and the assistant writes a checklist: for each item the booking page (for every hotel and every bus that needs booking), what to pick (date, bus run and stop, ticket, rental plan), the price, the deadline and the cancellation fees, checked on the operators' own pages. `references/planning.md` ("Booking-ready plans") has the rules, including how to make a PDF. Plans written as a page start from `templates/trip-plan.html`: the answer and the budget first, a checklist you can tick, a day-by-day list, the costs, a hotel table you can sort by price, room size or walk to the bus, where clicking a hotel opens its walk map and its price on the official site, Rakuten Travel, Jalan, Booking.com and Agoda, route maps, a transport section that starts with one table of every leg, a light / dark button, and layouts for phones and A4 print. Before handing a plan over, the assistant checks the budget with flights and the high end of every price, the weekdays and deadlines, that each hotel is free every night, and that a new version has not dropped anything ("Before you hand a plan over").
 
 `scripts/costs.mjs` adds up the costs from a small JSON plan, unit price × quantity, with yen converted at your exchange rate. A price can be a range (`[low, high]`, such as a hotel rate that changes by night) and `split` shares an item such as a twin room, so the budget line says what is left at both the low and the high end:
 

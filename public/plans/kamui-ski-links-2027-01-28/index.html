@@ -131,6 +131,31 @@
   table.sortable th[aria-sort="descending"] button::after { content: '↓'; opacity: 1; }
   table.sortable th[aria-sort="ascending"], table.sortable th[aria-sort="descending"] { color: var(--ink); }
   .book { margin-top: 4px; font-size: 12px; font-weight: 400; }
+
+  /* Hotel rows open a row below them: the walk map, how to get around, the price on each site. */
+  tr.hotel { cursor: pointer; }
+  tr.hotel:hover > td, tr.hotel.open > td { background: var(--soft); }
+  tr.hotel.open > td { border-bottom-color: transparent; }
+  button.more { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  button.more::after { content: '▸'; display: inline-block; margin-left: 6px; color: var(--muted); transition: transform .15s; }
+  button.more[aria-expanded="true"]::after { transform: rotate(90deg); }
+  tr.hotel-more > td { background: var(--soft); padding: 2px 12px 20px; }
+  .hotel-more__body { position: sticky; left: 12px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; align-items: start; white-space: normal; }
+  .hotel-more__body h4 { margin: 0 0 6px; font-size: 13px; color: var(--ink); }
+  .hotel-more__body ul.small { margin: 0 0 14px; padding-left: 18px; }
+  .hotel-more__body .map figcaption { padding-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .prices { list-style: none; margin: 0; padding: 0; }
+  .prices li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .prices li .num { font-weight: 600; color: var(--ink); }
+  .prices li.low .num::before { content: '最低 '; font-size: 11px; font-weight: 500; color: var(--ok); }
+  html[lang="en"] .prices li.low .num::before { content: 'lowest '; }
+  .prices .note { grid-column: 1 / -1; font-size: 12px; color: var(--muted); border: 0; background: none; padding: 0; margin: 0; border-radius: 0; }
+
+  /* Transport: one row per leg. Phones show each leg as a card. */
+  table.legs td:first-child { white-space: nowrap; }
+  table.tt caption { text-align: left; font-weight: 600; color: var(--ink); padding: 0 0 8px; }
+  table.tt td:first-child, table.tt th:first-child { white-space: nowrap; }
+  table.tt td.last, .times .last { color: var(--bad); font-weight: 600; }
   .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
   .fine b { color: var(--text); }
 
@@ -214,6 +239,12 @@
     section { margin: 48px 0; }
     .yen { display: none; }
     .tbl.wide table { min-width: 860px; }
+    .hotel-more__body { grid-template-columns: 1fr; gap: 14px; }
+    table.legs thead { display: none; }
+    table.legs, table.legs tbody, table.legs tr, table.legs td { display: block; width: 100%; }
+    table.legs tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    table.legs td { border: 0; padding: 3px 0; text-align: left; white-space: normal; }
+    table.legs td[data-label]::before { content: attr(data-label) '　'; color: var(--muted); font-size: 12px; }
     .swipe { display: block !important; margin: 0 0 6px; }
     .fab { padding: 12px 14px; } .fab span { display: none; }
   }
@@ -237,6 +268,8 @@
     table { font-size: 8.6pt; } th, td { padding: 5px 7px; }
     .tbl { overflow: visible; }
     table.sortable th button::after { content: none; }
+    button.more::after { content: none; }
+    .hotel-more__body { position: static; width: auto !important; }
     table.sortable thead { display: table-row-group; }
     .stat .v { font-size: 14pt; }
     .todo { padding: 10px 0; }
@@ -251,7 +284,7 @@
 
 <nav class="toc" aria-label="目錄">
   <div class="wrap">
-    <div class="links"><a href="../../#/plans">← 行程列表</a><a href="#summary">總覽</a><a href="#todo">訂購清單</a><a href="#days">每日行程</a><a href="#cost">費用</a><a href="#hotels">住宿比較</a><a href="#sites">訂購網站</a><a href="#transport">交通細節</a><a href="#trust">可信度</a></div>
+    <div class="links"><a href="../../#/plans">← 行程列表</a><a href="#summary">總覽</a><a href="#todo">訂購清單</a><a href="#days">每日行程</a><a href="#cost">費用</a><a href="#hotels">住宿比較</a><a href="#sites">訂購網站</a><a href="#maps">路線圖</a><a href="#transport">交通細節</a><a href="#trust">可信度</a></div>
     <button class="theme" type="button" id="theme" aria-label="切換淺色／深色">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -262,7 +295,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="kicker">KAMUI SKI LINKS · 滑雪行程 v1</div>
+    <div class="kicker">KAMUI SKI LINKS · 滑雪行程 v2</div>
     <h1>旭川神居 Kamui 5 天滑雪行程</h1>
     <div class="meta">
       <span>2027/1/28（四）– 2/3（三）</span>
@@ -277,18 +310,19 @@
 <main class="wrap">
 
 <div class="card summary" id="summary">
-  <p class="verdict"><b>結論：</b>飛新千歲，搭 JR 到旭川（約 2 小時半），住旭川站附近的 <b>Tabist 旭川 Station Hotel</b>，每天走 2 分鐘到「1条7丁目」搭道北巴士 455 號（<b>不用預約</b>），在神居滑 5 天。含機票每人大約 <b class="num">NT$48,100–62,100</b>：<b>機票和房價都在低價時在六萬預算內</b>，都在高價時只超出約 NT$2,100。旭川市區 1/28、1/30 的雙床房幾乎都訂滿，<b>這是樂天上唯一 6 晚都有雙床房的飯店，要先訂</b>。</p>
+  <p class="verdict"><b>結論：</b>飛新千歲，搭 JR 到旭川（約 2 小時半），住旭川站附近的 <b>Tabist 旭川 Station Hotel</b>，每天走 2 分鐘到「1条7丁目」搭道北巴士 455 號（<b>不用預約</b>），在神居滑 5 天。含機票每人大約 <b class="num">NT$48,100–62,100</b>：<b>機票和房價都在低價時在六萬預算內</b>，都在高價時只超出約 NT$2,100。旭川市區 1/28、1/30 的雙床房幾乎都訂滿；查了樂天、じゃらん、Booking.com、Agoda，<b>Tabist 在三個網站都還有 6 晚的雙床房（各剩 1 間），要先訂</b>。想確定不超過預算，可以改住 <b>Tabist JKN Twin Hotel</b>（共用衛浴），每人 NT$42,300–54,500。</p>
 
   <div class="stats">
     <div class="stat"><div class="k">每人總花費（含機票）</div><div class="v num">4.8–6.2 萬</div><div class="s">不含機票 NT$38,100–41,100</div></div>
     <div class="stat warn"><div class="k">預算 NT$60,000</div><div class="v">高價時略超</div><div class="s">低價剩 11,891／高價超出 2,083</div></div>
-    <div class="stat"><div class="k">最先要做</div><div class="v">訂房</div><div class="s">旭川市區 1/28、1/30 幾乎訂滿</div></div>
+    <div class="stat"><div class="k">最先要做</div><div class="v">訂房</div><div class="s">Tabist 在各網站都只剩 1 間</div></div>
     <div class="stat"><div class="k">巴士</div><div class="v">不用預約</div><div class="s">每 30 分一班，上車付 ¥1,000</div></div>
   </div>
 
   <!-- left = low / 80,000; width = (high - low) / 80,000; --in = share of the range within 60,000 -->
   <div class="budget" aria-label="每人總花費與預算">
     <div class="row"><b>Tabist 旭川</b><div class="track"><div class="range" style="left:60.14%;width:17.47%;--in:85.1%"></div><div class="limit" style="left:75%" data-label="預算 6 萬"></div></div><span class="num">48,109–62,083</span></div>
+    <div class="row"><b>Tabist JKN</b><div class="track"><div class="range" style="left:52.91%;width:15.17%;--in:100%"></div><div class="limit" style="left:75%"></div></div><span class="num">42,324–54,460</span></div>
     <div class="axis"><div></div><div><span>0</span><span>2 萬</span><span>4 萬</span><span>6 萬</span><span>8 萬</span></div><div></div></div>
     <div class="budget-key"><span><i style="background:var(--ink)"></i>預算內</span><span><i style="background:var(--bad)"></i>超出預算</span><span>每人，含機票，NT$</span></div>
   </div>
@@ -298,22 +332,35 @@
       <span class="badge b-brand">推薦</span>
       <h3>Tabist 旭川 Station Hotel</h3>
       <ul>
-        <li>走約 2 分到 <b>1条7丁目</b>（11 號站牌），搭 <b>8:03</b> 的 455 號，8:40 到雪場。回程在 <b>1条昭和通</b> 下車，走約 2 分回飯店。</li>
-        <li>走約 7 分到 JR 旭川站，到機場的 JR 方便。</li>
-        <li>禁菸雙床房 19 m²；1/28–2/3 連續 6 晚，在樂天訂得到（整間 ¥119,982–144,300）。樂天評分 3.35，比其他飯店低。</li>
+        <li>走約 2 分到 <b>1条7丁目</b>（11 號站牌），搭 <b>8:03</b> 的 455 號，8:40 到雪場。回程在 <b>1条昭和通</b> 下車，走約 1 分回飯店。</li>
+        <li>走約 8 分到 JR 旭川站，到機場的 JR 方便。</li>
+        <li>禁菸雙床房 19 m²；1/28–2/3 連續 6 晚，整間最便宜在<b>樂天 ¥119,982</b>（じゃらん ¥126,300、Booking.com ¥138,930，Booking.com 1/27 前免費取消）。樂天評分 3.35，比其他飯店低。</li>
       </ul>
     </div>
     <div class="pick">
-      <span class="badge b-warn">1/30 已滿</span>
-      <h3>Hotel Crescent 旭川</h3>
+      <span class="badge b-ok">確定在預算內</span>
+      <h3>Tabist JKN Twin Hotel</h3>
       <ul>
-        <li>本身就是巴士站（去程 7:21 起、回程最後一站），樂天評分 4.06。</li>
-        <li>樂天上 <b>1/30 沒有雙床房</b>，其他 5 晚有。可以查官網或過幾天再看樂天，1/30 空出來的話可以改住這裡。</li>
+        <li>每人含機票 <b>NT$42,324–54,460</b>，機票高價時也剩 5,540。Booking.com 6 晚整間 ¥64,889（1/27 前免費取消），じゃらん ¥71,700。</li>
+        <li>代價：<b>房間沒有浴室和廁所</b>（共用），15 m²；到 455 號第一站 OMO7 要走約 17 分（第一站一定有位子），離 JR 旭川站約 23 分，旭川四条站 3 分。</li>
       </ul>
     </div>
   </div>
 
   <p class="small muted" style="margin:16px 0 0">和 <b>札幌國際、Teine 方案</b>（同日期）比：神居的雪票＋巴士一天 ¥7,300，比國際的套票 ¥9,800 便宜，房價也低，所以總花費最低；但機場到旭川單程多 2 小時，<b>沒有夜滑</b>。台北到旭川目前沒有定期直飛（台灣虎航旭川線停飛，長榮只有 9–10 月的包機）。<a href="https://yennj12.js.org/SnowInfo/#/compare?ids=kamui-ski-links,sapporo-kokusai,sapporo-teine">SnowInfo 比較三個雪場</a></p>
+
+  <details class="changes">
+    <summary>和上一版不一樣的地方</summary>
+    <h4>v2（2026-12-08）和 v1 比</h4>
+    <ul class="small">
+      <li><b>加了地圖。</b>住宿比較裡點飯店，會打開它的步行圖（到 455 號站牌、到 JR 旭川站）；新的「路線圖」放 455 號在市區的站牌、到神居的路線、新千歲到旭川的 JR。</li>
+      <li><b>房價多查了じゃらん、Booking.com、Agoda。</b>推薦不變：Tabist 最便宜仍是樂天 ¥119,982，じゃらん ¥126,300、Booking.com ¥138,930 都在原本的價格區間內，總花費不變（NT$48,109–62,083）。</li>
+      <li><b>備案從 Hotel Crescent 換成 Tabist JKN Twin Hotel。</b>Crescent 在樂天 1/30 沒有雙床房，じゃらん、Booking.com、Agoda 也都訂不到 6 晚。JKN 在 Booking.com、じゃらん、Agoda 都有 6 晚（共用衛浴），每人 NT$42,324–54,460，高價也在預算內。</li>
+      <li><b>OMO7</b> 不在樂天上，這次查到じゃらん、Booking.com、Agoda 都訂不到；官網有住客專用的免費滑雪場接駁車（細節沒讀到）。</li>
+      <li><b>交通細節</b>改成一張「每一段」的表（時間、票價、要不要預約），再加上時刻表。</li>
+      <li><b>步行時間重算：</b>Tabist 改用 Booking.com 上的座標，到 1条7丁目 143 m（約 2 分）、到 1条昭和通 57 m（約 1 分）、到 JR 旭川站 605 m（約 8 分，v1 寫 7 分）。</li>
+    </ul>
+  </details>
 </div>
 
 <section id="todo">
@@ -322,10 +369,10 @@
   <div class="progress"><span id="prog-text"></span><div class="bar"><i id="prog-bar"></i></div></div>
 
   <div class="todo"><input type="checkbox" id="t1" aria-label="住宿">
-    <div><div class="title">① 住宿</div><div class="what">Tabist 旭川 Station Hotel，入住 1/28、退房 2/3，6 晚，<b>【禁煙】ツインルーム 19m²</b>，大人 2 人。有免費取消的方案就選那個。<a href="https://travel.rakuten.co.jp/HOTEL/193231/193231.html">樂天</a>・<a href="https://www.booking.com/hotel/jp/tabist-asahikawa-station.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a>
-      <div class="note"><b>還沒確認：</b>每個方案的取消規定，訂的時候在預約頁確認。</div></div></div>
+    <div><div class="title">① 住宿</div><div class="what">Tabist 旭川 Station Hotel，入住 1/28、退房 2/3，6 晚，<b>【禁煙】ツインルーム 19m²</b>，大人 2 人。樂天最便宜（¥119,982 起）；要免費取消就選 Booking.com（¥138,930，1/27 前免費取消）。<a href="https://travel.rakuten.co.jp/HOTEL/193231/193231.html">樂天</a>・<a href="https://www.jalan.net/yad375952/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a>・<a href="https://www.booking.com/hotel/jp/tabist-asahikawa-station.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a>
+      <div class="note"><b>還沒確認：</b>樂天、じゃらん每個方案的取消規定，訂的時候在預約頁確認。三個網站都只剩 1 間；都訂不到的話改訂 <a href="https://www.booking.com/hotel/jp/min-bo-jkntuinbiru.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Tabist JKN Twin Hotel</a>（共用衛浴）。</div></div></div>
     <div class="price num">6 晚整間 ¥119,982–144,300</div>
-    <div class="due"><span class="badge b-bad">今天就訂</span><span class="muted">樂天上只有這間 6 晚都有雙床房</span></div>
+    <div class="due"><span class="badge b-bad">今天就訂</span><span class="muted">各網站都只剩 1 間</span></div>
   </div>
 
   <div class="todo"><input type="checkbox" id="t2" aria-label="機票">
@@ -373,7 +420,7 @@
   <h2><span class="n">02</span>每日行程</h2>
   <p class="lead">住 Tabist 旭川。455 號巴士每天班次一樣（沒有平日、週末之分）。雪場 9:00–17:00，沒有夜滑。</p>
   <div class="timeline">
-    <div class="day"><div><div class="date">1/28（四）</div><div class="dn">抵達</div></div><div><div class="body">抵達新千歲，搭 JR 快速 Airport 到札幌，換特急到旭川（¥6,340，約 2 小時半），走約 7 分到 Tabist。傍晚到。</div></div></div>
+    <div class="day"><div><div class="date">1/28（四）</div><div class="dn">抵達</div></div><div><div class="body">抵達新千歲，搭 JR 快速 Airport 到札幌，換特急到旭川（¥6,340，約 2 小時半），走約 8 分到 Tabist。傍晚到。</div></div></div>
     <div class="day"><div><div class="date">1/29（五）</div><div class="dn">第 1 天</div></div><div><div class="tags"><span class="badge b-mute">平日</span><span class="badge">455 號</span></div><div class="body">8:00 出門，8:03 在 1条7丁目上車，8:40 到雪場。買 IC 卡、租板。回程 16:20 → 17:00 1条昭和通，或 16:50 → 17:30。巴士不用預約。</div></div></div>
     <div class="day"><div><div class="date">1/30（六）</div><div class="dn">第 2 天</div></div><div><div class="tags"><span class="badge b-mute">週末</span><span class="badge">455 號</span></div><div class="body">同上。週末人多，巴士不能預約，早一班（7:33）比較有位子。</div></div></div>
     <div class="day"><div><div class="date">1/31（日）</div><div class="dn">第 3 天</div></div><div><div class="tags"><span class="badge b-mute">週末</span><span class="badge">455 號</span></div><div class="body">同上。腿痠或天氣不好的話，這天改去旭山動物園；巴士不用預約，雪票當天再買就好。</div></div></div>
@@ -381,7 +428,7 @@
     <div class="day"><div><div class="date">2/2（二）</div><div class="dn">第 5 天</div></div><div><div class="tags"><span class="badge b-mute">平日</span><span class="badge">455 號</span></div><div class="body">最後一天，搭末班 16:50 回程（17:30 到 1条昭和通）。</div></div></div>
     <div class="day"><div><div class="date">2/3（三）</div><div class="dn">回程</div></div><div><div class="body">約 9 點從旭川搭 JR 到新千歲（約 2 小時半），回台灣。</div></div></div>
   </div>
-  <p class="fine"><b>強風備案：</b>神居有纜車，強風時可能停駛。巴士和雪票都不用事先訂，當天早上看官網「本日のゲレンデ」再決定。</p>
+  <p class="fine"><b>強風備案：</b>神居有纜車，強風時可能停駛。巴士和雪票都不用事先訂，當天早上看官網「本日のゲレンデ」再決定。<b>住 JKN 的話：</b>早上走約 17 分到 OMO7 站搭 7:50（8:40 到），回程在 OMO7 站下車再走回去。</p>
 </section>
 
 <section id="cost">
@@ -392,7 +439,7 @@
   <div class="tbl"><table>
     <tr><th>項目</th><th>算法</th><th class="r yen">日圓</th><th class="r">NT$</th></tr>
     <tr><td>機票</td><td>TPE⇄CTS 來回（搜尋 2026-12-08）</td><td class="r num yen">—</td><td class="r num">10,000–21,000</td></tr>
-    <tr><td>住宿</td><td>6 晚整間 ¥119,982–144,300 ÷ 2 人</td><td class="r num yen">59,991–72,150</td><td class="r num">12,598–15,152</td></tr>
+    <tr><td>住宿</td><td>6 晚整間 ¥119,982（樂天）–144,300（樂天、じゃらん含早餐）÷ 2 人</td><td class="r num yen">59,991–72,150</td><td class="r num">12,598–15,152</td></tr>
     <tr><td>住宿稅</td><td>旭川市 ¥200＋北海道 ¥100 × 6 晚（每人）</td><td class="r num yen">1,800</td><td class="r num">378</td></tr>
     <tr><td>雪票</td><td>一日券 ¥5,300 × 5 天</td><td class="r num yen">26,500</td><td class="r num">5,565</td></tr>
     <tr><td>巴士</td><td>455 號 ¥1,000 × 來回 × 5 天</td><td class="r num yen">10,000</td><td class="r num">2,100</td></tr>
@@ -401,6 +448,7 @@
     <tr><td>餐費</td><td>¥5,000 × 7 天</td><td class="r num yen">35,000</td><td class="r num">7,350</td></tr>
     <tr class="total"><td>合計（含機票）</td><td></td><td class="r num yen">¥181,471–195,630＋機票</td><td class="r num">48,109–62,083</td></tr>
     <tr><td>預算 NT$60,000</td><td colspan="3">機票和房價都在低價時 <span class="badge b-ok">剩 11,891</span>；都在高價時 <span class="badge b-bad">超出 2,083</span></td></tr>
+    <tr><td>改住 Tabist JKN</td><td colspan="3">住宿 6 晚整間 ¥64,889（Booking.com）–71,700（じゃらん）÷ 2 人 ＝ NT$6,813–7,529；合計 <b class="num">NT$42,324–54,460</b> <span class="badge b-ok">剩 17,676／5,540</span></td></tr>
   </table></div>
   <ul class="fine">
     <li><b>不含：</b>保險、IC 卡押金 ¥500（還卡退回），以及另外租的裝備：雪衣褲一天 ¥5,000（建議自己帶）、安全帽或帽子 ¥2,000。</li>
@@ -411,26 +459,172 @@
 
 <section id="hotels">
   <h2><span class="n">04</span>住宿比較</h2>
-  <p class="lead">依「6 晚是否都有房」、走到 455 號上車點多近排序。點表頭可以依價格、房間大小、步行時間、評分或空房排序。灰色是有幾晚已經訂滿的。</p>
+  <p class="lead">依「6 晚是否都有房」、走到 455 號上車點多近排序。點表頭可以排序；<b>點飯店</b>會打開它的步行圖和各網站的價格。灰色是有幾晚已經訂滿的。</p>
   <p class="swipe small muted">← 表格可以左右滑動 →</p>
   <div class="tbl wide"><table class="sortable">
-    <thead><tr><th class="r" data-sort="num">#</th><th data-sort="text">飯店</th><th class="r" data-sort="num">雙床房</th><th class="r" data-sort="num">一晚最低價（整間）</th><th class="r" data-sort="num">6 晚／人</th><th class="r" data-sort="num">全趟／人（含機票）</th><th data-sort="num">到 455 號上車點（去程）</th><th>回程下車點</th><th class="r" data-sort="num">評分</th><th data-sort="num">空房</th></tr></thead>
+    <thead><tr><th class="r" data-sort="num">#</th><th data-sort="text">飯店</th><th class="r" data-sort="num">雙床房</th><th class="r" data-sort="num">一晚最低（整間）</th><th class="r" data-sort="num">全趟／人（含機票）</th><th data-sort="num">到 455 號上車點</th><th>到車站</th><th class="r" data-sort="num">評分</th><th data-sort="num">空房</th></tr></thead>
     <tbody>
-    <tr class="top"><td>1</td><td><span class="hotel-name">Tabist 旭川 Station Hotel</span> <span class="badge b-brand">推薦</span><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/193231/193231.html">樂天</a>・<a href="https://www.booking.com/hotel/jp/tabist-asahikawa-station.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">19 m²</td><td class="r num">¥11,210–25,650</td><td class="r num">12,598–15,152</td><td class="r num"><b>48,109–62,083</b></td><td data-v="2">1条7丁目 約 127 m，約 2 分（7:33／8:03）</td><td>1条昭和通，約 2 分</td><td class="r">3.35</td><td data-v="6"><span class="badge b-ok">6 晚可訂</span></td></tr>
-    <tr class="off"><td>2</td><td><span class="hotel-name">Hotel Crescent 旭川</span><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/4652/4652.html">樂天</a>・<a href="https://www.booking.com/searchresults.html?ss=Hotel%20Crescent%20Asahikawa&amp;checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com（搜尋）</a></div></td><td class="r num">19–32 m²</td><td class="r num">¥15,900–30,500</td><td class="r num">—</td><td class="r num">—</td><td data-v="0"><b>就是上車點</b>（7:21）</td><td>Crescent（最後一站）</td><td class="r">4.06</td><td data-v="5"><span class="badge b-bad">1/30 已滿</span></td></tr>
-    <tr class="off"><td>3</td><td><span class="hotel-name">天然溫泉 神威之湯 Dormy Inn 旭川</span><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/104566/104566.html">樂天</a>・<a href="https://www.booking.com/searchresults.html?ss=Dormy%20Inn%20Asahikawa&amp;checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com（搜尋）</a></div></td><td class="r num">22 m²</td><td class="r num">¥35,800–44,800</td><td class="r num">—</td><td class="r num">—</td><td data-v="5">Art Hotels 旭川 約 357 m，約 5 分（7:23）</td><td>Art Hotels 旭川</td><td class="r">4.29</td><td data-v="5"><span class="badge b-bad">1/28 已滿</span></td></tr>
-    <tr class="off"><td>4</td><td><span class="hotel-name">Hotel Amanek 旭川</span><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/182715/182715.html">樂天</a>・<a href="https://www.booking.com/searchresults.html?ss=Hotel%20Amanek%20Asahikawa&amp;checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com（搜尋）</a></div></td><td class="r num">17–19 m²</td><td class="r num">¥29,530–55,994</td><td class="r num">—</td><td class="r num">—</td><td data-v="3">1条7丁目 約 189 m，約 3 分（7:33）</td><td>1条昭和通，約 4 分</td><td class="r">4.28</td><td data-v="5"><span class="badge b-bad">1/28 已滿</span></td></tr>
-    <tr class="off"><td>5</td><td><span class="hotel-name">Art Hotels 旭川</span><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/224/224.html">樂天</a>・<a href="https://www.booking.com/searchresults.html?ss=Art%20Hotels%20Asahikawa&amp;checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com（搜尋）</a></div></td><td class="r num">19 m² 起</td><td class="r num">¥34,980–43,860</td><td class="r num">—</td><td class="r num">—</td><td data-v="0"><b>就是上車點</b>（7:23）</td><td>Art Hotels 旭川</td><td class="r">4.32</td><td data-v="4"><span class="badge b-bad">1/28、1/30 已滿</span></td></tr>
-    <tr class="off"><td>6</td><td><span class="hotel-name">旭川 Toyo Hotel</span><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/238/238.html">樂天</a>・<a href="https://www.booking.com/hotel/jp/asahikawa-toyo.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">18 m² 起</td><td class="r num">¥8,920–15,200</td><td class="r num">—</td><td class="r num">—</td><td data-v="0"><b>就是上車點</b>（7:24）</td><td>Toyo Hotel</td><td class="r">3.64</td><td data-v="3"><span class="badge b-bad">1/28、1/30、2/2 已滿</span></td></tr>
-    <tr class="off"><td>7</td><td><span class="hotel-name">Super Hotel 旭川</span><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/128580/128580.html">樂天</a>・<a href="https://www.booking.com/searchresults.html?ss=Super%20Hotel%20Asahikawa&amp;checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com（搜尋）</a></div></td><td class="r num">12 m²</td><td class="r num">¥16,620–31,340</td><td class="r num">—</td><td class="r num">—</td><td data-v="9">旭川駅前 22 號 約 645 m，約 9 分（7:30）</td><td>旭川駅前 22 號</td><td class="r">4.27</td><td data-v="3"><span class="badge b-bad">1/28、1/30、2/2 已滿</span></td></tr>
-    <tr class="off"><td>8</td><td><span class="hotel-name">JR Inn 旭川</span><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/147739/147739.html">樂天</a>・<a href="https://www.booking.com/searchresults.html?ss=JR%20Inn%20Asahikawa&amp;checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com（搜尋）</a></div></td><td class="r num">17–27 m²</td><td class="r num">—</td><td class="r num">—</td><td class="r num">—</td><td data-v="4">旭川駅前 22 號 約 278 m，約 4 分（7:30）</td><td>旭川駅前 22 號</td><td class="r">4.45</td><td data-v="0"><span class="badge b-bad">6 晚都滿</span></td></tr>
-    <tr><td>9</td><td><span class="hotel-name">OMO7 旭川 by 星野集團</span><div class="book"><a href="https://hoshinoresorts.com/ja/hotels/omo7asahikawa/">官網</a>・<a href="https://www.booking.com/hotel/jp/xing-ye-rizoto-omo7-xu-chuan.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">—</td><td class="r num">—</td><td class="r num">—</td><td class="r num">—</td><td data-v="0"><b>就是上車點</b>（第一站 7:20）</td><td>OMO7 旭川</td><td class="r">—</td><td data-v=""><span class="badge b-mute">沒查到</span></td></tr>
+    <tr class="top hotel"><td>1</td><td><button type="button" class="more" aria-expanded="false" aria-controls="hm-1"><span class="hotel-name">Tabist 旭川 Station Hotel</span></button> <span class="badge b-brand">推薦</span><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/193231/193231.html">樂天</a>・<a href="https://www.jalan.net/yad375952/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a>・<a href="https://www.booking.com/hotel/jp/tabist-asahikawa-station.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">19 m²</td><td class="r num" data-v="11210">¥11,210–25,650<br><span class="small muted">樂天</span></td><td class="r num" data-v="48109">48,109–62,083</td><td data-v="2"><b>1条7丁目</b> 約 2 分<br><span class="small muted">143 m · 7:33／8:03</span></td><td>旭川站 約 8 分<br><span class="small muted">605 m</span></td><td class="r" data-v="3.35">3.35</td><td data-v="6"><span class="badge b-ok">6 晚可訂</span></td></tr>
+    <tr class="hotel-more" id="hm-1" hidden><td colspan="9"><div class="hotel-more__body">
+      <figure class="map"><img src="maps/h01.jpg" alt="地圖：Tabist 旭川 Station Hotel 走到 455 號站牌和 JR 旭川站" loading="lazy"><figcaption>紅線：走到 1条7丁目（去程）143 m、約 2 分，1条昭和通（回程）57 m、約 1 分。藍色虛線：到 JR 旭川站 605 m、約 8 分。 © OpenStreetMap contributors</figcaption></figure>
+      <div>
+        <h4>怎麼走</h4>
+        <ul class="small"><li>455 號：去程在 <b>1条7丁目</b>（11 號站牌）上車，8:03 → 8:40 到雪場；回程在 <b>1条昭和通</b> 下車。</li><li>JR 旭川站走約 8 分；新千歲機場 JR 約 2 小時半（¥6,340）。</li><li>一条通 6 丁目左 10 號。Check-in 15:00、check-out 10:00（じゃらん）。禁菸雙床房 19 m²。</li></ul>
+        <h4>各網站價格（整間雙床房、2 人、1/28–2/3 共 6 晚，2026-12-08 查）</h4>
+        <ul class="prices">
+          <li class="low"><a href="https://travel.rakuten.co.jp/HOTEL/193231/193231.html">樂天トラベル</a><span class="num">¥119,982–144,300</span><span class="note">6 晚連住都有雙床房；逐晚 ¥11,210–25,650</span></li>
+          <li><a href="https://www.jalan.net/yad375952/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a><span class="num">¥126,300</span><span class="note">【禁煙】ツインルーム 素泊、6 晚都有、剩 1 間；含早餐的方案 ¥144,300</span></li>
+          <li><a href="https://www.booking.com/hotel/jp/tabist-asahikawa-station.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a><span class="num">¥138,930</span><span class="note">Standard Twin 19 m²，6 晚都有、剩 1 間；2027-01-27 前免費取消，1/25 前不用付款。評分 6.0（1,066 則）</span></li>
+          <li>Agoda<span class="muted">—</span><span class="note">沒找到這間的頁面</span></li>
+          <li><a href="https://jp.hotels.com/ho3537136192">Hotels.com</a><span class="muted">—</span><span class="note">沒讀到（有頁面，沒有用日期查價）</span></li>
+          <li>官網<span class="muted">—</span><span class="note">沒找到官方訂房頁</span></li>
+        </ul>
+      </div>
+    </div></td></tr>
+    <tr class="hotel"><td>2</td><td><button type="button" class="more" aria-expanded="false" aria-controls="hm-2"><span class="hotel-name">Tabist JKN Twin Hotel</span></button> <span class="badge b-ok">確定在預算內</span><div class="book"><a href="https://www.booking.com/hotel/jp/min-bo-jkntuinbiru.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a>・<a href="https://www.jalan.net/yad340625/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a>・<a href="https://www.agoda.com/tabist-jkn-twin-hotel-h90431636/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a></div></td><td class="r num">15 m²<br><span class="small muted">共用衛浴</span></td><td class="r num" data-v="10815">平均 ¥10,815<br><span class="small muted">Booking.com（6 晚 ¥64,889）</span></td><td class="r num" data-v="42324">42,324–54,460</td><td data-v="17">OMO7 站 約 17 分<br><span class="small muted">1,306 m · 第一站 7:20</span></td><td>旭川四条站 約 3 分<br><span class="small muted">旭川站 約 23 分</span></td><td class="r" data-v="3.6">3.6<br><span class="small muted">じゃらん</span></td><td data-v="6"><span class="badge b-ok">6 晚可訂</span></td></tr>
+    <tr class="hotel-more" id="hm-2" hidden><td colspan="9"><div class="hotel-more__body">
+      <figure class="map"><img src="maps/h02.jpg" alt="地圖：Tabist JKN Twin Hotel 走到 455 號 OMO7 站、JR 旭川四条站和 JR 旭川站" loading="lazy"><figcaption>紅線：走到 455 號第一站 OMO7 1,306 m、約 17 分。紫色虛線：JR 旭川四条站 170 m、約 3 分。藍色虛線：JR 旭川站 1,770 m、約 23 分。 © OpenStreetMap contributors</figcaption></figure>
+      <div>
+        <h4>怎麼走</h4>
+        <ul class="small"><li>455 號：走約 17 分到 <b>OMO7 站</b>（第一站，7:20／7:50 … 一定有位子）；回程在 OMO7 站下車（16:20 班 17:05 到）。</li><li>JR 旭川四条站走約 3 分，到旭川站一站；新千歲機場出發在旭川站下車，走約 23 分，或搭計程車。</li><li>3 条通 16 丁目 604-4。<b>房間沒有浴室和廁所</b>（共用），15 m²。</li></ul>
+        <h4>各網站價格（整間雙床房、2 人、1/28–2/3 共 6 晚，2026-12-08 查）</h4>
+        <ul class="prices">
+          <li class="low"><a href="https://www.booking.com/hotel/jp/min-bo-jkntuinbiru.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a><span class="num">¥64,889</span><span class="note">Twin Room with Shared Toilet 15 m²（原價 ¥71,700），6 晚都有、剩 1 間；2027-01-27 前免費取消。評分 7.3（232 則）</span></li>
+          <li><a href="https://www.jalan.net/yad340625/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a><span class="num">¥71,700</span><span class="note">【禁煙】洋室ツイン B（バス・トイレ共用），6 晚都有、剩 1 間</span></li>
+          <li><a href="https://www.agoda.com/tabist-jkn-twin-hotel-h90431636/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a><span class="num">¥9,672／晚起</span><span class="note">Twin Non Smoking Shared Bathroom (B)，未稅、不含服務費，剩最後一間；2027-01-26 前免費取消。含稅的 6 晚總價沒讀到</span></li>
+          <li><a href="https://travel.rakuten.co.jp/HOTEL/197317/197317.html">樂天トラベル</a><span class="muted">—</span><span class="note">1/28–2/3 連住 6 晚沒有空房</span></li>
+        </ul>
+      </div>
+    </div></td></tr>
+    <tr class="off hotel"><td>3</td><td><button type="button" class="more" aria-expanded="false" aria-controls="hm-3"><span class="hotel-name">Hotel Crescent 旭川</span></button><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/4652/4652.html">樂天</a>・<a href="https://www.jalan.net/yad372306/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a>・<a href="https://www.booking.com/hotel/jp/crescent.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a>・<a href="https://www.agoda.com/hotel-crescent-asahikawa/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a></div></td><td class="r num">19–32 m²</td><td class="r num" data-v="15900">¥15,900–30,500<br><span class="small muted">樂天</span></td><td class="r num" data-v="">—</td><td data-v="0"><b>就是上車點</b><br><span class="small muted">7:21</span></td><td>旭川站 約 13 分<br><span class="small muted">969 m</span></td><td class="r" data-v="4.06">4.06</td><td data-v="5"><span class="badge b-bad">1/30 已滿</span></td></tr>
+    <tr class="hotel-more" id="hm-3" hidden><td colspan="9"><div class="hotel-more__body">
+      <figure class="map"><img src="maps/h03.jpg" alt="地圖：Hotel Crescent 旭川和 JR 旭川站" loading="lazy"><figcaption>飯店門口就是 455 號站牌（7:21）。藍色虛線：到 JR 旭川站 969 m、約 13 分。 © OpenStreetMap contributors</figcaption></figure>
+      <div>
+        <h4>怎麼走</h4>
+        <ul class="small"><li>455 號：飯店就是站牌，去程 7:21 起；回程是最後一站（16:20 班 17:10 到）。</li><li>JR 旭川站走約 13 分。</li></ul>
+        <h4>各網站價格（整間雙床房、2 人、1/28–2/3 共 6 晚，2026-12-08 查）</h4>
+        <ul class="prices">
+          <li class="low"><a href="https://travel.rakuten.co.jp/HOTEL/4652/4652.html">樂天トラベル</a><span class="num">¥15,900–30,500／晚</span><span class="note">1/30 沒有雙床房，其他 5 晚有</span></li>
+          <li><a href="https://www.jalan.net/yad372306/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a><span class="muted">—</span><span class="note">1/16–1/30 都 ×（沒有空房）</span></li>
+          <li><a href="https://www.booking.com/hotel/jp/crescent.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a><span class="muted">—</span><span class="note">6 晚連住沒有空房</span></li>
+          <li><a href="https://www.agoda.com/hotel-crescent-asahikawa/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a><span class="muted">—</span><span class="note">Unavailable（6 晚連住沒有空房）</span></li>
+        </ul>
+      </div>
+    </div></td></tr>
+    <tr class="off hotel"><td>4</td><td><button type="button" class="more" aria-expanded="false" aria-controls="hm-4"><span class="hotel-name">天然溫泉 神威之湯 Dormy Inn 旭川</span></button><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/104566/104566.html">樂天</a>・<a href="https://www.jalan.net/yad394942/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a>・<a href="https://www.booking.com/hotel/jp/dormy-inn-asahikawa.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a>・<a href="https://www.agoda.com/dormy-inn-asahikawa-natural-hot-spring/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a></div></td><td class="r num">22 m²</td><td class="r num" data-v="35800">¥35,800–44,800<br><span class="small muted">樂天</span></td><td class="r num" data-v="">—</td><td data-v="5">Art Hotels 站 約 5 分<br><span class="small muted">357 m · 7:23</span></td><td>旭川站 約 15 分<br><span class="small muted">1,134 m</span></td><td class="r" data-v="4.29">4.29</td><td data-v="5"><span class="badge b-bad">1/28 已滿</span></td></tr>
+    <tr class="hotel-more" id="hm-4" hidden><td colspan="9"><div class="hotel-more__body">
+      <figure class="map"><img src="maps/h04.jpg" alt="地圖：Dormy Inn 旭川走到 Art Hotels 站和 JR 旭川站" loading="lazy"><figcaption>紅線：走到 455 號 Art Hotels 站 357 m、約 5 分。藍色虛線：到 JR 旭川站 1,134 m、約 15 分。 © OpenStreetMap contributors</figcaption></figure>
+      <div>
+        <h4>怎麼走</h4>
+        <ul class="small"><li>455 號：Art Hotels 站上下車（去程 7:23 起）。</li><li>JR 旭川站走約 15 分。頂樓有溫泉大浴場。</li></ul>
+        <h4>各網站價格（整間雙床房、2 人、1/28–2/3 共 6 晚，2026-12-08 查）</h4>
+        <ul class="prices">
+          <li class="low"><a href="https://travel.rakuten.co.jp/HOTEL/104566/104566.html">樂天トラベル</a><span class="num">¥35,800–44,800／晚</span><span class="note">1/28 沒有雙床房</span></li>
+          <li><a href="https://www.jalan.net/yad394942/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a><span class="muted">—</span><span class="note">1/23–1/28 都 ×</span></li>
+          <li><a href="https://www.booking.com/hotel/jp/dormy-inn-asahikawa.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a><span class="muted">—</span><span class="note">6 晚連住沒有空房</span></li>
+          <li><a href="https://www.agoda.com/dormy-inn-asahikawa-natural-hot-spring/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a><span class="muted">—</span><span class="note">Unavailable</span></li>
+        </ul>
+      </div>
+    </div></td></tr>
+    <tr class="off hotel"><td>5</td><td><button type="button" class="more" aria-expanded="false" aria-controls="hm-5"><span class="hotel-name">Hotel Amanek 旭川</span></button><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/182715/182715.html">樂天</a>・<a href="https://www.jalan.net/yad303695/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a>・<a href="https://www.booking.com/hotel/jp/amanek-asahikawa-ekimae.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a>・<a href="https://www.agoda.com/hotel-amanek-asahikawa-ekimae/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a></div></td><td class="r num">17–19 m²</td><td class="r num" data-v="29530">¥29,530–55,994<br><span class="small muted">樂天</span></td><td class="r num" data-v="">—</td><td data-v="3">1条7丁目 約 3 分<br><span class="small muted">189 m · 7:33</span></td><td>旭川站 約 5 分<br><span class="small muted">343 m</span></td><td class="r" data-v="4.28">4.28</td><td data-v="5"><span class="badge b-bad">1/28 已滿</span></td></tr>
+    <tr class="hotel-more" id="hm-5" hidden><td colspan="9"><div class="hotel-more__body">
+      <figure class="map"><img src="maps/h05.jpg" alt="地圖：Hotel Amanek 旭川走到 455 號站牌和 JR 旭川站" loading="lazy"><figcaption>紅線：走到 1条7丁目 189 m、約 3 分，1条昭和通 279 m、約 4 分。藍色虛線：到 JR 旭川站 343 m、約 5 分。 © OpenStreetMap contributors</figcaption></figure>
+      <div>
+        <h4>怎麼走</h4>
+        <ul class="small"><li>455 號：1条7丁目上車（7:33 起），1条昭和通下車。</li><li>JR 旭川站走約 5 分。頂樓有展望浴場。</li></ul>
+        <h4>各網站價格（整間雙床房、2 人、1/28–2/3 共 6 晚，2026-12-08 查）</h4>
+        <ul class="prices">
+          <li class="low"><a href="https://travel.rakuten.co.jp/HOTEL/182715/182715.html">樂天トラベル</a><span class="num">¥29,530–55,994／晚</span><span class="note">1/28 沒有雙床房</span></li>
+          <li><a href="https://www.jalan.net/yad303695/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a><span class="muted">—</span><span class="note">1/12–1/28 都 ×</span></li>
+          <li><a href="https://www.booking.com/hotel/jp/amanek-asahikawa-ekimae.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a><span class="muted">—</span><span class="note">6 晚連住沒有空房</span></li>
+          <li><a href="https://www.agoda.com/hotel-amanek-asahikawa-ekimae/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a><span class="muted">—</span><span class="note">Unavailable</span></li>
+        </ul>
+      </div>
+    </div></td></tr>
+    <tr class="off hotel"><td>6</td><td><button type="button" class="more" aria-expanded="false" aria-controls="hm-6"><span class="hotel-name">Art Hotels 旭川</span></button><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/224/224.html">樂天</a>・<a href="https://www.agoda.com/art-hotel-asahikawa/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a></div></td><td class="r num">19 m² 起</td><td class="r num" data-v="34980">¥34,980–43,860<br><span class="small muted">樂天</span></td><td class="r num" data-v="">—</td><td data-v="0"><b>就是上車點</b><br><span class="small muted">7:23</span></td><td>旭川站 約 17 分<br><span class="small muted">1,344 m</span></td><td class="r" data-v="4.32">4.32</td><td data-v="4"><span class="badge b-bad">1/28、1/30 已滿</span></td></tr>
+    <tr class="hotel-more" id="hm-6" hidden><td colspan="9"><div class="hotel-more__body">
+      <figure class="map"><img src="maps/h06.jpg" alt="地圖：Art Hotels 旭川和 JR 旭川站" loading="lazy"><figcaption>飯店就是 455 號站牌（7:23）。藍色虛線：到 JR 旭川站 1,344 m、約 17 分。 © OpenStreetMap contributors</figcaption></figure>
+      <div>
+        <h4>怎麼走</h4>
+        <ul class="small"><li>455 號：飯店就是站牌，去程 7:23 起，回程同站下車。</li><li>JR 旭川站走約 17 分。</li></ul>
+        <h4>各網站價格（整間雙床房、2 人、1/28–2/3 共 6 晚，2026-12-08 查）</h4>
+        <ul class="prices">
+          <li class="low"><a href="https://travel.rakuten.co.jp/HOTEL/224/224.html">樂天トラベル</a><span class="num">¥34,980–43,860／晚</span><span class="note">1/28、1/30 沒有雙床房</span></li>
+          <li>じゃらん<span class="muted">—</span><span class="note">沒找到這間的頁面</span></li>
+          <li>Booking.com<span class="muted">—</span><span class="note">沒找到這間的頁面</span></li>
+          <li><a href="https://www.agoda.com/art-hotel-asahikawa/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a><span class="muted">—</span><span class="note">Unavailable</span></li>
+        </ul>
+      </div>
+    </div></td></tr>
+    <tr class="off hotel"><td>7</td><td><button type="button" class="more" aria-expanded="false" aria-controls="hm-7"><span class="hotel-name">旭川 Toyo Hotel</span></button><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/238/238.html">樂天</a>・<a href="https://www.jalan.net/yad325232/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a>・<a href="https://www.booking.com/hotel/jp/asahikawa-toyo.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">18 m² 起</td><td class="r num" data-v="8920">¥8,920–15,200<br><span class="small muted">樂天</span></td><td class="r num" data-v="">—</td><td data-v="0"><b>就是上車點</b><br><span class="small muted">7:24</span></td><td>旭川站 約 16 分<br><span class="small muted">1,244 m</span></td><td class="r" data-v="3.64">3.64</td><td data-v="3"><span class="badge b-bad">1/28、1/30、2/2 已滿</span></td></tr>
+    <tr class="hotel-more" id="hm-7" hidden><td colspan="9"><div class="hotel-more__body">
+      <figure class="map"><img src="maps/h07.jpg" alt="地圖：旭川 Toyo Hotel 和 JR 旭川站" loading="lazy"><figcaption>飯店就是 455 號站牌（7:24）。藍色虛線：到 JR 旭川站 1,244 m、約 16 分。 © OpenStreetMap contributors</figcaption></figure>
+      <div>
+        <h4>怎麼走</h4>
+        <ul class="small"><li>455 號：飯店就是站牌，去程 7:24 起，回程同站下車。</li><li>JR 旭川站走約 16 分；門口也有旭川機場巴士站。</li></ul>
+        <h4>各網站價格（整間雙床房、2 人、1/28–2/3 共 6 晚，2026-12-08 查）</h4>
+        <ul class="prices">
+          <li class="low"><a href="https://travel.rakuten.co.jp/HOTEL/238/238.html">樂天トラベル</a><span class="num">¥8,920–15,200／晚</span><span class="note">1/28、1/30、2/2 沒有雙床房</span></li>
+          <li><a href="https://www.jalan.net/yad325232/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a><span class="muted">—</span><span class="note">1/10–1/31 都 ×</span></li>
+          <li><a href="https://www.booking.com/hotel/jp/asahikawa-toyo.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a><span class="muted">—</span><span class="note">6 晚連住沒有空房</span></li>
+          <li>Agoda<span class="muted">—</span><span class="note">沒找到這間的頁面</span></li>
+        </ul>
+      </div>
+    </div></td></tr>
+    <tr class="off hotel"><td>8</td><td><button type="button" class="more" aria-expanded="false" aria-controls="hm-8"><span class="hotel-name">Super Hotel 旭川</span></button><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/128580/128580.html">樂天</a>・<a href="https://www.booking.com/hotel/jp/superhotelasahikawa.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">12 m²</td><td class="r num" data-v="16620">¥16,620–31,340<br><span class="small muted">樂天</span></td><td class="r num" data-v="">—</td><td data-v="9">駅前 22 號 約 9 分<br><span class="small muted">645 m · 7:30</span></td><td>旭川站 約 9 分<br><span class="small muted">676 m</span></td><td class="r" data-v="4.27">4.27</td><td data-v="3"><span class="badge b-bad">1/28、1/30、2/2 已滿</span></td></tr>
+    <tr class="hotel-more" id="hm-8" hidden><td colspan="9"><div class="hotel-more__body">
+      <figure class="map"><img src="maps/h08.jpg" alt="地圖：Super Hotel 旭川走到旭川駅前 22 號和 JR 旭川站" loading="lazy"><figcaption>紅線：走到 455 號旭川駅前 22 號 645 m、約 9 分。藍色虛線：到 JR 旭川站 676 m、約 9 分。 © OpenStreetMap contributors</figcaption></figure>
+      <div>
+        <h4>怎麼走</h4>
+        <ul class="small"><li>455 號：旭川駅前 22 號上下車（去程 7:30 起）。</li><li>JR 旭川站走約 9 分。</li></ul>
+        <h4>各網站價格（整間雙床房、2 人、1/28–2/3 共 6 晚，2026-12-08 查）</h4>
+        <ul class="prices">
+          <li class="low"><a href="https://travel.rakuten.co.jp/HOTEL/128580/128580.html">樂天トラベル</a><span class="num">¥16,620–31,340／晚</span><span class="note">1/28、1/30、2/2 沒有雙床房</span></li>
+          <li>じゃらん<span class="muted">—</span><span class="note">沒找到這間的頁面</span></li>
+          <li><a href="https://www.booking.com/hotel/jp/superhotelasahikawa.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a><span class="muted">—</span><span class="note">6 晚連住沒有空房</span></li>
+          <li>Agoda<span class="muted">—</span><span class="note">沒找到這間的頁面</span></li>
+        </ul>
+      </div>
+    </div></td></tr>
+    <tr class="off hotel"><td>9</td><td><button type="button" class="more" aria-expanded="false" aria-controls="hm-9"><span class="hotel-name">JR Inn 旭川</span></button><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/147739/147739.html">樂天</a>・<a href="https://www.jalan.net/yad327682/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a>・<a href="https://www.booking.com/hotel/jp/jr-inn-asahikawa.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a>・<a href="https://www.agoda.com/jr-inn-asahikawa/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a></div></td><td class="r num">17–27 m²</td><td class="r num" data-v="">—</td><td class="r num" data-v="">—</td><td data-v="4">駅前 22 號 約 4 分<br><span class="small muted">278 m · 7:30</span></td><td>旭川站 相連<br><span class="small muted">116 m，約 2 分</span></td><td class="r" data-v="4.45">4.45</td><td data-v="0"><span class="badge b-bad">6 晚都滿</span></td></tr>
+    <tr class="hotel-more" id="hm-9" hidden><td colspan="9"><div class="hotel-more__body">
+      <figure class="map"><img src="maps/h09.jpg" alt="地圖：JR Inn 旭川走到旭川駅前 22 號和 JR 旭川站" loading="lazy"><figcaption>紅線：走到 455 號旭川駅前 22 號 278 m、約 4 分。藍色虛線：到 JR 旭川站剪票口 116 m、約 2 分。 © OpenStreetMap contributors</figcaption></figure>
+      <div>
+        <h4>怎麼走</h4>
+        <ul class="small"><li>455 號：旭川駅前 22 號上下車（去程 7:30 起）。</li><li>在 AEON 旭川站前樓上，和 JR 旭川站相連。</li></ul>
+        <h4>各網站價格（整間雙床房、2 人、1/28–2/3 共 6 晚，2026-12-08 查）</h4>
+        <ul class="prices">
+          <li><a href="https://travel.rakuten.co.jp/HOTEL/147739/147739.html">樂天トラベル</a><span class="muted">—</span><span class="note">6 晚都沒有雙床房</span></li>
+          <li><a href="https://www.jalan.net/yad327682/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a><span class="muted">—</span><span class="note">2027 年 1 月每天都 ×</span></li>
+          <li><a href="https://www.booking.com/hotel/jp/jr-inn-asahikawa.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a><span class="muted">—</span><span class="note">6 晚連住沒有空房</span></li>
+          <li><a href="https://www.agoda.com/jr-inn-asahikawa/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a><span class="muted">—</span><span class="note">Unavailable</span></li>
+        </ul>
+      </div>
+    </div></td></tr>
+    <tr class="off hotel"><td>10</td><td><button type="button" class="more" aria-expanded="false" aria-controls="hm-10"><span class="hotel-name">OMO7 旭川 by 星野集團</span></button><div class="book"><a href="https://hoshinoresorts.com/ja/hotels/omo7asahikawa/">官網</a>・<a href="https://www.jalan.net/yad370482/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a>・<a href="https://www.booking.com/hotel/jp/xing-ye-rizoto-omo7-xu-chuan.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a>・<a href="https://www.agoda.com/hoshino-resorts-omo7-asahikawa/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a></div></td><td class="r num">—</td><td class="r num" data-v="">—</td><td class="r num" data-v="">—</td><td data-v="0"><b>就是上車點</b><br><span class="small muted">第一站 7:20</span></td><td>旭川站 約 15 分<br><span class="small muted">1,144 m</span></td><td class="r" data-v="">—</td><td data-v="0"><span class="badge b-bad">各網站都訂不到</span></td></tr>
+    <tr class="hotel-more" id="hm-10" hidden><td colspan="9"><div class="hotel-more__body">
+      <figure class="map"><img src="maps/h10.jpg" alt="地圖：OMO7 旭川和 JR 旭川站" loading="lazy"><figcaption>飯店就是 455 號第一站（7:20）。藍色虛線：到 JR 旭川站 1,144 m、約 15 分。 © OpenStreetMap contributors</figcaption></figure>
+      <div>
+        <h4>怎麼走</h4>
+        <ul class="small"><li>455 號：第一站，去程 7:20 起，一定有位子；回程同站下車。</li><li>官網公告 2026-27 季有<b>住客專用的免費滑雪場接駁車</b>（在官網會員頁預約）；去哪些雪場、幾點，沒讀到。</li><li>JR 旭川站走約 15 分；旭川機場有直達巴士（約 50 分）。</li></ul>
+        <h4>各網站價格（整間雙床房、2 人、1/28–2/3 共 6 晚，2026-12-08 查）</h4>
+        <ul class="prices">
+          <li><a href="https://hoshinoresorts.com/ja/hotels/omo7asahikawa/">官網</a><span class="muted">—</span><span class="note">沒讀到價格和空房</span></li>
+          <li><a href="https://www.jalan.net/yad370482/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a><span class="muted">—</span><span class="note">1/27–1/31 都 ×</span></li>
+          <li><a href="https://www.booking.com/hotel/jp/xing-ye-rizoto-omo7-xu-chuan.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a><span class="muted">—</span><span class="note">6 晚連住沒有空房</span></li>
+          <li><a href="https://www.agoda.com/hoshino-resorts-omo7-asahikawa/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a><span class="muted">—</span><span class="note">Unavailable</span></li>
+          <li>樂天トラベル<span class="muted">—</span><span class="note">不在樂天上</span></li>
+        </ul>
+      </div>
+    </div></td></tr>
     </tbody>
   </table></div>
   <ul class="fine">
-    <li><b>房價</b>：2026-12-08 在樂天トラベル逐晚查的雙床房（兩人一間、含稅），「一晚最低價」是有房那幾晚各自最便宜的方案；只是查詢當下的價格，不是報價。Tabist 的 6 晚／人用 6 晚連住的總價。<b>空房</b>：只看樂天；「已滿」不一定代表飯店全滿，可以再查官網。OMO7 不在樂天上，這次沒查價格和空房。<b>評分</b>：樂天（滿分 5）。</li>
-    <li><b>步行</b>：用 OpenStreetMap 路網算的步行路線（每分鐘 80 m），下雪天請多抓幾分鐘。Tabist 的位置是用地址（一条通 6 丁目）定的，步行時間是大約。22 號站牌用旁邊的 Hotel Wing 位置代替。</li>
-    <li><b>排序</b>：價格區間用低價排序；沒查到的排在最後。<b>訂房連結</b>：樂天或官網，以及已經帶入日期和人數的 Booking.com 頁面；標「搜尋」的是 Booking.com 上搜尋飯店名稱的結果，請確認是同一間。</li>
+    <li><b>房價</b>：2026-12-08 在樂天トラベル（逐晚查）、じゃらん、Booking.com、Agoda 查的雙床房（兩人一間、含稅，Agoda 是未稅價），日期 1/28–2/3 共 6 晚。「一晚最低」是各網站裡最便宜的：樂天是有房那幾晚各自最便宜的方案，JKN 是 Booking.com 6 晚總價 ÷ 6。只是查詢當下的價格，不是報價。</li>
+    <li><b>空房</b>：badge 以樂天為準（JKN 不在樂天的 6 晚空房裡，以 Booking.com、じゃらん為準）；打開每一列可以看各網站。「已滿」不一定代表飯店全滿，可以再查官網。</li>
+    <li><b>評分</b>：樂天（滿分 5）；JKN 是じゃらん（滿分 5，20 則）。</li>
+    <li><b>步行</b>：OpenStreetMap 路網算的步行路線（每分鐘 80 m），下雪天請多抓幾分鐘。Tabist 用 Booking.com 上的座標，JKN 用地址；22 號站牌用旁邊的 Hotel Wing 位置代替。</li>
+    <li><b>排序</b>：價格區間用低價排序；沒查到的排在最後。</li>
   </ul>
 </section>
 
@@ -439,7 +633,7 @@
   <p class="lead">每一項要去哪裡訂、什麼時候訂。</p>
   <div class="sites">
     <div class="site"><div class="t">機票<span class="when">比價後，到航空公司官網訂</span></div><div class="links"><a href="https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20CTS%20on%202027-01-28%20through%202027-02-03">Google Flights</a>・<a href="https://www.skyscanner.com.tw/transport/flights/tpe/cts/270128/270203/">Skyscanner</a></div></div>
-    <div class="site"><div class="t">住宿<span class="when"><b>現在就訂</b></span></div><div class="links">推薦：<a href="https://travel.rakuten.co.jp/HOTEL/193231/193231.html">Tabist 旭川（樂天）</a>・<a href="https://www.booking.com/hotel/jp/tabist-asahikawa-station.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a><br>備案：<a href="https://travel.rakuten.co.jp/HOTEL/4652/4652.html">Hotel Crescent 旭川（樂天）</a></div></div>
+    <div class="site"><div class="t">住宿<span class="when"><b>現在就訂</b></span></div><div class="links">推薦 Tabist 旭川：<a href="https://travel.rakuten.co.jp/HOTEL/193231/193231.html">樂天</a>・<a href="https://www.jalan.net/yad375952/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a>・<a href="https://www.booking.com/hotel/jp/tabist-asahikawa-station.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a><br>預算內：Tabist JKN：<a href="https://www.booking.com/hotel/jp/min-bo-jkntuinbiru.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a>・<a href="https://www.jalan.net/yad340625/plan/?stayYear=2027&amp;stayMonth=1&amp;stayDay=28&amp;stayCount=6&amp;roomCount=1&amp;adultNum=2">じゃらん</a>・<a href="https://www.agoda.com/tabist-jkn-twin-hotel-h90431636/hotel/asahikawa-jp.html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1">Agoda</a></div></div>
     <div class="site"><div class="t">JR 新千歲機場⇄旭川<span class="when">特急全車指定席</span></div><div class="links"><a href="https://www.jrhokkaido.co.jp/">JR 北海道</a>・<a href="https://jr-group.jp/kamui-ryokin/">票價與「特急トクだ値」</a></div></div>
     <div class="site"><div class="t">道北巴士 455 號<span class="when"><b>不用預約</b>，上車付現</span></div><div class="links"><a href="https://www.kamui-skilinks.com/access/">時刻表與票價（神居官網）</a></div></div>
     <div class="site"><div class="t">雪票<span class="when">網路商店，隨時</span></div><div class="links"><a href="https://kamuiski.axess.shop/">網路商店（IC 卡一日券）</a>・<a href="https://www.kamui-skilinks.com/ticket/">票價頁</a></div></div>
@@ -448,14 +642,39 @@
   </div>
 </section>
 
-<section id="transport">
-  <h2><span class="n">06</span>交通細節</h2>
+<section id="maps">
+  <h2><span class="n">06</span>路線圖</h2>
+  <p class="lead">點地圖可以放大。© OpenStreetMap contributors；巴士路線是示意。每間飯店的步行圖在「住宿比較」裡點飯店打開。</p>
+  <figure class="map hero-map"><img src="maps/stops.jpg" alt="地圖：455 號在旭川市區的站牌和去程時間" loading="lazy"><figcaption><span class="dot red"></span><b>紅色虛線 = 455 號去程停靠順序</b>（示意，不是實際行車路線）：OMO7 7:20 → Crescent 7:21 → Art Hotels 7:23 → Toyo Hotel 7:24 → 旭川駅前 22 號 7:30 → 1条7丁目 7:33。回程在棕色的 1条昭和通下車，旁邊就是 Tabist。</figcaption></figure>
+  <div class="maps">
+    <figure class="map"><img src="maps/route.jpg" alt="地圖：455 號從旭川市區到 Kamui Ski Links" loading="lazy"><figcaption><b>455 號到雪場</b>：1条7丁目 7:33 → 神居 8:10，約 37 分，¥1,000。路線是 OpenStreetMap 開車路線（約 20.7 km），巴士實際走哪條路沒有確認。</figcaption></figure>
+    <figure class="map"><img src="maps/jr.jpg" alt="地圖：新千歲機場、札幌、旭川和神居的位置" loading="lazy"><figcaption><b>JR 新千歲機場 → 旭川</b>：快速 Airport 到札幌約 37 分，換特急 Lilac／Kamui 約 1 小時 25 分，¥6,340。直線示意，不是鐵路路線。</figcaption></figure>
+  </div>
+</section>
 
-  <div class="card">
+<section id="transport">
+  <h2><span class="n">07</span>交通細節</h2>
+  <p class="lead">先看每一段怎麼走、要多久、多少錢、要不要預約，下面是時刻表。以住 Tabist 為例。</p>
+  <div class="tbl"><table class="legs">
+    <thead><tr><th>段</th><th>怎麼去</th><th class="r">時間</th><th class="r">票價（每人）</th><th>預約</th></tr></thead>
+    <tbody>
+    <tr><td data-label="段"><b>台北 → 新千歲</b><br><span class="small muted">1/28</span></td><td data-label="怎麼去">直飛，選中午前後抵達的班機（CI130、BR116、JX850）</td><td class="r num" data-label="時間">—</td><td class="r num" data-label="票價">NT$10,000–21,000<br><span class="small muted">來回</span></td><td data-label="預約"><span class="badge b-warn">先訂</span><br><a href="https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20CTS%20on%202027-01-28%20through%202027-02-03">Google Flights</a></td></tr>
+    <tr><td data-label="段"><b>新千歲 → 旭川</b><br><span class="small muted">1/28</span></td><td data-label="怎麼去">快速 Airport 到札幌（約 37 分），換特急 Lilac／Kamui（約 1 小時 25 分）</td><td class="r num" data-label="時間">約 2 小時半</td><td class="r num" data-label="票價">¥6,340</td><td data-label="預約"><span class="badge b-warn">特急全車指定席</span><br><a href="https://www.jrhokkaido.co.jp/">JR 北海道</a>・<a href="https://jr-group.jp/kamui-ryokin/">トクだ値</a></td></tr>
+    <tr><td data-label="段"><b>旭川站 → Tabist</b><br><span class="small muted">1/28</span></td><td data-label="怎麼去">走路 605 m</td><td class="r num" data-label="時間">約 8 分</td><td class="r num" data-label="票價">—</td><td data-label="預約"><span class="badge b-mute">不用</span></td></tr>
+    <tr><td data-label="段"><b>Tabist → 神居</b><br><span class="small muted">1/29–2/2 每天</span></td><td data-label="怎麼去">走 143 m 到 1条7丁目，搭 455 號（8:03 班）</td><td class="r num" data-label="時間">2 分＋37 分</td><td class="r num" data-label="票價">¥1,000</td><td data-label="預約"><span class="badge b-ok">不用預約</span><br><a href="https://www.kamui-skilinks.com/access/">時刻表</a></td></tr>
+    <tr><td data-label="段"><b>神居 → Tabist</b><br><span class="small muted">1/29–2/2 每天</span></td><td data-label="怎麼去">455 號（16:20 班，末班 16:50），1条昭和通下車，走 57 m</td><td class="r num" data-label="時間">40 分＋1 分</td><td class="r num" data-label="票價">¥1,000</td><td data-label="預約"><span class="badge b-ok">不用預約</span><br><span class="small muted">上車付現金</span></td></tr>
+    <tr><td data-label="段"><b>旭川 → 新千歲</b><br><span class="small muted">2/3</span></td><td data-label="怎麼去">約 9 點出發，特急到札幌，換快速 Airport</td><td class="r num" data-label="時間">約 2 小時半</td><td class="r num" data-label="票價">¥6,340</td><td data-label="預約"><span class="badge b-warn">特急全車指定席</span><br><a href="https://www.jrhokkaido.co.jp/">JR 北海道</a></td></tr>
+    <tr><td data-label="段"><b>新千歲 → 台北</b><br><span class="small muted">2/3</span></td><td data-label="怎麼去">下午班機（CI131 14:40、BR115 15:20、JX851 15:20）</td><td class="r num" data-label="時間">—</td><td class="r num" data-label="票價">（含在來回機票）</td><td data-label="預約"><span class="badge b-mute">同去程</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="card" style="margin-top:16px">
     <h3 style="margin-top:0">道北巴士 455 號「快速サンタ・リンクス線」 <span class="badge b-ok">不用預約</span></h3>
-    <p class="small" style="margin:0 0 12px">2026/12/19（六）–2027/3/31（三），雪場營業日才開。單程大人 ¥1,000、兒童 ¥500。下面是 2026-27 官網時刻表，每天都一樣。去程 OMO7 到高砂台入口只能上車；回程高砂台入口到 Crescent 只能下車。22 號站牌在宮下通駅前大樓旁（Hotel Wing 附近）。</p>
-    <div class="tbl"><table>
-      <tr><th>去程：上車點</th><th class="r">1</th><th class="r">2</th><th class="r">3</th><th class="r">4</th><th class="r">5</th><th class="r">6</th><th class="r">7</th><th class="r">8</th></tr>
+    <p class="small" style="margin:0 0 12px">2026/12/19（六）–2027/3/31（三），雪場營業日才開。單程大人 ¥1,000、兒童 ¥500，下車時付。下面是 2026-27 官網時刻表，每天都一樣（每 30 分一班，各 8 班）。去程 OMO7 到高砂台入口只能上車；回程高砂台入口到 Crescent 只能下車。22 號站牌在宮下通駅前大樓旁（Hotel Wing 附近）。<a href="https://www.kamui-skilinks.com/access/">官網時刻表</a></p>
+    <div class="tbl"><table class="tt">
+      <caption>去程：旭川市區 → 神居（Tabist 搭 1条7丁目）</caption>
+      <thead><tr><th>上車點</th><th class="r">1</th><th class="r">2</th><th class="r">3</th><th class="r">4</th><th class="r">5</th><th class="r">6</th><th class="r">7</th><th class="r">8</th></tr></thead>
+      <tbody>
       <tr><td>OMO7 旭川</td><td class="r num">7:20</td><td class="r num">7:50</td><td class="r num">8:20</td><td class="r num">8:50</td><td class="r num">9:20</td><td class="r num">9:50</td><td class="r num">10:20</td><td class="r num">10:50</td></tr>
       <tr><td>Hotel Crescent 旭川</td><td class="r num">7:21</td><td class="r num">7:51</td><td class="r num">8:21</td><td class="r num">8:51</td><td class="r num">9:21</td><td class="r num">9:51</td><td class="r num">10:21</td><td class="r num">10:51</td></tr>
       <tr><td>Art Hotels 旭川</td><td class="r num">7:23</td><td class="r num">7:53</td><td class="r num">8:23</td><td class="r num">8:53</td><td class="r num">9:23</td><td class="r num">9:53</td><td class="r num">10:23</td><td class="r num">10:53</td></tr>
@@ -463,23 +682,27 @@
       <tr><td>旭川駅前（22 號）</td><td class="r num">7:30</td><td class="r num">8:00</td><td class="r num">8:30</td><td class="r num">9:00</td><td class="r num">9:30</td><td class="r num">10:00</td><td class="r num">10:30</td><td class="r num">11:00</td></tr>
       <tr class="top"><td><b>1条7丁目（11 號）</b></td><td class="r num">7:33</td><td class="r num"><b>8:03</b></td><td class="r num">8:33</td><td class="r num">9:03</td><td class="r num">9:33</td><td class="r num">10:03</td><td class="r num">10:33</td><td class="r num">11:03</td></tr>
       <tr class="total"><td>到神居</td><td class="r num">8:10</td><td class="r num">8:40</td><td class="r num">9:10</td><td class="r num">9:40</td><td class="r num">10:10</td><td class="r num">10:40</td><td class="r num">11:10</td><td class="r num">11:40</td></tr>
+      </tbody>
     </table></div>
-    <div class="tbl" style="margin-top:14px"><table>
-      <tr><th>回程：神居發車</th><th class="r">9</th><th class="r">10</th><th class="r">11</th><th class="r">12</th><th class="r">13</th><th class="r">14</th><th class="r">15</th><th class="r">16（末班）</th></tr>
-      <tr class="total"><td>神居</td><td class="r num">13:20</td><td class="r num">13:50</td><td class="r num">14:20</td><td class="r num">14:50</td><td class="r num">15:20</td><td class="r num">15:50</td><td class="r num"><b>16:20</b></td><td class="r num" style="color:var(--bad)">16:50</td></tr>
-      <tr><td>旭川駅前（22 號）</td><td class="r num">13:57</td><td class="r num">14:27</td><td class="r num">14:57</td><td class="r num">15:27</td><td class="r num">15:57</td><td class="r num">16:27</td><td class="r num">16:57</td><td class="r num">17:27</td></tr>
-      <tr class="top"><td><b>1条昭和通</b></td><td class="r num">14:00</td><td class="r num">14:30</td><td class="r num">15:00</td><td class="r num">15:30</td><td class="r num">16:00</td><td class="r num">16:30</td><td class="r num"><b>17:00</b></td><td class="r num">17:30</td></tr>
-      <tr><td>Art Hotels 旭川</td><td class="r num">14:02</td><td class="r num">14:32</td><td class="r num">15:02</td><td class="r num">15:32</td><td class="r num">16:02</td><td class="r num">16:32</td><td class="r num">17:02</td><td class="r num">17:32</td></tr>
-      <tr><td>旭川 Toyo Hotel</td><td class="r num">14:03</td><td class="r num">14:33</td><td class="r num">15:03</td><td class="r num">15:33</td><td class="r num">16:03</td><td class="r num">16:33</td><td class="r num">17:03</td><td class="r num">17:33</td></tr>
-      <tr><td>OMO7 旭川</td><td class="r num">14:05</td><td class="r num">14:35</td><td class="r num">15:05</td><td class="r num">15:35</td><td class="r num">16:05</td><td class="r num">16:35</td><td class="r num">17:05</td><td class="r num">17:35</td></tr>
-      <tr><td>Hotel Crescent 旭川</td><td class="r num">14:10</td><td class="r num">14:40</td><td class="r num">15:10</td><td class="r num">15:40</td><td class="r num">16:10</td><td class="r num">16:40</td><td class="r num">17:10</td><td class="r num">17:40</td></tr>
+    <div class="tbl" style="margin-top:14px"><table class="tt">
+      <caption>回程：神居 → 旭川市區（Tabist 在 1条昭和通下車；紅色是末班）</caption>
+      <thead><tr><th>站</th><th class="r">9</th><th class="r">10</th><th class="r">11</th><th class="r">12</th><th class="r">13</th><th class="r">14</th><th class="r">15</th><th class="r">16（末班）</th></tr></thead>
+      <tbody>
+      <tr class="total"><td>神居</td><td class="r num">13:20</td><td class="r num">13:50</td><td class="r num">14:20</td><td class="r num">14:50</td><td class="r num">15:20</td><td class="r num">15:50</td><td class="r num"><b>16:20</b></td><td class="r num last">16:50</td></tr>
+      <tr><td>旭川駅前（22 號）</td><td class="r num">13:57</td><td class="r num">14:27</td><td class="r num">14:57</td><td class="r num">15:27</td><td class="r num">15:57</td><td class="r num">16:27</td><td class="r num">16:57</td><td class="r num last">17:27</td></tr>
+      <tr class="top"><td><b>1条昭和通</b></td><td class="r num">14:00</td><td class="r num">14:30</td><td class="r num">15:00</td><td class="r num">15:30</td><td class="r num">16:00</td><td class="r num">16:30</td><td class="r num"><b>17:00</b></td><td class="r num last">17:30</td></tr>
+      <tr><td>Art Hotels 旭川</td><td class="r num">14:02</td><td class="r num">14:32</td><td class="r num">15:02</td><td class="r num">15:32</td><td class="r num">16:02</td><td class="r num">16:32</td><td class="r num">17:02</td><td class="r num last">17:32</td></tr>
+      <tr><td>旭川 Toyo Hotel</td><td class="r num">14:03</td><td class="r num">14:33</td><td class="r num">15:03</td><td class="r num">15:33</td><td class="r num">16:03</td><td class="r num">16:33</td><td class="r num">17:03</td><td class="r num last">17:33</td></tr>
+      <tr><td>OMO7 旭川</td><td class="r num">14:05</td><td class="r num">14:35</td><td class="r num">15:05</td><td class="r num">15:35</td><td class="r num">16:05</td><td class="r num">16:35</td><td class="r num">17:05</td><td class="r num last">17:35</td></tr>
+      <tr><td>Hotel Crescent 旭川</td><td class="r num">14:10</td><td class="r num">14:40</td><td class="r num">15:10</td><td class="r num">15:40</td><td class="r num">16:10</td><td class="r num">16:40</td><td class="r num">17:10</td><td class="r num last">17:40</td></tr>
+      </tbody>
     </table></div>
     <p class="fine">途中也停神居 4 条 1 丁目、高砂台入口、Santa Present Park，這份行程用不到。</p>
   </div>
 
   <div class="grid2" style="margin-top:14px">
     <div class="card">
-      <h3 style="margin-top:0">JR 新千歲機場⇄旭川</h3>
+      <h3 style="margin-top:0">JR 新千歲機場⇄旭川 <span class="badge b-warn">指定席</span></h3>
       <ul class="small">
         <li>快速 Airport 新千歲機場→札幌約 37 分，札幌→旭川特急「Lilac」「Kamui」約 1 小時 25 分，班次多。</li>
         <li>新千歲機場⇄旭川：運賃 ¥3,980＋指定席特急料金 ¥2,360＝<b>¥6,340</b>（單程）。札幌⇄旭川是 ¥5,440。</li>
@@ -488,18 +711,19 @@
       </ul>
     </div>
     <div class="card">
-      <h3 style="margin-top:0">雪場</h3>
+      <h3 style="margin-top:0">雪場和其他接駁</h3>
       <ul class="small">
         <li>營業 9:00–17:00，<b>沒有夜滑</b>。2026-27 預定 12 月上旬（未定）到 2027/3/31。</li>
         <li>纜車 1 條＋吊椅 5 條，26 條雪道，最長是從山頂下來約 4 km 的初級路線。</li>
         <li>另有付費接駁：旭川機場⇄雪場 ¥3,500（前一天 17:00 前預約）、札幌 MyStays Aspen⇄雪場 ¥2,000（2027/1/2–3/7，當天 6:00 前預約）。<a href="https://kamui-skilinks-shuttle.com/">接駁車預約</a></li>
+        <li>OMO7 旭川有住客專用的免費滑雪場接駁（官網公告，去哪些雪場、時間沒讀到）。</li>
       </ul>
     </div>
   </div>
 </section>
 
 <section id="trust">
-  <h2><span class="n">07</span>可信度</h2>
+  <h2><span class="n">08</span>可信度</h2>
   <p class="lead">哪些是官網確定的，哪些是估計，出發前要再確認什麼。</p>
   <div class="tbl"><table>
     <tr><th>項目</th><th>可信度</th><th>說明</th></tr>
@@ -507,19 +731,19 @@
     <tr><td>雪票、租借價格、營業時間</td><td><span class="badge b-ok">高</span></td><td>神居官網 2026-27，2026-12-08 讀取</td></tr>
     <tr><td>住宿稅</td><td><span class="badge b-ok">高</span></td><td>旭川市官網（2026/4/1 起）；房價每人每晚 ¥20,000 以上時是 ¥400</td></tr>
     <tr><td>JR 票價</td><td><span class="badge b-warn">中</span></td><td>jr-group.jp 票價表（2026 年 10 月）和 Ekitan 一致，不是 JR 北海道官網；買票時確認</td></tr>
-    <tr><td>步行時間</td><td><span class="badge b-warn">中</span></td><td>OpenStreetMap 路網估算；Tabist 的位置是用地址定的</td></tr>
+    <tr><td>步行時間、地圖</td><td><span class="badge b-warn">中</span></td><td>OpenStreetMap 路網估算；Tabist 用 Booking.com 的座標，JKN 和其他飯店用地址或地圖定位；巴士路線是示意</td></tr>
     <tr><td>雪場有沒有開、雪深</td><td><span class="badge b-warn">中</span></td><td>預定 12 月上旬開；查詢當天模型積雪 18 cm（估計，不是實測），出發前看官網</td></tr>
-    <tr><td>房價、空房</td><td><span class="badge b-warn">中</span>／<span class="badge b-bad">低</span></td><td>樂天 2026-12-08 的查詢結果，會變動</td></tr>
+    <tr><td>房價、空房</td><td><span class="badge b-warn">中</span>／<span class="badge b-bad">低</span></td><td>樂天、じゃらん、Booking.com、Agoda 2026-12-08 的查詢結果，會變動；Tabist 和 JKN 都只剩 1 間。Agoda 的 JKN 是未稅價。OMO7 官網、Tabist 的 Hotels.com 沒讀到</td></tr>
     <tr><td>台北⇄旭川沒有直飛</td><td><span class="badge b-warn">中</span></td><td>北海道新聞（虎航旭川線停飛）、北海道機場公司新聞稿（長榮包機 9–10 月）；沒查到 2027 年 1 月的定期班</td></tr>
     <tr><td>機票、班次</td><td><span class="badge b-bad">低</span></td><td>搜尋結果和第三方整理的班表，不是報價</td></tr>
     <tr><td>餐費</td><td><span class="badge b-bad">低</span></td><td>估計</td></tr>
-    <tr><td>巴士能不能刷 IC 卡、租借 2 日方案的裝備寄放、飯店取消規定</td><td><span class="badge b-mute">未確認</span></td><td>官網沒寫，現場或預約時確認</td></tr>
+    <tr><td>巴士能不能刷 IC 卡、租借 2 日方案的裝備寄放、飯店取消規定（樂天、じゃらん）</td><td><span class="badge b-mute">未確認</span></td><td>官網沒寫，現場或預約時確認</td></tr>
   </table></div>
 </section>
 
 <footer><b>出處</b><br>
   神居官網：<a href="https://www.kamui-skilinks.com/access/">交通（455 號時刻表、接駁車）</a>、<a href="https://www.kamui-skilinks.com/ticket/">票價</a>、<a href="https://www.kamui-skilinks.com/webshop/">IC 卡與網路商店</a>、<a href="https://www.kamui-skilinks.com/rental/">租借</a>。JR：<a href="https://jr-group.jp/kamui-ryokin/">特急 Kamui／Lilac 票價表</a>、<a href="https://ekitan.com/zh-tw/article/lilac">Ekitan Lilac</a>、<a href="https://www.jrhokkaido.co.jp/">JR 北海道</a>。旭川直飛：<a href="https://www.hokkaido-np.co.jp/article/1273754/">北海道新聞</a>、<a href="https://www.hokkaido-airports.com/ja/corporate/pressrelease/assets/docs/260810_Release_HAP.pdf">北海道機場公司新聞稿</a>。<br>
-  房價、空房、評分：樂天トラベル（2026-12-08）。住宿稅：<a href="https://www.city.asahikawa.hokkaido.jp/kankou/2300/d082270_d/fil/shukuhakuzei_about.pdf">旭川市宿泊税</a>。步行路線：OpenStreetMap，routing.openstreetmap.de 計算；地址定位：國土地理院。<a href="https://yennj12.js.org/SnowInfo/resort/kamui-ski-links/">SnowInfo 神居</a>
+  房價、空房、評分：樂天トラベル、じゃらん、Booking.com、Agoda（2026-12-08）；OMO7：<a href="https://hoshinoresorts.com/ja/hotels/omo7asahikawa/">星野集團官網</a>。住宿稅：<a href="https://www.city.asahikawa.hokkaido.jp/kankou/2300/d082270_d/fil/shukuhakuzei_about.pdf">旭川市宿泊税</a>。地圖和步行路線：© OpenStreetMap contributors，routing.openstreetmap.de 計算；地址定位：國土地理院、Photon。<a href="https://yennj12.js.org/SnowInfo/resort/kamui-ski-links/">SnowInfo 神居</a>
 </footer>
 
 </main>
@@ -616,13 +840,38 @@
         const dir = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
         heads.forEach((h) => h.dataset.sort && h.setAttribute('aria-sort', 'none'));
         th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
-        const rows = [...table.tBodies[0].rows].map((r, j) => ({ r, v: value(r, i), j }));
+        const rows = [...table.tBodies[0].rows].filter((r) => !r.classList.contains('hotel-more')).map((r, j) => ({ r, v: value(r, i), j }));
         rows.sort((a, b) => (a.v === null) - (b.v === null)
           || (a.v === null ? 0 : dir * (typeof a.v === 'string' ? a.v.localeCompare(b.v) : a.v - b.v))
           || a.j - b.j);
-        table.tBodies[0].append(...rows.map((x) => x.r));
+        // A hotel's open-able row (tr.hotel-more) moves with it.
+        table.tBodies[0].append(...rows.flatMap(({ r }) => (r.nextElementSibling?.classList.contains('hotel-more') ? [r, r.nextElementSibling] : [r])));
       });
     });
+  });
+
+  // Hotel rows: click the row or its name to open the row below (map, getting around, prices).
+  // The open row is as wide as the visible part of the table, so on a wide or scrolled table
+  // the map and the prices stay in view.
+  const fit = (body) => {
+    const box = body.closest('.tbl');
+    if (box) body.style.width = `${box.clientWidth - 24}px`;
+  };
+  addEventListener('resize', () => document.querySelectorAll('tr.hotel-more:not([hidden]) .hotel-more__body').forEach(fit));
+  document.querySelectorAll('tr.hotel-more').forEach((more) => {
+    const row = more.previousElementSibling;
+    const btn = row?.querySelector('button.more');
+    if (!btn) return;
+    const toggle = () => {
+      const open = more.hidden;
+      more.hidden = !open;
+      const body = more.querySelector('.hotel-more__body');
+      if (open && body) fit(body);
+      btn.setAttribute('aria-expanded', String(open));
+      row.classList.toggle('open', open);
+    };
+    btn.addEventListener('click', toggle);
+    row.addEventListener('click', (e) => { if (!e.target.closest('a, button')) toggle(); });
   });
 
   // Print with "What changed" open.

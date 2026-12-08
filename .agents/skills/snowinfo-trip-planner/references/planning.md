@@ -184,12 +184,18 @@ order. Each step names:
 - **the deadline** (count it from the trip date, such as "10 days before,
   18:00") and the **cancellation fees**.
 
-**Every hotel** in the comparison gets two links: its official booking page and
-one booking site (Booking.com or Agoda) with the dates and guests in the URL.
-Find the hotel's own page with a web search (`booking.com/hotel/jp/<name>.html`);
+**Every hotel** in the comparison is checked on the main booking services,
+not only one: its official site, Rakuten Travel, Jalan, Booking.com and Agoda
+(Expedia and Trip.com when they list it). For each, give the price for the
+room and the dates, whether every night is free, and the link with the dates
+and guests in it. Find each hotel's own page on a site with a web search
+(`booking.com/hotel/jp/<name>.html`, `agoda.com/<name>/hotel/<city>-jp.html`);
 if there is none, link a search for its name instead
 (`https://www.booking.com/searchresults.html?ss=<name>&checkin=…&checkout=…&group_adults=2&no_rooms=1`).
-Never guess a page address.
+Never guess a page address. Many of these sites block scripts: where you
+could not read a price, link the site and say so; never fill the gap with
+another site's price. The hotel table shows the lowest price found and its
+site; the hotel's row opens to the price on each site.
 
 **Every bus** that needs booking gets its booking page wherever the plan
 mentions it: the checklist, the day it is used, the transport section and the
@@ -258,7 +264,17 @@ language, fill every `{{...}}` and delete the blocks you don't need. It gives:
   this", with a menu that follows the page;
 - a hotel table the reader can sort by clicking a header (price, room size,
   walk to the bus, rating, nights free). A range sorts by its low end; give a
-  cell `data-v` to sort by something else, and `data-v=""` when it is not known;
+  cell `data-v` to sort by something else, and `data-v=""` when it is not known.
+  Clicking a hotel opens the row below it: its walk map, how to get to the bus,
+  the station and the airport, and the price on each booking site;
+- maps drawn with `scripts/plan-maps.mjs` (OpenStreetMap, routed walks with
+  their distance and minutes): one per hotel, for its row, and route maps
+  (stops in town, the bus or train to the resort) for the "Route maps" section.
+  Run it from a checkout with Playwright installed; it prints the walk times to
+  quote. Keep the images next to the plan (`maps/`);
+- a transport section that starts with one table of every leg of the trip
+  (leg, how, time, fare, booking), then a card per bus or train with its
+  timetable as a table (stops down, runs across, the last run in red);
 - black as the main colour, red, orange and green only for status; a light /
   dark button; layouts for phones and for A4 print.
 

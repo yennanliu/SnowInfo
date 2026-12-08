@@ -132,6 +132,13 @@
   tr.top td { background: var(--soft); }
   tr.total td { font-weight: 700; color: var(--ink); border-top: 1px solid var(--ink); border-bottom: 0; }
   .hotel-name { font-weight: 600; color: var(--ink); }
+  /* Sortable tables: the header buttons sort the rows. */
+  table.sortable th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; white-space: nowrap; }
+  table.sortable th button::after { content: '↕'; margin-left: 4px; opacity: .35; }
+  table.sortable th[aria-sort="ascending"] button::after { content: '↑'; opacity: 1; }
+  table.sortable th[aria-sort="descending"] button::after { content: '↓'; opacity: 1; }
+  table.sortable th[aria-sort="ascending"], table.sortable th[aria-sort="descending"] { color: var(--ink); }
+  .book { margin-top: 4px; font-size: 12px; font-weight: 400; }
   .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
   .fine b { color: var(--text); }
 
@@ -237,6 +244,8 @@
     .pb { break-before: page; }
     table { font-size: 8.6pt; } th, td { padding: 5px 7px; }
     .tbl { overflow: visible; }
+    table.sortable th button::after { content: none; }
+    table.sortable thead { display: table-row-group; }
     .stat .v { font-size: 14pt; }
     .todo { padding: 10px 0; }
     .todo .title { text-decoration: none !important; } .todo.done { opacity: 1; }
@@ -374,13 +383,19 @@
 <!-- ============ Hotels ============ -->
 <section id="hotels">
   <h2><span class="n">04</span>{{Hotels}}</h2>
-  <p class="lead">{{How they are sorted. Grey rows are full on some nights.}}</p>
+  <p class="lead">{{How they are sorted. Click a column header to sort. Grey rows are full on some nights.}}</p>
   <p class="swipe small muted">{{← Swipe the table →}}</p>
-  <!-- .wide scrolls sideways on phones. tr.top = the pick; tr.off = full on some nights. -->
-  <div class="tbl wide"><table>
-    <tr><th>#</th><th>{{Hotel}}</th><th class="r">{{Room}}</th><th class="r">{{Night (room)}}</th><th class="r">{{Trip / person}}</th><th>{{To the ski bus}}</th><th>{{To the station}}</th><th class="r">{{Rating}}</th><th>{{Rooms}}</th></tr>
-    <tr class="top"><td>1</td><td><span class="hotel-name">{{Hotel A}}</span> <span class="badge b-brand">{{Pick}}</span></td><td class="r num">{{24 m²}}</td><td class="r num">{{¥26,600–40,000}}</td><td class="r num">{{45,400–53,900}}</td><td><b>{{Is the stop}}</b><br><span class="dot red"></span>{{Red 1, 7:55}}</td><td>{{JR Sapporo, 11 min walk}}</td><td class="r">{{4.1}}</td><td><span class="badge b-ok">{{All nights free}}</span></td></tr>
-    <tr class="off"><td>2</td><td><span class="hotel-name">{{Hotel C}}</span></td><td class="r num">{{…}}</td><td class="r num">{{…}}</td><td class="r num">{{…}}</td><td>{{…}}</td><td>{{…}}</td><td class="r">{{…}}</td><td><span class="badge b-bad">{{Full 1/28, 1/29}}</span></td></tr>
+  <!-- .wide scrolls sideways on phones. tr.top = the pick; tr.off = full on some nights.
+       .sortable: a header with data-sort ("num" or "text") sorts the rows when clicked. A range
+       sorts by its first (low) number; give a cell data-v to sort by something else (walk minutes,
+       nights free), and leave data-v="" for "not known" so it goes last.
+       Under each name: the official booking page, then Booking.com or Agoda with the dates in the URL. -->
+  <div class="tbl wide"><table class="sortable">
+    <thead><tr><th class="r" data-sort="num">#</th><th data-sort="text">{{Hotel}}</th><th class="r" data-sort="num">{{Room}}</th><th class="r" data-sort="num">{{Night (room)}}</th><th class="r" data-sort="num">{{Trip / person}}</th><th data-sort="num">{{To the ski bus}}</th><th>{{To the station}}</th><th class="r" data-sort="num">{{Rating}}</th><th data-sort="num">{{Rooms}}</th></tr></thead>
+    <tbody>
+    <tr class="top"><td>1</td><td><span class="hotel-name">{{Hotel A}}</span> <span class="badge b-brand">{{Pick}}</span><div class="book"><a href="{{https://official booking page}}">{{Official}}</a>・<a href="{{https://www.booking.com/hotel/jp/…html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1}}">Booking.com</a></div></td><td class="r num">{{24 m²}}</td><td class="r num">{{¥26,600–40,000}}</td><td class="r num">{{45,400–53,900}}</td><td data-v="{{0 (walk minutes)}}"><b>{{Is the stop}}</b><br><span class="dot red"></span>{{Red 1, 7:55}}</td><td>{{JR Sapporo, 11 min walk}}</td><td class="r">{{4.1}}</td><td data-v="{{6 (nights free)}}"><span class="badge b-ok">{{All nights free}}</span></td></tr>
+    <tr class="off"><td>2</td><td><span class="hotel-name">{{Hotel C}}</span></td><td class="r num">{{…}}</td><td class="r num">{{…}}</td><td class="r num">{{…}}</td><td>{{…}}</td><td>{{…}}</td><td class="r">{{…}}</td><td data-v="{{4}}"><span class="badge b-bad">{{Full 1/28, 1/29}}</span></td></tr>
+    </tbody>
   </table></div>
   <ul class="fine"><li><b>{{Prices}}</b>: {{site, date, room type; not a quote.}}</li><li><b>{{Rooms}}</b>: {{which site, and that "full" there may not mean full.}}</li></ul>
 </section>
@@ -508,6 +523,37 @@
     if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${e.target.id}`));
   }), { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('#summary, main section').forEach((s) => io.observe(s));
+
+  // Sortable tables: click a header to sort, click again to reverse. A cell's data-v,
+  // if set, is what it sorts by; otherwise its first number. Empty values go last.
+  document.querySelectorAll('table.sortable').forEach((table) => {
+    const heads = [...table.tHead.rows[0].cells];
+    const value = (row, i) => {
+      const cell = row.cells[i];
+      const raw = cell.dataset.v ?? cell.textContent;
+      if (heads[i].dataset.sort === 'text') return raw.trim();
+      const n = raw.replace(/,/g, '').match(/\d+(\.\d+)?/);
+      return n ? Number(n[0]) : null;
+    };
+    heads.forEach((th, i) => {
+      if (!th.dataset.sort) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.append(...th.childNodes);
+      th.append(btn);
+      th.setAttribute('aria-sort', 'none');
+      btn.addEventListener('click', () => {
+        const dir = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+        heads.forEach((h) => h.dataset.sort && h.setAttribute('aria-sort', 'none'));
+        th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+        const rows = [...table.tBodies[0].rows].map((r, j) => ({ r, v: value(r, i), j }));
+        rows.sort((a, b) => (a.v === null) - (b.v === null)
+          || (a.v === null ? 0 : dir * (typeof a.v === 'string' ? a.v.localeCompare(b.v) : a.v - b.v))
+          || a.j - b.j);
+        table.tBodies[0].append(...rows.map((x) => x.r));
+      });
+    });
+  });
 
   // Print with "What changed" open.
   addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => { d.dataset.was = d.open; d.open = true; }));

@@ -9,7 +9,10 @@
  * errors. After 3 resorts in a row fail the run stops, since the API is then
  * unreachable rather than one resort broken. The run exits with an error when it
  * had resorts to do but saved none, so a broken job shows up as a failed run.
- * Files are for one season and are redone when the next season starts.
+ * Requests go over IPv4 with a 30 s connect timeout (NORMALS_IP_FAMILY=0 for
+ * either family, 6 for IPv6): from GitHub Actions, Node's fetch timed out
+ * connecting to the archive host. Files are for one season and are redone when
+ * the next season starts.
  *
  *   npm run normals                      # next 25 resorts that need it
  *   npm run normals -- --max 5 furano    # just these
@@ -22,6 +25,7 @@ import { computeNormals, historyUrl, seasonStartYear, type HistoryResponse } fro
 import { rowToResort } from '../src/data/resortList';
 import { errorDetail, fetchWithRetry } from './fetchRetry';
 import { loadResortList } from './loadResortList';
+import { nodeFetch } from './nodeFetch';
 
 const path = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const DIR = path('public/data/normals/');
@@ -35,6 +39,9 @@ const flag = (name: string, fallback: number) => {
 const max = flag('max', 25);
 const pauseMs = flag('pause', 4000);
 const only = new Set(args);
+const family = Number(process.env.NORMALS_IP_FAMILY ?? 4);
+if (![0, 4, 6].includes(family)) throw new Error(`NORMALS_IP_FAMILY must be 0, 4 or 6, not ${process.env.NORMALS_IP_FAMILY}`);
+const fetchFn = nodeFetch({ family: family as 0 | 4 | 6, connectTimeoutMs: 30_000 });
 
 const resorts = loadResortList().rows.map(rowToResort).filter((r) => !only.size || only.has(r.id));
 const season = seasonStartYear(todayInJapan(new Date()));
@@ -54,7 +61,7 @@ class RateLimited extends Error {}
 async function history(lat: number, lon: number): Promise<HistoryResponse> {
   const merged: HistoryResponse = { daily: { time: [], snowfall_sum: [], temperature_2m_max: [], temperature_2m_min: [] } };
   for (const [from, to] of seasonRanges(season)) {
-    const res = await fetchWithRetry(historyUrl({ lat, lon }, from, to), { log: (m) => console.warn(`  ${from}..${to}: ${m}`) });
+    const res = await fetchWithRetry(historyUrl({ lat, lon }, from, to), { fetchFn, log: (m) => console.warn(`  ${from}..${to}: ${m}`) });
     if (res.status === 429) throw new RateLimited(await res.text());
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${from}..${to}`);
     const d = ((await res.json()) as HistoryResponse).daily;

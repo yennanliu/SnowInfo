@@ -10,6 +10,13 @@ on:
   schedule:
     - cron: '43 19 * * *' # 04:43 JST, away from the 3-hourly weather runs
   workflow_dispatch:
+    inputs:
+      max:
+        description: Resorts to fill in this run
+        default: '25'
+      ip_family:
+        description: 'Address family for Open-Meteo: 4, 6 or 0 (either)'
+        default: '4'
 
 permissions:
   contents: write
@@ -29,7 +36,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run normals -- --max 25
+      - run: npm run normals -- --max "${{ inputs.max || '25' }}"
+        env:
+          NORMALS_IP_FAMILY: ${{ inputs.ip_family || '4' }}
       - name: Commit and push if changed
         # A manual run on another branch is a dry run: it must not push that branch to main.
         if: github.ref == 'refs/heads/main'

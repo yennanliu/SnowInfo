@@ -236,9 +236,25 @@ at each. `split` shares an item between people, such as a twin room
 (`"split": 2`), so the table stays per person. Put the exchange rate, its source and date
 in the plan.
 
-**PDF**: if the user wants a PDF, write the plan as HTML with print CSS (A4
-page, a CJK font such as PingFang TC or Noto Sans TC, tables that do not split
-a row), then print it with headless Chrome. Links stay clickable:
+**HTML page**: when the user wants a page or a PDF, start from
+`templates/trip-plan.html`. Copy it next to the plan, set `lang` to the user's
+language, fill every `{{...}}` and delete the blocks you don't need. It gives:
+
+- the answer first: verdict, four key figures, a budget bar per option and the
+  pick next to the alternative;
+- a booking checklist the user can tick (saved in their browser), a day-by-day
+  list, the cost table, hotels, booking sites, maps, transport and "How sure is
+  this", with a menu that follows the page;
+- black as the main colour, red, orange and green only for status; a light /
+  dark button; layouts for phones and for A4 print.
+
+Keep its rules: one file with no web fonts or CDN, numbers from
+`scripts/costs.mjs`, budget-bar positions worked out as the comment above the
+bars says, and a "What changed" box for each new version.
+
+**PDF**: print the HTML with headless Chrome (the template already has the A4
+print CSS: a CJK font, rows that do not split, light colours). Links stay
+clickable:
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<!--
+  SnowInfo trip plan template. Copy it next to the plan, fill every {{...}}, delete the
+  blocks you don't need, and keep the section ids (the menu links to them).
+  - lang: the user's language (en or zh-TW); it picks the words the script shows.
+  - One self-contained file: no web fonts, no CDN. Map images sit next to it.
+  - Light and dark: the menu button switches them; print and PDF are always light.
+  - PDF: print with headless Chrome (references/planning.md, "PDF").
+-->
+<html lang="{{en | zh-TW}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Resort}} {{N}}-day ski trip ({{dates}})</title>
+<script>
+  // Theme before first paint: saved choice, else the system setting.
+  (() => { const t = localStorage.getItem('plan-theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (t === 'dark') document.documentElement.classList.add('dark'); })();
+</script>
+<style>
+  :root {
+    --bg: #ffffff; --card: #ffffff; --soft: #f5f5f4; --ink: #0a0a0a; --text: #262626; --muted: #737373; --line: #e7e5e4;
+    --brand: #0a0a0a; --brand-ink: #ffffff; --brand-soft: #f5f5f4;
+    --ok: #15803d; --ok-soft: #ecfdf3; --warn: #b45309; --warn-soft: #fffbeb; --bad: #b91c1c; --bad-soft: #fef2f2;
+    --red: #d6453d; --purple: #7b4fc9; --radius: 12px;
+  }
+  /* Dark theme: html.dark, set by the toggle (or the system setting on first visit). Screen only; print stays light. */
+  @media screen {
+    :root.dark {
+      --bg: #0a0a0a; --card: #141414; --soft: #1c1c1c; --ink: #fafafa; --text: #e5e5e5; --muted: #a3a3a3; --line: #262626;
+      --brand: #fafafa; --brand-ink: #0a0a0a; --brand-soft: #1c1c1c;
+      --ok: #4ade80; --ok-soft: #10251a; --warn: #fbbf24; --warn-soft: #2a2110; --bad: #f87171; --bad-soft: #2c1414;
+    }
+    :root.dark .map img { filter: brightness(.9); }
+    :root.dark { color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.7 "PingFang TC", "Noto Sans TC", "Heiti TC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; letter-spacing: .01em; }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  a:hover { text-decoration-color: var(--ink); }
+  b, strong { font-weight: 600; color: var(--ink); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Nav */
+  nav.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+  nav.toc .links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+  .theme { flex: none; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .theme:hover { border-color: var(--ink); }
+  .theme svg { width: 15px; height: 15px; }
+  .theme .sun { display: none; } :root.dark .theme .sun { display: block; } :root.dark .theme .moon { display: none; }
+  nav.toc a { flex: none; font-size: 13.5px; color: var(--muted); padding: 5px 12px; border-radius: 999px; text-decoration: none; }
+  nav.toc a:hover { color: var(--ink); }
+  nav.toc a.on { background: var(--brand); color: var(--brand-ink); }
+
+  /* Header */
+  header.hero { padding: 56px 0 28px; }
+  .hero .kicker { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--muted); }
+  .hero h1 { font-size: 40px; line-height: 1.15; margin: 10px 0 18px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; color: var(--muted); font-size: 14px; }
+
+  /* Sections */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  section { margin: 64px 0; }
+  section > h2 { font-size: 24px; letter-spacing: -.01em; margin: 0 0 6px; color: var(--ink); display: flex; align-items: baseline; gap: 12px; }
+  section > h2 .n { font-size: 15px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 22px; }
+  section > .lead { color: var(--muted); margin: 0 0 20px; font-size: 14.5px; }
+  h3 { font-size: 16px; margin: 22px 0 10px; color: var(--ink); }
+  .muted { color: var(--muted); } .small { font-size: 13.5px; }
+  ul { padding-left: 18px; margin: 6px 0; } li { margin: 4px 0; } li::marker { color: var(--muted); }
+
+  /* Summary */
+  .summary { padding: 28px; }
+  .verdict { font-size: 18px; line-height: 1.75; margin: 0 0 24px; color: var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 26px; }
+  .stat { background: var(--card); padding: 14px 16px; }
+  .stat .k { font-size: 12.5px; color: var(--muted); }
+  .stat .v { font-size: 22px; font-weight: 700; line-height: 1.35; margin-top: 4px; color: var(--ink); letter-spacing: -.01em; }
+  .stat .s { font-size: 12.5px; color: var(--muted); }
+  .stat.warn .v { color: var(--bad); }
+
+  .budget { margin: 8px 0 26px; }
+  .budget .row { display: grid; grid-template-columns: 120px 1fr 120px; align-items: center; gap: 14px; margin: 12px 0; font-size: 13.5px; }
+  .budget .row .num { text-align: right; color: var(--muted); }
+  .track { position: relative; height: 8px; background: var(--soft); border-radius: 999px; }
+  .track .range { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+  /* --in: the share of the bar inside the budget; the rest is red. */
+  .track .range { background: linear-gradient(90deg, var(--ink) 0 var(--in, 100%), var(--bad) var(--in, 100%) 100%); }
+  .track .limit { position: absolute; top: -7px; bottom: -7px; width: 0; border-left: 1.5px dashed var(--muted); }
+  .row:first-child .track .limit::after { content: attr(data-label); position: absolute; top: -20px; left: 0; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .axis { display: grid; grid-template-columns: 120px 1fr 120px; gap: 14px; font-size: 11px; color: var(--muted); }
+  .axis div:nth-child(2) { display: flex; justify-content: space-between; }
+  .budget-key { display: flex; gap: 18px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .budget-key i { display: inline-block; width: 14px; height: 6px; border-radius: 999px; margin-right: 6px; vertical-align: 2px; }
+
+  .picks { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+  .pick { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .pick.main { border: 1.5px solid var(--ink); }
+  .pick h3 { margin: 8px 0 6px; font-size: 17px; }
+  .pick ul { margin: 0; font-size: 14px; }
+
+  /* Badges */
+  .badge { display: inline-block; font-size: 12px; font-weight: 500; padding: 1px 9px; border-radius: 999px; line-height: 1.7; white-space: nowrap; vertical-align: 1px; border: 1px solid var(--line); color: var(--text); background: var(--card); }
+  .b-brand { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .b-mute { color: var(--muted); }
+  .b-ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+  .b-warn { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+  .b-bad { color: var(--bad); background: var(--bad-soft); border-color: transparent; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .dot.red { background: var(--red); } .dot.purple { background: var(--purple); }
+
+  /* Callouts */
+  details.changes { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+  details.changes summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink); list-style: none; }
+  details.changes summary::-webkit-details-marker { display: none; }
+  details.changes summary::after { content: "＋"; margin-left: 8px; color: var(--muted); }
+  details.changes[open] summary::after { content: "－"; }
+  details.changes h4 { margin: 14px 0 4px; font-size: 13.5px; color: var(--ink); }
+  details.changes .small, details.changes ul { color: var(--text); }
+  .note { border-left: 2px solid var(--warn); background: var(--warn-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 13.5px; margin-top: 10px; }
+
+  /* Tables */
+  .tbl { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; border-bottom: 1px solid var(--ink); }
+  td.r, th.r { text-align: right; }
+  tr.off td { color: var(--muted); }
+  tr.off .hotel-name { color: var(--muted); font-weight: 500; }
+  tr.top td { background: var(--soft); }
+  tr.total td { font-weight: 700; color: var(--ink); border-top: 1px solid var(--ink); border-bottom: 0; }
+  .hotel-name { font-weight: 600; color: var(--ink); }
+  .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .fine b { color: var(--text); }
+
+  /* Sites */
+  .sites { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+  .site { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .site .t { font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .site .when { font-size: 12.5px; color: var(--muted); font-weight: 400; text-align: right; }
+  .site .links { margin-top: 4px; font-size: 14px; }
+
+  /* Checklist */
+  .progress { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+  .progress .bar { flex: 1; height: 4px; background: var(--soft); border-radius: 999px; overflow: hidden; }
+  .progress .bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .3s; }
+  .todo { display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 16px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); transition: opacity .2s; }
+  .todo:last-child { border-bottom: 1px solid var(--line); }
+  .todo input { appearance: none; width: 20px; height: 20px; margin: 3px 0 0; border: 1.5px solid var(--muted); border-radius: 6px; cursor: pointer; display: grid; place-items: center; }
+  .todo input:checked { background: var(--ink); border-color: var(--ink); }
+  .todo input:checked::after { content: ""; width: 5px; height: 10px; border: solid var(--bg); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+  .todo .title { font-weight: 600; font-size: 16px; color: var(--ink); }
+  .todo .what { font-size: 14px; margin-top: 2px; }
+  .todo .price { text-align: right; font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .todo .due { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; margin-top: 6px; align-items: center; }
+  .todo.done { opacity: .45; }
+  .todo.done .title { text-decoration: line-through; }
+
+  /* Cost */
+  .stack { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 4px 0 10px; gap: 2px; }
+  .stack span { display: block; height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .c1 { background: #0a0a0a; } .c2 { background: #404040; } :root.dark .c3 { background: #737373; } :root.dark .c4 { background: #a3a3a3; } .c5 { background: #c4c4c4; } .c6 { background: #e0e0e0; }
+  @media screen { :root.dark .c1 { background: #fafafa; } :root.dark .c2 { background: #c4c4c4; } :root.dark .c3 { background: #a3a3a3; } :root.dark .c4 { background: #737373; } :root.dark .c5 { background: #525252; } :root.dark .c6 { background: #3a3a3a; } }
+
+  /* Timeline */
+  .timeline { position: relative; }
+  .day { display: grid; grid-template-columns: 112px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .day:last-child { border-bottom: 1px solid var(--line); }
+  .day .date { font-weight: 700; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .day .dn { font-size: 12.5px; color: var(--muted); }
+  .day .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .day .body { font-size: 14.5px; }
+
+  /* Maps */
+  .map img { width: 100%; display: block; border-radius: 8px; cursor: zoom-in; border: 1px solid var(--line); }
+  .maps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 24px; }
+  .map { margin: 0; }
+  .hero-map { margin: 0 0 28px; }
+  .map figcaption { font-size: 13.5px; padding: 10px 2px 0; color: var(--text); }
+  dialog.lb { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  dialog.lb::backdrop { background: rgba(0,0,0,.88); }
+  dialog.lb img { max-width: 96vw; max-height: 90vh; display: block; border-radius: 6px; }
+  dialog.lb p { color: #e5e5e5; text-align: center; margin: 10px 0 0; font-size: 14px; }
+
+  /* Timetables */
+  .times { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .times span.last { color: var(--bad); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  footer { border-top: 1px solid var(--line); margin: 64px 0 80px; padding-top: 20px; font-size: 13px; color: var(--muted); line-height: 1.9; }
+  footer a { color: var(--muted); }
+  .fab { position: fixed; right: 24px; bottom: 24px; z-index: 20; border: 0; border-radius: 999px; padding: 11px 20px; font: inherit; font-size: 14px; font-weight: 600; color: var(--brand-ink); background: var(--brand); box-shadow: 0 8px 24px rgba(0,0,0,.18); cursor: pointer; }
+
+  @media screen and (max-width: 760px) {
+    body { font-size: 14.5px; }
+    .wrap { padding: 0 18px; }
+    header.hero { padding: 36px 0 20px; }
+    .hero h1 { font-size: 30px; }
+    .hero .meta { flex-direction: column; gap: 2px; }
+    .summary { padding: 20px; }
+    .verdict { font-size: 16.5px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .picks, .sites, .maps, .grid2 { grid-template-columns: 1fr; }
+    .budget .row, .axis { grid-template-columns: 84px 1fr; }
+    .budget .row .num, .axis div:nth-child(3) { display: none; }
+    .todo { grid-template-columns: 26px 1fr; }
+    .todo .price { grid-column: 2; text-align: left; }
+    .todo .due { grid-column: 2; }
+    .day { grid-template-columns: 1fr; gap: 6px; }
+    .day .dn { display: inline; margin-left: 8px; }
+    section { margin: 48px 0; }
+    .yen { display: none; }
+    .tbl.wide table { min-width: 860px; }
+    .swipe { display: block !important; margin: 0 0 6px; }
+    .fab { padding: 12px 14px; } .fab span { display: none; }
+  }
+  .swipe { display: none; }
+  .tbl.wide td:nth-child(2) { min-width: 150px; }
+
+  /* Print / PDF */
+  @page { size: A4; margin: 14mm 12mm; }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --soft: #f4f4f4; --ink: #000; --text: #1a1a1a; --muted: #666; --line: #ddd; --brand: #000; --brand-ink: #fff; }
+    body { font-size: 9.6pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    nav.toc, .fab, dialog, .swipe { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    header.hero { padding: 0 0 14px; }
+    .hero h1 { font-size: 22pt; margin: 4px 0 8px; }
+    .summary { padding: 16px 18px; }
+    section { margin: 26px 0; }
+    section > h2 { font-size: 15pt; break-after: avoid; }
+    .card, .todo, .day, .map, .site, tr, .pick, .stat, .stats { break-inside: avoid; }
+    .pb { break-before: page; }
+    table { font-size: 8.6pt; } th, td { padding: 5px 7px; }
+    .tbl { overflow: visible; }
+    .stat .v { font-size: 14pt; }
+    .todo { padding: 10px 0; }
+    .todo .title { text-decoration: none !important; } .todo.done { opacity: 1; }
+    .todo input:checked { background: none; } .todo input:checked::after { display: none; }
+    .map img { cursor: auto; }
+    footer { margin: 30px 0 0; }
+  }
+</style>
+</head>
+<body data-start="{{YYYY-MM-DD first day of the trip}}" data-checked="{{YYYY-MM-DD the day facts were checked}}">
+
+<!-- Menu: one link per section you keep. The button switches light and dark. -->
+<nav class="toc" aria-label="{{Contents}}">
+  <div class="wrap">
+    <div class="links"><a href="#summary">{{Overview}}</a><a href="#todo">{{Booking checklist}}</a><a href="#days">{{Day by day}}</a><a href="#cost">{{Costs}}</a><a href="#hotels">{{Hotels}}</a><a href="#sites">{{Where to book}}</a><a href="#maps">{{Maps}}</a><a href="#transport">{{Transport}}</a><a href="#trust">{{How sure is this}}</a></div>
+    <button class="theme" type="button" id="theme" aria-label="Light / dark">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span id="theme-label"></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">{{RESORT IN CAPITALS}} · {{plan}} v{{N}}</div>
+    <h1>{{Resort}} {{N}}-day ski trip</h1>
+    <div class="meta">
+      <span>{{2027/1/28 (Thu) – 2/3 (Wed)}}</span>
+      <span>{{2 people, twin room · 6 nights}}</span>
+      <span>{{Ski 5 days (1/29–2/2)}}</span>
+      <span>{{Per person, NT$ · ¥1 = NT$0.21}}</span>
+      <span id="countdown">{{Checked on 2026-12-08}}</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ Overview: the answer first ============ -->
+<div class="card summary" id="summary">
+  <p class="verdict"><b>{{Verdict:}}</b> {{One or two sentences: where to stay, how many days, the total with flights and whether it fits the budget at the high end.}}</p>
+
+  <!-- Four key figures. Use .stat.warn when the value is bad news (shown in red). -->
+  <div class="stats">
+    <div class="stat"><div class="k">{{Total per person (with flights)}}</div><div class="v num">{{NT$55,800–75,400}}</div><div class="s">{{Without flights NT$45,800–54,400}}</div></div>
+    <div class="stat warn"><div class="k">{{Budget NT$60,000}}</div><div class="v">{{Over at the high end}}</div><div class="s">{{4,199 left at the low end / 15,369 over at the high end}}</div></div>
+    <div class="stat"><div class="k">{{Do first}}</div><div class="v">{{Book the hotel}}</div><div class="s">{{Nearby hotels are full on several nights}}</div></div>
+    <div class="stat"><div class="k">{{First deadline}}</div><div class="v num">{{1/19 18:00}}</div><div class="s">{{Ski bus for 1/29; 10 days before}}</div></div>
+  </div>
+
+  <!-- Budget bars, one per option. Scale: 0 to MAX (here 80,000).
+       left = low / MAX, width = (high - low) / MAX, --in = (budget - low) / (high - low), clamp 0–100%.
+       The limit line sits at budget / MAX. data-label shows on the first row only. -->
+  <div class="budget" aria-label="{{Total per person and the budget}}">
+    <div class="row"><b>{{Hotel A}}</b><div class="track"><div class="range" style="left:69.75%;width:24.46%;--in:21.5%"></div><div class="limit" style="left:75%" data-label="{{Budget 60k}}"></div></div><span class="num">{{55,801–75,369}}</span></div>
+    <div class="row"><b>{{Hotel B}}</b><div class="track"><div class="range" style="left:61.33%;width:14.46%;--in:94.6%"></div><div class="limit" style="left:75%"></div></div><span class="num">{{49,060–60,627}}</span></div>
+    <div class="axis"><div></div><div><span>0</span><span>20k</span><span>40k</span><span>60k</span><span>80k</span></div><div></div></div>
+    <div class="budget-key"><span><i style="background:var(--ink)"></i>{{Within budget}}</span><span><i style="background:var(--bad)"></i>{{Over budget}}</span><span>{{Per person, with flights, NT$}}</span></div>
+  </div>
+
+  <!-- The pick and the alternative. .pick.main gets the black border. -->
+  <div class="picks">
+    <div class="pick main">
+      <span class="badge b-brand">{{Recommended}}</span>
+      <h3>{{Hotel A}}</h3>
+      <ul><li>{{Why: distance to the ski bus stop, the station, room size, every night free.}}</li></ul>
+    </div>
+    <div class="pick">
+      <span class="badge b-ok">{{Within budget}}</span>
+      <h3>{{Hotel B}}</h3>
+      <ul><li>{{Total, and the trade-off.}}</li></ul>
+    </div>
+  </div>
+
+  <!-- Only for a revised plan: what changed and why (newest first). Opens when printed. -->
+  <details class="changes">
+    <summary>{{What changed}}</summary>
+    <h4>{{v2 vs v1}}</h4>
+    <ul class="small"><li><b>{{The change.}}</b>{{Why, and what it does to the total.}}</li></ul>
+  </details>
+</div>
+
+<!-- ============ Booking checklist ============ -->
+<section id="todo">
+  <h2><span class="n">01</span>{{Booking checklist}}</h2>
+  <p class="lead">{{In this order. Ticks are saved in this browser.}}</p>
+  <div class="progress"><span id="prog-text"></span><div class="bar"><i id="prog-bar"></i></div></div>
+
+  <!-- One .todo per booking; ids must be unique (t1, t2, …).
+       Badges: b-bad = do now / no refund, b-warn = a deadline, b-ok = free cancellation, b-mute = neutral.
+       .note = something not confirmed that the user must ask about. -->
+  <div class="todo"><input type="checkbox" id="t1" aria-label="{{Hotel}}">
+    <div><div class="title">{{① Hotel}}</div><div class="what">{{What to pick: dates, room type, a free-cancellation rate.}} <a href="{{https://official booking page}}">{{Official site}}</a></div></div>
+    <div class="price num">{{¥26,600–40,000 / room / night}}</div>
+    <div class="due"><span class="badge b-bad">{{Book today}}</span><span class="muted">{{Why now}}</span></div>
+  </div>
+  <div class="todo"><input type="checkbox" id="t2" aria-label="{{Ski bus}}">
+    <div><div class="title">{{② Ski bus}}</div><div class="what">{{Dates, run number, stop and time, ticket type.}} <a href="{{https://booking page}}">{{Booking page}}</a></div>
+      <div class="note"><b>{{Not confirmed:}}</b> {{what the official page doesn't say, and whom to ask.}}</div></div>
+    <div class="price num">{{¥11,000 / person / day}}</div>
+    <div class="due"><span class="badge b-warn">{{1/29: by 1/19 18:00}}</span><span class="muted">{{Cancellation fees}}</span></div>
+  </div>
+</section>
+
+<!-- ============ Day by day ============ -->
+<section id="days">
+  <h2><span class="n">02</span>{{Day by day}}</h2>
+  <p class="lead">{{Base, and what timetable A / B mean.}}</p>
+  <div class="timeline">
+    <!-- One .day per date. .dn: "Arrive", "Day 1", "Leave". Tags: timetable, bus, b-brand for night skiing. -->
+    <div class="day"><div><div class="date">{{1/28 (Thu)}}</div><div class="dn">{{Arrive}}</div></div><div><div class="body">{{Airport → hotel, with the train and fare.}}</div></div></div>
+    <div class="day"><div><div class="date">{{1/29 (Fri)}}</div><div class="dn">{{Day 1}}</div></div><div><div class="tags"><span class="badge b-mute">{{Timetable B}}</span><span class="badge">{{Ski bus}}</span></div><div class="body">{{Bus time and stop; return time.}}</div></div></div>
+    <div class="day"><div><div class="date">{{1/30 (Sat)}}</div><div class="dn">{{Day 2}}</div></div><div><div class="tags"><span class="badge b-mute">{{Timetable A}}</span><span class="badge b-brand">{{Night skiing}}</span></div><div class="body">{{How to get there; last bus down.}}</div></div></div>
+  </div>
+</section>
+
+<!-- ============ Costs ============ -->
+<section id="cost">
+  <h2><span class="n">03</span>{{Costs}}</h2>
+  <p class="lead">{{Per person. Shares are of the high end.}}</p>
+  <!-- Shares from scripts/costs.mjs (high end); c1–c6 are greys from dark to light. -->
+  <div class="stack" aria-hidden="true"><span class="c1" style="width:28%"></span><span class="c2" style="width:34%"></span><span class="c3" style="width:14%"></span><span class="c4" style="width:12%"></span><span class="c5" style="width:2%"></span><span class="c6" style="width:10%"></span></div>
+  <div class="legend"><span><i class="c1"></i>{{Flights 28%}}</span><span><i class="c2"></i>{{Hotel 34%}}</span><span><i class="c3"></i>{{Bus + lift 14%}}</span><span><i class="c4"></i>{{Rental 12%}}</span><span><i class="c5"></i>{{Transport 2%}}</span><span><i class="c6"></i>{{Food 10%}}</span></div>
+  <!-- Rows and totals come from scripts/costs.mjs. The .yen column is hidden on phones. -->
+  <div class="tbl"><table>
+    <tr><th>{{Item}}</th><th>{{How}}</th><th class="r yen">¥</th><th class="r">{{NT$}}</th></tr>
+    <tr><td>{{Hotel}}</td><td>{{¥26,600–40,000 × 6 nights ÷ 2}}</td><td class="r num yen">{{79,800–120,000}}</td><td class="r num">{{16,758–25,200}}</td></tr>
+    <tr class="total"><td>{{Total (with flights)}}</td><td></td><td class="r num yen">{{¥…}}</td><td class="r num">{{55,801–75,369}}</td></tr>
+    <tr><td>{{Budget NT$60,000}}</td><td colspan="3">{{Low end}} <span class="badge b-ok">{{4,199 left}}</span> {{High end}} <span class="badge b-bad">{{15,369 over}}</span></td></tr>
+  </table></div>
+  <ul class="fine"><li><b>{{Not included:}}</b> {{…}}</li><li>{{Where each price is from, and the date.}}</li></ul>
+</section>
+
+<!-- ============ Hotels ============ -->
+<section id="hotels">
+  <h2><span class="n">04</span>{{Hotels}}</h2>
+  <p class="lead">{{How they are sorted. Grey rows are full on some nights.}}</p>
+  <p class="swipe small muted">{{← Swipe the table →}}</p>
+  <!-- .wide scrolls sideways on phones. tr.top = the pick; tr.off = full on some nights. -->
+  <div class="tbl wide"><table>
+    <tr><th>#</th><th>{{Hotel}}</th><th class="r">{{Room}}</th><th class="r">{{Night (room)}}</th><th class="r">{{Trip / person}}</th><th>{{To the ski bus}}</th><th>{{To the station}}</th><th class="r">{{Rating}}</th><th>{{Rooms}}</th></tr>
+    <tr class="top"><td>1</td><td><span class="hotel-name">{{Hotel A}}</span> <span class="badge b-brand">{{Pick}}</span></td><td class="r num">{{24 m²}}</td><td class="r num">{{¥26,600–40,000}}</td><td class="r num">{{45,400–53,900}}</td><td><b>{{Is the stop}}</b><br><span class="dot red"></span>{{Red 1, 7:55}}</td><td>{{JR Sapporo, 11 min walk}}</td><td class="r">{{4.1}}</td><td><span class="badge b-ok">{{All nights free}}</span></td></tr>
+    <tr class="off"><td>2</td><td><span class="hotel-name">{{Hotel C}}</span></td><td class="r num">{{…}}</td><td class="r num">{{…}}</td><td class="r num">{{…}}</td><td>{{…}}</td><td>{{…}}</td><td class="r">{{…}}</td><td><span class="badge b-bad">{{Full 1/28, 1/29}}</span></td></tr>
+  </table></div>
+  <ul class="fine"><li><b>{{Prices}}</b>: {{site, date, room type; not a quote.}}</li><li><b>{{Rooms}}</b>: {{which site, and that "full" there may not mean full.}}</li></ul>
+</section>
+
+<!-- ============ Where to book ============ -->
+<section id="sites">
+  <h2><span class="n">05</span>{{Where to book}}</h2>
+  <p class="lead">{{Every site, and when to use it.}}</p>
+  <div class="sites">
+    <div class="site"><div class="t">{{Flights}}<span class="when">{{Compare, then book with the airline}}</span></div><div class="links"><a href="{{https://…}}">{{Google Flights}}</a></div></div>
+    <div class="site"><div class="t">{{Ski bus}}<span class="when">{{By 18:00, 10 days before}}</span></div><div class="links"><a href="{{https://…}}">{{Booking page}}</a></div></div>
+  </div>
+</section>
+
+<!-- ============ Maps (optional): delete the section and its menu link if there are none ============ -->
+<section id="maps" class="pb">
+  <h2><span class="n">06</span>{{Maps}}</h2>
+  <p class="lead">{{Click a map to enlarge it. © OpenStreetMap contributors; routes are sketches.}}</p>
+  <figure class="map hero-map"><img src="{{maps/overview.png}}" alt="{{…}}"><figcaption><span class="dot red"></span><b>{{Red = run 4401}}</b>: {{stops and times}}</figcaption></figure>
+  <div class="maps">
+    <figure class="map"><img src="{{maps/h01.png}}" alt="{{Hotel A}}"><figcaption><b>{{1 Hotel A}}</b>: {{walk to the stop and the station.}}</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ Transport ============ -->
+<section id="transport">
+  <h2><span class="n">07</span>{{Transport}}</h2>
+  <div class="card">
+    <h3 style="margin-top:0">{{Local bus}} <span class="badge b-mute">{{No booking}}</span></h3>
+    <p class="small" style="margin:0 0 12px">{{Fare, how to pay, season. The last bus is in red.}}</p>
+    <div class="grid2">
+      <div><b>{{Timetable A}}</b> <span class="badge b-mute">{{weekends}}</span>
+        <p class="small muted" style="margin:8px 0 4px">{{Station → resort}}</p>
+        <div class="times"><span>8:15</span><span>8:35</span><span class="last">15:20</span></div></div>
+      <div><b>{{Timetable B}}</b> <span class="badge b-mute">{{weekdays}}</span>
+        <p class="small muted" style="margin:8px 0 4px">{{Resort → station}}</p>
+        <div class="times"><span>13:15</span><span>15:15</span><span class="last">20:10</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ How sure is this ============ -->
+<section id="trust">
+  <h2><span class="n">08</span>{{How sure is this}}</h2>
+  <p class="lead">{{What is official, what is estimated, what to check before going.}}</p>
+  <!-- b-ok = high, b-warn = medium, b-bad = low, b-mute = not confirmed. -->
+  <div class="tbl"><table>
+    <tr><th>{{Item}}</th><th>{{Confidence}}</th><th>{{Why}}</th></tr>
+    <tr><td>{{Lift tickets, buses}}</td><td><span class="badge b-ok">{{High}}</span></td><td>{{Official pages, read on …}}</td></tr>
+    <tr><td>{{Hotel prices, rooms}}</td><td><span class="badge b-warn">{{Medium}}</span></td><td>{{Booking site on …; they change}}</td></tr>
+    <tr><td>{{Flights, meals}}</td><td><span class="badge b-bad">{{Low}}</span></td><td>{{Estimates}}</td></tr>
+  </table></div>
+</section>
+
+<footer><b>{{Sources}}</b><br>{{Official pages, booking sites with dates, SnowInfo page.}}</footer>
+
+</main>
+
+<button class="fab" type="button" onclick="window.print()" id="print"></button>
+<dialog class="lb" id="lb"><img alt=""><p></p></dialog>
+
+<script>
+  // Words the script shows, by <html lang>. Add a language here if you need one.
+  const T = {
+    en: { done: (d, n) => `${d} / ${n} done`, dark: 'Dark', light: 'Light', print: 'Print / PDF',
+      countdown: (d, c) => `${d} days to go · checked on ${c}` },
+    'zh-TW': { done: (d, n) => `${d}／${n} 完成`, dark: '深色', light: '淺色', print: '列印／PDF',
+      countdown: (d, c) => `距出發 ${d} 天・資料查詢於 ${c}` },
+  }[document.documentElement.lang] ?? null;
+  const t = T ?? { done: (d, n) => `${d} / ${n}`, dark: 'Dark', light: 'Light', print: 'Print / PDF', countdown: (d, c) => `${d} days · ${c}` };
+  document.getElementById('print').textContent = t.print;
+
+  // Checklist: remember ticks in this browser, one list per plan file.
+  const KEY = `plan-checklist:${location.pathname}`;
+  const boxes = [...document.querySelectorAll('.todo input')];
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const update = () => {
+    const done = boxes.filter((b) => b.checked).length;
+    document.getElementById('prog-text').textContent = t.done(done, boxes.length);
+    document.getElementById('prog-bar').style.width = `${boxes.length ? (done / boxes.length) * 100 : 0}%`;
+  };
+  boxes.forEach((b) => {
+    b.checked = !!saved[b.id];
+    b.closest('.todo').classList.toggle('done', b.checked);
+    b.addEventListener('change', () => {
+      saved[b.id] = b.checked;
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      b.closest('.todo').classList.toggle('done', b.checked);
+      update();
+    });
+  });
+  update();
+
+  // Light / dark toggle.
+  const themeBtn = document.getElementById('theme');
+  const showTheme = () => {
+    const dark = document.documentElement.classList.contains('dark');
+    document.getElementById('theme-label').textContent = dark ? t.light : t.dark;
+    themeBtn.setAttribute('aria-pressed', dark);
+  };
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('plan-theme', dark ? 'dark' : 'light');
+    showTheme();
+  });
+  showTheme();
+
+  // Days to departure (Japan time).
+  const { start, checked } = document.body.dataset;
+  const days = Math.ceil((new Date(`${start}T00:00:00+09:00`) - new Date()) / 86400000);
+  if (days > 0) document.getElementById('countdown').textContent = t.countdown(days, checked);
+
+  // Click a map to enlarge it.
+  const lb = document.getElementById('lb');
+  document.querySelectorAll('.map img').forEach((img) => img.addEventListener('click', () => {
+    lb.querySelector('img').src = img.src;
+    lb.querySelector('p').textContent = img.closest('figure').querySelector('figcaption')?.textContent ?? '';
+    lb.showModal();
+  }));
+  lb.addEventListener('click', () => lb.close());
+
+  // Highlight the section in view.
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${e.target.id}`));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('#summary, main section').forEach((s) => io.observe(s));
+
+  // Print with "What changed" open.
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => { d.dataset.was = d.open; d.open = true; }));
+  addEventListener('afterprint', () => document.querySelectorAll('details').forEach((d) => { d.open = d.dataset.was === 'true'; }));
+</script>
+</body>
+</html>

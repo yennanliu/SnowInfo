@@ -75,7 +75,8 @@ transport and costs, and lay out a day-by-day plan. In short:
 6. **Booking-ready**: when the user will book from the plan, follow
    "Booking-ready plans" in `references/planning.md`: a checklist with the
    booking page, what to pick, price, deadline and cancellation for every item,
-   checked on the official pages; costs from `scripts/costs.mjs`.
+   checked on the official pages; costs from `scripts/costs.mjs`. For a page
+   or a PDF, start from `templates/trip-plan.html`.
 7. **Check before you hand it over**: budget scope (flights in or out, high
    end of every range), weekdays and deadlines worked out by a tool, every
    hotel night free, nothing dropped from an earlier version. See "Before you

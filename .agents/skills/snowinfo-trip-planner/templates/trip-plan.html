@@ -139,6 +139,31 @@
   table.sortable th[aria-sort="descending"] button::after { content: '↓'; opacity: 1; }
   table.sortable th[aria-sort="ascending"], table.sortable th[aria-sort="descending"] { color: var(--ink); }
   .book { margin-top: 4px; font-size: 12px; font-weight: 400; }
+
+  /* Hotel rows open a row below them: the walk map, how to get around, the price on each site. */
+  tr.hotel { cursor: pointer; }
+  tr.hotel:hover > td, tr.hotel.open > td { background: var(--soft); }
+  tr.hotel.open > td { border-bottom-color: transparent; }
+  button.more { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  button.more::after { content: '▸'; display: inline-block; margin-left: 6px; color: var(--muted); transition: transform .15s; }
+  button.more[aria-expanded="true"]::after { transform: rotate(90deg); }
+  tr.hotel-more > td { background: var(--soft); padding: 2px 12px 20px; }
+  .hotel-more__body { position: sticky; left: 12px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; align-items: start; white-space: normal; }
+  .hotel-more__body h4 { margin: 0 0 6px; font-size: 13px; color: var(--ink); }
+  .hotel-more__body ul.small { margin: 0 0 14px; padding-left: 18px; }
+  .hotel-more__body .map figcaption { padding-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .prices { list-style: none; margin: 0; padding: 0; }
+  .prices li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .prices li .num { font-weight: 600; color: var(--ink); }
+  .prices li.low .num::before { content: '最低 '; font-size: 11px; font-weight: 500; color: var(--ok); }
+  html[lang="en"] .prices li.low .num::before { content: 'lowest '; }
+  .prices .note { grid-column: 1 / -1; font-size: 12px; color: var(--muted); border: 0; background: none; padding: 0; margin: 0; border-radius: 0; }
+
+  /* Transport: one row per leg. Phones show each leg as a card. */
+  table.legs td:first-child { white-space: nowrap; }
+  table.tt caption { text-align: left; font-weight: 600; color: var(--ink); padding: 0 0 8px; }
+  table.tt td:first-child, table.tt th:first-child { white-space: nowrap; }
+  table.tt td.last, .times .last { color: var(--bad); font-weight: 600; }
   .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
   .fine b { color: var(--text); }
 
@@ -222,6 +247,12 @@
     section { margin: 48px 0; }
     .yen { display: none; }
     .tbl.wide table { min-width: 860px; }
+    .hotel-more__body { grid-template-columns: 1fr; gap: 14px; }
+    table.legs thead { display: none; }
+    table.legs, table.legs tbody, table.legs tr, table.legs td { display: block; width: 100%; }
+    table.legs tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    table.legs td { border: 0; padding: 3px 0; text-align: left; white-space: normal; }
+    table.legs td[data-label]::before { content: attr(data-label) '　'; color: var(--muted); font-size: 12px; }
     .swipe { display: block !important; margin: 0 0 6px; }
     .fab { padding: 12px 14px; } .fab span { display: none; }
   }
@@ -245,6 +276,8 @@
     table { font-size: 8.6pt; } th, td { padding: 5px 7px; }
     .tbl { overflow: visible; }
     table.sortable th button::after { content: none; }
+    button.more::after { content: none; }
+    .hotel-more__body { position: static; width: auto !important; }
     table.sortable thead { display: table-row-group; }
     .stat .v { font-size: 14pt; }
     .todo { padding: 10px 0; }
@@ -260,7 +293,7 @@
 <!-- Menu: one link per section you keep. The button switches light and dark. -->
 <nav class="toc" aria-label="{{Contents}}">
   <div class="wrap">
-    <div class="links"><a href="#summary">{{Overview}}</a><a href="#todo">{{Booking checklist}}</a><a href="#days">{{Day by day}}</a><a href="#cost">{{Costs}}</a><a href="#hotels">{{Hotels}}</a><a href="#sites">{{Where to book}}</a><a href="#maps">{{Maps}}</a><a href="#transport">{{Transport}}</a><a href="#trust">{{How sure is this}}</a></div>
+    <div class="links"><a href="#summary">{{Overview}}</a><a href="#todo">{{Booking checklist}}</a><a href="#days">{{Day by day}}</a><a href="#cost">{{Costs}}</a><a href="#hotels">{{Hotels}}</a><a href="#sites">{{Where to book}}</a><a href="#maps">{{Route maps}}</a><a href="#transport">{{Transport}}</a><a href="#trust">{{How sure is this}}</a></div>
     <button class="theme" type="button" id="theme" aria-label="Light / dark">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -383,21 +416,40 @@
 <!-- ============ Hotels ============ -->
 <section id="hotels">
   <h2><span class="n">04</span>{{Hotels}}</h2>
-  <p class="lead">{{How they are sorted. Click a column header to sort. Grey rows are full on some nights.}}</p>
+  <p class="lead">{{How they are sorted. Click a column header to sort, and a hotel to see its map and the price on each booking site. Grey rows are full on some nights.}}</p>
   <p class="swipe small muted">{{← Swipe the table →}}</p>
   <!-- .wide scrolls sideways on phones. tr.top = the pick; tr.off = full on some nights.
        .sortable: a header with data-sort ("num" or "text") sorts the rows when clicked. A range
        sorts by its first (low) number; give a cell data-v to sort by something else (walk minutes,
        nights free), and leave data-v="" for "not known" so it goes last.
-       Under each name: the official booking page, then Booking.com or Agoda with the dates in the URL. -->
+       Each tr.hotel is followed by its tr.hotel-more (hidden until the row is clicked; sorting keeps
+       them together): the walk map (scripts/plan-maps.mjs), how to get to the bus, the station and
+       the airport, and the price and free nights on every booking site you checked: official site,
+       Rakuten Travel, Jalan, Booking.com, Agoda, Expedia, Trip.com. Put the dates in each link.
+       Mark the lowest with li.low. A site you could not read (it blocks scripts): link it and say so.
+       The "Night (room)" column is the lowest price found, with its site under it. -->
   <div class="tbl wide"><table class="sortable">
-    <thead><tr><th class="r" data-sort="num">#</th><th data-sort="text">{{Hotel}}</th><th class="r" data-sort="num">{{Room}}</th><th class="r" data-sort="num">{{Night (room)}}</th><th class="r" data-sort="num">{{Trip / person}}</th><th data-sort="num">{{To the ski bus}}</th><th>{{To the station}}</th><th class="r" data-sort="num">{{Rating}}</th><th data-sort="num">{{Rooms}}</th></tr></thead>
+    <thead><tr><th class="r" data-sort="num">#</th><th data-sort="text">{{Hotel}}</th><th class="r" data-sort="num">{{Room}}</th><th class="r" data-sort="num">{{Night (room), lowest}}</th><th class="r" data-sort="num">{{Trip / person}}</th><th data-sort="num">{{To the ski bus}}</th><th>{{To the station}}</th><th class="r" data-sort="num">{{Rating}}</th><th data-sort="num">{{Rooms}}</th></tr></thead>
     <tbody>
-    <tr class="top"><td>1</td><td><span class="hotel-name">{{Hotel A}}</span> <span class="badge b-brand">{{Pick}}</span><div class="book"><a href="{{https://official booking page}}">{{Official}}</a>・<a href="{{https://www.booking.com/hotel/jp/…html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1}}">Booking.com</a></div></td><td class="r num">{{24 m²}}</td><td class="r num">{{¥26,600–40,000}}</td><td class="r num">{{45,400–53,900}}</td><td data-v="{{0 (walk minutes)}}"><b>{{Is the stop}}</b><br><span class="dot red"></span>{{Red 1, 7:55}}</td><td>{{JR Sapporo, 11 min walk}}</td><td class="r">{{4.1}}</td><td data-v="{{6 (nights free)}}"><span class="badge b-ok">{{All nights free}}</span></td></tr>
-    <tr class="off"><td>2</td><td><span class="hotel-name">{{Hotel C}}</span></td><td class="r num">{{…}}</td><td class="r num">{{…}}</td><td class="r num">{{…}}</td><td>{{…}}</td><td>{{…}}</td><td class="r">{{…}}</td><td data-v="{{4}}"><span class="badge b-bad">{{Full 1/28, 1/29}}</span></td></tr>
+    <tr class="top hotel"><td>1</td><td><button type="button" class="more" aria-expanded="false" aria-controls="hm-1"><span class="hotel-name">{{Hotel A}}</span></button> <span class="badge b-brand">{{Pick}}</span><div class="book"><a href="{{https://official booking page}}">{{Official}}</a>・<a href="{{https://www.booking.com/hotel/jp/…html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1}}">Booking.com</a>・<a href="{{https://www.agoda.com/…/hotel/….html?checkIn=2027-01-28&amp;los=6&amp;adults=2&amp;rooms=1}}">Agoda</a></div></td><td class="r num">{{24 m²}}</td><td class="r num">{{¥26,600–40,000}}<br><span class="small muted">{{Rakuten}}</span></td><td class="r num">{{45,400–53,900}}</td><td data-v="{{0 (walk minutes)}}"><b>{{Is the stop}}</b><br><span class="dot red"></span>{{Red 1, 7:55}}</td><td>{{JR Sapporo, 11 min walk}}</td><td class="r">{{4.1}}</td><td data-v="{{6 (nights free)}}"><span class="badge b-ok">{{All nights free}}</span></td></tr>
+    <tr class="hotel-more" id="hm-1" hidden><td colspan="9"><div class="hotel-more__body">
+      <figure class="map"><img src="{{maps/h01.jpg}}" alt="{{Map: Hotel A, the walk to the bus stop and the station}}" loading="lazy"><figcaption>{{Red dots: walk to the bus stop, 160 m, 2 min. Blue dots: to JR Sapporo, 850 m, 11 min. © OpenStreetMap contributors.}}</figcaption></figure>
+      <div>
+        <h4>{{Getting around}}</h4>
+        <ul class="small"><li>{{Ski bus: the hotel is the stop (run 4401, 7:55).}}</li><li>{{JR Sapporo: 11 min walk; airport 40 min by JR.}}</li><li>{{Address, check-in / out, breakfast.}}</li></ul>
+        <h4>{{Price on each site (room, 6 nights, checked 2026-12-08)}}</h4>
+        <ul class="prices">
+          <li class="low"><a href="{{…}}">{{Rakuten Travel}}</a><span class="num">{{¥159,600–240,000}}</span><span class="note">{{All 6 nights free · free cancellation until 3 days before}}</span></li>
+          <li><a href="{{…}}">{{Booking.com}}</a><span class="num">{{¥172,000}}</span><span class="note">{{…}}</span></li>
+          <li><a href="{{…}}">{{Agoda}}</a><span class="muted">{{Not read: the site blocks scripts}}</span></li>
+        </ul>
+      </div>
+    </div></td></tr>
+    <tr class="off hotel"><td>2</td><td><button type="button" class="more" aria-expanded="false" aria-controls="hm-2"><span class="hotel-name">{{Hotel C}}</span></button></td><td class="r num">{{…}}</td><td class="r num">{{…}}</td><td class="r num">{{…}}</td><td>{{…}}</td><td>{{…}}</td><td class="r">{{…}}</td><td data-v="{{4}}"><span class="badge b-bad">{{Full 1/28, 1/29}}</span></td></tr>
+    <tr class="hotel-more" id="hm-2" hidden><td colspan="9"><div class="hotel-more__body">{{…}}</div></td></tr>
     </tbody>
   </table></div>
-  <ul class="fine"><li><b>{{Prices}}</b>: {{site, date, room type; not a quote.}}</li><li><b>{{Rooms}}</b>: {{which site, and that "full" there may not mean full.}}</li></ul>
+  <ul class="fine"><li><b>{{Prices}}</b>: {{sites, date, room type; not a quote.}}</li><li><b>{{Rooms}}</b>: {{which sites, and that "full" there may not mean full.}}</li></ul>
 </section>
 
 <!-- ============ Where to book ============ -->
@@ -410,30 +462,50 @@
   </div>
 </section>
 
-<!-- ============ Maps (optional): delete the section and its menu link if there are none ============ -->
-<section id="maps" class="pb">
-  <h2><span class="n">06</span>{{Maps}}</h2>
-  <p class="lead">{{Click a map to enlarge it. © OpenStreetMap contributors; routes are sketches.}}</p>
-  <figure class="map hero-map"><img src="{{maps/overview.png}}" alt="{{…}}"><figcaption><span class="dot red"></span><b>{{Red = run 4401}}</b>: {{stops and times}}</figcaption></figure>
+<!-- ============ Route maps (optional): delete the section and its menu link if there are none.
+     Hotel maps go in the hotel rows; this section is for the routes: the stops and buses in town,
+     the bus or train to the resort. Draw them with scripts/plan-maps.mjs. ============ -->
+<section id="maps">
+  <h2><span class="n">06</span>{{Route maps}}</h2>
+  <p class="lead">{{Click a map to enlarge it. © OpenStreetMap contributors; bus routes are sketches.}}</p>
+  <figure class="map hero-map"><img src="{{maps/stops.jpg}}" alt="{{…}}" loading="lazy"><figcaption><span class="dot red"></span><b>{{Red = run 4401}}</b>: {{stops and times}}</figcaption></figure>
   <div class="maps">
-    <figure class="map"><img src="{{maps/h01.png}}" alt="{{Hotel A}}"><figcaption><b>{{1 Hotel A}}</b>: {{walk to the stop and the station.}}</figcaption></figure>
+    <figure class="map"><img src="{{maps/route-bus.jpg}}" alt="{{…}}" loading="lazy"><figcaption><b>{{Ski bus}}</b>: {{from the city to the resort, time and fare.}}</figcaption></figure>
   </div>
 </section>
 
 <!-- ============ Transport ============ -->
+<!-- First every leg of the trip in one table (in trip order), then a card per bus or train with its
+     timetable as a table: stops down, runs across, the last run in red (td.last). -->
 <section id="transport">
   <h2><span class="n">07</span>{{Transport}}</h2>
-  <div class="card">
-    <h3 style="margin-top:0">{{Local bus}} <span class="badge b-mute">{{No booking}}</span></h3>
-    <p class="small" style="margin:0 0 12px">{{Fare, how to pay, season. The last bus is in red.}}</p>
-    <div class="grid2">
-      <div><b>{{Timetable A}}</b> <span class="badge b-mute">{{weekends}}</span>
-        <p class="small muted" style="margin:8px 0 4px">{{Station → resort}}</p>
-        <div class="times"><span>8:15</span><span>8:35</span><span class="last">15:20</span></div></div>
-      <div><b>{{Timetable B}}</b> <span class="badge b-mute">{{weekdays}}</span>
-        <p class="small muted" style="margin:8px 0 4px">{{Resort → station}}</p>
-        <div class="times"><span>13:15</span><span>15:15</span><span class="last">20:10</span></div></div>
-    </div>
+  <p class="lead">{{Every leg at a glance, then the timetables.}}</p>
+  <div class="tbl"><table class="legs">
+    <thead><tr><th>{{Leg}}</th><th>{{How}}</th><th class="r">{{Time}}</th><th class="r">{{Fare}}</th><th>{{Booking}}</th></tr></thead>
+    <tbody>
+    <tr><td data-label="{{Leg}}"><b>{{Airport → hotel}}</b><br><span class="small muted">{{1/28}}</span></td><td data-label="{{How}}">{{JR rapid Airport to Sapporo, then 11 min walk}}</td><td class="r num" data-label="{{Time}}">{{50 min}}</td><td class="r num" data-label="{{Fare}}">{{¥1,230}}</td><td data-label="{{Booking}}"><span class="badge b-mute">{{No booking}}</span></td></tr>
+    <tr><td data-label="{{Leg}}"><b>{{Hotel → resort}}</b><br><span class="small muted">{{ski days}}</span></td><td data-label="{{How}}">{{Ski bus from the hotel}}</td><td class="r num" data-label="{{Time}}">{{1 h 30 min}}</td><td class="r num" data-label="{{Fare}}">{{¥11,000 with lift}}</td><td data-label="{{Booking}}"><span class="badge b-warn">{{10 days before, 18:00}}</span><br><a href="{{…}}">{{Booking page}}</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-top:0">{{Ski bus}} <span class="badge b-warn">{{Book}}</span></h3>
+    <p class="small" style="margin:0 0 12px">{{Operator, season, fare, how to pay, what is included.}} <a href="{{…}}">{{Booking page}}</a></p>
+    <div class="tbl"><table class="tt">
+      <caption>{{Outbound: city → resort}}</caption>
+      <thead><tr><th>{{Stop}}</th><th class="r">{{Daily}}</th><th class="r">{{Weekends}}</th></tr></thead>
+      <tbody>
+      <tr><td>{{Stop A}}</td><td class="r num">{{7:39}}</td><td class="r num">{{8:24}}</td></tr>
+      <tr class="total"><td>{{Resort}}</td><td class="r num">{{9:07}}</td><td class="r num">{{9:52}}</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tbl" style="margin-top:14px"><table class="tt">
+      <caption>{{Return: resort → city}}</caption>
+      <thead><tr><th>{{Stop}}</th><th class="r">{{Daily}}</th><th class="r">{{Last}}</th></tr></thead>
+      <tbody>
+      <tr class="total"><td>{{Resort}}</td><td class="r num">{{16:30}}</td><td class="r num last">{{17:40}}</td></tr>
+      </tbody>
+    </table></div>
   </div>
 </section>
 
@@ -546,13 +618,38 @@
         const dir = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
         heads.forEach((h) => h.dataset.sort && h.setAttribute('aria-sort', 'none'));
         th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
-        const rows = [...table.tBodies[0].rows].map((r, j) => ({ r, v: value(r, i), j }));
+        const rows = [...table.tBodies[0].rows].filter((r) => !r.classList.contains('hotel-more')).map((r, j) => ({ r, v: value(r, i), j }));
         rows.sort((a, b) => (a.v === null) - (b.v === null)
           || (a.v === null ? 0 : dir * (typeof a.v === 'string' ? a.v.localeCompare(b.v) : a.v - b.v))
           || a.j - b.j);
-        table.tBodies[0].append(...rows.map((x) => x.r));
+        // A hotel's open-able row (tr.hotel-more) moves with it.
+        table.tBodies[0].append(...rows.flatMap(({ r }) => (r.nextElementSibling?.classList.contains('hotel-more') ? [r, r.nextElementSibling] : [r])));
       });
     });
+  });
+
+  // Hotel rows: click the row or its name to open the row below (map, getting around, prices).
+  // The open row is as wide as the visible part of the table, so on a wide or scrolled table
+  // the map and the prices stay in view.
+  const fit = (body) => {
+    const box = body.closest('.tbl');
+    if (box) body.style.width = `${box.clientWidth - 24}px`;
+  };
+  addEventListener('resize', () => document.querySelectorAll('tr.hotel-more:not([hidden]) .hotel-more__body').forEach(fit));
+  document.querySelectorAll('tr.hotel-more').forEach((more) => {
+    const row = more.previousElementSibling;
+    const btn = row?.querySelector('button.more');
+    if (!btn) return;
+    const toggle = () => {
+      const open = more.hidden;
+      more.hidden = !open;
+      const body = more.querySelector('.hotel-more__body');
+      if (open && body) fit(body);
+      btn.setAttribute('aria-expanded', String(open));
+      row.classList.toggle('open', open);
+    };
+    btn.addEventListener('click', toggle);
+    row.addEventListener('click', (e) => { if (!e.target.closest('a, button')) toggle(); });
   });
 
   // Print with "What changed" open.

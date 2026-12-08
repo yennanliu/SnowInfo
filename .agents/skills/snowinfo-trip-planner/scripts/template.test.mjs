@@ -71,6 +71,37 @@ describe('trip-plan template', () => {
     expect(order()).toBe('ABC');
   });
 
+  it('opens a hotel row to show its map, and sorting keeps the two rows together', () => {
+    const code = html.slice(html.indexOf('// Sortable tables'), html.indexOf('// Print with'));
+    document.body.innerHTML = `<table class="sortable"><thead><tr><th data-sort="num">Price</th></tr></thead><tbody>
+      <tr class="hotel"><td><button class="more" aria-expanded="false" aria-controls="m1">B</button> ¥30,000</td></tr>
+      <tr class="hotel-more" id="m1" hidden><td>map B</td></tr>
+      <tr class="hotel"><td><button class="more" aria-expanded="false" aria-controls="m2">A</button> ¥20,000 <a href="#x">link</a></td></tr>
+      <tr class="hotel-more" id="m2" hidden><td>map A</td></tr></tbody></table>`;
+    new Function(code)();
+    const rows = () => [...document.querySelectorAll('tbody tr')].map((r) => (r.classList.contains('hotel-more') ? r.textContent.trim() : r.querySelector('button').textContent)).join(',');
+    document.querySelector('th button').click();
+    expect(rows()).toBe('A,map A,B,map B');
+    const more = document.getElementById('m1');
+    const row = more.previousElementSibling;
+    row.cells[0].click();
+    expect(more.hidden).toBe(false);
+    expect(row.querySelector('button.more').getAttribute('aria-expanded')).toBe('true');
+    row.querySelector('button.more').click();
+    expect(more.hidden).toBe(true);
+    document.querySelector('a[href="#x"]').click();
+    expect(document.getElementById('m2').hidden).toBe(true);
+  });
+
+  it('puts every leg of the trip in one table, then the timetables', () => {
+    const legs = doc.querySelector('#transport table.legs');
+    expect(legs).not.toBeNull();
+    for (const td of legs.querySelectorAll('tbody td')) expect(td.dataset.label).toBeTruthy();
+    expect(doc.querySelector('#transport table.tt caption')).not.toBeNull();
+    expect(doc.querySelector('#hotels tr.hotel-more .map img')).not.toBeNull();
+    expect(doc.querySelector('#hotels tr.hotel-more ul.prices li')).not.toBeNull();
+  });
+
   it('has the words the script shows in English and Traditional Chinese', () => {
     expect(html).toMatch(/en: \{ done:/);
     expect(html).toMatch(/'zh-TW': \{ done:/);

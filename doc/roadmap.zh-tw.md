@@ -2,7 +2,7 @@
 
 [English](roadmap.en.md)
 
-最新的改進清單（含優先順序）見 [improve-list.zh-tw.md](improve-list.zh-tw.md)。
+> **已於 2026-12-08 封存。** 本清單僅保留作為紀錄。接下來要做的項目與優先順序請見 [improve-list.zh-tw.md](improve-list.zh-tw.md)，下列尚未完成的項目都已移過去。
 
 2026 年 12 月整理。雪場頁面已加入巴士、天氣預報與歷史比較、雪道中文名稱及分享預覽，以下為後續想法。每項說明做什麼與為什麼；各組內大致依優先順序排列。
 

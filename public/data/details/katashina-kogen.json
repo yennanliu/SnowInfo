@@ -1,0 +1,71 @@
+{
+ "id": "katashina-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://katashinakogen.co.jp/access-way/",
+  "car": {
+   "en": "About 35 minutes (29 km via Route 120) from Numata IC on the Kan-etsu Expressway.",
+   "zhTW": "從關越自動車道沼田交流道經國道120號約29公里，約35分鐘。"
+  },
+  "transit": {
+   "en": "From Jomo-Kogen Station (Joetsu Shinkansen, about 1 hr 40 min) or Numata Station (about 1 hr 10 min) take the Kan-etsu Kotsu bus to 'Katashina Ski-jo Iriguchi', then the Katashina Kogen Hotel shuttle (call ahead).",
+   "zhTW": "從上毛高原站（上越新幹線，約1小時40分）或沼田站（約1小時10分）搭關越交通巴士至「片品滑雪場入口」，再轉搭片品高原飯店接駁車（請事先聯絡）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4200,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Super morning / afternoon pass",
+     "zhTW": "超值上午／下午券"
+    },
+    "adult": 3900,
+    "child": 2700
+   }
+  ],
+  "source": "https://katashinakogen.co.jp/price/",
+  "notes": {
+   "en": "Weekday prices for December-February; child = elementary school pupils. Weekends and holidays: 1-day 5,400 yen adult / 3,800 yen child; March weekdays 3,700 / 2,600 yen. Seniors 60+ and preschoolers have their own prices. Club members get discounts.",
+   "zhTW": "12月至2月平日價格；兒童為小學生。週末及國定假日一日券大人5,400日圓／兒童3,800日圓；3月平日3,700／2,600日圓。60歲以上長者及學齡前兒童另有票價。俱樂部會員享折扣。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kan-etsu Kotsu",
+     "zhTW": "關越交通"
+    },
+    "from": {
+     "en": "Jomo-Kogen Station",
+     "zhTW": "上毛高原站"
+    },
+    "url": "https://kan-etsu.net/publics/index/22/",
+    "to": {
+     "en": "Katashina Ski-jo Iriguchi bus stop",
+     "zhTW": "片品滑雪場入口巴士站"
+    },
+    "note": {
+     "en": "Local route bus, about 6 runs a day; from Numata Station about 70 minutes, roughly hourly. Then a hotel shuttle to the slopes (call ahead).",
+     "zhTW": "路線巴士，每天約6班；從沼田站約70分鐘，約每小時一班。下車後轉搭飯店接駁車至雪場（請事先聯絡）。"
+    },
+    "minutes": 100,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://katashinakogen.co.jp/access-way/"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "id": "muikamachi-hakkaisan",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.princehotels.co.jp/ski/hakkaisan/winter/access/",
+  "transit": {
+   "en": "From Echigo-Yuzawa (Joetsu Shinkansen) change to the Joetsu Line or Hokuhoku Line to Muikamachi Station, 13 km from the resort; a local route bus runs from there.",
+   "zhTW": "從越後湯澤站（上越新幹線）轉乘上越線或北北線到六日町站，距雪場13公里，可轉搭路線巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (from 12:00)",
+     "zhTW": "午後券（12:00起）"
+    },
+    "adult": 5500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning pass (to 12:30)",
+     "zhTW": "上午券（至12:30）"
+    },
+    "adult": 6000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Ropeway return ticket",
+     "zhTW": "纜車來回票"
+    },
+    "adult": 3500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single lift ride",
+     "zhTW": "吊椅單次券"
+    },
+    "adult": 1000
+   }
+  ],
+  "source": "https://www.princehotels.co.jp/ski/hakkaisan/winter/lift/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Children up to elementary school ride free (collect a free ticket at the ticket counter). SEIBU PRINCE CLUB members pay 6,000 yen for a 1-day pass.",
+   "zhTW": "小學生以下兒童免費（請至售票處領取專用票）。SEIBU PRINCE CLUB會員一日券6,000日圓。"
+  }
+ }
+}

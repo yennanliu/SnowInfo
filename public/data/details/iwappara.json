@@ -1,0 +1,86 @@
+{
+ "id": "iwappara",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://iwa-ppara.com/access/",
+  "transit": {
+   "en": "From Echigo-Yuzawa Station a free shuttle bus runs to the ski area (no reservation needed for the scheduled service).",
+   "zhTW": "從越後湯澤站有免費接駁巴士前往滑雪場（定期班次無需預約）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5500,
+    "child": 3500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "1-day pass + night",
+     "zhTW": "一日券＋夜間"
+    },
+    "adult": 5800,
+    "child": 3800
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon & night pass (from 13:00)",
+     "zhTW": "午後＋夜間券（13:00起）"
+    },
+    "adult": 4500,
+    "child": 2800
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (from 17:00)",
+     "zhTW": "夜間券（17:00起）"
+    },
+    "adult": 1500,
+    "child": 1000
+   }
+  ],
+  "source": "https://iwa-ppara.com/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = age 3 to elementary. Master (60+) 1-day 4,300 yen. Night skiing to 19:00 (Saturdays 20:00).",
+   "zhTW": "兒童為3歲至小學生。60歲以上一日券4,300日圓。夜間滑雪至19:00（週六至20:00）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Iwappara Ski Resort",
+     "zhTW": "岩原滑雪場"
+    },
+    "from": {
+     "en": "Echigo-Yuzawa Station",
+     "zhTW": "越後湯澤站"
+    },
+    "url": "https://iwa-ppara.com/access/",
+    "to": {
+     "en": "Iwappara Resort Center 1",
+     "zhTW": "岩原Resort Center 1"
+    },
+    "note": {
+     "en": "Scheduled free shuttle; separate reservation-based circulating buses also run.",
+     "zhTW": "定期免費接駁車；另有需預約的循環巴士。"
+    },
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://iwa-ppara.com/access/",
+  "season": "2026-27"
+ }
+}

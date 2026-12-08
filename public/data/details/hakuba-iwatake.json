@@ -1,0 +1,54 @@
+{
+ "id": "hakuba-iwatake",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://iwatake-mountain-resort.com/access/",
+  "car": {
+   "en": "About 60 minutes from Nagano IC, Azumino IC or Itoigawa IC.",
+   "zhTW": "從長野IC、安曇野IC或糸魚川IC開車約60分鐘。"
+  },
+  "transit": {
+   "en": "From JR Hakuba Station or the Hakuba Happo bus stop take the free seasonal shuttle bus to the gondola base.",
+   "zhTW": "從JR白馬站或白馬八方巴士站搭季節性免費接駁巴士到纜車站。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7500,
+    "child": 4300
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass (AM/PM)",
+     "zhTW": "半日券（上午／下午）"
+    },
+    "adult": 7000,
+    "child": 3700
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Season-opening / spring 1-day pass",
+     "zhTW": "開季／春季一日券"
+    },
+    "adult": 5500,
+    "child": 2800
+   }
+  ],
+  "source": "https://iwatake-mountain-resort.com/winter/rates/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary pupils; senior (60+) 7,100 yen. 1,000-yen refundable ticket deposit. Discount rate applies 18–25 Dec 2026 and 15–28 Mar 2027.",
+   "zhTW": "兒童為小學生；60歲以上長者7,100日圓。另收1,000日圓票卡押金（可退）。優惠價適用於2026年12月18～25日及2027年3月15～28日。"
+  }
+ }
+}

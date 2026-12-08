@@ -16,10 +16,11 @@ SnowInfo 是一個純前端的靜態網站，把日本各地的滑雪場資訊�
 
 ### 範圍：收錄哪些雪場（v1）
 
-v1 收錄以下兩份清單的聯集，重複者合併：
+v1 收錄以下清單的聯集，重複者合併：
 
 1. NAVITIME Japan Travel 滑雪／單板頁面上的所有雪場：<https://japantravel.navitime.com/zh-tw/area/jp/feature/skiSnowboard>
 2. 北海道所有營運中的滑雪場。SnowJapan 統計 2026–27 雪季共 126 個（[來源](https://www.snowjapan.com/ski-areas-in-japan/hokkaido)）。
+3. 日本其他地區的主要雪場（2026-12-08 加入，共 162 個）：至少 3 座纜車且垂直落差 300 公尺以上的滑雪場，再加上規模較小但知名的雪場，讓每個有滑雪場的地區都有收錄。確切規則見 `data/README.md`。
 
 NAVITIME 的數量目前未知：該網站拒絕自動抓取，清單需人工抄錄（見實作計畫）。預估總數約 200–250 個雪場。
 
@@ -165,7 +166,7 @@ interface Resort {
   factsSource?: string[];          // official pages the intro and stats come from
   trailMap?: { imageUrl?: string; pdfUrl?: string; officialPage: string };
   website: string;
-  listedOn: ('navitime' | 'snowjapan-hokkaido')[];   // 收錄依據
+  listedOn: ('navitime' | 'snowjapan-hokkaido' | 'japan-main')[];   // 收錄依據
   sourceUrl: string;
   updatedAt: string;
 }
@@ -292,4 +293,4 @@ Open-Meteo 接受以逗號分隔的 `latitude`、`longitude` 清單。用戶端�
 - [ ] 雪季期間由誰維護 `status-overrides.json`、多久更新一次？
 - [ ] 之後是否加入日文介面？
 
-已決定：採用 Open-Meteo 免費方案（2026-12-07）。v1 範圍為 NAVITIME 清單加上北海道所有雪場。
+已決定：採用 Open-Meteo 免費方案（2026-12-07）。v1 範圍為 NAVITIME 清單加上北海道所有雪場；2026-12-08 擴大為全日本的主要雪場。

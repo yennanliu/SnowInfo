@@ -2,8 +2,9 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { StatusBadge } from '../components/StatusBadge';
 import { useCompare } from '../compareContext';
-import { dayPass, MAX_COMPARE, SAPPORO, sapporoBus, straightKm } from '../data/compare';
+import { dayPass, MAX_COMPARE } from '../data/compare';
 import { formatLength, formatYen, loadDetails, type ResortDetails } from '../data/details';
+import { busFrom, hubById, HUBS, nearestHub, straightKm } from '../data/hubs';
 import { FEATURES, GOOD_FIT } from '../data/profile';
 import { SKILL_STAGES } from '../data/skill';
 import type { ResortView } from '../filters';
@@ -37,11 +38,13 @@ function bestOf(values: (number | null | undefined)[], want: 'max' | 'min'): num
   return sorted[0]![0] === sorted[1]![0] ? null : sorted[0]![1];
 }
 
-/** 2 to 4 resorts side by side: snow, size, levels, price and how to get there from Sapporo. */
+/** 2 to 4 resorts side by side: snow, size, levels, price and how to get there from a gateway city. */
 export function Compare({ views, lang, load = loadDetails }: Props) {
   const { ids, toggle } = useCompare();
   const picked = ids.map((id) => views.find((v) => v.resort.id === id)).filter((v): v is ResortView => Boolean(v));
   const [details, setDetails] = useState<Record<string, ResortDetails | null>>({});
+  /** The city the bus and distance rows start from; null follows the resorts picked. */
+  const [fromId, setFromId] = useState<string | null>(null);
 
   useEffect(() => {
     let current = true;
@@ -94,8 +97,10 @@ export function Compare({ views, lang, load = loadDetails }: Props) {
   const fromDetails = (v: ResortView, f: (x: ResortDetails | null) => ComponentChildren) => (loading(v) ? '…' : f(d(v) ?? null));
 
   const passes = picked.map((v) => dayPass(d(v) ?? null));
-  const buses = picked.map((v) => sapporoBus(d(v) ?? null));
-  const km = picked.map((v) => straightKm(SAPPORO, v.resort.location));
+  const hub = hubById(fromId) ?? nearestHub(picked.map((v) => v.resort.location));
+  const city = lang === 'en' ? hub.name.en : hub.name.zhTW;
+  const buses = picked.map((v) => busFrom(d(v)?.bus?.routes, hub));
+  const km = picked.map((v) => straightKm(hub, v.resort.location));
   const hasSummit = picked.some((v) => v.conditions?.summit);
 
   const rows: Row[] = [
@@ -167,7 +172,7 @@ export function Compare({ views, lang, load = loadDetails }: Props) {
       best: bestOf(passes.map((p) => p?.yen), 'min'),
     },
     {
-      label: t(lang, 'compare.bus'),
+      label: t(lang, 'compare.bus', { city }),
       cells: picked.map((v, i) =>
         fromDetails(v, () => {
           const b = buses[i];
@@ -178,7 +183,7 @@ export function Compare({ views, lang, load = loadDetails }: Props) {
       subs: buses.map((b) => b && `${lang === 'en' ? b.from.en : b.from.zhTW}${b.reservation ? ` · ${t(lang, 'compare.reservation')}` : ''}`),
     },
     {
-      label: t(lang, 'compare.distance'),
+      label: t(lang, 'compare.distance', { city }),
       cells: km.map((n) => `${n} km`),
       best: bestOf(km, 'min'),
     },
@@ -196,7 +201,15 @@ export function Compare({ views, lang, load = loadDetails }: Props) {
     <section class="compare">
       <h1>{t(lang, 'compare.title')}</h1>
       <p class="muted">{t(lang, 'compare.intro')}</p>
-      {picker}
+      <div class="compare__controls">
+        {picker}
+        <label class="compare__from">
+          {t(lang, 'compare.from')}{' '}
+          <select value={hub.id} onChange={(e) => setFromId((e.target as HTMLSelectElement).value)}>
+            {HUBS.map((h) => <option key={h.id} value={h.id}>{lang === 'en' ? h.name.en : h.name.zhTW}</option>)}
+          </select>
+        </label>
+      </div>
       <div class="table-scroll compare__scroll">
         <table class="compare__table">
           <thead>

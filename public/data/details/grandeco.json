@@ -1,0 +1,101 @@
+{
+ "id": "grandeco",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://grandecoresort.co.jp/snow/access/",
+  "transit": {
+   "en": "From JR Inawashiro Station (Ban-etsu West Line) take the free reservation-only shuttle bus (about 45 minutes; book by 17:00 the day before). A paid reservation-based Fukushima Kotsu bus runs from Koriyama Station on weekends and set days.",
+   "zhTW": "從JR猪苗代站（磐越西線）搭需預約的免費接駁巴士約45分鐘（前一天17:00前預約）。週末及指定日另有從郡山站出發、需預約的福島交通付費巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (on-season weekday)",
+     "zhTW": "一日券（旺季平日）"
+    },
+    "adult": 4300,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (weekends/holidays from 11:30, on-season)",
+     "zhTW": "午後券（旺季週末假日11:30起）"
+    },
+    "adult": 4400,
+    "child": 3200
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 60000,
+    "child": 40000
+   }
+  ],
+  "source": "https://grandecoresort.co.jp/snow/ticket/",
+  "notes": {
+   "en": "Adult = ages 13-49, child = ages 6-12, senior = 50+. On-season (12 Dec - 22 Mar) weekend/holiday day pass 5,500 yen adult, 3,800 child, 4,800 senior (weekday senior 3,800); pre-season and spring season 4,300 / 3,000 / 3,800. 26 Dec - 3 Jan priced as weekend. 500 yen off when buying online or with free membership.",
+   "zhTW": "大人為13-49歲，兒童為6-12歲，長者為50歲以上。旺季（12/12-3/22）週末假日一日券大人5,500、兒童3,800、長者4,800日圓（平日長者3,800）；季前與春季4,300／3,000／3,800日圓。12/26-1/3以假日價計。網路購買或加入免費會員折500日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Grandeco free shuttle",
+     "zhTW": "Grandeco免費接駁巴士"
+    },
+    "from": {
+     "en": "Inawashiro Station",
+     "zhTW": "猪苗代站"
+    },
+    "url": "https://grandecoresort.co.jp/snow/access/",
+    "to": {
+     "en": "Grandeco Mountain Center",
+     "zhTW": "Grandeco Mountain Center"
+    },
+    "note": {
+     "en": "Runs 28 Nov 2026 - 11 Apr 2027, three round trips a day timed to JR trains; book by 17:00 the day before.",
+     "zhTW": "2026/11/28至2027/4/11行駛，每天三趟來回，配合JR班次；需於前一天17:00前預約。"
+    },
+    "minutes": 45,
+    "free": true,
+    "reservation": true
+   },
+   {
+    "operator": {
+     "en": "Fukushima Kotsu (winter route bus)",
+     "zhTW": "福島交通（冬季路線巴士）"
+    },
+    "from": {
+     "en": "Koriyama Station",
+     "zhTW": "郡山站"
+    },
+    "url": "https://grandecoresort.co.jp/snow/access/",
+    "to": {
+     "en": "Grandeco Mountain Center",
+     "zhTW": "Grandeco Mountain Center"
+    },
+    "note": {
+     "en": "Weekends, set days and New Year, Dec 2026 - Mar 2027; one round trip (8:10 from Koriyama, 16:35 back). Bookable 90 days ahead; walk-ons if seats remain.",
+     "zhTW": "2026年12月至2027年3月的週末、指定日及年末年始行駛；每天一趟來回（郡山8:10發，16:35回程）。可於90天前預約，有空位可當日搭乘。"
+    },
+    "minutes": 105,
+    "adult": 2250,
+    "child": 1130,
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://grandecoresort.co.jp/snow/access/",
+  "season": "2026-27"
+ }
+}

@@ -10,5 +10,7 @@
   { "id": "audit-teine", "lang": "en", "question": "How accurate is SnowInfo's data for Sapporo Teine? What should I double-check before going?", "anyOf": ["sapporo-teine"] },
   { "id": "asahikawa-cheap-zh", "lang": "zh-TW", "question": "從旭川出發，想找人少、便宜的小雪場，一日券最便宜的有哪些？", "anyOf": [] },
   { "id": "five-day-budget", "lang": "en", "question": "Plan a 5-day Hokkaido ski trip in late January 2027 for two intermediate skiers on a budget, travelling by bus only and starting from New Chitose Airport.", "anyOf": [] },
-  { "id": "tomamu-sahoro-zh", "lang": "zh-TW", "question": "星野 Tomamu 和 Sahoro 哪個比較適合第一次滑雪的人？", "anyOf": ["hoshino-resorts-tomamu", "sahoro-resort"] }
+  { "id": "tomamu-sahoro-zh", "lang": "zh-TW", "question": "星野 Tomamu 和 Sahoro 哪個比較適合第一次滑雪的人？", "anyOf": ["hoshino-resorts-tomamu", "sahoro-resort"] },
+  { "id": "tokyo-yuzawa-weekend", "lang": "en", "question": "A weekend from Tokyo by shinkansen in February 2027 for two intermediate skiers, no car. Which resorts around Echigo-Yuzawa, and what will the trip cost per person?", "anyOf": ["gala-yuzawa", "naeba", "kagura", "iwappara", "yuzawa-kogen", "kandatsu", "naspa", "yuzawa-nakazato", "ishiuchi-maruyama", "maiko", "joetsu-kokusai"] },
+  { "id": "hakuba-nozawa-zh", "lang": "zh-TW", "question": "2027 年 1 月底從東京出發，白馬和野澤溫泉哪個比較適合中級滑雪者？交通和一日券各多少？", "anyOf": ["hakuba-happo-one", "hakuba-goryu", "hakuba47", "hakuba-tsugaike", "hakuba-iwatake", "nozawa-onsen"] }
 ]

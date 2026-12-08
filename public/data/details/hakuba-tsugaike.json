@@ -1,0 +1,59 @@
+{
+ "id": "hakuba-tsugaike",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.tsugaike.gr.jp/access",
+  "transit": {
+   "en": "From JR Hakuba Station take the Alpico local bus via Hakuba Happo to Tsugaike Kogen; buses also run to JR Minami-Otari Station, and Alpico express buses run from Shinjuku, Osaka and Nagano.",
+   "zhTW": "從JR白馬站搭Alpico路線巴士經白馬八方到栂池高原；另有巴士往JR南小谷站，以及從新宿、大阪、長野出發的Alpico高速巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 9800,
+    "child": 7000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning / afternoon pass",
+     "zhTW": "上午券／下午券"
+    },
+    "adult": 7800,
+    "child": 5500
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Early/spring season 1-day pass",
+     "zhTW": "初滑／春季一日券"
+    },
+    "adult": 8000,
+    "child": 5600
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Beginner-area 1-day pass",
+     "zhTW": "初學區域限定一日券"
+    },
+    "adult": 5900,
+    "child": 4100
+   }
+  ],
+  "source": "https://www.tsugaike.gr.jp/price",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary pupils; senior (60+) 8,000 yen, youth (junior high/high school) 8,000 yen. Early/spring rate applies until 11 Dec 2026 and from 23 Mar 2027. No night skiing in 2026-27.",
+   "zhTW": "兒童為小學生；60歲以上長者8,000日圓，國高中生8,000日圓。初滑／春季價格適用至2026年12月11日及2027年3月23日起。2026-27季不開放夜滑。"
+  }
+ }
+}

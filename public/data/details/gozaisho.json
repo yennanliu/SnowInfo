@@ -1,0 +1,31 @@
+{
+ "id": "gozaisho",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Ski lift 1-day pass",
+     "zhTW": "滑雪纜車一日券"
+    },
+    "adult": 2000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 300
+   }
+  ],
+  "source": "https://www.gozaisho.co.jp/ski/",
+  "notes": {
+   "en": "Sold at the beginner slope ticket booth; sales may stop depending on snow or ropeway operation. Ropeway fare is separate.",
+   "zhTW": "於初級滑道售票處購買；視積雪或纜車運行狀況可能停售。纜車（Ropeway）票另計。"
+  }
+ }
+}

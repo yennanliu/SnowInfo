@@ -1,0 +1,84 @@
+{
+ "id": "miyagi-zao-shiroishi",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://nposki.com/access/",
+  "transit": {
+   "en": "Free reserved shuttle from JR Shiroishi-Zao Station (Tohoku Shinkansen) via JR Shiroishi Station, about 50 minutes, on weekends, holidays and New Year.",
+   "zhTW": "週末、假日及年末年初有免費預約制接駁車，從JR白石藏王站（東北新幹線）經JR白石站，約50分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (8:30-16:30)",
+     "zhTW": "一日券（8:30-16:30）"
+    },
+    "adult": 3900,
+    "child": 1500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 3600
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500,
+    "child": 300
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (regular price)",
+     "zhTW": "季票（定價）"
+    },
+    "adult": 39000,
+    "child": 4000
+   }
+  ],
+  "source": "https://nposki.com/lift/",
+  "notes": {
+   "en": "Child = elementary and junior-high pupils; senior and student prices also offered. The price page says the new price list is being prepared, so these may be last season's prices.",
+   "zhTW": "兒童為中小學生；另有長者與學生價。價格頁註明新價目表準備中，以上可能為上季價格。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Shiroishi Ski Area free shuttle",
+     "zhTW": "白石滑雪場免費接駁車"
+    },
+    "from": {
+     "en": "JR Shiroishi-Zao Station",
+     "zhTW": "JR白石藏王站"
+    },
+    "url": "https://nposki.com/access/",
+    "to": {
+     "en": "Miyagi Zao Shiroishi Ski Area",
+     "zhTW": "宮城藏王白石滑雪場"
+    },
+    "note": {
+     "en": "Weekends, holidays, New Year (28 Dec - 5 Jan) and Tue/Wed/Fri in March; book from two weeks ahead (0224-24-8111).",
+     "zhTW": "週末、假日、年末年初（12/28-1/5）及3月的週二、三、五行駛；可於兩週前起預約（0224-24-8111）。"
+    },
+    "minutes": 50,
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://nposki.com/access/"
+ }
+}

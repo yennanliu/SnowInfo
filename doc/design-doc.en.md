@@ -16,10 +16,11 @@ SnowInfo is a static, frontend-only website for browsing Japan's ski resorts in 
 
 ### Scope: which resorts (v1)
 
-v1 covers the union of two lists, with duplicates merged:
+v1 covers the union of these lists, with duplicates merged:
 
 1. Every resort on NAVITIME Japan Travel's ski and snowboard page: <https://japantravel.navitime.com/zh-tw/area/jp/feature/skiSnowboard>.
 2. Every operating ski area in Hokkaido. SnowJapan counts 126 for the 2026–27 season ([source](https://www.snowjapan.com/ski-areas-in-japan/hokkaido)).
+3. The main resorts in the rest of Japan (added 2026-12-08, 162 resorts): every ski area with at least 3 lifts and 300 m of vertical, plus the best-known smaller ones, so each region with skiing is covered. `data/README.md` gives the exact rule.
 
 The NAVITIME count is not known yet: the site refuses automated fetches, so its list is copied by hand (see the plan). Expect roughly 200–250 resorts in total.
 
@@ -165,7 +166,7 @@ interface Resort {
   factsSource?: string[];          // official pages the intro and stats come from
   trailMap?: { imageUrl?: string; pdfUrl?: string; officialPage: string };
   website: string;
-  listedOn: ('navitime' | 'snowjapan-hokkaido')[];   // why it is in scope
+  listedOn: ('navitime' | 'snowjapan-hokkaido' | 'japan-main')[];   // why it is in scope
   sourceUrl: string;
   updatedAt: string;
 }
@@ -292,4 +293,4 @@ The site deploys to GitHub Pages (or Cloudflare Pages) on every push to `main`: 
 - [ ] Who maintains `status-overrides.json` during the season, and how often?
 - [ ] Do we want a third language (Japanese UI) later?
 
-Decided: Open-Meteo free tier is used (2026-12-07). v1 scope is NAVITIME's list plus all Hokkaido ski areas.
+Decided: Open-Meteo free tier is used (2026-12-07). v1 scope is NAVITIME's list plus all Hokkaido ski areas; extended on 2026-12-08 to the main resorts in all of Japan.

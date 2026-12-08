@@ -1,0 +1,102 @@
+{
+ "id": "jangle-jungle",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://jxj.co.jp/access/",
+  "car": {
+   "en": "About 40 minutes from Yamagata-Kita IC, or about 60 minutes from Sendai-Miyagi IC; free 1,500-car parking open 24 hours.",
+   "zhTW": "從山形北IC約40分鐘，或從仙台宮城IC約60分鐘；免費停車場可停1,500輛，24小時開放。"
+  },
+  "transit": {
+   "en": "On weekends and holidays a free shuttle bus runs from Sakurambo-Higashine Station (Yamagata Shinkansen), about 25 minutes; no weekday service.",
+   "zhTW": "週末及假日從山形新幹線櫻桃東根站有免費接駁巴士，約25分鐘；平日不行駛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (8:30-17:00)",
+     "zhTW": "一日券（8:30-17:00）"
+    },
+    "adult": 5800
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "1-day passport (day + night)",
+     "zhTW": "一日通行證（日間＋夜間）"
+    },
+    "adult": 7300
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 5300
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (17:00-close)",
+     "zhTW": "夜間券（17:00至結束）"
+    },
+    "adult": 3500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 800
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 65000
+   }
+  ],
+  "source": "https://jxj.co.jp/#ticket",
+  "notes": {
+   "en": "Elementary school pupils (grade 6) and younger ride free every day with a free child ticket from the ticket office. Seniors (60+) and junior high students: 5,800 yen passport, 4,600 yen day, 4,200 yen 5-hour, 55,000 yen season pass.",
+   "zhTW": "小學六年級以下每天免費，需至售票處領取兒童免費券。60歲以上及國中生：通行證 5,800 日圓、一日券 4,600 日圓、5小時券 4,200 日圓、季票 55,000 日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Jangle Jungle free shuttle",
+     "zhTW": "Jangle Jungle免費接駁巴士"
+    },
+    "from": {
+     "en": "Sakurambo-Higashine Station",
+     "zhTW": "櫻桃東根站"
+    },
+    "url": "https://jxj.co.jp/access/",
+    "to": {
+     "en": "Jangle Jungle",
+     "zhTW": "Jangle Jungle滑雪場"
+    },
+    "note": {
+     "en": "Weekends and holidays only: two round trips a day 19 Dec - 28 Feb, one a day 6 - 28 Mar.",
+     "zhTW": "僅週末及假日：12/19至2/28每天兩趟來回，3/6至3/28每天一趟。"
+    },
+    "minutes": 25,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://jxj.co.jp/access/",
+  "season": "2026-27"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "id": "norn-minakami",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://norn.co.jp/winter/access/",
+  "car": {
+   "en": "About 3 km from the Minakami IC on the Kan-etsu Expressway.",
+   "zhTW": "距關越自動車道水上交流道約3公里。"
+  },
+  "transit": {
+   "en": "Free shuttle from JR Minakami Station (about 20 min, no booking), or a reservation-only shuttle from Jomo-Kogen Station on the Joetsu Shinkansen (about 30-40 min, book by 15:00 the day before).",
+   "zhTW": "從JR水上站搭免費接駁車約20分鐘（免預約）；或從上越新幹線上毛高原站搭預約制接駁車約30至40分鐘（需於前一天15:00前預約）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6300,
+    "child": 4000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 5800,
+    "child": 3600
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Twilight pass (13:00-20:00)",
+     "zhTW": "黃昏券（13:00-20:00）"
+    },
+    "adult": 5800,
+    "child": 3600
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:30-22:00)",
+     "zhTW": "夜間券（16:30-22:00）"
+    },
+    "adult": 3000,
+    "child": 2200
+   }
+  ],
+  "source": "https://norn.co.jp/winter/lift/",
+  "notes": {
+   "en": "Regular-season prices (21 Dec 2026-22 Mar 2027); opening days 18-20 Dec cost 3,800 yen. Child = elementary pupils. Twilight and night passes are sold on Fridays to Sundays from 8 Jan to 21 Mar.",
+   "zhTW": "常規季價格（2026/12/21至2027/3/22），開幕日12/18至12/20為3,800日圓。兒童為小學生。黃昏券與夜間券僅於1/8至3/21的週五至週日販售。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Norn Minakami free shuttle",
+     "zhTW": "Norn水上免費接駁車"
+    },
+    "from": {
+     "en": "Minakami Station",
+     "zhTW": "水上站"
+    },
+    "url": "https://norn.co.jp/winter/access/",
+    "to": {
+     "en": "Norn Minakami Ski Resort",
+     "zhTW": "Norn水上滑雪場"
+    },
+    "note": {
+     "en": "Four morning runs (7:45-10:45 from the station); seats not guaranteed.",
+     "zhTW": "上午共4班（水上站7:45至10:45發），不保證有座位。"
+    },
+    "minutes": 25,
+    "free": true,
+    "reservation": false
+   },
+   {
+    "operator": {
+     "en": "Norn Minakami shinkansen shuttle",
+     "zhTW": "Norn水上新幹線接駁車"
+    },
+    "from": {
+     "en": "Jomo-Kogen Station",
+     "zhTW": "上毛高原站"
+    },
+    "url": "https://nornbus.whs-reserve.com/",
+    "to": {
+     "en": "Norn Minakami Ski Resort",
+     "zhTW": "Norn水上滑雪場"
+    },
+    "note": {
+     "en": "Weekends/holidays (some runs Saturdays only); book online by 15:00 the day before.",
+     "zhTW": "週末及假日運行（部分班次僅週六），須於前一天15:00前上網預約。"
+    },
+    "minutes": 40,
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://norn.co.jp/winter/access/"
+ }
+}

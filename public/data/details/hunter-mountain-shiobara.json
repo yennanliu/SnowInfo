@@ -1,0 +1,100 @@
+{
+ "id": "hunter-mountain-shiobara",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.hunter.co.jp/winter/access/",
+  "car": {
+   "en": "29 km from Nishinasuno-Shiobara IC on the Tohoku Expressway via Route 400 and the Nichien Momiji Line; 38 km from Imaichi IC.",
+   "zhTW": "從東北自動車道西那須野鹽原交流道經國道400號與日鹽紅葉線約29公里；從今市交流道約38公里。"
+  },
+  "transit": {
+   "en": "Free reservation-only shuttle buses run from JR Nasushiobara Station (Tohoku Shinkansen), and on set days from JR Utsunomiya and Tobu Kinugawa-Onsen stations; taxis are also available.",
+   "zhTW": "從JR那須鹽原站（東北新幹線）有須預約的免費接駁巴士，特定日期另有從JR宇都宮站及東武鬼怒川溫泉站出發的班次，也可搭計程車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 5700
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "1-point ticket",
+     "zhTW": "1點券"
+    },
+    "adult": 700
+   }
+  ],
+  "source": "https://www.hunter.co.jp/winter/ticket/",
+  "notes": {
+   "en": "Weekday prices; adult = junior-high age and up. Holiday price for a 1-day pass is 6,500 yen (child 5,500) and peak-day price 7,500 yen (child 6,000). Elementary pupils ski free on weekdays.",
+   "zhTW": "平日價格；大人為國中生以上。假日一日券6,500日圓（兒童5,500日圓），特定日7,500日圓（兒童6,000日圓）。平日小學生免費。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hunter Mountain Shiobara free shuttle",
+     "zhTW": "Hunter Mountain鹽原免費接駁車"
+    },
+    "from": {
+     "en": "JR Nasushiobara Station",
+     "zhTW": "JR那須鹽原站"
+    },
+    "url": "https://www.hunter.co.jp/winter/access/",
+    "to": {
+     "en": "Hunter Mountain Shiobara",
+     "zhTW": "Hunter Mountain鹽原"
+    },
+    "note": {
+     "en": "Runs 12 December 2026 to 28 March 2027 via Nasu Garden Outlet (outlet stop suspended 1-3 Jan). Weekdays 8:30 from the station, weekends 8:10 and 9:50; return 16:30.",
+     "zhTW": "2026年12月12日至2027年3月28日行駛，經那須Garden Outlet（1月1日至3日不停靠）。平日車站8:30發，週末8:10及9:50發；回程16:30。"
+    },
+    "minutes": 90,
+    "free": true,
+    "reservation": true
+   },
+   {
+    "operator": {
+     "en": "Hunter Mountain Shiobara free shuttle",
+     "zhTW": "Hunter Mountain鹽原免費接駁車"
+    },
+    "from": {
+     "en": "JR Utsunomiya Station",
+     "zhTW": "JR宇都宮站"
+    },
+    "url": "https://www.hunter.co.jp/winter/access/",
+    "to": {
+     "en": "Hunter Mountain Shiobara",
+     "zhTW": "Hunter Mountain鹽原"
+    },
+    "note": {
+     "en": "Daily 26 December to 3 January, then weekends and holidays 9 January to 22 March 2027. Leaves Utsunomiya 8:00 and Tobu Kinugawa-Onsen Station 9:10 (70 minutes to the resort); return 16:40.",
+     "zhTW": "12月26日至1月3日每天行駛，之後2027年1月9日至3月22日僅週末及假日。宇都宮8:00發、東武鬼怒川溫泉站9:10發（至雪場70分鐘）；回程16:40。"
+    },
+    "minutes": 140,
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.hunter.co.jp/winter/access/",
+  "season": "2026-27"
+ }
+}

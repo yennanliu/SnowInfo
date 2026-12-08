@@ -1,0 +1,118 @@
+{
+ "id": "osorakan",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://osorakan.co.jp/winter/access",
+  "car": {
+   "en": "33 km from Togouchi IC (Chugoku Expressway) via Route 191 and the forest road; Togouchi IC is 42 km from Hiroshima IC. Winter tyres required.",
+   "zhTW": "由中國自動車道戶河內交流道經國道191號及大規模林道約33公里；戶河內交流道距廣島交流道42公里。須使用雪胎。"
+  },
+  "transit": {
+   "en": "Free shuttle bus daily in season between Togouchi IC Bus Center (Michi-no-Eki Raimu Togouchi) and Osorakan Lodge; booking by the day before at 16:00.",
+   "zhTW": "雪季每日有免費接駁巴士往返戶河內IC巴士中心（道之驛來夢戶河內）與恐羅漢小屋，須於前一天16:00前預約。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekday)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 5500,
+    "child": 2000
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends/holidays)",
+     "zhTW": "一日券（週末及假日）"
+    },
+    "adult": 6200,
+    "child": 2000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass (weekday)",
+     "zhTW": "5小時券（平日）"
+    },
+    "adult": 4900,
+    "child": 1500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 600,
+    "child": 600
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass (9 hours)",
+     "zhTW": "二日券（9小時）"
+    },
+    "adult": 10500
+   }
+  ],
+  "source": "https://osorakan.co.jp/winter/lift-ticket",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = age 4 to high school; age 3 and under free. Senior (60+) prices available. 500-yen IC card deposit refunded on return. 31 Dec-3 Jan at holiday prices. 7-hour and 3-hour passes online only.",
+   "zhTW": "兒童為4歲至高中生，3歲以下免費。另有60歲以上長者票。IC卡押金500日圓，歸還退費。12/31～1/3適用假日票價。7小時券與3小時券僅限網路販售。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Osorakan Snow Park",
+     "zhTW": "恐羅漢滑雪場"
+    },
+    "from": {
+     "en": "Togouchi IC Bus Center (Michi-no-Eki Raimu Togouchi)",
+     "zhTW": "戶河內IC巴士中心（道之驛來夢戶河內）"
+    },
+    "url": "https://osorakan.co.jp/winter/bus",
+    "to": {
+     "en": "Osorakan Lodge",
+     "zhTW": "恐羅漢小屋"
+    },
+    "note": {
+     "en": "Runs daily in season, weather permitting; book by phone (0826-28-7007) or form by 16:00 the day before; bookings from 1 December.",
+     "zhTW": "雪季每日運行（視天候）；須於前一天16:00前以電話（0826-28-7007）或表單預約，12月1日起受理。"
+    },
+    "free": true,
+    "reservation": true
+   },
+   {
+    "operator": {
+     "en": "Hirokoh Kanko",
+     "zhTW": "廣交觀光"
+    },
+    "from": {
+     "en": "Hiroshima",
+     "zhTW": "廣島"
+    },
+    "url": "https://osorakan.co.jp/winter/bus",
+    "to": {
+     "en": "Osorakan Snow Park",
+     "zhTW": "恐羅漢滑雪場"
+    },
+    "note": {
+     "en": "Day-trip direct bus tour; contact operator (082-238-4930).",
+     "zhTW": "當日來回直達巴士團，請洽業者（082-238-4930）。"
+    },
+    "fareType": "package",
+    "reservation": true
+   }
+  ],
+  "source": "https://osorakan.co.jp/winter/bus"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "naeba",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Naeba area 1-day pass",
+     "zhTW": "苗場區一日券"
+    },
+    "adult": 9800
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Mt.Naeba 1-day pass (Naeba + Kagura)",
+     "zhTW": "Mt.Naeba一日券（苗場＋神樂）"
+    },
+    "adult": 11800
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "Naeba area 8-hour pass",
+     "zhTW": "苗場區連續8小時券"
+    },
+    "adult": 8300
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "Naeba area 4-hour pass",
+     "zhTW": "苗場區連續4小時券"
+    },
+    "adult": 6300
+   }
+  ],
+  "source": "https://www.princehotels.co.jp/ski/naeba/winter/lift/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = junior-high and over; children up to elementary school free (ticket needed). Seibu Prince Global Rewards members pay less.",
+   "zhTW": "大人為國中生以上；小學生以下兒童免費（需領專用票）。Seibu Prince Global Rewards會員享優惠價。"
+  }
+ }
+}

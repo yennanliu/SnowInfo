@@ -47,7 +47,17 @@ describe('Compare', () => {
     expect(await screen.findByText('¥6,500')).toBeTruthy();
     expect(rowCells(/day pass/)).toEqual(['¥6,500 ★ (best of these)2026-27 price', '¥7,900season not stated']);
     expect(rowCells(/Bus from Sapporo/)).toEqual(['¥800 · 50 minSapporo Station · book ahead', '—']);
-    expect(rowCells(/Sapporo Station \(straight/)[0]).toMatch(/^\d+ km ★/);
+    expect(rowCells(/From Sapporo \(straight/)[0]).toMatch(/^\d+ km ★/);
+  });
+
+  it('measures distance and buses from the city you choose', async () => {
+    render(<Harness initial={['teine', 'furano']}><Compare views={VIEWS} lang="en" load={load} /></Harness>);
+    const from = screen.getByRole('combobox', { name: /Travel from/ }) as HTMLSelectElement;
+    expect(from.value).toBe('sapporo');
+    expect(await screen.findByText('¥6,500')).toBeTruthy();
+    fireEvent.change(from, { target: { value: 'tokyo' } });
+    expect(rowCells(/Bus from Tokyo/)).toEqual(['—', '—']);
+    expect(Number(rowCells(/From Tokyo \(straight/)[0]!.split(' ')[0])).toBeGreaterThan(800);
   });
 
   it('adds and removes resorts', () => {

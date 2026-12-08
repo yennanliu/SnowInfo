@@ -1,0 +1,80 @@
+{
+ "id": "ninox",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.ninox.co.jp/access/",
+  "car": {
+   "en": "About 40 minutes from Seiro-Shibata IC on the Nihonkai-Tohoku Expressway.",
+   "zhTW": "從日本海東北自動車道聖籠新發田IC約40分鐘。"
+  },
+  "transit": {
+   "en": "From Shibata Station (about 45 minutes from Niigata on the JR Hakushin Line), a free shuttle bus takes about 30 minutes (reservation needed on weekdays).",
+   "zhTW": "從新發田站（由新潟站搭JR白新線約45分鐘）搭免費接駁巴士約30分鐘（平日需預約）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5200,
+    "child": 3200
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 4300,
+    "child": 2900
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 3000,
+    "child": 2000
+   }
+  ],
+  "source": "https://www.ninox.co.jp/lift/",
+  "notes": {
+   "en": "Child = elementary pupils. Junior/senior-high and 60+ 1-day 4,400 yen.",
+   "zhTW": "兒童為小學生。國高中生及60歲以上一日券4,400日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "NINOX SNOW PARK",
+     "zhTW": "NINOX SNOW PARK"
+    },
+    "from": {
+     "en": "Shibata Station",
+     "zhTW": "新發田站"
+    },
+    "url": "https://www.ninox.co.jp/access/",
+    "to": {
+     "en": "NINOX SNOW PARK",
+     "zhTW": "NINOX SNOW PARK"
+    },
+    "note": {
+     "en": "Reservation required on weekdays.",
+     "zhTW": "平日需預約。"
+    },
+    "minutes": 30,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.ninox.co.jp/access/"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "numajiri",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.numajiri-ski.jp/access.html",
+  "car": {
+   "en": "About 30 minutes from Bandai-Atami IC or Inawashiro-Bandai-Kogen IC on the Ban-etsu Expressway; about 50 minutes from Fukushima-Nishi IC. Free parking for 1,000 cars.",
+   "zhTW": "從磐越自動車道磐梯熱海IC或猪苗代磐梯高原IC約30分鐘；從福島西IC約50分鐘。免費停車場可停1,000輛。"
+  },
+  "transit": {
+   "en": "Take the Tohoku Shinkansen to Koriyama and the Ban-etsu West Line to Inawashiro Station, then about 30 minutes by taxi.",
+   "zhTW": "搭東北新幹線至郡山，轉磐越西線到猪苗代站，再搭計程車約30分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekday)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 2500,
+    "child": 2500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass (weekday)",
+     "zhTW": "4小時券（平日）"
+    },
+    "adult": 2300,
+    "child": 2300
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 700,
+    "child": 700
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 13500,
+    "child": 13500
+   }
+  ],
+  "source": "https://www.numajiri-ski.jp/price.html",
+  "notes": {
+   "en": "One price for everyone from elementary school up; pre-school children free (ticket still required). Weekends, holidays and 26 Dec - 3 Jan: day pass 4,500 yen, 4-hour 4,300 yen. Closed Mondays except holidays and New Year. Ages 19-29 season pass 5,500 yen.",
+   "zhTW": "小學生以上同一價格；學齡前兒童免費（仍需領票）。週末假日及12/26-1/3：一日券4,500日圓、4小時券4,300日圓。週一公休（假日及年末年始除外）。19-29歲季票5,500日圓。"
+  }
+ }
+}

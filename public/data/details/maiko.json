@@ -1,0 +1,80 @@
+{
+ "id": "maiko",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.maiko-resort.com/winter/access.html",
+  "car": {
+   "en": "1 minute from Shiozawa-Ishiuchi IC on the Kan-etsu Expressway (about 2 hours from Nerima IC).",
+   "zhTW": "從關越自動車道鹽澤石打IC約1分鐘（從練馬IC約2小時）。"
+  },
+  "transit": {
+   "en": "Take the Joetsu Shinkansen to Echigo-Yuzawa (about 70 minutes from Tokyo), then the free shuttle bus: about 20 minutes to the hotel and 30 minutes to the ski centre.",
+   "zhTW": "搭上越新幹線到越後湯澤站（從東京約70分鐘），再搭免費接駁車，到飯店約20分鐘、到滑雪中心約30分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7300,
+    "child": 3600
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 6800,
+    "child": 3400
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (15:30 to close)",
+     "zhTW": "夜間券（15:30至結束）"
+    },
+    "adult": 2300,
+    "child": 1200
+   }
+  ],
+  "source": "https://www.maiko-resort.com/winter/lift.html",
+  "notes": {
+   "en": "Child = elementary school pupils; junior/senior high 6,300 yen. Up to two preschoolers ride free per adult.",
+   "zhTW": "兒童為小學生；國高中生6,300日圓。每位大人可帶2名學齡前兒童免費。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Maiko Snow Resort",
+     "zhTW": "舞子滑雪度假村"
+    },
+    "from": {
+     "en": "Echigo-Yuzawa Station",
+     "zhTW": "越後湯澤站"
+    },
+    "url": "https://www.maiko-resort.com/winter/access.html",
+    "to": {
+     "en": "Maiko Snow Resort ski centre",
+     "zhTW": "舞子滑雪度假村滑雪中心"
+    },
+    "note": {
+     "en": "About 20 minutes to Maiko Kogen Hotel.",
+     "zhTW": "到舞子高原飯店約20分鐘。"
+    },
+    "minutes": 30,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.maiko-resort.com/winter/access.html"
+ }
+}

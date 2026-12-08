@@ -1,0 +1,96 @@
+{
+ "id": "tateyama-sanroku",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.tateyama36.co.jp/access/",
+  "transit": {
+   "en": "A ski bus (Gokurakuzaka line) loops from Tateyama Station to Raicho Valley, Awasuno and Gokurakuzaka on operating days.",
+   "zhTW": "雪場營業日有滑雪巴士（極樂坂線）由立山站繞行雷鳥谷、粟巢野、極樂坂。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5000,
+    "child": 3000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4200,
+    "child": 2500
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (Raicho Valley)",
+     "zhTW": "夜間券（雷鳥谷）"
+    },
+    "adult": 3000,
+    "child": 2000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500,
+    "child": 300
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 60000,
+    "child": 25000
+   }
+  ],
+  "source": "https://www.tateyama36.co.jp/price/",
+  "notes": {
+   "en": "Adult prices are weekday; weekends/holidays 1-day 5,400 yen, 4-hour 4,600 yen. Child = elementary school pupils. Students and seniors (60+) 4,000 yen weekday. Preschoolers free.",
+   "zhTW": "成人為平日價，週末假日一日券5,400日圓、4小時券4,600日圓。兒童為小學生。學生與60歲以上長者平日4,000日圓。學齡前兒童免費。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Tateyama Kurobe Kanko",
+     "zhTW": "立山黑部貫光"
+    },
+    "from": {
+     "en": "Tateyama Station",
+     "zhTW": "立山站"
+    },
+    "url": "https://tkk.alpen-route.co.jp/gokuraku",
+    "to": {
+     "en": "Raicho Valley / Gokurakuzaka ski areas",
+     "zhTW": "雷鳥谷／極樂坂滑雪場"
+    },
+    "note": {
+     "en": "Runs only on ski area operating days.",
+     "zhTW": "僅於雪場營業日行駛。"
+    },
+    "adult": 300,
+    "child": 150,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://tkk.alpen-route.co.jp/gokuraku",
+  "season": "2025-26"
+ }
+}

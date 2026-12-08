@@ -1,0 +1,64 @@
+{
+ "id": "hachimantai-resort-panorama",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.hachimantai.co.jp/winter/panorama/lift/",
+  "car": {
+   "en": "About 15 minutes from Matsuo-Hachimantai IC on the Tohoku Expressway.",
+   "zhTW": "從東北自動車道松尾八幡平IC約15分鐘。"
+  },
+  "transit": {
+   "en": "Iwate Kenpoku Bus route bus from Morioka Station, about 90 minutes.",
+   "zhTW": "從盛岡站搭岩手縣北巴士路線巴士約90分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (Panorama + Shimokura)",
+     "zhTW": "季票（全景＋下倉共通）"
+    },
+    "adult": 73000,
+    "child": 45000
+   }
+  ],
+  "source": "https://www.hachimantai.co.jp/information/40551/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular season-pass price; early-bird price 46,000 yen (adult) until 13 Dec 2026. Child = elementary and junior-high pupils. Day-ticket prices were not found on the official site (sold online via KKday).",
+   "zhTW": "季票定價；2026/12/13前早鳥價大人46,000日圓。兒童為小學生與國中生。官網未找到一日券價格（透過KKday線上販售）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hachimantai Resort free shuttle",
+     "zhTW": "八幡平度假村免費接駁車"
+    },
+    "from": {
+     "en": "Shimokura Ski Area",
+     "zhTW": "下倉滑雪場"
+    },
+    "url": "https://www.hachimantai.co.jp/winter/shuttle-bus/",
+    "to": {
+     "en": "Panorama Ski Area",
+     "zhTW": "全景滑雪場"
+    },
+    "note": {
+     "en": "Hourly, 19 Dec 2026 - 22 Mar 2027.",
+     "zhTW": "2026/12/19至2027/3/22，每小時一班。"
+    },
+    "minutes": 10,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.hachimantai.co.jp/winter/shuttle-bus/",
+  "season": "2026-27"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "id": "tazawako",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.tazawako-ski.com/acc/",
+  "car": {
+   "en": "About 1 hour from Morioka IC on the Tohoku Expressway via Route 46; about 1 hour 30 minutes from Kyowa IC on the Akita Expressway.",
+   "zhTW": "從東北自動車道盛岡IC經國道46號約1小時；從秋田自動車道協和IC約1小時30分。"
+  },
+  "transit": {
+   "en": "Take the Akita Shinkansen to Tazawako Station, then the Ugo Kotsu route bus (about 30 minutes) or a taxi (about 20 minutes). The reservation-only Akita Airport Liner shared taxi runs from Akita Airport.",
+   "zhTW": "搭秋田新幹線至田澤湖站，再轉羽後交通路線巴士（約30分鐘）或計程車（約20分鐘）。從秋田機場可搭需預約的機場共乘計程車「Airport Liner」。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5800,
+    "child": 1900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 5300
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride (quad lifts need two)",
+     "zhTW": "單次券（四人吊椅需兩張）"
+    },
+    "adult": 500,
+    "child": 500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 65000,
+    "child": 15000
+   }
+  ],
+  "source": "https://www.tazawako-ski.com/lif/",
+  "notes": {
+   "en": "Child = elementary school pupils. Ages 60+: 4,800 yen day / 4,400 yen 5-hour; junior and senior high school students: 3,600 yen day / 3,400 yen 5-hour. Pre-school children ride free with a guardian but need a lift ticket.",
+   "zhTW": "兒童為小學生。60歲以上一日券 4,800 日圓、5小時券 4,400 日圓；國高中生一日券 3,600 日圓、5小時券 3,400 日圓。學齡前兒童由監護人陪同免費，但需領取吊椅票。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Ugo Kotsu",
+     "zhTW": "羽後交通"
+    },
+    "from": {
+     "en": "Tazawako Station",
+     "zhTW": "田澤湖站"
+    },
+    "url": "https://www.tazawako-ski.com/acc/",
+    "to": {
+     "en": "Tazawako Ski Area",
+     "zhTW": "田澤湖滑雪場"
+    },
+    "note": {
+     "en": "Regular route bus; fare not shown on the resort page.",
+     "zhTW": "一般路線巴士；滑雪場網頁未列票價。"
+    },
+    "minutes": 30,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.tazawako-ski.com/acc/"
+ }
+}

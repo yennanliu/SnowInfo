@@ -1,0 +1,141 @@
+{
+ "id": "miyagi-zao-eboshi",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://eboshi.co.jp/access/",
+  "car": {
+   "en": "About 30 minutes from Murata IC on the Tohoku Expressway (about 60 minutes from Sendai Station); snow-melting road to the resort.",
+   "zhTW": "從東北自動車道村田IC約30分鐘（仙台站約60分鐘）；聯外道路有融雪設施。"
+  },
+  "transit": {
+   "en": "Reserved direct ski bus 'Shirokuma-go' from Sendai Station East Exit (about 2 hours), or Miyagi Kotsu highway bus to Togatta Onsen and then about 10 minutes by taxi or the free weekend shuttle.",
+   "zhTW": "從仙台站東口搭預約制直達滑雪巴士「白熊號」（約2小時），或搭宮城交通高速巴士至遠刈田溫泉，再轉計程車約10分鐘或週末免費接駁車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekday)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 5900,
+    "child": 2900
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends/holidays)",
+     "zhTW": "一日券（週末假日）"
+    },
+    "adult": 6200,
+    "child": 2900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass (weekday)",
+     "zhTW": "5小時券（平日）"
+    },
+    "adult": 5200
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (from 16:00)",
+     "zhTW": "夜間券（16:00起）"
+    },
+    "adult": 3300,
+    "child": 2200
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Gondola single ride (downhill free)",
+     "zhTW": "纜車單程（下山免費）"
+    },
+    "adult": 2700,
+    "child": 1800
+   }
+  ],
+  "source": "https://eboshi.co.jp/winter/lift/",
+  "notes": {
+   "en": "Child = elementary and junior-high pupils; students and seniors (65+) have their own prices. A 500 yen refundable IC-card deposit is extra. Preschoolers free.",
+   "zhTW": "兒童為中小學生；學生與65歲以上長者另有票價。另需500日圓IC卡押金（歸還退款）。學齡前免費。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Miyako Kanko Service (Shirokuma-go)",
+     "zhTW": "宮交觀光服務（白熊號）"
+    },
+    "from": {
+     "en": "Sendai Station East Exit",
+     "zhTW": "仙台站東口"
+    },
+    "url": "https://eboshi.co.jp/access/",
+    "to": {
+     "en": "Miyagi Zao Eboshi Resort",
+     "zhTW": "宮城藏王烏帽子度假村"
+    },
+    "note": {
+     "en": "19 Dec 2026 - 14 Mar 2027, day trips only; round trip 4,800 yen (child 2,800); also stops at Nagamachi-Minami subway station. Minimum 15 passengers.",
+     "zhTW": "2026/12/19至2027/3/14，限當日來回；來回票大人4,800日圓（兒童2,800日圓），另停靠地鐵長町南站。最少15人成行。"
+    },
+    "minutes": 120,
+    "free": false,
+    "reservation": true
+   },
+   {
+    "operator": {
+     "en": "JSK (Shirokuma Sennan-go)",
+     "zhTW": "JSK（白熊仙南號）"
+    },
+    "from": {
+     "en": "Natori Station West Exit",
+     "zhTW": "名取站西口"
+    },
+    "url": "https://eboshi.co.jp/access/",
+    "to": {
+     "en": "Miyagi Zao Eboshi Resort",
+     "zhTW": "宮城藏王烏帽子度假村"
+    },
+    "note": {
+     "en": "19 Dec 2026 - 14 Mar 2027, day trips only; round trip 4,000 yen (child 2,400); also stops at Iwanuma and Funaoka; minibus or jumbo taxi depending on bookings.",
+     "zhTW": "2026/12/19至2027/3/14，限當日來回；來回票大人4,000日圓（兒童2,400日圓），另停靠岩沼、船岡；依預約人數以巴士或大型計程車運行。"
+    },
+    "free": false,
+    "reservation": true
+   },
+   {
+    "operator": {
+     "en": "Zao Town ski shuttle",
+     "zhTW": "藏王町滑雪接駁車"
+    },
+    "from": {
+     "en": "Togatta Onsen tourist information centre",
+     "zhTW": "遠刈田溫泉觀光服務處前"
+    },
+    "url": "https://eboshi.co.jp/access/",
+    "to": {
+     "en": "Miyagi Zao Eboshi Resort",
+     "zhTW": "宮城藏王烏帽子度假村"
+    },
+    "note": {
+     "en": "Weekends, holidays and New Year, 19 Dec 2026 - 14 Mar 2027; starts at Goin Hall.",
+     "zhTW": "2026/12/19至2027/3/14的週末、假日及年末年初行駛；起點為Goin Hall。"
+    },
+    "minutes": 20,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://eboshi.co.jp/access/",
+  "season": "2026-27"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "ikenotaira-onsen-alpen-blick",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://alpenblick-resort.com/access",
+  "transit": {
+   "en": "From Myoko-Kogen Station a shuttle bus runs daily (mid-Dec to March); Myoko city bus Suginosawa line to 'Alpen Blick Spa', then about 5 minutes on foot.",
+   "zhTW": "從妙高高原站有接駁巴士（12月中旬至3月每日運行）；或搭妙高市營巴士杉野澤線至「Alpen Blick Spa」站，步行約5分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7400,
+    "child": 4400
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 5900,
+    "child": 3500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 13300,
+    "child": 7900
+   }
+  ],
+  "source": "https://alpenblick-resort.com/ski",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary pupils; preschoolers free. Junior-high and senior (60+) 1-day 6,200 yen. Extra 500 yen IC card deposit (refunded). Cheaper 'My Number' discount tickets available.",
+   "zhTW": "兒童為小學生，學齡前免費。國中生及60歲以上長者一日券6,200日圓。另需IC卡押金500日圓（可退）。另有My Number折扣券。"
+  }
+ }
+}

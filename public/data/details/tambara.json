@@ -1,0 +1,102 @@
+{
+ "id": "tambara",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.tambara.co.jp/winter/access/train/",
+  "car": {
+   "en": "About 30 minutes from Numata IC on the Kan-etsu Expressway (about 2 hours from Tokyo). Parking is free on weekdays.",
+   "zhTW": "從關越自動車道沼田交流道約30分鐘（距東京約2小時）。平日停車免費。"
+  },
+  "transit": {
+   "en": "Free reservation-only shuttle buses from JR Numata Station (about 50 minutes) and, on weekends and holidays, from Jomo-Kogen Station (Joetsu Shinkansen, about 70 minutes).",
+   "zhTW": "從JR沼田站有須預約的免費接駁巴士（約50分鐘），週末及假日另有從上毛高原站（上越新幹線）出發的班次（約70分鐘）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6300,
+    "child": 3900
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (from 12:00)",
+     "zhTW": "午後券（12點起）"
+    },
+    "adult": 6000,
+    "child": 3600
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 1000
+   }
+  ],
+  "source": "https://www.tambara.co.jp/winter/ticket/",
+  "notes": {
+   "en": "Prices vary by date. Shown: top-season weekend rate for 13-21 Dec and 1 Mar-5 Apr (price B). Weekdays 15 Dec-3 Apr: 5,500 yen with elementary pupils free; New Year and Jan-Feb weekends: 7,000 yen (child 4,000). Adult = junior-high to 59; seniors 60+; kids 4+ preschool 2,700 yen.",
+   "zhTW": "票價依日期而異。所列為12/13至12/21及3/1至4/5週末價格（B價）。12/15至4/3平日5,500日圓，小學生免費；年末年始及1至2月週末7,000日圓（兒童4,000日圓）。大人為國中生至59歲；長者60歲以上；4歲以上學齡前兒童2,700日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Tambara Ski Park free shuttle",
+     "zhTW": "玉原滑雪公園免費接駁車"
+    },
+    "from": {
+     "en": "JR Numata Station",
+     "zhTW": "JR沼田站"
+    },
+    "url": "https://www.tambara.co.jp/winter/access/train/",
+    "to": {
+     "en": "Tambara Ski Park",
+     "zhTW": "玉原滑雪公園"
+    },
+    "note": {
+     "en": "19 December 2026 to 4 April 2027, 18 seats, book by 16:00 the day before. Weekdays 9:30 from the station (return 15:00); more runs on weekends and holidays. Stops at the Park & Ride (former Salad Park).",
+     "zhTW": "2026年12月19日至2027年4月4日，限18席，須於前一天16:00前預約。平日車站9:30發（回程15:00）；週末及假日班次較多。途經Park & Ride（舊Salad Park）。"
+    },
+    "minutes": 50,
+    "free": true,
+    "reservation": true
+   },
+   {
+    "operator": {
+     "en": "Tambara Ski Park free shuttle",
+     "zhTW": "玉原滑雪公園免費接駁車"
+    },
+    "from": {
+     "en": "Jomo-Kogen Station",
+     "zhTW": "上毛高原站"
+    },
+    "url": "https://www.tambara.co.jp/winter/access/train/",
+    "to": {
+     "en": "Tambara Ski Park",
+     "zhTW": "玉原滑雪公園"
+    },
+    "note": {
+     "en": "Weekends, holidays and 28-31 December only: 9:30 from the station, return 16:00.",
+     "zhTW": "僅週末、假日及12月28日至31日行駛：車站9:30發，回程16:00。"
+    },
+    "minutes": 70,
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.tambara.co.jp/winter/access/train/",
+  "season": "2026-27"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "madarao",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.madarao.jp/ski/access",
+  "transit": {
+   "en": "From Iiyama Station (Hokuriku Shinkansen) take the bus to Madarao Kogen; the NOTOMA shuttle also links Nozawa Onsen, Iiyama Station and Madarao (¥1,400).",
+   "zhTW": "從北陸新幹線飯山站搭巴士前往斑尾高原；NOTOMA周遊巴士也連接野澤溫泉、飯山站與斑尾（1,400日圓）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Mountain Pass 1-day (Madarao + Tangram)",
+     "zhTW": "Mountain Pass一日券（斑尾＋Tangram）"
+    },
+    "adult": 9000,
+    "child": 6000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "Area Pass 5-hour (Madarao only)",
+     "zhTW": "Area Pass 5小時券（僅斑尾）"
+    },
+    "adult": 7400,
+    "child": 4700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "Area Pass 7-hour (Madarao only)",
+     "zhTW": "Area Pass 7小時券（僅斑尾）"
+    },
+    "adult": 8800,
+    "child": 5900
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Area Pass night (from 16:30)",
+     "zhTW": "Area Pass夜間券（16:30起）"
+    },
+    "adult": 3500,
+    "child": 2500
+   }
+  ],
+  "source": "https://www.madarao.jp/ski/price",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = junior high school and older; child = age 6-12; senior (55+) Mountain Pass 1-day ¥8,500; age 5 and under ¥1,000. No Madarao-only 1-day pass; Area Passes are hourly. ¥500 IC card deposit.",
+   "zhTW": "成人為國中生以上；兒童為6至12歲；長者（55歲以上）Mountain Pass一日券8,500日圓；5歲以下1,000日圓。沒有斑尾專用一日券，區域票為計時制。另收IC卡押金500日圓。"
+  }
+ }
+}

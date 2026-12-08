@@ -14,8 +14,11 @@ Match the group first, then the snow, then cost and travel.
 | No car | `--feature bus`, then check `bus` from the base in `find --from` |
 | Cheapest | `--sort cost --from <base>`, and also `--max-day-pass` |
 
-Snow: in Hokkaido, January and February are the most reliable. December and
-late March vary, so use `--date` and look at `typicalOnDate`. A resort may open
+Snow: in Hokkaido and the high resorts of Nagano, Niigata and Tohoku, January
+and February are the most reliable. Lower resorts in Kansai, Chugoku, Shikoku
+and Kyushu have short, less certain seasons and often rely on snowmaking.
+December and late March vary everywhere, so use `--date` and look at
+`typicalOnDate`. A resort may open
 on its planned date with limited runs.
 
 Balance: a cheaper small resort 2 hours away can cost more in time and fares
@@ -24,18 +27,22 @@ than a bigger one 40 minutes away. Show both and let the user choose.
 ## Transport
 
 - **SnowInfo buses** (`bus` in `details`): ski buses and shuttles from
-  Sapporo, New Chitose Airport and local towns. Note `reservation: true` (book
+  Sapporo, New Chitose Airport and local towns, and on Honshu from shinkansen
+  stations (Echigo-Yuzawa, Nagano, Iiyama, Karuizawa, Morioka…) and some
+  direct buses from Tokyo, Nagoya or Osaka. Note `reservation: true` (book
   ahead; ski buses fill up on weekends), `free` shuttles for hotel guests, and
   `package` fares (Resort Liner, Access Network), which are tour prices.
 - **`access` text**: car times, interchanges, winter road closures and parking.
-- **Airport to Sapporo**: `transfers` has the New Chitose ↔ Sapporo airport
-  bus and JR Rapid Airport fares from the operators' pages. Use them, with
+- **Airports and shinkansen**: `transfers` has fares from the operators'
+  pages: New Chitose ↔ Sapporo, and on Honshu the main legs to the ski areas
+  (for example Tokyo ↔ Echigo-Yuzawa or Nagano by shinkansen). Use them, with
   their check date, instead of searching.
 - **Not in SnowInfo**: other trains, flights, other airport transfers, and
-  taxis. Search the operator's official site (JR Hokkaido, Hokkaido Chuo Bus,
-  airline sites) and give the date you checked. If sources disagree, say so,
+  taxis. Search the operator's official site (JR Hokkaido, JR East, JR West,
+  Hokkaido Chuo Bus, Alpico, airline sites) and give the date you checked. If sources disagree, say so,
   rate it Low, and keep it out of firm totals.
-- **Driving in winter**: snow tyres come with rental cars in Hokkaido; mountain
+- **Driving in winter**: snow tyres come with rental cars in Hokkaido and
+  usually in snowy areas of Honshu (ask when booking from Tokyo or Osaka); mountain
   roads can close at night or in storms; allow extra time. Recommend public
   transport to people who have not driven on snow.
 
@@ -51,7 +58,9 @@ SnowInfo has no hotel data. Find stays with a live web search:
    Jalan (じゃらん), Booking.com and Agoda. Check for a free shuttle to the
    lifts.
 3. **A city base:** Sapporo (many resorts by bus), Asahikawa (Kamui, Pippu,
-   Asahidake) or Otaru (Kiroro, Tenguyama). Choose a hotel near the
+   Asahidake) or Otaru (Kiroro, Tenguyama); on Honshu, Echigo-Yuzawa (several
+   resorts by shuttle), Nagano (Hakuba, Shiga Kogen and Nozawa by bus) or
+   Morioka (Appi, Shizukuishi). Choose a hotel near the
    stop of the ski bus listed in `bus.routes[].from`.
 
 For each hotel suggestion, give:
@@ -84,7 +93,7 @@ Show the total and the cheapest alternative, for example:
 
 ```
 Trip: <dates>, <who>, base <town>
-Day 1 – arrive New Chitose → <transport, time, cost> → check in <area>
+Day 1 – arrive <airport or station> → <transport, time, cost> → check in <area>
 Day 2 – <resort>: <why>; bus <time> from <stop> (book ahead); pass <type> ¥…
 Day 3 – <resort or backup if storm/wind: a closer resort, onsen, city>
 ...

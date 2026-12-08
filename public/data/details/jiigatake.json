@@ -1,0 +1,71 @@
+{
+ "id": "jiigatake",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://jiigatake.com/",
+  "car": {
+   "en": "About 40 minutes from Azumino IC or about 50 minutes from Nagano IC.",
+   "zhTW": "從安曇野IC約40分鐘，從長野IC約50分鐘。"
+  },
+  "transit": {
+   "en": "Nearest station is JR Shinano-Omachi (Oito Line), about 15 minutes by taxi or about 30 minutes by bus; a free shuttle runs daily in season from Omachi Onsenkyo.",
+   "zhTW": "最近車站為JR大糸線信濃大町站，搭計程車約15分鐘、巴士約30分鐘；雪季期間每天有從大町溫泉鄉出發的免費接駁車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (regular period)",
+     "zhTW": "一日券（一般期間）"
+    },
+    "adult": 5500,
+    "child": 3300
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass (8:30-12:30 or 12:00-16:00)",
+     "zhTW": "半日券（8:30～12:30或12:00～16:00）"
+    },
+    "adult": 4000,
+    "child": 2500
+   }
+  ],
+  "source": "https://jiigatake.com/beginner/",
+  "notes": {
+   "en": "Child = age 3 to junior high school. Weekday 1-day pass 4,900 / 2,900 yen.",
+   "zhTW": "兒童為3歲至國中生。平日一日券4,900／2,900日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Jiigatake Ski Resort",
+     "zhTW": "爺岳滑雪場"
+    },
+    "from": {
+     "en": "Omachi Onsenkyo",
+     "zhTW": "大町溫泉鄉"
+    },
+    "url": "https://jiigatake.com/",
+    "to": {
+     "en": "Jiigatake Ski Resort",
+     "zhTW": "爺岳滑雪場"
+    },
+    "note": {
+     "en": "Runs daily during the season.",
+     "zhTW": "雪季期間每天運行。"
+    },
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://jiigatake.com/",
+  "season": "2026-27"
+ }
+}

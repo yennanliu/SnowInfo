@@ -1,0 +1,104 @@
+{
+ "id": "kuju",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.kujyuski.co.jp/facility/access",
+  "car": {
+   "en": "About 1 hour from Oita via Yufuin IC and the Yamanami Highway; about 2 hours from Fukuoka via Kokonoe IC (Oita Expressway). Free parking for 1,500 cars.",
+   "zhTW": "自大分經湯布院交流道及山並公路約1小時；自福岡經大分自動車道九重交流道約2小時。免費停車場1,500個車位。"
+  },
+  "transit": {
+   "en": "JR Kyudai Line to Bungo-Nakamura Station (limited express Yufu from Hakata about 2 hours), then the resort's free shuttle bus (one run daily at 9:45, reservation required).",
+   "zhTW": "搭JR久大本線至豐後中村站（自博多搭特急由布約2小時），再轉搭雪場免費接駁巴士（每天僅9:45一班，須預約）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "hours",
+    "label": {
+     "en": "8-hour set (lift + entry), weekday",
+     "zhTW": "8小時套票（纜椅＋入場），平日"
+    },
+    "adult": 6500,
+    "child": 3500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "8-hour set (lift + entry), weekends/holidays",
+     "zhTW": "8小時套票（纜椅＋入場），週末及假日"
+    },
+    "adult": 7000,
+    "child": 4000
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "All-day set incl. night, weekends/holidays (night-skiing days only)",
+     "zhTW": "全日套票含夜場，週末及假日（僅限夜場營業日）"
+    },
+    "adult": 7500,
+    "child": 5000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour set (lift + entry), weekday",
+     "zhTW": "4小時套票（纜椅＋入場），平日"
+    },
+    "adult": 5500,
+    "child": 2500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride (loaded onto an entry ticket)",
+     "zhTW": "單次券（加值於入場券）"
+    },
+    "adult": 500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Entry only (all day, snow escalator use)",
+     "zhTW": "僅入場（全日，可用雪地手扶梯）"
+    },
+    "adult": 2500
+   }
+  ],
+  "source": "https://www.kujyuski.co.jp/price",
+  "notes": {
+   "en": "Adult = junior high school and over; child = elementary school pupils; under school age 2,500 yen (8-hour set). All prices include a 500-yen IC ticket deposit refunded on return. Weekdays have no all-day pass; the 8-hour set is the day ticket.",
+   "zhTW": "大人為國中生以上；兒童為小學生；學齡前8小時套票2,500日圓。所有票價皆含500日圓IC票押金，歸還退費。平日無全日券，以8小時套票作為一日票。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kuju Ski Resort",
+     "zhTW": "九重滑雪場"
+    },
+    "from": {
+     "en": "Bungo-Nakamura Station",
+     "zhTW": "豐後中村站"
+    },
+    "url": "https://www.kujyuski.co.jp/facility/access",
+    "to": {
+     "en": "Kuju Forest Park Snow Resort",
+     "zhTW": "九重森林公園滑雪場"
+    },
+    "note": {
+     "en": "One run each morning at 9:45, timed to train arrivals; bookings close when full.",
+     "zhTW": "每天早上9:45一班，配合火車抵達時間；額滿即截止預約。"
+    },
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.kujyuski.co.jp/facility/access"
+ }
+}

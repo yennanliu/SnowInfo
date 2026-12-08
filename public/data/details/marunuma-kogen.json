@@ -1,0 +1,82 @@
+{
+ "id": "marunuma-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.marunuma.jp/winter/access/",
+  "car": {
+   "en": "About 50 minutes from Numata IC on the Kan-etsu Expressway.",
+   "zhTW": "從關越自動車道沼田交流道約50分鐘。"
+  },
+  "transit": {
+   "en": "Katashina Snow Express bus from Busta Shinjuku to Michi-no-Eki Oze Katashina, then the resort's free reservation-only shuttle (arrives 11:45).",
+   "zhTW": "從Busta新宿搭片品Snow Express巴士至道之驛尾瀨片品，再轉搭雪場須預約的免費接駁車（11:45抵達）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6000,
+    "child": 3000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass (same day)",
+     "zhTW": "當日5小時券"
+    },
+    "adult": 5400
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Friendly Pass (beginner area)",
+     "zhTW": "Friendly Pass（初學者區）"
+    },
+    "adult": 3500,
+    "child": 2000
+   }
+  ],
+  "source": "https://www.marunuma.jp/winter/ticket/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Top-season weekday prices from 19 December. Adult = high-school age and up; child = elementary and junior-high pupils; seniors 60+ pay 5,700 yen. Weekends 6,700 yen (child 3,000); peak-day prices apply on set dates. Early-season 1-day pass (3-18 Dec) 5,200 yen.",
+   "zhTW": "12月19日起旺季平日價格。大人為高中生以上，兒童為國小及國中生；60歲以上長者5,700日圓。週末6,700日圓（兒童3,000日圓），特定日另有價格。初滑期（12/3至12/18）一日券5,200日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kan-etsu Kotsu (Katashina Snow Express)",
+     "zhTW": "關越交通（片品Snow Express）"
+    },
+    "from": {
+     "en": "Busta Shinjuku",
+     "zhTW": "Busta新宿"
+    },
+    "url": "https://kan-etsu.net/publics/index/82/",
+    "to": {
+     "en": "Marunuma Kogen (free shuttle from Michi-no-Eki Oze Katashina)",
+     "zhTW": "丸沼高原（於道之驛尾瀨片品轉乘免費接駁）"
+    },
+    "note": {
+     "en": "19 December 2026 to 21 March 2027 (planned), one round trip a day: Busta Shinjuku 7:35, shuttle reaches Marunuma 11:45; return shuttle 15:20, bus leaves the Michi-no-Eki 16:00. Round trip 8,000 yen; children half price. Choose Marunuma Kogen as destination when booking.",
+     "zhTW": "2026年12月19日至2027年3月21日（預定），每天往返一班：Busta新宿7:35發，接駁車11:45抵丸沼；回程接駁15:20發，巴士16:00自道之驛出發。來回8,000日圓，兒童半價。預約時目的地請選丸沼高原。"
+    },
+    "minutes": 250,
+    "adult": 4500,
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.marunuma.jp/winter/access/",
+  "season": "2026-27"
+ }
+}

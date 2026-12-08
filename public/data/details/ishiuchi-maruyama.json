@@ -1,0 +1,88 @@
+{
+ "id": "ishiuchi-maruyama",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://ishiuchi.or.jp/winter/access/",
+  "car": {
+   "en": "About 5 minutes from Shiozawa-Ishiuchi IC or about 12 minutes from Yuzawa IC on the Kan-etsu Expressway.",
+   "zhTW": "從關越自動車道鹽澤石打IC約5分鐘，從湯澤IC約12分鐘。"
+  },
+  "transit": {
+   "en": "Take the Joetsu Shinkansen to Echigo-Yuzawa (about 80 minutes from Tokyo), then a free shuttle bus or taxi, about 10 minutes.",
+   "zhTW": "搭上越新幹線到越後湯澤站（從東京約80分鐘），再轉免費接駁車或計程車約10分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Flex 1-day pass (8.5 hours)",
+     "zhTW": "彈性一日券（8.5小時）"
+    },
+    "adult": 8500,
+    "child": 4200
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "All-day pass",
+     "zhTW": "全日券"
+    },
+    "adult": 9400,
+    "child": 4700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 6500
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 3800,
+    "child": 2000
+   }
+  ],
+  "source": "https://ishiuchi.or.jp/winter/price/",
+  "notes": {
+   "en": "Window prices. Child = age 6-15; senior = 65+. Advance web prices are lower and vary by day.",
+   "zhTW": "窗口價格。兒童為6～15歲，長者為65歲以上。網路預購較便宜，且依日期浮動。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Ishiuchi Maruyama Ski Resort",
+     "zhTW": "石打丸山滑雪場"
+    },
+    "from": {
+     "en": "Echigo-Yuzawa Station (East Exit)",
+     "zhTW": "越後湯澤站東口"
+    },
+    "url": "https://ishiuchi.or.jp/winter/access/",
+    "to": {
+     "en": "Ishiuchi Maruyama Ski Resort",
+     "zhTW": "石打丸山滑雪場"
+    },
+    "note": {
+     "en": "Free shuttle in the winter season; the 2026-27 timetable is not yet published.",
+     "zhTW": "冬季免費接駁車；2026-27時刻表尚未公布。"
+    },
+    "minutes": 10,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://ishiuchi.or.jp/winter/access/"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "id": "ani",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.aniski.jp/access/",
+  "car": {
+   "en": "About 2 hours 15 minutes from Morioka IC on the Tohoku Expressway; about 60 minutes from Odate-Noshiro Airport.",
+   "zhTW": "從東北自動車道盛岡IC開車約2小時15分；從大館能代機場約60分鐘。"
+  },
+  "transit": {
+   "en": "Take the Akita Shinkansen to Kakunodate, then the Akita Nairiku Line (about 1 hour 30 minutes) to Aniai Station; the Moriyoshi-zan shared-ride taxi (bookable online) runs from Aniai Station to the ski area.",
+   "zhTW": "搭秋田新幹線至角館，轉秋田內陸線約1小時30分到阿仁合站；從阿仁合站可搭可網路預約的「森吉山周遊共乘計程車」到滑雪場。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (lift and gondola)",
+     "zhTW": "一日券（吊椅與纜車共通）"
+    },
+    "adult": 5000,
+    "child": 2000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 4500,
+    "child": 1500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass",
+     "zhTW": "3小時券"
+    },
+    "adult": 4000,
+    "child": 1300
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride (Romance chairlift)",
+     "zhTW": "單次券（Romance吊椅）"
+    },
+    "adult": 500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 53000,
+    "child": 25000
+   }
+  ],
+  "source": "https://www.aniski.jp/ski/",
+  "notes": {
+   "en": "Child = elementary school pupils (season pass: junior high and under). Seniors pay 4,000 yen for a day pass. Pre-school children ride free with an adult. Ages 19-22 get two free lift days via the Yuki Maji app.",
+   "zhTW": "兒童為小學生（季票為國中以下）。長者一日券 4,000 日圓。學齡前兒童由大人陪同免費。19至22歲透過「雪マジ」App 可免費搭乘兩次。"
+  }
+ }
+}

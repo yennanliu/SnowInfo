@@ -1,0 +1,50 @@
+{
+ "id": "yuzawa-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.yuzawakogen.com/",
+  "transit": {
+   "en": "From Echigo-Yuzawa Station (Joetsu Shinkansen) the ropeway base station is within walking distance.",
+   "zhTW": "從越後湯澤站（上越新幹線）步行即可抵達纜車山麓站。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7500,
+    "child": 3500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 5400,
+    "child": 3000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 12000,
+    "child": 6200
+   }
+  ],
+  "source": "https://www.yuzawakogen.com/winter/tickets/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Same-day ticket-counter prices for 19 Dec - 28 Mar. Adult = junior-high age and over; child = elementary pupils. Senior (65+) 1-day 6,000 yen. Advance web prices are cheaper (adult 5,000-6,800 yen).",
+   "zhTW": "12/19至3/28的現場窗口價格。大人為國中生以上，兒童為小學生。65歲以上長者一日券6,000日圓。網路預購較便宜（大人5,000至6,800日圓）。"
+  }
+ }
+}

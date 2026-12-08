@@ -1,0 +1,59 @@
+{
+ "id": "sakae-club",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://sakaeclub.jp/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9%e6%94%b9%e8%89%af/",
+  "transit": {
+   "en": "Nearest station is Morimiyanohara on the JR Iiyama Line, close to the ski area.",
+   "zhTW": "最近車站為JR飯山線森宮野原站，距滑雪場不遠。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4800,
+    "child": 2400
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4200,
+    "child": 2000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500,
+    "child": 500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 30000,
+    "child": 16000
+   }
+  ],
+  "source": "https://sakaeclub.jp/%e3%83%aa%e3%83%95%e3%83%88%e6%96%99%e9%87%91/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary and junior high school pupils. Senior (60+) 1-day pass ¥4,200.",
+   "zhTW": "兒童為小學生及國中生。長者（60歲以上）一日券4,200日圓。"
+  }
+ }
+}

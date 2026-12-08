@@ -1,0 +1,58 @@
+{
+ "id": "utopia-saioto",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.saioto.co.jp/access/",
+  "car": {
+   "en": "About 34 km from Togouchi IC (Chugoku Expressway) via Route 186, about 30 km from Kake Smart IC, or 38 km from Chiyoda IC; roughly 40-60 minutes. The Mizuho IC route is closed in winter.",
+   "zhTW": "由中國自動車道戶河內交流道經國道186號約34公里、加計Smart交流道約30公里，或千代田交流道約38公里，車程約40～60分鐘。瑞穗交流道路線冬季封閉。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4800,
+    "child": 2500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "7-hour pass",
+     "zhTW": "7小時券"
+    },
+    "adult": 4500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4000,
+    "child": 2000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500,
+    "child": 500
+   }
+  ],
+  "source": "https://www.saioto.co.jp/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = junior high school and under; senior (60+) 4,500 yen day pass. Payments of 3,000 yen or less are cash only. Used 2026-27 lift tickets give a discount on the next day pass.",
+   "zhTW": "兒童為國中生以下；60歲以上長者一日券4,500日圓。3,000日圓以下僅收現金。使用過的2026-27季纜車票可折抵下次一日券。"
+  }
+ }
+}

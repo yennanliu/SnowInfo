@@ -19,7 +19,12 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 async function heights(points: LatLon[]): Promise<number[]> {
   const out: number[] = [];
   for (const group of chunk(points, ELEVATION_BATCH)) {
-    const res = await fetch(elevationUrl(group));
+    let res = await fetch(elevationUrl(group));
+    // Rate limited (about 300 resorts make many calls): back off and retry.
+    for (let attempt = 1; res.status === 429 && attempt <= 6; attempt++) {
+      await sleep(attempt * 20_000);
+      res = await fetch(elevationUrl(group));
+    }
     if (!res.ok) throw new Error(`Open-Meteo elevation request failed (HTTP ${res.status})`);
     out.push(...((await res.json()) as { elevation: (number | null)[] }).elevation.map((h) => h ?? Number.NaN));
     await sleep(500);

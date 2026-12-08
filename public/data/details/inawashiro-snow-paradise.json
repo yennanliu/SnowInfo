@@ -1,0 +1,122 @@
+{
+ "id": "inawashiro-snow-paradise",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.inawashiro-ski.com/access/",
+  "car": {
+   "en": "From Inawashiro-Bandai-Kogen IC on the Ban-etsu Expressway (about 20 minutes from Koriyama JCT on the expressway); parking is free every day.",
+   "zhTW": "從磐越自動車道猪苗代磐梯高原IC前往（從郡山JCT走高速約20分鐘）；停車場每日免費。"
+  },
+  "transit": {
+   "en": "Take the Tohoku Shinkansen to Koriyama and the Ban-etsu West Line (about 40 minutes) to Inawashiro Station, then the free shuttle bus (about 15 minutes, no booking). A free reservation-only direct bus also runs daily from Koriyama Station West Exit.",
+   "zhTW": "搭東北新幹線至郡山，轉磐越西線約40分鐘到猪苗代站，再搭免費接駁巴士約15分鐘（免預約）。每天另有從郡山站西口出發、需預約的免費直達巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (visitor)",
+     "zhTW": "一日券（一般）"
+    },
+    "adult": 6600,
+    "child": 3200
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Long pass with night skiing (visitor)",
+     "zhTW": "含夜滑長時間券（一般）"
+    },
+    "adult": 10200,
+    "child": 5000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass (visitor)",
+     "zhTW": "4小時券（一般）"
+    },
+    "adult": 5600,
+    "child": 2700
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (16:00-22:00, visitor)",
+     "zhTW": "夜間券（16:00-22:00，一般）"
+    },
+    "adult": 7200,
+    "child": 3600
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 700,
+    "child": 600
+   }
+  ],
+  "source": "https://www.inawashiro-ski.com/lift/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school pupils; pre-school children free but need a ticket. Members of the free 'Ina-Suki! Club' fan club ride free on weekdays and pay half price at weekends (3,300 / 1,600 yen); 26 Dec-3 Jan counts as weekend. Night skiing on Saturdays and set dates 19 Dec - 13 Mar.",
+   "zhTW": "兒童為小學生；學齡前兒童免費但需領票。加入免費會員「いなスキ！クラブ」平日一日券免費、週末假日半價（3,300／1,600日圓）；12/26至1/3視為假日。夜滑於12/19至3/13的週六及指定日。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Inawashiro Snow Paradise free shuttle",
+     "zhTW": "豬苗代滑雪場免費接駁巴士"
+    },
+    "from": {
+     "en": "Inawashiro Station",
+     "zhTW": "猪苗代站"
+    },
+    "url": "https://www.inawashiro-ski.com/access/",
+    "to": {
+     "en": "Inawashiro Snow Paradise",
+     "zhTW": "豬苗代滑雪場"
+    },
+    "note": {
+     "en": "Runs during the ski season (18 Dec 2026 - 22 Mar 2027), timed to Ban-etsu West Line trains.",
+     "zhTW": "雪季期間（2026/12/18至2027/3/22）行駛，配合磐越西線班次。"
+    },
+    "minutes": 15,
+    "free": true,
+    "reservation": false
+   },
+   {
+    "operator": {
+     "en": "Inawashiro Snow Paradise free shuttle",
+     "zhTW": "豬苗代滑雪場免費接駁巴士"
+    },
+    "from": {
+     "en": "Koriyama Station West Exit",
+     "zhTW": "郡山站西口"
+    },
+    "url": "https://www.inawashiro-ski.com/access/",
+    "to": {
+     "en": "Center House Bandai",
+     "zhTW": "Center House磐梯"
+    },
+    "note": {
+     "en": "Daily, one round trip (9:00 out, 17:00 back); book online by 16:00 the day before. Weekend buses also run from Fukushima, Iwaki, Niigata and Niitsu.",
+     "zhTW": "每天一趟來回（9:00去程、17:00回程）；需於前一天16:00前網路預約。週末另有從福島、磐城、新潟、新津出發的班次。"
+    },
+    "minutes": 80,
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.inawashiro-ski.com/access/",
+  "season": "2026-27"
+ }
+}

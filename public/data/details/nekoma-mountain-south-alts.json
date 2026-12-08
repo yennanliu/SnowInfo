@@ -1,0 +1,138 @@
+{
+ "id": "nekoma-mountain-south-alts",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.nekoma.co.jp/access/",
+  "car": {
+   "en": "About 15 minutes from the nearest Ban-etsu Expressway interchange to the South area (former Alts Bandai); about 35 minutes to the North area (former Nekoma). Bandai Gold Line is closed in winter.",
+   "zhTW": "從磐越自動車道最近的交流道到南區（舊Alts磐梯）約15分鐘，到北區（舊貓魔）約35分鐘。磐梯山Gold Line冬季封閉。"
+  },
+  "transit": {
+   "en": "Reservation-only shuttle bus from Koriyama Station (Tohoku Shinkansen) to the South area, about 70 minutes; route bus from Aizu-Wakamatsu Station, about 45 minutes. Free buses run from Urabandai hotels to the North area.",
+   "zhTW": "從郡山站（東北新幹線）有需預約的接駁巴士到南區，約70分鐘；從會津若松站有路線巴士，約45分鐘。北區有從裏磐梯飯店出發的免費巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (ticket window, all lifts)",
+     "zhTW": "一日券（窗口販售，全吊椅）"
+    },
+    "adult": 6500,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass",
+     "zhTW": "午後券"
+    },
+    "adult": 4900,
+    "child": 2200
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (South area, Alts Express, 16:30-20:00)",
+     "zhTW": "夜間券（南區Alts Express，16:30-20:00）"
+    },
+    "adult": 2500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Beginner-lift 1-day pass",
+     "zhTW": "初學者吊椅限定一日券"
+    },
+    "adult": 2500,
+    "child": 1500
+   }
+  ],
+  "source": "https://www.nekoma.co.jp/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school pupils; junior and senior high students 4,500 yen, seniors (60+) 6,000 yen for a day pass. Pre-school children free but need an IC card (500-yen deposit on all IC tickets). Web day pass from 14 Dec is 600 yen cheaper. Night skiing only on 10 set dates in Jan-Mar 2027.",
+   "zhTW": "兒童為小學生；國高中生一日券 4,500 日圓，60歲以上 6,000 日圓。學齡前兒童免費，但需IC卡（所有IC票券需付500日圓押金）。12/14起網路一日券便宜600日圓。夜滑僅在2027年1-3月的10個指定日營業。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Fukushima Kotsu (Nekoma Mountain shuttle)",
+     "zhTW": "福島交通（Nekoma Mountain接駁巴士）"
+    },
+    "from": {
+     "en": "Koriyama Station",
+     "zhTW": "郡山站"
+    },
+    "url": "https://www.nekoma.co.jp/access/",
+    "to": {
+     "en": "Nekoma Mountain South Area (former Alts Bandai)",
+     "zhTW": "Nekoma Mountain南區（舊Alts磐梯）"
+    },
+    "note": {
+     "en": "Runs 12 Dec 2026 - 4 Apr 2027 via expressway; online booking only, up to 15 minutes before departure.",
+     "zhTW": "2026/12/12至2027/4/4行駛，走高速公路；僅限網路預約，發車前15分鐘截止。"
+    },
+    "minutes": 70,
+    "adult": 1800,
+    "child": 900,
+    "free": false,
+    "reservation": true
+   },
+   {
+    "operator": {
+     "en": "Route bus",
+     "zhTW": "路線巴士"
+    },
+    "from": {
+     "en": "Aizu-Wakamatsu Station",
+     "zhTW": "會津若松站"
+    },
+    "url": "https://www.nekoma.co.jp/access/",
+    "to": {
+     "en": "Nekoma Mountain South Area (former Alts Bandai)",
+     "zhTW": "Nekoma Mountain南區（舊Alts磐梯）"
+    },
+    "note": {
+     "en": "Runs 12 Dec 2026 - 4 Apr 2027; no reservation needed.",
+     "zhTW": "2026/12/12至2027/4/4行駛；無需預約。"
+    },
+    "minutes": 45,
+    "adult": 1000,
+    "child": 500,
+    "free": false,
+    "reservation": false
+   },
+   {
+    "operator": {
+     "en": "Nekoma Mountain (Urabandai area bus)",
+     "zhTW": "Nekoma Mountain（裏磐梯區域巴士）"
+    },
+    "from": {
+     "en": "Urabandai Lake Resort / Urabandai area hotels",
+     "zhTW": "裏磐梯Lake Resort等裏磐梯區域飯店"
+    },
+    "url": "https://www.nekoma.co.jp/access/",
+    "to": {
+     "en": "Nekoma Mountain North Area (former Nekoma)",
+     "zhTW": "Nekoma Mountain北區（舊貓魔）"
+    },
+    "note": {
+     "en": "Free, daily 26 Dec 2026 - 28 Feb 2027, weekends/holidays 6-28 Mar; about 15 min from Lake Resort, 20 min from Urabandai Kogen Hotel, 35 min from Mercure, 55 min from Grandeco.",
+     "zhTW": "免費，2026/12/26至2027/2/28每天、3/6至3/28週末假日行駛；從Lake Resort約15分鐘、裏磐梯高原飯店約20分鐘、Mercure約35分鐘、Grandeco約55分鐘。"
+    },
+    "minutes": 15,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.nekoma.co.jp/access/",
+  "season": "2026-27"
+ }
+}

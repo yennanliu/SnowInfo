@@ -1,0 +1,72 @@
+{
+ "id": "muica",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.muikamachi.com/access.php",
+  "car": {
+   "en": "About 3 km (5 minutes) from Muikamachi IC on the Kan-etsu Expressway via Route 253; 500 free parking spaces.",
+   "zhTW": "從關越自動車道六日町IC經國道253號約3公里（5分鐘），500個免費停車位。"
+  },
+  "transit": {
+   "en": "Change from the Joetsu Shinkansen at Echigo-Yuzawa or Urasa to the Joetsu Line to Muikamachi Station, then take the free shuttle bus.",
+   "zhTW": "在越後湯澤或浦佐站從上越新幹線轉乘上越線到六日町站，再搭免費接駁車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5600,
+    "child": 2900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4800,
+    "child": 2400
+   }
+  ],
+  "source": "https://www.muikamachi.com/ski/lift.php",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school pupils; junior/senior high 4,300 yen. Preschoolers ride free with a paying guardian.",
+   "zhTW": "兒童為小學生；國高中生4,300日圓。學齡前兒童由持票家長陪同可免費搭乘。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Muika Onsen Hotel / Muica Snow Resort",
+     "zhTW": "Muika溫泉飯店／Muica滑雪度假村"
+    },
+    "from": {
+     "en": "Muikamachi Station (East Exit)",
+     "zhTW": "六日町站東口"
+    },
+    "url": "https://www.muikamachi.com/access.php",
+    "to": {
+     "en": "Muika Onsen Hotel",
+     "zhTW": "Muika溫泉飯店"
+    },
+    "note": {
+     "en": "No booking needed on weekends, holidays and 26 Dec-6 Jan; on weekdays it is for hotel guests only and must be booked the day before.",
+     "zhTW": "週末、假日及12/26～1/6無需預約；平日僅限飯店住客，需前一天預約。"
+    },
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.muikamachi.com/access.php",
+  "season": "2026-27"
+ }
+}

@@ -914,8 +914,9 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
   background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 8px 6px 6px; box-shadow: var(--shadow-hover);
 }
 .compare { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
-.compare__add { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0 12px; flex-wrap: wrap; }
-.compare__add select { font: inherit; max-width: 100%; }
+.compare__controls { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; }
+.compare__add, .compare__from { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0 12px; flex-wrap: wrap; max-width: 100%; }
+.compare__add select, .compare__from select { font: inherit; width: 18rem; max-width: 100%; min-width: 0; }
 .compare__scroll { position: relative; }
 .compare__table { width: 100%; min-width: 640px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .compare__table th, .compare__table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }

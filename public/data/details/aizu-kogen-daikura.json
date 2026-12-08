@@ -1,0 +1,98 @@
+{
+ "id": "aizu-kogen-daikura",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://daikura.net/access/",
+  "car": {
+   "en": "About 80 minutes (64 km) from Nishinasuno-Shiobara IC or about 80 minutes (63 km) from Shirakawa IC on the Tohoku Expressway.",
+   "zhTW": "從東北自動車道西那須野鹽原IC約80分鐘（64公里），或白河IC約80分鐘（63公里）。"
+  },
+  "transit": {
+   "en": "From Aizu-Tajima Station take the Aizu Bus route bus (about 30 minutes; about 500 m walk from the stop) or a taxi (about 20 minutes).",
+   "zhTW": "從會津田島站搭會津巴士路線巴士約30分鐘（下車後需步行約500公尺），或搭計程車約20分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5500,
+    "child": 3500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 5000,
+    "child": 3000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "兩日券"
+    },
+    "adult": 10000,
+    "child": 6000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Family 1-day pass (1 adult + 1 child)",
+     "zhTW": "家庭一日券（大人1名＋兒童1名）"
+    },
+    "adult": 7000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 50000,
+    "child": 25000
+   }
+  ],
+  "source": "https://daikura.net/price/",
+  "season": "2025-26",
+  "notes": {
+   "en": "Seniors: 4,500 yen day / 4,000 yen 4-hour. Pre-school children ride free. Season-pass 'child' covers elementary to high school students. The price page still carries 2025-26 dates.",
+   "zhTW": "長者一日券4,500日圓、4小時券4,000日圓。學齡前兒童免費。季票「兒童」適用小學至高中生。票價頁仍為2025-26年的日期。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Aizu Bus",
+     "zhTW": "會津巴士"
+    },
+    "from": {
+     "en": "Aizu-Tajima Station",
+     "zhTW": "會津田島站"
+    },
+    "url": "https://daikura.net/access/",
+    "to": {
+     "en": "Daikura Ski Resort entrance",
+     "zhTW": "Daikura滑雪場入口"
+    },
+    "note": {
+     "en": "Route bus with reduced service; about 500 m walk from the stop to the base facilities. Fare not shown.",
+     "zhTW": "班次已減少的路線巴士；下車後需步行約500公尺到滑雪場設施。未列票價。"
+    },
+    "minutes": 30,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://daikura.net/access/"
+ }
+}

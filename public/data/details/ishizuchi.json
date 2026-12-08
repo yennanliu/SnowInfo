@@ -1,0 +1,101 @@
+{
+ "id": "ishizuchi",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.ishizuchi.com/access/?season=winter",
+  "car": {
+   "en": "To the ropeway's Shimotani base station: about 1.5 hours from Matsuyama via Iyo-Komatsu IC, or via Iyo-Saijo IC from Takamatsu (about 2 hours). Paid private parking along Prefectural Route 12.",
+   "zhTW": "前往纜車山麓下谷站：自松山經伊予小松交流道約1.5小時，自高松經伊予西條交流道約2小時。縣道12號沿線有收費私人停車場。"
+  },
+  "transit": {
+   "en": "Setouchi Bus from JR Iyo-Saijo Station to Ishizuchi Ropeway-mae (about 54 minutes), then the ropeway to the slopes.",
+   "zhTW": "由JR伊予西條站搭瀨戶內巴士至石鎚纜車前（約54分鐘），再搭纜車上雪場。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Ropeway + lift 1-day pass",
+     "zhTW": "纜車＋吊椅一日券"
+    },
+    "adult": 4800,
+    "child": 3300
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Lift-only 1-day pass (9:00-16:30)",
+     "zhTW": "僅吊椅一日券（9:00～16:30）"
+    },
+    "adult": 2600,
+    "child": 2200
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Ropeway + lift morning or afternoon pass",
+     "zhTW": "纜車＋吊椅上午或下午券"
+    },
+    "adult": 4300,
+    "child": 2800
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single lift ride",
+     "zhTW": "吊椅單次券"
+    },
+    "adult": 300,
+    "child": 300
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Ropeway return",
+     "zhTW": "纜車來回"
+    },
+    "adult": 2200,
+    "child": 1100
+   }
+  ],
+  "source": "https://www.ishizuchi.com/winter/ski-price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = junior high school and under; under school age ride the ropeway free. The ropeway is the only way up, so most visitors need the combined pass. Student and senior (60+) discounts; children's lifts free on the 2nd and 4th Saturdays.",
+   "zhTW": "兒童為國中生以下；學齡前兒童搭纜車免費。上山須搭纜車，多數遊客需購買纜車＋吊椅套票。另有學生、60歲以上長者優惠；每月第2、第4個週六兒童吊椅免費。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Setouchi Bus (Setonaikai Unyu)",
+     "zhTW": "瀨戶內巴士（瀨戶內運輸）"
+    },
+    "from": {
+     "en": "JR Iyo-Saijo Station",
+     "zhTW": "JR伊予西條站"
+    },
+    "url": "https://www.ishizuchi.com/access/?season=winter",
+    "to": {
+     "en": "Ishizuchi Ropeway-mae",
+     "zhTW": "石鎚纜車前"
+    },
+    "note": {
+     "en": "Nishinokawa route, 4 runs a day each way; fares as of 1 October 2026. Ropeway ride to the slopes is extra.",
+     "zhTW": "西之川線，單向每日4班；票價為2026年10月1日資料。上雪場的纜車另計。"
+    },
+    "minutes": 54,
+    "adult": 1020,
+    "child": 510,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.ishizuchi.com/access/?season=winter"
+ }
+}

@@ -57,8 +57,8 @@ node scripts/snowinfo.mjs audit --all
 | `find` | Resorts matching level, features, distance, price and season, sorted by snow, fresh snow, distance, price, cost or size. Each row has today's status, snow now, straight-line distance, the cheapest bus from the base, the day pass and a day cost (pass + return bus). |
 | `resort` | Everything about one resort. With `--date` it adds whether the date is in season and the typical snow for that week (10-season normals). |
 | `audit` | A confidence rating for each fact (high, medium, low or missing), with the reason and the page to check. |
-| `bases` | Places to measure from: Sapporo, New Chitose, Niseko, Furano, Asahikawa… or any "lat,lon". |
-| `transfers` | Airport transfer fares from the operators' pages: New Chitose ↔ Sapporo by airport bus and JR. |
+| `bases` | Places to measure from: Sapporo, New Chitose, Niseko, Furano, Asahikawa, Tokyo, Echigo-Yuzawa, Nagano, Hakuba, Sendai, Osaka… or any "lat,lon". |
+| `transfers` | Airport and shinkansen fares from the operators' pages: New Chitose ↔ Sapporo, Tokyo ↔ Echigo-Yuzawa / Nagano / Karuizawa / Morioka / Yamagata, Nagano ↔ Hakuba, Narita and Haneda ↔ Tokyo. |
 
 By default it reads the live site (`https://yennj12.js.org/SnowInfo/data/`). In this repository, `--data public/data` uses the local files instead; run `npm run data` first.
 
@@ -91,7 +91,7 @@ The skill tells the assistant to end each plan with a "How sure is this" table. 
 
 ## Answer-quality evals
 
-`evals/` checks how well an assistant answers with the skill. `evals/questions.json` holds 12 fixed questions, half in English and half in Traditional Chinese: a day trip from Sapporo, a budget, Niseko powder, a family trip, night skiing, what is open now, a two-resort comparison, the airport, a data audit, cheap small resorts and a five-day plan.
+`evals/` checks how well an assistant answers with the skill. `evals/questions.json` holds 14 fixed questions, half in English and half in Traditional Chinese: a day trip from Sapporo, a budget, Niseko powder, a family trip, night skiing, what is open now, a two-resort comparison, the airport, a data audit, cheap small resorts, a five-day plan, a shinkansen weekend from Tokyo to Yuzawa, and Hakuba versus Nozawa Onsen.
 
 `node evals/run.mjs` (or `npm run evals`) asks each one through Claude Code (`claude -p`) in this repository, saves the answers to `evals/results/`, and grades them. Use `--agent codex` for Codex CLI, `--only <id>,<id>` for a few questions, and `--grade <folder>` to regrade saved answers without asking again. It exits with an error when any answer fails. The **AI evals** workflow in GitHub Actions runs it by hand; it needs the `ANTHROPIC_API_KEY` secret.
 

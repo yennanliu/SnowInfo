@@ -1,0 +1,63 @@
+{
+ "id": "daisen-mountain",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://daisen-mountain.jp/access",
+  "car": {
+   "en": "About 15 minutes from Yonago IC via Route 181 and Prefectural Route 45; winter parking about 1,500 spaces at 1,000 yen.",
+   "zhTW": "由米子交流道經國道181號、縣道45號約15分鐘；冬季停車場約1,500個車位，每車1,000日圓。"
+  },
+  "transit": {
+   "en": "From JR Yonago Station, Nihon Kotsu bus bound for Daisenji, about 50 minutes; get off at Daisenji.",
+   "zhTW": "由JR米子站搭日本交通往大山寺的巴士，約50分鐘，於大山寺站下車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6300,
+    "child": 4500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 5800,
+    "child": 3500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "PM 3-hour pass (on sale from 13:00)",
+     "zhTW": "午後3小時券（13:00起販售）"
+    },
+    "adult": 4000,
+    "child": 3000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 11500,
+    "child": 8000
+   }
+  ],
+  "source": "https://daisen-mountain.jp/lift-pricing",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school pupils (child tickets include the Kids Land fee). Prices tax included and subject to change.",
+   "zhTW": "兒童為小學生（兒童票含兒童樂園入場費）。價格含稅，可能變動。"
+  }
+ }
+}

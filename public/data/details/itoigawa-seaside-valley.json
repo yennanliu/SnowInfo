@@ -1,0 +1,79 @@
+{
+ "id": "itoigawa-seaside-valley",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://seasidevalley.com/access/",
+  "car": {
+   "en": "About 15 minutes from Itoigawa IC.",
+   "zhTW": "從糸魚川IC約15分鐘。"
+  },
+  "transit": {
+   "en": "From Itoigawa Station (Hokuriku Shinkansen), take the Itoigawa Bus from the north (Nihonkai) exit to the ski area.",
+   "zhTW": "從糸魚川站（北陸新幹線）北口（日本海口）搭糸魚川巴士至滑雪場。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5000,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass",
+     "zhTW": "半日券"
+    },
+    "adult": 4500,
+    "child": 2500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Midday pass (10:00-15:00)",
+     "zhTW": "日間券（10:00-15:00）"
+    },
+    "adult": 4800,
+    "child": 2800
+   }
+  ],
+  "source": "https://seasidevalley.com/price/",
+  "notes": {
+   "en": "Child = age 3 to junior-high. Senior (60+) and high-school 1-day 4,000 yen.",
+   "zhTW": "兒童為3歲至國中生。60歲以上長者及高中生一日券4,000日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Itoigawa Bus",
+     "zhTW": "糸魚川巴士"
+    },
+    "from": {
+     "en": "Itoigawa Station (north exit)",
+     "zhTW": "糸魚川站（北口）"
+    },
+    "url": "https://seasidevalley.com/access/",
+    "to": {
+     "en": "Seaside Valley Ski Resort",
+     "zhTW": "Seaside Valley滑雪場"
+    },
+    "note": {
+     "en": "Route bus; no service 1-2 Jan.",
+     "zhTW": "路線巴士；1/1、1/2停駛。"
+    },
+    "adult": 670,
+    "reservation": false
+   }
+  ],
+  "source": "https://seasidevalley.com/access/"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "id": "myoko-suginohara",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (lifts + gondola)",
+     "zhTW": "一日券（纜椅＋纜車）"
+    },
+    "adult": 9000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 8000
+   }
+  ],
+  "source": "https://www.princehotels.co.jp/ski/myoko/winter/lift/",
+  "season": "2026-27",
+  "notes": {
+   "en": "On-season 19 Dec - 28 Mar. Children up to elementary school ride free. Senior (55+) and junior/senior-high 1-day 8,400 yen. Seibu Prince Global Rewards members pay less.",
+   "zhTW": "旺季12/19至3/28。小學生以下兒童免費。55歲以上長者及國高中生一日券8,400日圓。Seibu Prince Global Rewards會員享優惠價。"
+  }
+ }
+}

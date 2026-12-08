@@ -1,0 +1,71 @@
+{
+ "id": "kashimayari",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.kashimayari.net/snow/access/",
+  "car": {
+   "en": "Via the Nagano Expressway, exit at Azumino IC (formerly Toyoshina IC); 215 km from Tokyo.",
+   "zhTW": "經長野自動車道於安曇野IC（舊豐科IC）下，距東京約215公里。"
+  },
+  "transit": {
+   "en": "From JR Shinano-Omachi Station take the free shuttle bus (no reservation) to the ski area; the HV-1 bus also links Hakuba.",
+   "zhTW": "從JR信濃大町站搭免費接駁巴士（免預約）到滑雪場；另有HV-1巴士往返白馬。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6200,
+    "child": 3500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Parent-and-child 1-day set (1 adult + 1 child)",
+     "zhTW": "親子一日套票（大人1名＋兒童1名）"
+    },
+    "adult": 7500
+   }
+  ],
+  "source": "https://www.kashimayari.net/snow/tickets/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary pupils; students (junior high/high school) 5,000 yen. No half-day passes. 1,000-yen refundable IC card deposit. Preschoolers free.",
+   "zhTW": "兒童為小學生；國高中生5,000日圓。不販售半日券。另收1,000日圓IC卡押金（可退）。學齡前兒童免費。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kashimayari Ski Resort shuttle",
+     "zhTW": "鹿島槍滑雪場接駁巴士"
+    },
+    "from": {
+     "en": "Shinano-Omachi Station / Omachi Onsen",
+     "zhTW": "信濃大町站／大町溫泉鄉"
+    },
+    "url": "https://www.kashimayari.net/snow/access/",
+    "to": {
+     "en": "Kashimayari Ski Resort",
+     "zhTW": "鹿島槍滑雪場"
+    },
+    "note": {
+     "en": "Runs 12 Dec 2026–22 Mar 2027; stops at three Omachi Onsen hotels.",
+     "zhTW": "2026年12月12日～2027年3月22日運行；停靠大町溫泉鄉三家飯店。"
+    },
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.kashimayari.net/snow/access/",
+  "season": "2026-27"
+ }
+}

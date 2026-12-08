@@ -1,0 +1,98 @@
+{
+ "id": "joetsu-kokusai",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://jkokusai.co.jp/ski/access/",
+  "car": {
+   "en": "About 6 km (7 minutes) from Shiozawa-Ishiuchi IC on the Kan-etsu Expressway.",
+   "zhTW": "從關越自動車道鹽澤石打IC約6公里（7分鐘）。"
+  },
+  "transit": {
+   "en": "JR Joetsu Line Joetsu-Kokusai-Skijo-mae Station is right in front of the slopes; a shuttle bus links the station and Hotel Green Plaza Joetsu.",
+   "zhTW": "JR上越線上越國際滑雪場前站就在雪場前，另有接駁巴士往返車站與Hotel Green Plaza上越。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (8:00-17:00)",
+     "zhTW": "一日券（8:00～17:00）"
+    },
+    "adult": 5500,
+    "child": 3500
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass plus night (8:00-21:00)",
+     "zhTW": "一日券含夜間（8:00～21:00）"
+    },
+    "adult": 5800,
+    "child": 3800
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon & night pass (13:00-21:00)",
+     "zhTW": "午後＋夜間券（13:00～21:00）"
+    },
+    "adult": 4500,
+    "child": 2800
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (17:00-21:00)",
+     "zhTW": "夜間券（17:00～21:00）"
+    },
+    "adult": 1500,
+    "child": 1000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 800
+   }
+  ],
+  "source": "https://jkokusai.co.jp/ski/lift/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = junior high school and older; child (junior) = age 3 to elementary school. Opening (12-18 Dec) and final (23 Mar-4 Apr) 1-day pass 2,000 / 1,500 yen. Usable at Iwappara on the same day.",
+   "zhTW": "大人為國中生以上，兒童為3歲至小學生。開幕期（12/12～12/18）及閉幕期（3/23～4/4）一日券2,000／1,500日圓。當日可與岩原互用。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hotel Green Plaza Joetsu",
+     "zhTW": "Hotel Green Plaza上越"
+    },
+    "from": {
+     "en": "Joetsu-Kokusai-Skijo-mae Station",
+     "zhTW": "上越國際滑雪場前站"
+    },
+    "url": "https://jkokusai.co.jp/ski/access/",
+    "to": {
+     "en": "Hotel Green Plaza Joetsu",
+     "zhTW": "Hotel Green Plaza上越"
+    },
+    "note": {
+     "en": "Planned 19 Dec 2026-4 Apr 2027; some early runs need booking at the hotel front desk by 17:00 the day before.",
+     "zhTW": "預定2026/12/19～2027/4/4運行；部分早班需於前一天17:00前向飯店櫃台預約。"
+    },
+    "minutes": 10,
+    "reservation": false
+   }
+  ],
+  "source": "https://jkokusai.co.jp/ski/access/",
+  "season": "2026-27"
+ }
+}

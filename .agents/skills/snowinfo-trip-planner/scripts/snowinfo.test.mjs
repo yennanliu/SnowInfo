@@ -71,7 +71,9 @@ describe('places, prices and buses', () => {
   it('reads bases and coordinates, and rejects unknown places', () => {
     expect(parsePlace('sapporo').name).toBe('Sapporo Station');
     expect(parsePlace('42.86, 140.70')).toMatchObject({ lat: 42.86, lon: 140.7 });
-    expect(() => parsePlace('tokyo')).toThrow(/Unknown place/);
+    expect(parsePlace('tokyo').name).toBe('Tokyo Station');
+    expect(parsePlace('echigo-yuzawa').bus.test('越後湯沢駅')).toBe(true);
+    expect(() => parsePlace('atlantis')).toThrow(/Unknown place/);
     expect(Math.round(distanceKm(parsePlace('sapporo'), parsePlace('new-chitose')))).toBe(43);
   });
 

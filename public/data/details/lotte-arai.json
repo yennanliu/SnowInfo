@@ -1,0 +1,85 @@
+{
+ "id": "lotte-arai",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.lottehotel.com/arai-resort/ja/facilities/shuttle-bus-service",
+  "transit": {
+   "en": "Nearest Shinkansen station is Joetsu-Myoko (Hokuriku Shinkansen); the resort runs a free shuttle from the west exit for hotel guests (reservation by 7:00 on the day).",
+   "zhTW": "最近的新幹線車站為上越妙高站（北陸新幹線）；度假村提供西口出發的免費接駁巴士，限住宿旅客，需於當日7:00前預約。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7777,
+    "child": 5555
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "PM pass (from 11:00)",
+     "zhTW": "午後券（11:00起）"
+    },
+    "adult": 6800,
+    "child": 5000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Base-area pass (Sanroku lifts 1 & 2 only)",
+     "zhTW": "山麓券（僅山麓第1、第2纜椅）"
+    },
+    "adult": 5500,
+    "child": 4500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 15000,
+    "child": 10000
+   }
+  ],
+  "source": "https://www.lottehotel.com/arai-resort/ja/snow/ski-lift/economy-class",
+  "season": "2026-27",
+  "notes": {
+   "en": "Economy-class prices for the high season 12 Dec - 21 Mar. Adult = 19-49, child = 7-18; age 50+ 1-day 7,300 yen; age 6 and under free (ticket needed). First-class tickets also sold.",
+   "zhTW": "經濟艙票價，適用旺季12/12至3/21。大人為19至49歲，兒童為7至18歲；50歲以上一日券7,300日圓；6歲以下免費（需領票）。另售頭等艙票。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Lotte Arai Resort",
+     "zhTW": "樂天新井度假村"
+    },
+    "from": {
+     "en": "Joetsu-Myoko Station (west exit)",
+     "zhTW": "上越妙高站（西口）"
+    },
+    "url": "https://www.lottehotel.com/arai-resort/ja/facilities/shuttle-bus-service",
+    "to": {
+     "en": "Lotte Arai Resort (Arai Tower / Lodge Tower)",
+     "zhTW": "樂天新井度假村（Arai Tower／Lodge Tower）"
+    },
+    "note": {
+     "en": "Hotel guests only; timed to Hokuriku Shinkansen.",
+     "zhTW": "僅限住宿旅客，配合北陸新幹線班次。"
+    },
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.lottehotel.com/arai-resort/ja/facilities/shuttle-bus-service"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "id": "tengendai-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.winter.tengendai.jp/アクセス",
+  "car": {
+   "en": "Free parking for about 300 cars around the ropeway's Yumoto base station.",
+   "zhTW": "空中纜車山麓「湯元站」周邊有約300個免費停車位。"
+  },
+  "transit": {
+   "en": "From JR Yonezawa Station take the Yamako bus toward Shirabu Onsen to the Yumoto Station stop (about 50 minutes), then the ropeway up.",
+   "zhTW": "從JR米澤站搭山交巴士往白布溫泉方向，至「湯元駅」站下車（約50分鐘），再搭空中纜車上山。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Passport 1-day pass (includes ropeway)",
+     "zhTW": "一日通行證（含空中纜車）"
+    },
+    "adult": 6000,
+    "child": 4600
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 70000,
+    "child": 50000
+   }
+  ],
+  "source": "https://www.winter.tengendai.jp/post/seasonpass",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school pupils. Students (junior high and older) and seniors (60+): 4,900 yen day pass, 58,000 yen season pass. Full price table on the official site is an image.",
+   "zhTW": "兒童為小學生。學生（國中以上）及60歲以上：一日券 4,900 日圓、季票 58,000 日圓。官網完整票價表為圖片。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Yamako Bus",
+     "zhTW": "山交巴士"
+    },
+    "from": {
+     "en": "Yonezawa Station",
+     "zhTW": "米澤站"
+    },
+    "url": "https://www.yamakobus.jp/busroute5/yzs1/",
+    "to": {
+     "en": "Yumoto Station (Tengendai ropeway base)",
+     "zhTW": "湯元站（天元台纜車山麓）"
+    },
+    "note": {
+     "en": "Yonezawa - Shirabu Onsen route bus; fare and timetable on the Yamako Bus site.",
+     "zhTW": "米澤－白布溫泉路線巴士；票價與時刻表見山交巴士官網。"
+    },
+    "minutes": 50,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.winter.tengendai.jp/アクセス"
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "id": "spring-valley-sendai-izumi",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.springvalley.co.jp/winter",
+  "car": {
+   "en": "About 35 minutes (20 km) from Izumi PA Smart IC or 40 minutes from Izumi IC on the Tohoku Expressway; about 60 minutes from Sendai Station.",
+   "zhTW": "從東北自動車道泉PA Smart IC約35分鐘（20公里），泉IC約40分鐘；從仙台站約60分鐘。"
+  },
+  "transit": {
+   "en": "Sendai City Bus runs direct to Spring Valley from Izumi-Chuo Station (subway Namboku Line), about 40 minutes by road; a reserved direct bus from Sendai Station runs 19 Dec 2026 - 28 Mar 2027 (not 29 Dec - 3 Jan).",
+   "zhTW": "從地鐵南北線泉中央站有仙台市營巴士直達，車程約40分鐘；另有預約制仙台站直達巴士，2026/12/19至2027/3/28行駛（12/29至1/3停駛）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "hours",
+    "label": {
+     "en": "8-hour pass",
+     "zhTW": "8小時券"
+    },
+    "adult": 6000,
+    "child": 4500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 5400,
+    "child": 4000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (from 17:00)",
+     "zhTW": "夜間券（17:00起）"
+    },
+    "adult": 3500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500,
+    "child": 500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "All-day season pass",
+     "zhTW": "全日季票"
+    },
+    "adult": 69000
+   }
+  ],
+  "source": "https://www.springvalley.co.jp/winter/hours_fare/lift-fare",
+  "season": "2026-27",
+  "notes": {
+   "en": "No 1-day pass; hour passes (4/6/8 h) continue into night skiing. Child = elementary school; senior 60+; preschoolers on skis need a 1,000 yen ticket. Counter prices shown; web advance tickets are cheaper. Spring prices from 23 March.",
+   "zhTW": "無一日券；4、6、8小時券可延續至夜間。兒童為小學生；長者為60歲以上；穿雪具的學齡前兒童需購1,000日圓票。以上為現場價，網路預購較便宜。3月23日起適用春季價格。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Sendai City Transportation Bureau (city bus)",
+     "zhTW": "仙台市交通局（市營巴士）"
+    },
+    "from": {
+     "en": "Izumi-Chuo Station",
+     "zhTW": "泉中央站"
+    },
+    "url": "https://www.springvalley.co.jp/winter",
+    "to": {
+     "en": "Spring Valley Sendai Izumi",
+     "zhTW": "Spring Valley仙台泉"
+    },
+    "note": {
+     "en": "Direct Spring Valley service; timetable and fare on the city bus site.",
+     "zhTW": "Spring Valley直達班次；時刻與票價見市營巴士網站。"
+    },
+    "free": false,
+    "reservation": false
+   },
+   {
+    "operator": {
+     "en": "Spring Valley Sendai Station direct bus",
+     "zhTW": "Spring Valley仙台站直達巴士"
+    },
+    "from": {
+     "en": "Sendai Station",
+     "zhTW": "仙台站"
+    },
+    "url": "https://www.springvalley.co.jp/winter",
+    "to": {
+     "en": "Spring Valley Sendai Izumi",
+     "zhTW": "Spring Valley仙台泉"
+    },
+    "note": {
+     "en": "19 Dec 2026 - 28 Mar 2027, not 29 Dec - 3 Jan; bookings open early December; fare not yet published.",
+     "zhTW": "2026/12/19至2027/3/28（12/29至1/3停駛）；12月上旬開放預約；票價尚未公布。"
+    },
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.springvalley.co.jp/winter",
+  "season": "2026-27"
+ }
+}

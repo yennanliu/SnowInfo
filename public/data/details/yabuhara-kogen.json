@@ -1,0 +1,90 @@
+{
+ "id": "yabuhara-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.yabuhara-kogen.jp/access/",
+  "car": {
+   "en": "About 10 minutes from National Route 19 (Kiso Village).",
+   "zhTW": "從國道19號開車約10分鐘（木祖村）。"
+  },
+  "transit": {
+   "en": "From JR Yabuhara Station (Chuo Line) take the 100-yen bus (about 20–25 minutes) or the village's reservation-only demand taxi.",
+   "zhTW": "從JR中央線藪原站搭100日圓巴士（約20～25分鐘），或預約木祖村的共乘需求計程車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5600,
+    "child": 2800
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4600
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Spring 1-day pass (8–28 Mar 2027)",
+     "zhTW": "春季一日券（2027年3月8日～28日）"
+    },
+    "adult": 4800,
+    "child": 2100
+   }
+  ],
+  "source": "https://www.yabuhara-kogen.jp/charge/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary and junior-high pupils. Senior (50+) 5,200 yen, 65+ 4,800 yen. Free parking.",
+   "zhTW": "兒童為小學生至國中生。50歲以上長者5,200日圓，65歲以上4,800日圓。停車免費。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kiso Village 100-yen bus",
+     "zhTW": "木祖村100日圓巴士"
+    },
+    "from": {
+     "en": "JR Yabuhara Station",
+     "zhTW": "JR藪原站"
+    },
+    "url": "https://www.yabuhara-kogen.jp/access/",
+    "to": {
+     "en": "Yabuhara Kogen Ski Resort",
+     "zhTW": "藪原高原滑雪場"
+    },
+    "note": {
+     "en": "Runs 19 Dec–28 Mar; few departures (weekday buses seat 13).",
+     "zhTW": "12月19日～3月28日運行；班次少（平日車輛定員13人）。"
+    },
+    "minutes": 23,
+    "adult": 100,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.yabuhara-kogen.jp/access/",
+  "season": "2026-27"
+ }
+}

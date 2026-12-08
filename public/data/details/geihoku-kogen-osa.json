@@ -1,0 +1,48 @@
+{
+ "id": "geihoku-kogen-osa",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://osaski.co.jp/access/",
+  "car": {
+   "en": "From Togouchi IC (Chugoku Expressway) via Route 191 and Prefectural Route 40; alternatively from Kake Smart IC via Route 186.",
+   "zhTW": "由中國自動車道戶河內交流道經國道191號、縣道40號；或由加計Smart交流道經國道186號。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (until 17:00)",
+     "zhTW": "一日券（至17:00）"
+    },
+    "adult": 5000,
+    "child": 2700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 3900,
+    "child": 2300
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500
+   }
+  ],
+  "source": "https://osaski.co.jp/price/",
+  "notes": {
+   "en": "Junior = junior high school age and under; the junior day pass includes a meal voucher. 30 Dec-3 Jan treated as weekend/holiday. The site says pages are still being updated for 2026-27.",
+   "zhTW": "青少年票適用國中生以下，青少年一日券附餐券。12/30～1/3視同週末假日。官網表示2026-27季資訊仍在陸續更新中。"
+  }
+ }
+}

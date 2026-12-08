@@ -1,0 +1,41 @@
+{
+ "id": "kazawa",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekdays)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 4800,
+    "child": 3000
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends/holidays)",
+     "zhTW": "一日券（週末假日）"
+    },
+    "adult": 5100,
+    "child": 3000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass (weekdays / weekends)",
+     "zhTW": "4小時券（平日／假日）"
+    },
+    "adult": 4200
+   }
+  ],
+  "source": "http://www.kazawa.com/13922619850915",
+  "notes": {
+   "en": "Regular period (opening-31 Mar); 28 Dec-3 Jan at weekend prices. Child price is the junior (elementary) ticket; kids 3 to preschool 2,000 yen; seniors 60+. 4-hour pass 4,500 yen on weekends. A 500 yen IC card deposit is charged.",
+   "zhTW": "常規期（開業至3/31），12/28-1/3適用假日價。兒童價為小學生（Junior）票，3歲至學齡前2,000日圓；60歲以上為長者價。4小時券假日4,500日圓。另收IC卡押金500日圓。"
+  }
+ }
+}

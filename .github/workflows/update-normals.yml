@@ -3,8 +3,9 @@ name: Update weather normals
 # Fills public/data/normals/<id>.json: 10-season normals per resort from the
 # Open-Meteo historical weather API (ERA5). About 170 calls per resort, so each
 # run does at most 25 resorts (well under the free tier's 5,000 calls an hour)
-# and stops on a rate limit; daily runs finish all resorts within about a week,
-# and redo them when a new season starts in July.
+# and stops on a rate limit; daily runs finish all resorts within about two
+# weeks, and redo them when a new season starts in July. The run fails when it
+# saves nothing, so a broken job is noticed.
 on:
   schedule:
     - cron: '43 19 * * *' # 04:43 JST, away from the 3-hourly weather runs
@@ -30,6 +31,8 @@ jobs:
       - run: npm ci
       - run: npm run normals -- --max 25
       - name: Commit and push if changed
+        # A manual run on another branch is a dry run: it must not push that branch to main.
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

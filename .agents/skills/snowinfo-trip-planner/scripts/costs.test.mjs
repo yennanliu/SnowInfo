@@ -68,6 +68,52 @@ describe('costsMarkdown', () => {
   });
 });
 
+// The cost table of trip plan "Teine 5 days v3": a twin room shared by 2, priced as a range.
+const v3 = {
+  rate: 0.21,
+  currency: 'NT$',
+  budget: 60000,
+  items: [
+    { cat: 'Flight', label: 'TPE-CTS return', home: [10000, 21000], qty: 1 },
+    { cat: 'Hotel', label: 'Twin room', yen: [26600, 40000], qty: 6, split: 2 },
+    { cat: 'Bus+lift', label: 'Big Runs pack', yen: 11000, qty: 3 },
+    { cat: 'Lift', label: 'Day pass', yen: 8800, qty: 2 },
+    { cat: 'Rental', label: 'Board + boots', yen: 43000, qty: 1 },
+    { cat: 'Transport', label: 'JR + bus', yen: 7900, qty: 1 },
+    { cat: 'Food', label: 'Meals', yen: 5000, qty: 7 },
+  ],
+};
+
+describe('price ranges and shared rooms', () => {
+  it('divides a shared cost by split and keeps both ends of a range', () => {
+    const hotel = costTable(v3).rows[1];
+    expect([hotel.yenSubtotal, hotel.yenSubtotalHigh]).toEqual([79800, 120000]);
+    expect([hotel.homeSubtotal, hotel.homeSubtotalHigh]).toEqual([16758, 25200]);
+  });
+
+  it('adds up both ends and checks the budget against the high end', () => {
+    const t = costTable(v3);
+    expect([t.yenTotal, t.yenTotalHigh]).toEqual([216300, 256500]);
+    expect([t.homeTotal, t.homeTotalHigh]).toEqual([55423, 74865]);
+    expect(t.budgetLeftLow).toBe(4577);
+    expect(t.budgetLeft).toBe(-14865);
+  });
+
+  it('writes ranges, the split and both budget ends', () => {
+    const md = costsMarkdown(v3);
+    expect(md).toContain('| Hotel | Twin room | ¥26,600–40,000 | 6 ÷ 2 | ¥79,800–120,000 | 16,758–25,200 |  |');
+    expect(md).toContain('| Flight | TPE-CTS return | NT$10,000–21,000 | 1 | — | 10,000–21,000 |  |');
+    expect(md).toContain('| **Total** | | | | **¥216,300–256,500** | **55,423–74,865** | |');
+    expect(md).toContain('Budget NT$60,000: 4,577 left at the low end, 14,865 over at the high end');
+    expect(costsMarkdown(v3, 'zh-TW')).toContain('預算 NT$60,000：低價時剩 4,577，高價時超出 14,865');
+  });
+
+  it('rejects a bad range or split', () => {
+    expect(() => costTable({ ...v3, items: [{ cat: 'A', label: 'r', yen: [5, 1], qty: 1 }] })).toThrow(/r: a price range/);
+    expect(() => costTable({ ...v3, items: [{ cat: 'A', label: 's', yen: 5, qty: 1, split: 0 }] })).toThrow(/s: split/);
+  });
+});
+
 describe('parseCostArgs', () => {
   it('reads the plan file, a rate override and the language', () => {
     expect(parseCostArgs(['plan.json', '--rate', '0.2', '--lang', 'zh-TW'])).toEqual({ file: 'plan.json', rate: 0.2, lang: 'zh-TW' });

@@ -72,6 +72,21 @@ For each hotel suggestion, give:
 Never present a hotel price as SnowInfo data. Use `--from "lat,lon"` with the
 hotel's coordinates to rank resorts from it.
 
+**Price and rooms for the trip's own dates.** A rate from a general search
+("¥12,000–16,000 a night in Sapporo") is not a price for late January: city
+hotels in peak season often cost two or three times that, and the cheap ones
+sell out first. Read the price for the trip's dates and room type (twin for
+two people) on a booking site, and check every night of the stay, not only the
+first: a hotel that is full on one night cannot be the main pick. Give at least
+one backup hotel that is free on every night, and say which nights the others
+are full.
+
+**Local taxes.** Add the accommodation tax (宿泊税) per person per night:
+prefectures and cities set it (Hokkaido and several of its towns, Tokyo, Kyoto,
+Kanazawa…), often in bands by room price, and it is usually paid at the hotel,
+outside the booking site's price. Look up the current bands on the
+municipality's site.
+
 ## Costs
 
 Build a per-person table:
@@ -105,6 +120,50 @@ Sources (SnowInfo pages + official links + search results with dates)
 
 Always add a weather backup: strong wind closes gondolas and top lifts, so
 suggest a resort with lower, sheltered runs or a non-ski day nearby.
+
+Write the headings in the user's language ("How sure is this" is 「可信度」 in
+Traditional Chinese).
+
+**Day by day, check the timetable for that day.** Buses and lifts often run
+one timetable on weekdays and another on weekends and holidays, and night
+skiing may be weekend-only. For every day give the weekday, which timetable
+applies, the first bus up and the last bus down, and check the last bus down
+leaves after the last lift you plan to ride. Ski buses that return in the
+afternoon rule out night skiing that day: say so. If missing the last bus is
+possible, give the fallback (taxi to the nearest station, with an estimated
+fare marked as an estimate).
+
+**Multi-day rental.** Say where the gear stays overnight (kept at the resort,
+in a locker, or carried back to the hotel), where it is picked up and
+returned, and that shop's opening hours on the return day.
+
+**Payment.** Note anything that takes only cash or a transport IC card (many
+local buses), or does not accept a rail pass.
+
+## Before you hand a plan over
+
+Check these yourself; each one has gone wrong in a real plan:
+
+1. **Budget scope.** Ask, or state, whether the budget includes flights. If it
+   does, compare the total *with* flights to the budget, and compare the high
+   end of every range, not the low end. Never write "within budget" when only
+   the low end is.
+2. **Totals come from `scripts/costs.mjs`**, ranges included, not from mental
+   arithmetic.
+3. **Dates.** Work out each date's weekday with a tool, not from memory, and
+   each booking deadline from the trip date.
+4. **Every night of every hotel** you name is free, or the plan says it is not.
+5. **Nothing dropped.** When you revise a plan, keep the items of the earlier
+   version (taxes, cash, backup days) unless you say why they went.
+
+## Updating a plan
+
+When you write a new version of a plan, start with a short "What changed"
+note: what changed, why (a hotel sold out, prices were higher than estimated)
+and what it does to the total. Save it as a new file (`…_v2`, `…_v3`) so the
+user can compare, and check the list above again: a change in one place (a
+different hotel) often moves others (walk to the bus stop, the station for
+night-skiing days, the tax band).
 
 ## Booking-ready plans
 
@@ -142,9 +201,11 @@ rental, trains, snow report) and when to use it.
   Fix anything that is 404 or goes to the wrong place. Many booking and airline
   sites answer 202, 403 or 429 to scripts: that does not mean the link is wrong.
 
-**Availability**: room and seat availability needs a browser. Without one, say
-plainly that availability is not confirmed, and tell the user to book a
-free-cancellation rate first.
+**Availability**: check rooms for every night of the stay. Booking sites such
+as Rakuten Travel show rooms and prices by date; where they need a browser and
+you have none, say plainly that availability is not confirmed. Either way, tell
+the user to book a free-cancellation rate first, and that a site showing
+"full" does not always mean the hotel is full (try its own site).
 
 **Costs**: write each item as unit price × quantity in a JSON plan and let
 `scripts/costs.mjs` do the arithmetic, so subtotals and totals add up:
@@ -157,15 +218,19 @@ node scripts/costs.mjs plan.json --rate 0.205      # try another exchange rate
 ```json
 { "title": "Teine 4 days", "rate": 0.21, "currency": "NT$", "budget": 60000,
   "items": [
-    { "cat": "Flight", "label": "TPE-CTS return", "home": 24000, "qty": 1, "src": "search 2026-12-07" },
+    { "cat": "Flight", "label": "TPE-CTS return", "home": [10000, 21000], "qty": 1, "src": "search 2026-12-07" },
     { "cat": "Bus+lift", "label": "Bigruns bus + 7-hour lift set", "yen": 11000, "qty": 4, "src": "sapporo-teine.com/snow/plan/bus-pack" },
-    { "cat": "Hotel", "label": "Hotel near the bus stop", "yen": 13000, "qty": 6, "src": "search 2026-12-07" },
+    { "cat": "Hotel", "label": "Twin room at the bus stop", "yen": [26600, 40000], "qty": 6, "split": 2, "src": "Rakuten Travel 2026-12-08" },
+    { "cat": "Hotel", "label": "Accommodation tax", "yen": 400, "qty": 6, "src": "city and prefecture sites" },
     { "cat": "Rental", "label": "Snowboard + boots, 2-day plan", "yen": 17400, "qty": 2, "src": "resort rental page" }
   ] }
 ```
 
 `yen` prices are converted at `rate` (home currency per ¥1). `home` prices are
-already in the traveller's currency. Put the exchange rate, its source and date
+already in the traveller's currency. A price can be a range, `[low, high]`;
+the tables then show both ends and the budget line says what is left (or over)
+at each. `split` shares an item between people, such as a twin room
+(`"split": 2`), so the table stays per person. Put the exchange rate, its source and date
 in the plan.
 
 **PDF**: if the user wants a PDF, write the plan as HTML with print CSS (A4

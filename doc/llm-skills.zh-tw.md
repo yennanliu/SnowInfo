@@ -64,9 +64,9 @@ node scripts/snowinfo.mjs audit --all
 
 ### 可以直接照著訂的行程與費用
 
-如果你要的是「照著做就能訂好」的行程，助理會寫成一份訂購清單：每一項都列出訂購網頁、要選什麼（日期、巴士班次與上車點、票種、租借方案）、價格、截止時間和取消費，而且都會到業者官網核對。規則寫在 `references/planning.md` 的「Booking-ready plans」一節，也包含怎麼輸出 PDF。
+如果你要的是「照著做就能訂好」的行程，助理會寫成一份訂購清單：每一項都列出訂購網頁、要選什麼（日期、巴士班次與上車點、票種、租借方案）、價格、截止時間和取消費，而且都會到業者官網核對。規則寫在 `references/planning.md` 的「Booking-ready plans」一節，也包含怎麼輸出 PDF。交出行程前，助理會再檢查：預算有沒有含機票、用每個價格的高價來比；星期幾和截止日；每間飯店每一晚都有空房；新版本沒有漏掉舊版的項目（「Before you hand a plan over」一節）。
 
-`scripts/costs.mjs` 會從一個小 JSON 檔加總費用：每項是單價 × 數量，日圓用你給的匯率換算：
+`scripts/costs.mjs` 會從一個小 JSON 檔加總費用：每項是單價 × 數量，日圓用你給的匯率換算。價格可以是一個範圍（`[最低, 最高]`，例如每晚不同的房價），`split` 可以把雙人房這類費用平分，預算那一行會分別寫出低價和高價時剩多少：
 
 ```bash
 node scripts/costs.mjs plan.json --lang zh-TW

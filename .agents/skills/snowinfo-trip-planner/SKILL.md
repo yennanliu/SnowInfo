@@ -76,10 +76,15 @@ transport and costs, and lay out a day-by-day plan. In short:
    "Booking-ready plans" in `references/planning.md`: a checklist with the
    booking page, what to pick, price, deadline and cancellation for every item,
    checked on the official pages; costs from `scripts/costs.mjs`.
+7. **Check before you hand it over**: budget scope (flights in or out, high
+   end of every range), weekdays and deadlines worked out by a tool, every
+   hotel night free, nothing dropped from an earlier version. See "Before you
+   hand a plan over" in `references/planning.md`.
 
 ## 4. Audit what you said
 
-End every plan with a short **"How sure is this"** table. Run `audit <id>` for
+End every plan with a short **"How sure is this"** table, with the heading
+in the user's language (zh-TW: 「可信度」). Run `audit <id>` for
 each resort you recommend and read `references/data.md` ("Accuracy"). The
 rules that matter most:
 

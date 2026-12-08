@@ -74,6 +74,10 @@ node scripts/costs.mjs plan.json --lang zh-TW
 node scripts/costs.mjs plan.json --rate 0.205
 ```
 
+### Plans on the site
+
+The site's [Trip plans](https://yennj12.js.org/SnowInfo/#/plans) page lists published plans with their dates, cost per person, version, when they were created and updated, and status (draft, ready to book, booked, trip done). Each plan is its own HTML page. To publish one, copy the plan to `public/plans/<id>/index.html` (with any map images next to it), add it to `public/data/plans.json` and run `npm run validate-data`. `references/planning.md` ("Publishing a plan on the site") has the steps. Only the HTML is published, not the PDF.
+
 ## What the skill does not know
 
 SnowInfo has no hotel, flight, train or rental data. The assistant searches for those live and must give the source and the date. Some SnowInfo data is estimated and is labelled that way:

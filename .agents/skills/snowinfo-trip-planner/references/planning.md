@@ -276,3 +276,24 @@ clickable:
 ```
 
 Open the PDF and look at the pages before you hand it over.
+
+**Publishing a plan on the site**: only when the user asks for it, in this
+repository. The site's "Trip plans" page (`#/plans`) lists the plans in
+`public/data/plans.json`; only the HTML page is published, never the PDF.
+
+1. Pick an id: resort and first day, such as `sapporo-teine-2027-01-28`. It
+   stays the same across versions; a new version replaces the page.
+2. Copy the HTML to `public/plans/<id>/index.html`, with its map images in
+   the same relative folders. Add a link back to the list as the first link
+   in the menu: `<a href="../../#/plans">← Trip plans</a>` (in the plan's
+   language).
+3. Add or update its entry in `public/data/plans.json`: `title` and `base` in
+   `en` and `zhTW`, `resortIds`, `start`, `end`, `skiDays`, `people`,
+   `costPerPerson` (`low`, `high` and `budget` from the plan's cost table,
+   `currency`, `withFlights`), `version`, `created` (first version),
+   `updated` (this version), `checked` (when prices were checked), `status`
+   (`draft`, `ready`, `booked` or `done`), `lang` and `path` (`plans/<id>/`).
+4. Run `npm run validate-data`: it checks every entry and that each page exists.
+
+A published plan is public: leave out names, booking numbers and anything else
+personal.

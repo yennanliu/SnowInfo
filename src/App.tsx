@@ -18,7 +18,8 @@ import { Compare } from './pages/Compare';
 import { Landing } from './pages/Landing';
 import { ResortDetail } from './pages/ResortDetail';
 import { ResortList, type LoadState, type WeatherState } from './pages/ResortList';
-import { AI_PATH, listHref as toListHref, useHashRoute } from './router';
+import { TravelPlans } from './pages/TravelPlans';
+import { AI_PATH, listHref as toListHref, PLANS_PATH, useHashRoute } from './router';
 import type { Conditions, Resort, StatusOverride } from './types';
 import { applyTheme, readTheme, THEME_KEY, type Theme } from './theme';
 import { hashQuery } from './url';
@@ -142,6 +143,8 @@ export function App() {
     page = <Landing state={state} weather={weather} lang={lang} />;
   } else if (route.name === 'ai') {
     page = <AiPlanner lang={lang} />;
+  } else if (route.name === 'plans') {
+    page = <TravelPlans lang={lang} views={state.status === 'ready' ? state.views : null} />;
   } else if (route.name === 'compare' && state.status === 'ready') {
     page = <Compare views={state.views} lang={lang} />;
   } else if (route.name === 'list') {
@@ -176,6 +179,7 @@ export function App() {
           <a href="#/" aria-current={route.name === 'home' ? 'page' : undefined}>{t(lang, 'nav.home')}</a>
           <a href={listHref} aria-current={route.name === 'list' ? 'page' : undefined}>{t(lang, 'nav.resorts')}</a>
           <a href={AI_PATH} aria-current={route.name === 'ai' ? 'page' : undefined}>{t(lang, 'nav.ai')}</a>
+          <a href={PLANS_PATH} aria-current={route.name === 'plans' ? 'page' : undefined}>{t(lang, 'nav.plans')}</a>
           <a href={compareIds.length ? compareHref(compareIds) : COMPARE_PATH} aria-current={route.name === 'compare' ? 'page' : undefined}>{t(lang, 'nav.compare')}</a>
         </nav>
         <div class="site-header__controls">

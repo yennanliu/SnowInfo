@@ -74,6 +74,10 @@ node scripts/costs.mjs plan.json --lang zh-TW
 node scripts/costs.mjs plan.json --rate 0.205
 ```
 
+### 放到網站上的行程
+
+網站的[旅遊行程](https://yennj12.js.org/SnowInfo/#/plans)頁面列出已發布的行程：日期、每人花費、版本、建立和更新日期，以及狀態（草稿、可以開始訂、已訂好、已出發）。每份行程都是獨立的 HTML 網頁。要發布一份行程，把它複製到 `public/plans/<id>/index.html`（地圖圖片放在旁邊），在 `public/data/plans.json` 加一筆，再跑 `npm run validate-data`。步驟寫在 `references/planning.md` 的「Publishing a plan on the site」一節。網站只放 HTML，不放 PDF。
+
 ## 技能不知道的事
 
 SnowInfo 沒有住宿、機票、火車或租借裝備的資料，助理會即時搜尋，並且必須註明來源與日期。部分 SnowInfo 資料是推估值，技能也會這樣標示：

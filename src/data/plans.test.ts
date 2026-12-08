@@ -9,7 +9,11 @@ const plan = (over: Partial<TripPlan> = {}): TripPlan => ({
   start: '2027-01-28',
   end: '2027-02-03',
   skiDays: 5,
+  sport: 'snowboard',
+  skiStart: '2027-01-29',
+  skiEnd: '2027-02-02',
   people: 2,
+  sharedRoom: true,
   base: { en: 'Sapporo', zhTW: '札幌' },
   costPerPerson: { low: 55801, high: 75369, budget: 60000, currency: 'TWD', withFlights: true },
   version: 5,
@@ -42,6 +46,16 @@ describe('validatePlans', () => {
       '[1]: path must be "plans/Bad Id/"',
       '[2]: duplicate id "sapporo-teine-2027-01-28"',
     ]));
+  });
+
+  it('checks the conditions: sport, slope days inside the trip, shared room', () => {
+    expect(validatePlans([plan({ sport: 'sled' as never, sharedRoom: 'yes' as never })], ids, always)).toEqual([
+      '[0]: sport must be one of ski, snowboard, both',
+      '[0]: sharedRoom must be true or false',
+    ]);
+    expect(validatePlans([plan({ skiStart: '2027-01-27' })], ids, always)).toEqual(['[0]: skiStart and skiEnd must be in order, within start and end']);
+    expect(validatePlans([plan({ skiStart: '2027-02-02', skiEnd: '2027-01-29' })], ids, always)).toEqual(['[0]: skiStart and skiEnd must be in order, within start and end']);
+    expect(validatePlans([plan({ skiEnd: 'soon' })], ids, always)).toEqual(['[0]: skiEnd must be YYYY-MM-DD']);
   });
 
   it('needs the plan page to exist and the cost range in order', () => {

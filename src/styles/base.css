@@ -991,6 +991,7 @@ body:has(.compare-tray) main { padding-bottom: 88px; }
 .plan__resorts { margin: 4px 0 12px; font-size: 0.9rem; }
 .plan__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 0; }
 .plan__fact--wide { grid-column: span 2; }
+.plan__conditions { font-weight: 600; }
 @media (min-width: 560px) {
   .plan__facts { grid-template-columns: repeat(4, 1fr); }
 }

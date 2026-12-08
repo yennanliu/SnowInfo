@@ -124,21 +124,35 @@
   tr.top td { background: var(--soft); }
   tr.total td { font-weight: 700; color: var(--ink); border-top: 1px solid var(--ink); border-bottom: 0; }
   .hotel-name { font-weight: 600; color: var(--ink); }
-  /* Sortable tables: the header buttons sort the rows. */
-  table.sortable th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; white-space: nowrap; }
-  table.sortable th button::after { content: '↕'; margin-left: 4px; opacity: .35; }
+  /* Sortable tables: the header buttons sort the rows, and so does the bar of buttons above the table. */
+  table.sortable th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; white-space: nowrap; text-decoration: underline dotted; text-decoration-color: var(--muted); text-underline-offset: 4px; }
+  table.sortable th button:hover { color: var(--ink); text-decoration-color: var(--ink); }
+  table.sortable th button::after { content: '↕'; margin-left: 4px; opacity: .6; }
   table.sortable th[aria-sort="ascending"] button::after { content: '↑'; opacity: 1; }
   table.sortable th[aria-sort="descending"] button::after { content: '↓'; opacity: 1; }
   table.sortable th[aria-sort="ascending"], table.sortable th[aria-sort="descending"] { color: var(--ink); }
   .book { margin-top: 4px; font-size: 12px; font-weight: 400; }
+  .tbl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; font-size: 13px; }
+  .tbl-tools .lbl { color: var(--muted); margin-right: 4px; }
+  .tbl-tools button { font: inherit; font-size: 12.5px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; cursor: pointer; white-space: nowrap; }
+  .tbl-tools button:hover { border-color: var(--ink); color: var(--ink); }
+  .tbl-tools button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .tbl-tools .sort-btn::after { content: ' ↕'; opacity: .6; }
+  .tbl-tools .sort-btn[data-dir="ascending"]::after { content: ' ↑'; opacity: 1; }
+  .tbl-tools .sort-btn[data-dir="descending"]::after { content: ' ↓'; opacity: 1; }
+  .tbl-tools .all { margin-left: auto; font-weight: 600; color: var(--ink); }
 
   /* Hotel rows open a row below them: the walk map, how to get around, the price on each site. */
   tr.hotel { cursor: pointer; }
   tr.hotel:hover > td, tr.hotel.open > td { background: var(--soft); }
   tr.hotel.open > td { border-bottom-color: transparent; }
   button.more { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
-  button.more::after { content: '▸'; display: inline-block; margin-left: 6px; color: var(--muted); transition: transform .15s; }
-  button.more[aria-expanded="true"]::after { transform: rotate(90deg); }
+  /* The tag after the name says the row opens: "詳情 ▾", then "收合 ▴" when open. */
+  button.more::after { content: '詳情 ▾'; display: inline-block; margin-left: 8px; padding: 0 8px; font-size: 11.5px; font-weight: 500; line-height: 1.7; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; vertical-align: 1px; white-space: nowrap; }
+  tr.hotel:hover button.more::after { color: var(--ink); border-color: var(--ink); }
+  button.more[aria-expanded="true"]::after { content: '收合 ▴'; color: var(--brand-ink); background: var(--brand); border-color: var(--brand); }
+  html[lang="en"] button.more::after { content: 'Details ▾'; }
+  html[lang="en"] button.more[aria-expanded="true"]::after { content: 'Close ▴'; }
   tr.hotel-more > td { background: var(--soft); padding: 2px 12px 20px; }
   .hotel-more__body { position: sticky; left: 12px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; align-items: start; white-space: normal; }
   .hotel-more__body h4 { margin: 0 0 6px; font-size: 13px; color: var(--ink); }
@@ -256,7 +270,7 @@
   @media print {
     :root { --bg: #fff; --card: #fff; --soft: #f4f4f4; --ink: #000; --text: #1a1a1a; --muted: #666; --line: #ddd; --brand: #000; --brand-ink: #fff; }
     body { font-size: 9.6pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    nav.toc, .fab, dialog, .swipe { display: none !important; }
+    nav.toc, .fab, dialog, .swipe, .tbl-tools { display: none !important; }
     .wrap { max-width: none; padding: 0; }
     header.hero { padding: 0 0 14px; }
     .hero h1 { font-size: 22pt; margin: 4px 0 8px; }
@@ -299,8 +313,8 @@
     <h1>札幌手稻 Teine 5 天滑雪行程 v6</h1>
     <div class="meta">
       <span>2027/1/28（四）– 2/3（三）</span>
-      <span>兩人一間雙床房 · 6 晚</span>
-      <span>滑 5 天（1/29–2/2）</span>
+      <span>單板 5 天（1/29–2/2）</span>
+      <span>2 人同住一間 · 6 晚</span>
       <span>每人、新台幣 · ¥1 = NT$0.21</span>
       <span id="countdown">資料查詢於 2026-12-08</span>
     </div>
@@ -812,11 +826,13 @@
   // Words the script shows, by <html lang>. Add a language here if you need one.
   const T = {
     en: { done: (d, n) => `${d} / ${n} done`, dark: 'Dark', light: 'Light', print: 'Print / PDF',
+      sortBy: 'Sort by', openAll: 'Open all', closeAll: 'Close all',
       countdown: (d, c) => `${d} days to go · checked on ${c}` },
     'zh-TW': { done: (d, n) => `${d}／${n} 完成`, dark: '深色', light: '淺色', print: '列印／PDF',
+      sortBy: '排序', openAll: '全部展開', closeAll: '全部收合',
       countdown: (d, c) => `距出發 ${d} 天・資料查詢於 ${c}` },
   }[document.documentElement.lang] ?? null;
-  const t = T ?? { done: (d, n) => `${d} / ${n}`, dark: 'Dark', light: 'Light', print: 'Print / PDF', countdown: (d, c) => `${d} days · ${c}` };
+  const t = T ?? { done: (d, n) => `${d} / ${n}`, dark: 'Dark', light: 'Light', print: 'Print / PDF', sortBy: 'Sort by', openAll: 'Open all', closeAll: 'Close all', countdown: (d, c) => `${d} days · ${c}` };
   document.getElementById('print').textContent = t.print;
 
   // Checklist: remember ticks in this browser, one list per plan file.
@@ -929,6 +945,53 @@
     };
     btn.addEventListener('click', toggle);
     row.addEventListener('click', (e) => { if (!e.target.closest('a, button')) toggle(); });
+  });
+
+  // A bar above each sortable table: one button per sortable column (pressed = sorted by it),
+  // and "Open all / Close all" when its rows open, so it is plain that the table sorts and opens.
+  document.querySelectorAll('table.sortable').forEach((table) => {
+    const bar = document.createElement('div');
+    bar.className = 'tbl-tools';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', t.sortBy);
+    const lbl = document.createElement('span');
+    lbl.className = 'lbl';
+    lbl.textContent = `${t.sortBy}:`;
+    bar.append(lbl);
+    const chips = [...table.tHead.rows[0].cells]
+      .filter((th) => th.dataset.sort && th.querySelector('button') && th.textContent.trim() !== '#')
+      .map((th) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'sort-btn';
+        chip.textContent = th.textContent.trim();
+        chip.addEventListener('click', () => th.querySelector('button').click());
+        bar.append(chip);
+        return { th, chip };
+      });
+    const sync = () => chips.forEach(({ th, chip }) => {
+      const dir = th.getAttribute('aria-sort');
+      chip.dataset.dir = dir;
+      chip.setAttribute('aria-pressed', String(dir === 'ascending' || dir === 'descending'));
+    });
+    chips.forEach(({ th }) => th.querySelector('button').addEventListener('click', sync));
+    sync();
+    const mores = [...table.querySelectorAll('tr.hotel-more')];
+    if (mores.length) {
+      const all = document.createElement('button');
+      all.type = 'button';
+      all.className = 'all';
+      const label = () => { all.textContent = mores.every((m) => !m.hidden) ? `${t.closeAll} ▴` : `${t.openAll} ▾`; };
+      all.addEventListener('click', () => {
+        const open = mores.some((m) => m.hidden);
+        mores.forEach((m) => { if (m.hidden === open) m.previousElementSibling?.querySelector('button.more')?.click(); });
+        label();
+      });
+      table.addEventListener('click', label);
+      label();
+      bar.append(all);
+    }
+    (table.closest('.tbl') ?? table).before(bar);
   });
 
   // Print with "What changed" open.

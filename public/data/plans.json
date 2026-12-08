@@ -11,7 +11,11 @@
     "start": "2027-01-28",
     "end": "2027-02-03",
     "skiDays": 5,
+    "sport": "snowboard",
+    "skiStart": "2027-01-29",
+    "skiEnd": "2027-02-02",
     "people": 2,
+    "sharedRoom": true,
     "base": {
       "en": "Sapporo, New Otani Inn",
       "zhTW": "札幌，新大谷 Inn"
@@ -43,7 +47,11 @@
     "start": "2027-01-28",
     "end": "2027-02-03",
     "skiDays": 5,
+    "sport": "snowboard",
+    "skiStart": "2027-01-29",
+    "skiEnd": "2027-02-02",
     "people": 2,
+    "sharedRoom": true,
     "base": {
       "en": "Sapporo, New Otani Inn",
       "zhTW": "札幌，新大谷 Inn"
@@ -75,7 +83,11 @@
     "start": "2027-01-28",
     "end": "2027-02-03",
     "skiDays": 5,
+    "sport": "snowboard",
+    "skiStart": "2027-01-29",
+    "skiEnd": "2027-02-02",
     "people": 2,
+    "sharedRoom": true,
     "base": {
       "en": "Asahikawa, Tabist Asahikawa Station Hotel",
       "zhTW": "旭川，Tabist 旭川 Station Hotel"
@@ -107,7 +119,11 @@
     "start": "2027-01-28",
     "end": "2027-02-03",
     "skiDays": 5,
+    "sport": "snowboard",
+    "skiStart": "2027-01-29",
+    "skiEnd": "2027-02-02",
     "people": 2,
+    "sharedRoom": true,
     "base": {
       "en": "Yuzawa (Mitsumata), Kagura Mitsumata Cottage",
       "zhTW": "湯沢町三俣，Kagura Mitsumata Cottage"

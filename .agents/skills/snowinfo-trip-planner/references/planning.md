@@ -304,7 +304,10 @@ repository. The site's "Trip plans" page (`#/plans`) lists the plans in
    in the menu: `<a href="../../#/plans">← Trip plans</a>` (in the plan's
    language).
 3. Add or update its entry in `public/data/plans.json`: `title` and `base` in
-   `en` and `zhTW`, `resortIds`, `start`, `end`, `skiDays`, `people`,
+   `en` and `zhTW`, `resortIds`, `start`, `end`, `skiDays`, the trip's
+   conditions (`sport`: `ski`, `snowboard` or `both`; `skiStart` and `skiEnd`,
+   the first and last day on the slopes; `people`; `sharedRoom`, true when
+   they share one room), the same as the page header says,
    `costPerPerson` (`low`, `high` and `budget` from the plan's cost table,
    `currency`, `withFlights`), `version`, `created` (first version),
    `updated` (this version), `checked` (when prices were checked), `status`

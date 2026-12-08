@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { loadPlans, type TripPlan } from '../data/plans';
 import type { ResortView } from '../filters';
-import { displayName, formatFullDate, t, type Lang } from '../i18n';
+import { displayName, formatDateFor, formatFullDate, t, type Lang } from '../i18n';
 import { AI_PATH, resortHref } from '../router';
 
 interface Props {
@@ -43,7 +43,8 @@ function PlanCard({ plan, lang, views }: { plan: TripPlan; lang: Lang; views: Re
         })}
       </p>
       <dl class="plan__facts">
-        <div class="plan__fact--wide"><dt>{t(lang, 'plans.dates')}</dt><dd>{formatFullDate(lang, plan.start)} – {formatFullDate(lang, plan.end)}<br /><span class="muted">{t(lang, 'plans.trip', { days: plan.skiDays, people: plan.people })}</span></dd></div>
+        <div class="plan__fact--wide"><dt>{t(lang, 'plans.dates')}</dt><dd>{formatFullDate(lang, plan.start)} – {formatFullDate(lang, plan.end)}<br /><span class="plan__conditions">{t(lang, 'plans.ride', { sport: t(lang, `plans.sport.${plan.sport}`), days: plan.skiDays, from: formatDateFor(lang, plan.skiStart), to: formatDateFor(lang, plan.skiEnd) })}</span>
+          <span class="muted"> · {t(lang, plan.sharedRoom ? 'plans.peopleShared' : 'plans.people', { people: plan.people })}</span></dd></div>
         <div class="plan__fact--wide">
           <dt>{t(lang, 'plans.cost')}</dt>
           <dd>

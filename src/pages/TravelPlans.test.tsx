@@ -10,7 +10,11 @@ const PLAN: TripPlan = {
   start: '2027-01-28',
   end: '2027-02-03',
   skiDays: 5,
+  sport: 'snowboard',
+  skiStart: '2027-01-29',
+  skiEnd: '2027-02-02',
   people: 2,
+  sharedRoom: true,
   base: { en: 'Sapporo, New Otani Inn', zhTW: '札幌，新大谷 Inn' },
   costPerPerson: { low: 55801, high: 75369, budget: 60000, currency: 'TWD', withFlights: true },
   version: 5,
@@ -37,6 +41,8 @@ describe('TravelPlans', () => {
     expect(c.getByText('budget NT$60,000: over at the high end')).toBeTruthy();
     expect(c.getByText('Dec 7, 2026')).toBeTruthy();
     expect(c.getByText(/Written in Traditional Chinese/)).toBeTruthy();
+    expect(c.getByText('Snowboard 5 days (Jan 29–Feb 2)')).toBeTruthy();
+    expect(c.getByText(/2 people sharing one room/)).toBeTruthy();
   });
 
   it('speaks Chinese and shows the resort id until the resorts load', async () => {
@@ -45,6 +51,7 @@ describe('TravelPlans', () => {
     expect(screen.getByRole('link', { name: 'sapporo-teine' })).toBeTruthy();
     expect(screen.getByText('可以開始訂')).toBeTruthy();
     expect(screen.getByText('預算 NT$60,000')).toBeTruthy();
+    expect(screen.getByText(/2 人同住一間/)).toBeTruthy();
   });
 
   it('says so when the list cannot load or is empty', async () => {

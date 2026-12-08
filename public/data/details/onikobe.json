@@ -1,0 +1,51 @@
+{
+ "id": "onikobe",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (9:00-16:30)",
+     "zhTW": "一日券（9:00-16:30）"
+    },
+    "adult": 5000,
+    "child": 2500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 4000,
+    "child": 2000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (13:00-16:30)",
+     "zhTW": "午後券（13:00-16:30）"
+    },
+    "adult": 3500,
+    "child": 1500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 400
+   }
+  ],
+  "source": "https://www.onikoube.com/snow/lift-price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = junior high and over; child = up to elementary school; senior (60+) 1-day 4,000 yen. Preschoolers free. Family ticket 4,000 yen per adult when at least one elementary pupil is in the group.",
+   "zhTW": "大人為國中生以上，兒童為小學生以下；長者（60歲以上）一日券4,000日圓。學齡前免費。團體中有至少一名小學生時可用家庭票（大人4,000日圓）。"
+  }
+ }
+}

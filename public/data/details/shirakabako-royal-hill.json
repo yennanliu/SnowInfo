@@ -1,0 +1,62 @@
+{
+ "id": "shirakabako-royal-hill",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://royalhill.co.jp/access/",
+  "car": {
+   "en": "About 40 minutes from Suwa IC or Suwa-Minami IC (Chuo Expressway).",
+   "zhTW": "由中央道諏訪IC或諏訪南IC約40分鐘。"
+  },
+  "transit": {
+   "en": "From JR Chino Station (west exit, stop 3) take the Suwa Bus route bus to Minami-Shirakabako (about 50 minutes), then walk 2-3 minutes.",
+   "zhTW": "從JR茅野站西口3號乘車處搭諏訪巴士至南白樺湖（約50分鐘），再步行2至3分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (8:30-16:45)",
+     "zhTW": "一日券（8:30至16:45）"
+    },
+    "adult": 6000,
+    "child": 1300
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "1-day passport incl. night (8:30-21:30)",
+     "zhTW": "含夜滑一日通行證（8:30至21:30）"
+    },
+    "adult": 7500,
+    "child": 1500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 5500,
+    "child": 1000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (17:30-21:30)",
+     "zhTW": "夜間券（17:30至21:30）"
+    },
+    "adult": 3500,
+    "child": 1000
+   }
+  ],
+  "source": "https://royalhill.co.jp/",
+  "notes": {
+   "en": "Child = up to 6th grade of elementary school; seniors (60+) and junior high pupils ¥4,800 for 1 day. Buying one ticket for junior high age or older includes up to two child tickets free.",
+   "zhTW": "兒童為小學六年級以下；長者（60歲以上）與國中生一日券4,800日圓。購買一張國中生以上票券可免費附贈最多兩張兒童票。"
+  }
+ }
+}

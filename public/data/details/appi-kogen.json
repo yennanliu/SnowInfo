@@ -1,0 +1,81 @@
+{
+ "id": "appi-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.appi.co.jp/snow-mountain-resort/access/",
+  "car": {
+   "en": "About 1 hour from Morioka via the Tohoku Expressway.",
+   "zhTW": "從盛岡經東北自動車道約1小時。"
+  },
+  "transit": {
+   "en": "From Morioka Station (Tohoku Shinkansen) take the route bus from West Exit stop 26 (about 1 hour to 1 hour 15 minutes), or the JR Hanawa Line to Appi-Kogen Station and the area shuttle bus.",
+   "zhTW": "從盛岡站（東北新幹線）西口26號站牌搭路線巴士約1小時至1小時15分，或搭JR花輪線至安比高原站再轉區域接駁巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "BLUE PASS 1-day (incl. night)",
+     "zhTW": "BLUE PASS一日券（含夜間）"
+    },
+    "adult": 9500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "GOLD PASS 1-day (priority boarding, summit lounge)",
+     "zhTW": "GOLD PASS一日券（優先搭乘、山頂休息室）"
+    },
+    "adult": 14500
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "2026-27 regular season pass",
+     "zhTW": "2026-27一般季票"
+    },
+    "adult": 110000
+   }
+  ],
+  "source": "https://www.appi.co.jp/snow-mountain-resort/ticket/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Prices include a 500 yen refundable card deposit. Children 12 and under living in Tohoku ski free with a guardian; elsewhere one child per adult is free and each additional child is 3,500 yen (2,500 yen in early/spring season). Tohoku residents get a discounted BLUE PASS.",
+   "zhTW": "價格含500日圓可退押金。居住東北的12歲以下兒童由家長陪同免費；其他地區每位大人可帶1名兒童免費，第2名起每人3,500日圓（早季、春季2,500日圓）。東北居民另有BLUE PASS折扣。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Morioka - Appi Kogen route bus",
+     "zhTW": "盛岡－安比高原路線巴士"
+    },
+    "from": {
+     "en": "Morioka Station West Exit (stop 26)",
+     "zhTW": "盛岡站西口（26號站牌）"
+    },
+    "url": "https://www.appi.co.jp/snow-mountain-resort/access/",
+    "to": {
+     "en": "Appi Kogen Ski Resort",
+     "zhTW": "安比高原滑雪場"
+    },
+    "note": {
+     "en": "Runs 5 Dec 2026 - 28 Mar 2027 on lift-operating days, about 1 h - 1 h 15 min; trips via Hachimantai Onsenkyo cost 1,850 yen (child 930).",
+     "zhTW": "2026/12/5至2027/3/28纜車營業日行駛，約1小時至1小時15分；經八幡平溫泉鄉的班次大人1,850日圓（兒童930日圓）。"
+    },
+    "minutes": 60,
+    "adult": 1650,
+    "child": 830,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.appi.co.jp/snow-mountain-resort/access/",
+  "season": "2026-27"
+ }
+}

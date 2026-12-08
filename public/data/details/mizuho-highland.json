@@ -1,0 +1,67 @@
+{
+ "id": "mizuho-highland",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.mizuhohighland.com/access/",
+  "car": {
+   "en": "Close to Mizuho IC on the Hamada Expressway: about 55 minutes from Hiroshima JCT and 45 minutes from Hamada JCT.",
+   "zhTW": "鄰近濱田自動車道瑞穗交流道：自廣島JCT約55分鐘，自濱田JCT約45分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekday)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 5600,
+    "child": 2200
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends/holidays)",
+     "zhTW": "一日券（週末及假日）"
+    },
+    "adult": 6800,
+    "child": 3100
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass (weekday)",
+     "zhTW": "3小時券（平日）"
+    },
+    "adult": 3900,
+    "child": 1600
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass (weekday)",
+     "zhTW": "5小時券（平日）"
+    },
+    "adult": 5400
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Gondola return ticket",
+     "zhTW": "纜車來回票"
+    },
+    "adult": 2500,
+    "child": 1300
+   }
+  ],
+  "source": "https://www.mizuhohighland.com/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = up to age 18. 500-yen IC card deposit refunded on return. 500 yen off adult day and hour passes when showing the resort's LINE registration (2026-27).",
+   "zhTW": "兒童為18歲以下。另收IC卡押金500日圓，歸還退費。2026-27季出示雪場LINE好友畫面，大人一日券及時數券折500日圓。"
+  }
+ }
+}

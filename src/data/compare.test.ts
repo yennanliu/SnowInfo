@@ -1,5 +1,5 @@
 import type { ResortDetails } from './details';
-import { compareHref, compareIdsFromQuery, dayPass, MAX_COMPARE, readCompare, sapporoBus, straightKm, toggleCompare, writeCompare } from './compare';
+import { compareHref, compareIdsFromQuery, dayPass, MAX_COMPARE, readCompare, toggleCompare, writeCompare } from './compare';
 
 function storage(init: Record<string, string> = {}) {
   const m = new Map(Object.entries(init));
@@ -45,19 +45,4 @@ describe('the facts compared', () => {
     expect(dayPass(null)).toBeNull();
   });
 
-  it('finds the cheapest bus from Sapporo, free buses first', () => {
-    const route = (from: string, adult?: number, free?: boolean) => ({
-      operator: loc, from: { en: from, zhTW: from }, url: 'https://x', minutes: 60,
-      ...(adult ? { adult } : {}), ...(free ? { free } : {}),
-    });
-    const bus = (routes: ReturnType<typeof route>[]) => details({ bus: { season: '2026-27', source: 'https://x', routes } });
-    expect(sapporoBus(bus([route('Otaru', 500), route('Sapporo Station', 1800), route('Susukino', 1500)]))?.adult).toBe(1500);
-    expect(sapporoBus(bus([route('Sapporo Station', 1800), route('Odori', undefined, true)]))?.free).toBe(true);
-    expect(sapporoBus(bus([route('Otaru', 500)]))).toBeNull();
-  });
-
-  it('measures the straight-line distance', () => {
-    expect(straightKm({ lat: 43.0687, lon: 141.3508 }, { lat: 43.0687, lon: 141.3508 })).toBe(0);
-    expect(straightKm({ lat: 43.0687, lon: 141.3508 }, { lat: 43.0806, lon: 141.1964 })).toBeCloseTo(13, 0);
-  });
 });

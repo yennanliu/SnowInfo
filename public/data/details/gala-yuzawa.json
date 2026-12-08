@@ -1,0 +1,83 @@
+{
+ "id": "gala-yuzawa",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://gala.co.jp/winter/access/",
+  "car": {
+   "en": "About 3 km (5 minutes) from Yuzawa IC on the Kan-etsu Expressway, or about 13 minutes from Shiozawa-Ishiuchi IC.",
+   "zhTW": "從關越自動車道湯澤IC約3公里（5分鐘），從鹽澤石打IC約13分鐘。"
+  },
+  "transit": {
+   "en": "Take the Joetsu Shinkansen to GALA Yuzawa Station (fastest about 71 minutes from Tokyo), which connects directly to the ski centre; from Echigo-Yuzawa Station take the shuttle bus from the East Exit.",
+   "zhTW": "搭上越新幹線到GALA湯澤站（從東京最快約71分鐘），車站直通滑雪中心；若在越後湯澤站下車，可從東口搭接駁巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Gondola & lift 1-day pass",
+     "zhTW": "纜車＆吊椅一日券"
+    },
+    "adult": 8000,
+    "child": 4000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 7500,
+    "child": 3500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Gondola & Barouche lift pass",
+     "zhTW": "纜車＆Barouche吊椅券"
+    },
+    "adult": 6500,
+    "child": 3400
+   }
+  ],
+  "source": "https://gala.co.jp/winter/hours-pricing/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school pupils. Up to two preschoolers ride free per adult. Web prices are lower (1-day 7,000 / 3,000 yen).",
+   "zhTW": "兒童為小學生。每位大人可帶2名學齡前兒童免費。網路價較低（一日券7,000／3,000日圓）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "GALA Yuzawa / four-resort shared shuttle",
+     "zhTW": "GALA湯澤／四雪場共通接駁車"
+    },
+    "from": {
+     "en": "Echigo-Yuzawa Station (East Exit)",
+     "zhTW": "越後湯澤站東口"
+    },
+    "url": "https://gala.co.jp/winter/access/",
+    "to": {
+     "en": "GALA Yuzawa",
+     "zhTW": "GALA湯澤"
+    },
+    "note": {
+     "en": "100 yen per ride from 24 Dec 2026 to 22 Mar 2027; free from 12-23 Dec and from 23 Mar to 5 May. Transit IC cards are not accepted.",
+     "zhTW": "2026/12/24～2027/3/22每趟100日圓；12/12～12/23及3/23～5/5免費。不接受交通IC卡。"
+    },
+    "adult": 100,
+    "child": 100,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://gala.co.jp/winter/access/",
+  "season": "2026-27"
+ }
+}

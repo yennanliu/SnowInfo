@@ -1,6 +1,6 @@
 ---
 name: snowinfo-trip-planner
-description: Plans ski and snowboard trips to Japanese ski resorts (Hokkaido first) from the SnowInfo open data - finds resorts by level, features, snow, price and distance; works out buses, transport and day costs; suggests where to stay; builds day-by-day trip plans; and audits how current and trustworthy each fact is. Use for any question about Japan ski resorts, snow conditions, lift tickets, ski buses, ski hotels or ski trip plans, in English or Chinese (滑雪場、雪況、纜車票、滑雪巴士、住宿、行程規劃).
+description: Plans ski and snowboard trips to Japanese ski resorts (every ski area in Hokkaido and the main resorts in the rest of Japan: Tohoku, Nagano, Niigata, Gunma, Gifu, Kansai, Chugoku, Shikoku, Kyushu) from the SnowInfo open data - finds resorts by level, features, snow, price and distance; works out buses, transport and day costs; suggests where to stay; builds day-by-day trip plans; and audits how current and trustworthy each fact is. Use for any question about Japan ski resorts, snow conditions, lift tickets, ski buses, ski hotels or ski trip plans, in English or Chinese (滑雪場、雪況、纜車票、滑雪巴士、住宿、行程規劃).
 ---
 
 # SnowInfo trip planner
@@ -21,7 +21,8 @@ otherwise state your assumptions and go on):
 
 - **When**: dates or month. Trip dates decide season, typical snow and prices.
 - **Where they start or stay**: Sapporo, New Chitose airport, Niseko, Furano,
-  Asahikawa… (`bases` lists the known ones; "lat,lon" works for anywhere).
+  Asahikawa, Tokyo, Echigo-Yuzawa, Nagano, Hakuba, Sendai, Osaka… (`bases`
+  lists the known ones; "lat,lon" works for anywhere).
 - **Who**: skill level of each person, kids, skis or snowboard.
 - **Getting around**: car or public transport.
 - **Budget** and what matters most: snow, price, short travel, night skiing…
@@ -34,11 +35,13 @@ no install. Paths are relative to this skill's folder.
 ```bash
 node scripts/snowinfo.mjs find --from sapporo --level firstTimer --sort cost
 node scripts/snowinfo.mjs find --from niseko --max-km 30 --feature powder --date 2027-02-10
+node scripts/snowinfo.mjs find --from echigo-yuzawa --max-km 40 --sort cost   # Yuzawa by shinkansen from Tokyo
+node scripts/snowinfo.mjs find --region chubu --q hakuba --sort size
 node scripts/snowinfo.mjs resort sapporo-teine --from sapporo --date 2027-02-10
 node scripts/snowinfo.mjs audit sapporo-teine     # per-field confidence
 node scripts/snowinfo.mjs audit --all             # coverage of the whole data set
 node scripts/snowinfo.mjs bases                   # places for --from
-node scripts/snowinfo.mjs transfers               # New Chitose ↔ Sapporo bus and JR fares
+node scripts/snowinfo.mjs transfers               # airport and shinkansen fares (New Chitose, Tokyo, Nagano…)
 ```
 
 Run it with no arguments for all options. `find` shows Markdown tables; add

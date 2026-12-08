@@ -1,0 +1,42 @@
+{
+ "id": "tainai",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5000,
+    "child": 3000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4300,
+    "child": 2500
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 2200,
+    "child": 1500
+   }
+  ],
+  "source": "https://tainairesort.jp/price.html",
+  "notes": {
+   "en": "Child = 'junior' (night pass: junior-high and under). Senior (55+) 1-day 4,300 yen. Under elementary age ride free.",
+   "zhTW": "兒童為「Junior」（夜間券為國中生以下）。55歲以上長者一日券4,300日圓。未滿小學年齡免費。"
+  }
+ }
+}

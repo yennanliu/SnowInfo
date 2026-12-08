@@ -1,0 +1,40 @@
+{
+ "id": "hida-nagareha",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://hida-nagareha.com/access/",
+  "car": {
+   "en": "About 30 minutes from Takayama IC.",
+   "zhTW": "從高山IC約30分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 3700,
+    "child": 2500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (12:00-16:30)",
+     "zhTW": "午後券（12:00～16:30）"
+    },
+    "adult": 3200
+   }
+  ],
+  "source": "https://hida-nagareha.com/charge/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Weekday prices; weekends, holidays and 29 Dec-3 Jan: 1-day ¥4,700 adult / ¥3,000 child, afternoon ¥4,000. Child = elementary school and younger (preschoolers free).",
+   "zhTW": "以上為平日價格；週末、假日及12/29～1/3一日券大人4,700日圓、兒童3,000日圓，午後券4,000日圓。兒童為小學生以下（學齡前免費）。"
+  }
+ }
+}

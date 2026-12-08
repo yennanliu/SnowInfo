@@ -1,0 +1,82 @@
+{
+ "id": "kiso-fukushima",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://kisofukushima-ski.com/access/",
+  "transit": {
+   "en": "Free shuttle bus from JR Kiso-Fukushima Station after the Limited Express Shinano arrives (outbound only); return by the ¥200 Ontake Kotsu town bus.",
+   "zhTW": "特急信濃抵達JR木曾福島站後有免費接駁巴士（僅去程）；回程搭木曾町Ontake交通巴士（200日圓）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5500,
+    "child": 2800
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning or afternoon pass",
+     "zhTW": "上午券或下午券"
+    },
+    "adult": 4500,
+    "child": 2300
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 10000,
+    "child": 5000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500
+   }
+  ],
+  "source": "https://kisofukushima-ski.com/service/",
+  "notes": {
+   "en": "Child = elementary and junior high school pupils; senior ¥4,500 for 1 day; infants free. Discount days on Wednesdays (Kisofuku Day) and Tue/Thu for seniors, except holidays and New Year.",
+   "zhTW": "兒童為小學生及國中生；長者一日券4,500日圓；幼兒免費。週三「Kisofuku Day」與週二、四長者日有折扣（假日與年末年始除外）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kiso-Fukushima Ski Area",
+     "zhTW": "木曾福島滑雪場"
+    },
+    "from": {
+     "en": "Kiso-Fukushima Station",
+     "zhTW": "木曾福島站"
+    },
+    "url": "https://kisofukushima-ski.com/access/",
+    "to": {
+     "en": "Kiso-Fukushima Ski Area",
+     "zhTW": "木曾福島滑雪場"
+    },
+    "note": {
+     "en": "Daily at 8:40 (plus 9:40 on weekends, holidays and New Year), after the Limited Express Shinano arrives; no return service. Booking needed for pick-up at inns along the route.",
+     "zhTW": "每天8:40發車（週末、假日及年末年始另有9:40班），配合特急信濃抵達；無回程。沿途旅館上車需預約。"
+    },
+    "free": true
+   }
+  ],
+  "source": "https://kisofukushima-ski.com/access/"
+ }
+}

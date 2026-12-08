@@ -1,0 +1,62 @@
+{
+ "id": "new-greenpia-tsunan",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://new-greenpia.com/access_top/",
+  "car": {
+   "en": "About 50 minutes from Shiozawa-Ishiuchi IC (Kan-Etsu Expressway) via Routes 353 and 117; free parking for 1,200 cars. In winter approach via the Jodan junction on Route 117.",
+   "zhTW": "由關越自動車道鹽澤石打IC經國道353號、117號約50分鐘；免費停車場1,200台。冬季請經國道117號「上段」路口前往。"
+  },
+  "transit": {
+   "en": "From Echigo-Yuzawa Station a hotel shuttle (overnight guests only, reservation 3 days ahead) takes about 50 minutes; from JR Tsunan Station (Iiyama Line) about 20 minutes by taxi.",
+   "zhTW": "越後湯澤站有飯店接駁巴士（限住宿旅客，需3天前預約），車程約50分鐘；或從JR飯山線津南站搭計程車約20分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5000,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass",
+     "zhTW": "半日券"
+    },
+    "adult": 4500,
+    "child": 2500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 1000,
+    "child": 1000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 35000,
+    "child": 20000
+   }
+  ],
+  "source": "https://new-greenpia.com/ski_ryoukin/",
+  "notes": {
+   "en": "Adult includes junior-high students; child (3 and over) and senior (60+) share the lower price. Opening-week price (19-24 Dec) 4,000/2,500 yen; hotel guests 4,500/2,500 yen.",
+   "zhTW": "成人含國中生；兒童（3歲以上）與長者（60歲以上）同價。開幕週（12/19～12/24）一日券4,000／2,500日圓；住宿旅客4,500／2,500日圓。"
+  }
+ }
+}

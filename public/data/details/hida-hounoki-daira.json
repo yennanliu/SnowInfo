@@ -1,0 +1,45 @@
+{
+ "id": "hida-hounoki-daira",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://hounoki-daira.com/access/",
+  "car": {
+   "en": "About 45 minutes (30 km) from Takayama IC via Route 158.",
+   "zhTW": "從高山IC經國道158號約30公里，約45分鐘。"
+  },
+  "transit": {
+   "en": "Nohi Bus from JR Takayama Station, about 40 minutes; the stop is at the ski area.",
+   "zhTW": "從JR高山站搭濃飛巴士約40分鐘，站牌就在滑雪場前。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4000,
+    "child": 2500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (peak days only)",
+     "zhTW": "午後券（僅特定日）"
+    },
+    "adult": 4500,
+    "child": 2500
+   }
+  ],
+  "source": "https://hounoki-daira.com/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Weekday prices; on peak days (特日) the 1-day pass is ¥5,000 adult / ¥3,000 child. From this season child = up to junior high school.",
+   "zhTW": "以上為平日價格；特定日一日券大人5,000日圓、兒童3,000日圓。本季起兒童為國中生以下。"
+  }
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "id": "okunakayama-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.okunakayamakogen.jp/access",
+  "car": {
+   "en": "About 50 minutes north on Route 4 from Takizawa IC (Tohoku Expressway), or 40 minutes south from Ichinohe IC (Hachinohe Expressway).",
+   "zhTW": "從東北自動車道瀧澤IC沿國道4號北上約50分鐘，或從八戶自動車道一戶IC南下約40分鐘。"
+  },
+  "transit": {
+   "en": "IGR Iwate Galaxy Railway to Okunakayama-Kogen Station (about 40 minutes from Morioka, 10 minutes from Iwate-Numakunai on the Tohoku Shinkansen), then a 10-minute bus.",
+   "zhTW": "搭IGR岩手銀河鐵道至奧中山高原站（盛岡約40分鐘，東北新幹線岩手沼宮內站約10分鐘），再轉巴士約10分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekday)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 3800,
+    "child": 1800
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends/holidays)",
+     "zhTW": "一日券（週末假日）"
+    },
+    "adult": 4200,
+    "child": 1800
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (weekday)",
+     "zhTW": "午後券（平日）"
+    },
+    "adult": 2800,
+    "child": 1300
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass (weekday)",
+     "zhTW": "5小時券（平日）"
+    },
+    "adult": 3500,
+    "child": 1700
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (from 16:00)",
+     "zhTW": "夜間券（16:00起）"
+    },
+    "adult": 2800,
+    "child": 1200
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 420,
+    "child": 180
+   }
+  ],
+  "source": "https://www.okunakayamakogen.jp/winter-season/2026-2027%e3%82%b7%e3%83%bc%e3%82%ba%e3%83%b3%e3%80%80%e3%83%aa%e3%83%95%e3%83%88%e6%96%99%e9%87%91/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Separate senior (60+), high-school and junior-high prices. Preschoolers free with a guardian. 28 Dec - 3 Jan charged at weekend prices.",
+   "zhTW": "另有長者（60歲以上）、高中生、國中生價格。學齡前兒童由家長陪同免費。12/28至1/3適用週末價格。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Okunakayama Kogen free circulating bus",
+     "zhTW": "奧中山高原免費巡迴巴士"
+    },
+    "from": {
+     "en": "Stops in Ichinohe Town and Iwate Town",
+     "zhTW": "一戶町、岩手町町內各站"
+    },
+    "url": "https://www.okunakayamakogen.jp/access/%e7%84%a1%e6%96%99%e5%b7%a1%e5%9b%9e%e3%83%90%e3%82%b9%ef%bc%88%e4%b8%80%e6%88%b8%e7%94%ba%e3%83%bb%e5%b2%a9%e6%89%8b%e7%94%ba%ef%bc%89/",
+    "to": {
+     "en": "Okunakayama Kogen",
+     "zhTW": "奧中山高原"
+    },
+    "note": {
+     "en": "Book by 17:00 the day before (0195-35-3131).",
+     "zhTW": "需於前一天17:00前預約（0195-35-3131）。"
+    },
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.okunakayamakogen.jp/access/%e7%84%a1%e6%96%99%e5%b7%a1%e5%9b%9e%e3%83%90%e3%82%b9%ef%bc%88%e4%b8%80%e6%88%b8%e7%94%ba%e3%83%bb%e5%b2%a9%e6%89%8b%e7%94%ba%ef%bc%89/"
+ }
+}

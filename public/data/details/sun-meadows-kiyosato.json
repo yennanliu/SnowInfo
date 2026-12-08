@@ -1,0 +1,62 @@
+{
+ "id": "sun-meadows-kiyosato",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.sunmeadows.co.jp/winter/access/",
+  "car": {
+   "en": "About 20 min from the Nagasaka IC on the Chuo Expressway via the Kiyosato Kogen Road (about 120 min from central Tokyo).",
+   "zhTW": "從中央自動車道長坂交流道經清里高原道路約20分鐘（東京市中心約120分鐘）。"
+  },
+  "transit": {
+   "en": "JR Chuo Line to Kobuchizawa, change to the JR Koumi Line to Kiyosato Station, then about 5 min by taxi.",
+   "zhTW": "搭JR中央線至小淵澤站，轉JR小海線至清里站，再搭計程車約5分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6900,
+    "child": 5500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (12:00-16:30)",
+     "zhTW": "午後券（12:00-16:30）"
+    },
+    "adult": 5600,
+    "child": 4600
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning pass (8:30-13:00)",
+     "zhTW": "上午券（8:30-13:00）"
+    },
+    "adult": 6000,
+    "child": 4600
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Sightseeing lift",
+     "zhTW": "展望纜椅"
+    },
+    "adult": 3000,
+    "child": 3000
+   }
+  ],
+  "source": "https://www.sunmeadows.co.jp/winter/ticket/",
+  "notes": {
+   "en": "Window prices. Child = elementary pupils; preschoolers 3+ pay 3,000 yen; seniors 65+ 6,000 yen. Web advance day passes are cheaper (5,500 yen weekdays / 6,000 yen weekends).",
+   "zhTW": "現場售價。兒童為小學生；3歲以上學齡前3,000日圓；65歲以上6,000日圓。網路預購一日券較便宜（平日5,500／假日6,000日圓）。"
+  }
+ }
+}

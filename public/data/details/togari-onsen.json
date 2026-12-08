@@ -1,0 +1,63 @@
+{
+ "id": "togari-onsen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://togari.jp/winter/access/",
+  "car": {
+   "en": "About 25 minutes from Toyota-Iiyama IC (Joshinetsu Expressway).",
+   "zhTW": "由上信越道豐田飯山IC約25分鐘。"
+  },
+  "transit": {
+   "en": "From Iiyama Station (Hokuriku Shinkansen) take the resort shuttle bus (about 20-25 minutes), or a taxi from Togari-Nozawaonsen Station (about 5 minutes).",
+   "zhTW": "從北陸新幹線飯山站搭滑雪場接駁巴士（約20至25分鐘），或從戶狩野澤溫泉站搭計程車（約5分鐘）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5800,
+    "child": 3500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass (morning or afternoon)",
+     "zhTW": "半日券（上午或下午）"
+    },
+    "adult": 4800,
+    "child": 3000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (18:00-20:00)",
+     "zhTW": "夜間券（18:00至20:00）"
+    },
+    "adult": 1800,
+    "child": 1000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (incl. night)",
+     "zhTW": "季票（含夜滑）"
+    },
+    "adult": 65000,
+    "child": 38000
+   }
+  ],
+  "source": "https://togari.jp/winter/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school pupils; junior high pays adult price; senior (55+) 1-day ¥5,300; preschoolers free. Cashless only.",
+   "zhTW": "兒童為小學生；國中生適用成人票；長者（55歲以上）一日券5,300日圓；學齡前兒童免費。僅接受無現金支付。"
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "aizu-kogen-kita-nikko-takatsue",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://takatsue.jp/access/",
+  "transit": {
+   "en": "From Aizu-Kogen Ozeguchi Station (Aizu Railway / Yagan Railway), a seasonal bus takes about 30 minutes on weekends and New Year holidays.",
+   "zhTW": "從會津高原尾瀨口站（會津鐵道／野岩鐵道）搭季節臨時巴士約30分鐘，僅週末及新年期間行駛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6000,
+    "child": 4300
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 5500,
+    "child": 4000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 11000,
+    "child": 7500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 700,
+    "child": 700
+   }
+  ],
+  "source": "https://takatsue.jp/lift-ticket/",
+  "notes": {
+   "en": "On-site prices. Adult = junior-high age and up; child = age 5 to elementary school. Seniors (60+) pay 5,000 yen for a 1-day pass. Sky Road 1 needs two single-ride tickets.",
+   "zhTW": "現場購買價格。大人為國中生以上，兒童為5歲至小學生。60歲以上長者一日券5,000日圓。搭乘Sky Road 1需使用兩張單次券。"
+  }
+ }
+}

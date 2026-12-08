@@ -1,0 +1,91 @@
+{
+ "id": "oguna-hotaka",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://k-hotaka.jp/ogna/access",
+  "car": {
+   "en": "About 28 km (45 minutes normally) from Numata IC on the Kan-etsu Expressway; studless tyres required.",
+   "zhTW": "從關越自動車道沼田交流道約28公里（平時約45分鐘）；必須使用雪胎。"
+  },
+  "transit": {
+   "en": "JR Joetsu Line Numata Station, then about 60 minutes by taxi; or the Katashina Snow Express bus from Busta Shinjuku with a resort transfer from Michi-no-Eki Oze Katashina.",
+   "zhTW": "JR上越線沼田站下車後搭計程車約60分鐘；或從Busta新宿搭片品Snow Express巴士，於道之驛尾瀨片品轉乘雪場接駁車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5900,
+    "child": 4700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 5400,
+    "child": 4200
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "4-ride ticket",
+     "zhTW": "4次券"
+    },
+    "adult": 2800,
+    "child": 2300
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Snow escalator ticket",
+     "zhTW": "雪地手扶梯券"
+    },
+    "adult": 1500
+   }
+  ],
+  "source": "https://k-hotaka.jp/ogna/price",
+  "notes": {
+   "en": "Child = elementary school pupils; seniors 60+ pay 5,300 yen. Weekday discount 1-day pass 5,600 yen (not valid 29 Dec-1 Jan). Preschoolers ride free (deposit needed). A 500-yen IC card deposit may be charged.",
+   "zhTW": "兒童為小學生；60歲以上長者一日券5,300日圓。平日優惠一日券5,600日圓（12/29至1/1不適用）。學齡前兒童免費（需押金）。部分票種另收500日圓IC卡押金。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Katashina Snow Express (booked via Kan-etsu Kotsu)",
+     "zhTW": "片品Snow Express（經關越交通預約）"
+    },
+    "from": {
+     "en": "Busta Shinjuku",
+     "zhTW": "Busta新宿"
+    },
+    "url": "https://kan-etsu.net/publics/index/82/",
+    "to": {
+     "en": "Oguna Hotaka Ski Resort (transfer at Michi-no-Eki Oze Katashina)",
+     "zhTW": "Oguna武尊滑雪場（於道之驛尾瀨片品轉乘）"
+    },
+    "note": {
+     "en": "19 December 2026 to 28 March 2027. Busta Shinjuku 7:35 to Michi-no-Eki Oze Katashina 11:15, then the resort's own transfer; return 16:00. Round trip 8,000 yen (child 4,000). Book by 15:00 the day before, choosing the ski resort as destination.",
+     "zhTW": "2026年12月19日至2027年3月28日。Busta新宿7:35發，11:15抵道之驛尾瀨片品，再轉搭雪場接駁車；回程16:00發。來回8,000日圓（兒童4,000日圓）。須於前一天15:00前預約，目的地請選滑雪場。"
+    },
+    "minutes": 220,
+    "adult": 4500,
+    "child": 2250,
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://k-hotaka.jp/ogna/access",
+  "season": "2026-27"
+ }
+}

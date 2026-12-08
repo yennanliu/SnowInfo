@@ -1,0 +1,83 @@
+{
+ "id": "hakuba-norikura-onsen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.hakunori.com/access/",
+  "car": {
+   "en": "About 40 minutes (40 km) from Itoigawa IC on the Hokuriku Expressway, or about 70 minutes from Azumino IC on the Nagano Expressway.",
+   "zhTW": "從北陸自動車道糸魚川IC約40分鐘（40公里），或從長野自動車道安曇野IC約70分鐘。"
+  },
+  "transit": {
+   "en": "Nearest station is JR Minami-Otari (Oito Line). From JR Nagano Station an express bus reaches Hakuba Norikura in about 1 hour 30 minutes.",
+   "zhTW": "最近車站為JR大糸線南小谷站。從JR長野站搭特急巴士到白馬乘鞍約1小時30分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (Norikura + Cortina common)",
+     "zhTW": "一日券（乘鞍＋Cortina共通）"
+    },
+    "adult": 6500,
+    "child": 3800
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass (common)",
+     "zhTW": "4小時券（共通）"
+    },
+    "adult": 5800,
+    "child": 3500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 1500,
+    "child": 800
+   }
+  ],
+  "source": "https://www.hakunori.com/ticket/?id=open",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school pupils. Pass valid at Hakuba Norikura and Hakuba Cortina. Cheaper 1-day pass (5,500 / 3,300 yen) from 12-18 Dec and 15 Mar-4 Apr.",
+   "zhTW": "兒童為小學生。可通用於白馬乘鞍與白馬Cortina。12/12～12/18及3/15～4/4一日券優惠為5,500／3,300日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hakuba Valley Shuttle Bus",
+     "zhTW": "Hakuba Valley接駁巴士"
+    },
+    "from": {
+     "en": "Hakuba Valley area",
+     "zhTW": "白馬山谷各地"
+    },
+    "url": "https://www.hakunori.com/pdf/shuttlebus_26-27.pdf",
+    "to": {
+     "en": "Hakuba Norikura Onsen Ski Resort",
+     "zhTW": "白馬乘鞍溫泉滑雪場"
+    },
+    "note": {
+     "en": "Circulating shuttle around the Hakuba Valley area; timetable PDF on the official site.",
+     "zhTW": "巡迴白馬山谷地區的接駁巴士，時刻表見官網PDF。"
+    },
+    "adult": 800,
+    "child": 400,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.hakunori.com/access/",
+  "season": "2026-27"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "id": "kandatsu",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.kandatsu.com/access/",
+  "car": {
+   "en": "About 1 km (3 minutes) from Yuzawa IC on the Kan-etsu Expressway; about 2,000 free parking spaces.",
+   "zhTW": "從關越自動車道湯澤IC約1公里（3分鐘），約2,000個免費停車位。"
+  },
+  "transit": {
+   "en": "Take the Joetsu Shinkansen to Echigo-Yuzawa (about 66 minutes from Tokyo), then the free shuttle bus from the East Exit, about 7 minutes.",
+   "zhTW": "搭上越新幹線到越後湯澤站（從東京約66分鐘），再從東口搭免費接駁車約7分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekdays, Sundays, holidays)",
+     "zhTW": "一日券（平日、週日、假日）"
+    },
+    "adult": 5800,
+    "child": 3500
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (Saturdays & special days)",
+     "zhTW": "一日券（週六及特定日）"
+    },
+    "adult": 6800,
+    "child": 4000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "Daytime 4-hour pass (weekdays)",
+     "zhTW": "日間4小時券（平日）"
+    },
+    "adult": 4700,
+    "child": 3000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (18:00-2:00)",
+     "zhTW": "夜間券（18:00～翌日2:00）"
+    },
+    "adult": 4900,
+    "child": 3500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 1000
+   }
+  ],
+  "source": "https://www.kandatsu.com/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary school pupils. Pre-season, spring and special periods have their own prices.",
+   "zhTW": "兒童為小學生。預售期、春季及特別期間另有票價。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kandatsu Snow Resort",
+     "zhTW": "神立滑雪度假村"
+    },
+    "from": {
+     "en": "Echigo-Yuzawa Station (East Exit)",
+     "zhTW": "越後湯澤站東口"
+    },
+    "url": "https://www.kandatsu.com/access/",
+    "to": {
+     "en": "Kandatsu Snow Resort",
+     "zhTW": "神立滑雪度假村"
+    },
+    "note": {
+     "en": "Runs daily in season.",
+     "zhTW": "雪季期間每天運行。"
+    },
+    "minutes": 7,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.kandatsu.com/access/",
+  "season": "2026-27"
+ }
+}

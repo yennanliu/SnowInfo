@@ -1,0 +1,64 @@
+{
+ "id": "miyagi-zao-sumikawa",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.zao-sumikawa.jp/access",
+  "car": {
+   "en": "About 30 minutes from Shiroishi IC or 50 minutes from Sendai-Miyagi IC (via Murata IC) on the Tohoku Expressway; about 1 hour from Sendai Station by local roads.",
+   "zhTW": "從東北自動車道白石IC約30分鐘，仙台宮城IC（經村田IC）約50分鐘；從仙台站走一般道路約1小時。"
+  },
+  "transit": {
+   "en": "Reserved return bus with lift ticket from JR Sendai Station East Exit (departs 9:10, back 17:40), daily 19 Dec 2026 - 22 Mar 2027.",
+   "zhTW": "JR仙台站東口有預約制來回巴士＋吊椅票套票（9:10出發，17:40返回），2026/12/19至2027/3/22每日行駛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (season-pass holder price)",
+     "zhTW": "一日券（季票會員價）"
+    },
+    "adult": 4500,
+    "child": 2800
+   }
+  ],
+  "source": "https://www.zao-sumikawa.jp/slope-charge",
+  "season": "2026-27",
+  "notes": {
+   "en": "Age bands: O30 (30+), U29 (13-29), U12 (6-12); preschoolers free but need a ticket. Regular 1-day prices were not shown as text (the 4,500/2,800 yen figures are listed under the season-pass section). Package with return bus from Sendai: 8,400 yen (O30), 4,500 yen (U12).",
+   "zhTW": "年齡分級：O30（30歲以上）、U29（13至29歲）、U12（6至12歲）；學齡前免費但需領票。一般一日券價格未以文字列出（4,500／2,800日圓列於季票區）。仙台來回巴士＋吊椅一日券套票：O30 8,400日圓、U12 4,500日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Miyagi Zao Sumikawa (Sendai return bus pack)",
+     "zhTW": "宮城藏王澄川（仙台來回巴士套票）"
+    },
+    "from": {
+     "en": "JR Sendai Station East Exit tour-bus stop",
+     "zhTW": "JR仙台站東口觀光巴士上下車處"
+    },
+    "url": "https://www.zao-sumikawa.jp/slope-charge",
+    "to": {
+     "en": "Miyagi Zao Sumikawa",
+     "zhTW": "宮城藏王澄川"
+    },
+    "note": {
+     "en": "Return bus plus 1-day lift ticket 8,400 yen (O30), 7,700 yen (U29), 4,500 yen (U12); book by 15:00 the day before (0224-85-3055).",
+     "zhTW": "來回巴士＋吊椅一日券：O30 8,400日圓、U29 7,700日圓、U12 4,500日圓；需於前一天15:00前預約（0224-85-3055）。"
+    },
+    "fareType": "package",
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.zao-sumikawa.jp/slope-charge",
+  "season": "2026-27"
+ }
+}

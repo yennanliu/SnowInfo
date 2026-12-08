@@ -1,0 +1,100 @@
+{
+ "id": "fujimi-panorama",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.fujimipanorama.com/snow/access/",
+  "car": {
+   "en": "About 7 minutes from Suwa-Minami IC on the Chuo Expressway; 1,300 free parking spaces.",
+   "zhTW": "從中央自動車道諏訪南交流道下約7分鐘，有1,300個免費停車位。"
+  },
+  "transit": {
+   "en": "From JR Fujimi Station (Chuo Line), a free shuttle bus runs daily in the winter season and takes about 10 minutes.",
+   "zhTW": "從JR中央本線富士見站搭乘冬季每日運行的免費接駁巴士，約10分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6000,
+    "child": 2000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning pass (open–12:00)",
+     "zhTW": "上午券（開始營業至12:00）"
+    },
+    "adult": 5300,
+    "child": 1500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (12:00–close)",
+     "zhTW": "午後券（12:00至結束營業）"
+    },
+    "adult": 5300,
+    "child": 1500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single gondola ride",
+     "zhTW": "纜車單程券"
+    },
+    "adult": 2400,
+    "child": 1200
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 60000,
+    "child": 20000
+   }
+  ],
+  "source": "https://www.fujimipanorama.com/snow/ticket/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = junior-high age and up; child = elementary school pupils; preschoolers ride free. Senior (60+) 1-day pass ¥5,700. Day, morning and afternoon passes include the gondola. Junior/senior high school students get a 40th-anniversary 1-day pass at ¥4,000 with student ID.",
+   "zhTW": "大人為國中生以上，兒童為小學生，學齡前兒童免費搭乘。長者（60歲以上）一日券5,700日圓。一日券、上午券及午後券皆可搭乘纜車。國高中生出示學生證可享40週年紀念一日券4,000日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Fujimi Panorama Resort",
+     "zhTW": "富士見全景度假村"
+    },
+    "from": {
+     "en": "JR Fujimi Station",
+     "zhTW": "JR富士見站"
+    },
+    "url": "https://www.fujimipanorama.com/snow/access/",
+    "to": {
+     "en": "Fujimi Panorama Resort",
+     "zhTW": "富士見全景度假村"
+    },
+    "note": {
+     "en": "Runs daily while the resort is open; departs Fujimi Station 9:15 and 10:00, returns from the resort 15:00 and 17:00.",
+     "zhTW": "營業期間每日運行；富士見站9:15、10:00發車，回程15:00、17:00自滑雪場發車。"
+    },
+    "minutes": 10,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.fujimipanorama.com/snow/access/",
+  "season": "2026-27"
+ }
+}

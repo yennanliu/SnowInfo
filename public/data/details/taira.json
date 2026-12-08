@@ -1,0 +1,61 @@
+{
+ "id": "taira",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://gokayama-taira.com/access",
+  "car": {
+   "en": "About 36 minutes from Fukumitsu IC, or about 35 minutes from Gokayama IC (Tokai-Hokuriku Expressway).",
+   "zhTW": "由東海北陸自動車道福光IC約36分鐘，或五箇山IC約35分鐘。"
+  },
+  "transit": {
+   "en": "Shinkansen to Shin-Takaoka Station, then about 49 minutes by rental car.",
+   "zhTW": "搭新幹線至新高岡站，再自駕租車約49分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 3500,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass",
+     "zhTW": "半日券"
+    },
+    "adult": 2500,
+    "child": 2000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 300
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 30000,
+    "child": 16000
+   }
+  ],
+  "source": "https://gokayama-taira.com/ski/charge",
+  "notes": {
+   "en": "Child = junior-high age and under; seniors (60+) 3,000 yen. Preschoolers free. Cash or PayPay only. Night skiing suspended (lighting fault).",
+   "zhTW": "兒童為國中生以下；60歲以上長者3,000日圓。學齡前兒童免費。僅收現金或PayPay。夜間滑雪因照明設備故障暫停。"
+  }
+ }
+}

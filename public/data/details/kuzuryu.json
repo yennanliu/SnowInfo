@@ -1,0 +1,56 @@
+{
+ "id": "kuzuryu",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://kuzuryu-skiland.com/",
+  "transit": {
+   "en": "About a 10-minute walk from JR Kuzuryuko Station (Etsumi-Hoku Line).",
+   "zhTW": "由JR越美北線九頭龍湖站步行約10分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 3000,
+    "child": 2600
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning / afternoon pass",
+     "zhTW": "午前／午後券"
+    },
+    "adult": 2300
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 300
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 33000,
+    "child": 28000
+   }
+  ],
+  "source": "https://kuzuryu-skiland.com/price",
+  "notes": {
+   "en": "Weekday prices; weekends, holidays and New Year 1-day 4,000 yen (child 3,000), half-day 2,600 yen. Adult = junior-high and over; child = elementary and under; seniors 50+ as child. Cash only.",
+   "zhTW": "上列為平日價；週末假日及年末年始一日券4,000日圓（兒童3,000日圓），半日券2,600日圓。成人為國中生以上，兒童為小學生以下，50歲以上長者同兒童價。僅收現金。"
+  }
+ }
+}

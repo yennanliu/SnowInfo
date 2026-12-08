@@ -1,0 +1,24 @@
+{
+ "id": "hakuba-cortina",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "HAKUBA NORTH 1-day pass (Cortina + Norikura, web price)",
+     "zhTW": "HAKUBA NORTH一日券（科爾蒂納＋乘鞍，網路價）"
+    },
+    "adult": 6500
+   }
+  ],
+  "source": "https://www.nori-cor.com/news/hayawari/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Shared HAKUBA NORTH pass valid at Hakuba Cortina and Hakuba Norikura Onsen. Price is the regular web price; an early-bird 1-day pass (5,500 yen) is sold online until 11th December.",
+   "zhTW": "HAKUBA NORTH共通券，可用於白馬科爾蒂納與白馬乘鞍溫泉滑雪場。價格為網路一般價；12月11日前於網路販售早鳥一日券（5,500日圓）。"
+  }
+ }
+}

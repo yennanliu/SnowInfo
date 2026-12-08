@@ -1,0 +1,43 @@
+{
+ "id": "hakuba-happo-one",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (high season)",
+     "zhTW": "一日券（旺季）"
+    },
+    "adult": 9800,
+    "child": 4900
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning or afternoon pass (high season)",
+     "zhTW": "上午券／下午券（旺季）"
+    },
+    "adult": 8100,
+    "child": 4050
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (season-in / spring)",
+     "zhTW": "一日券（初滑期／春季）"
+    },
+    "adult": 6400,
+    "child": 3200
+   }
+  ],
+  "source": "https://www.happo-one.jp/ticket",
+  "season": "2026-27",
+  "notes": {
+   "en": "Ticket-window prices. Adult 18-64, child 6-17; seniors (65+) 9,500 yen for a high-season day; under-6s free. High season 19th December 2026 to 22nd March 2027; season-in from 1st December, spring season 23rd March to 5th May 2027.",
+   "zhTW": "售票窗口價格。大人18至64歲，兒童6至17歲；65歲以上旺季一日券9,500日圓；未滿6歲免費。旺季為2026年12月19日至2027年3月22日；12月1日起為初滑期，2027年3月23日至5月5日為春季。"
+  }
+ }
+}

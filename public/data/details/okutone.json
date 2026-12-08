@@ -1,0 +1,93 @@
+{
+ "id": "okutone",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://okutone.jp/",
+  "car": {
+   "en": "10 km from Minakami IC on the Kan-etsu Expressway, on snow-melting roads with few climbs; about 2 hours from Tokyo. Free 24-hour parking.",
+   "zhTW": "距關越自動車道水上交流道10公里，道路設有融雪設施且上坡少；距東京約2小時。免費24小時停車場。"
+  },
+  "transit": {
+   "en": "Free shuttle bus from JR Minakami Station (Joetsu Line), about 15 minutes, three runs each morning.",
+   "zhTW": "從JR水上站（上越線）搭免費接駁巴士約15分鐘，每天上午三班。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (8:30-17:00)",
+     "zhTW": "一日券（8:30-17:00）"
+    },
+    "adult": 6500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "1-day passport (8:30 to end of night session)",
+     "zhTW": "一日通行證（8:30至夜滑結束）"
+    },
+    "adult": 8000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 6000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜滑券"
+    },
+    "adult": 3500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 800
+   }
+  ],
+  "source": "https://okutone.jp/",
+  "notes": {
+   "en": "Children up to 6th grade of elementary school ride free every day (get a free child ticket at the counter). Seniors 60+ and junior-high students pay 5,200 yen for a 1-day pass. Wednesdays are Ladies' Day (1-day pass 3,500 yen, not on holidays or New Year).",
+   "zhTW": "小學六年級以下兒童每天纜車免費（須在售票處領取兒童免費券）。60歲以上長者及國中生一日券5,200日圓。每週三為女性日（一日券3,500日圓，國定假日及年末年始除外）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Okutone Snow Park free shuttle",
+     "zhTW": "奧利根雪上樂園免費接駁車"
+    },
+    "from": {
+     "en": "JR Minakami Station",
+     "zhTW": "JR水上站"
+    },
+    "url": "https://okutone.jp/access/",
+    "to": {
+     "en": "Okutone Snow Park",
+     "zhTW": "奧利根雪上樂園"
+    },
+    "note": {
+     "en": "Starts at Hotel Juraku. Leaves Minakami Station 8:30, 9:45 and 10:50; returns from the resort 13:50, 15:20 and 16:15.",
+     "zhTW": "起點為Hotel Juraku。水上站8:30、9:45、10:50發；回程雪場13:50、15:20、16:15發。"
+    },
+    "minutes": 15,
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://okutone.jp/"
+ }
+}

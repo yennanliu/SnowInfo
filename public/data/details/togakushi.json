@@ -1,0 +1,54 @@
+{
+ "id": "togakushi",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.togakusi.com/ski/access/",
+  "car": {
+   "en": "Nearest interchange is Shinano-machi IC; from Nagano city the Asakawa Loop Line is recommended (about 40 minutes).",
+   "zhTW": "最近交流道為信濃町IC；從長野市區建議經淺川Loop Line前往（約40分鐘）。"
+  },
+  "transit": {
+   "en": "Alpico Kotsu buses run from Nagano Station to Togakushi; bus-and-lift packages are sold.",
+   "zhTW": "從長野站可搭Alpico交通巴士前往戶隱，另有巴士加纜車票套票。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7000,
+    "child": 4500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass (morning or afternoon)",
+     "zhTW": "半日券（上午或下午）"
+    },
+    "adult": 5000,
+    "child": 3500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 13000,
+    "child": 8200
+   }
+  ],
+  "source": "https://www.togakusi.com/ski/charge/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = high school and older; child = junior high school and younger; senior (60+) 1-day ¥6,000. Web purchase is ¥500 cheaper.",
+   "zhTW": "成人為高中生以上；兒童為國中生以下；長者（60歲以上）一日券6,000日圓。網路購票便宜500日圓。"
+  }
+ }
+}

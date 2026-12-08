@@ -1,0 +1,61 @@
+{
+ "id": "karuizawa-prince",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.princehotels.co.jp/ski/karuizawa/winter/access/",
+  "transit": {
+   "en": "From Karuizawa Station (Hokuriku Shinkansen) south exit, about 2 minutes by taxi or 10 minutes on foot; a free shuttle bus runs between the station and the ski area, no reservation needed.",
+   "zhTW": "從輕井澤站（北陸新幹線）南口搭計程車約2分鐘或步行約10分鐘；車站與滑雪場間有免費接駁巴士，無需預約。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (regular season)",
+     "zhTW": "一日券（一般季）"
+    },
+    "adult": 10000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (regular season)",
+     "zhTW": "午後券（一般季）"
+    },
+    "adult": 9000
+   }
+  ],
+  "source": "https://www.princehotels.co.jp/ski/karuizawa/winter/lift/",
+  "season": "2026-27",
+  "notes": {
+   "en": "On-site prices for the regular season (19th December 2026 to 22nd March 2027). Children up to elementary school ride free. Early season and spring 1-day 8,000 yen; top season 12,000 yen and high-top season 13,000 yen on peak dates. Afternoon pass valid from 12:00.",
+   "zhTW": "一般季（2026年12月19日至2027年3月22日）現場購票價格。小學生以下兒童免費。初滑期與春季一日券8,000日圓；尖峰日期為12,000日圓，最高峰日期為13,000日圓。午後券12:00起可用。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Karuizawa Prince Hotel Ski Resort",
+     "zhTW": "輕井澤王子大飯店滑雪場"
+    },
+    "from": {
+     "en": "Karuizawa Station (south exit)",
+     "zhTW": "輕井澤站（南口）"
+    },
+    "url": "https://www.princehotels.co.jp/ski/karuizawa/winter/access/",
+    "to": {
+     "en": "Karuizawa Prince Hotel Ski Resort",
+     "zhTW": "輕井澤王子大飯店滑雪場"
+    },
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.princehotels.co.jp/ski/karuizawa/winter/access/"
+ }
+}

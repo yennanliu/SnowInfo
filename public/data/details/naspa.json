@@ -1,0 +1,78 @@
+{
+ "id": "naspa",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7000,
+    "child": 4800
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 5800,
+    "child": 3800
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 10000,
+    "child": 7300
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night First Track (18:00-19:30)",
+     "zhTW": "Night First Track（18:00-19:30）"
+    },
+    "adult": 2000,
+    "child": 2000
+   }
+  ],
+  "source": "https://www.naspa.co.jp/ski/lift/",
+  "notes": {
+   "en": "Adult = junior-high and over; child = elementary and under. Free lifts for NASPA New Otani hotel guests.",
+   "zhTW": "大人為國中生以上，兒童為小學生以下。NASPA New Otani住宿旅客纜椅免費。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "4-resort shared shuttle (NASPA, Yuzawa Kogen, GALA Yuzawa, Ishiuchi Maruyama)",
+     "zhTW": "四雪場共通接駁巴士（NASPA、湯澤高原、GALA湯澤、石打丸山）"
+    },
+    "from": {
+     "en": "Echigo-Yuzawa Station",
+     "zhTW": "越後湯澤站"
+    },
+    "url": "https://www.yuzawakogen.com/topics/4shuttle_bus/",
+    "to": {
+     "en": "NASPA Ski Garden",
+     "zhTW": "NASPA滑雪花園"
+    },
+    "note": {
+     "en": "Paid from 2026-27: 100 yen per ride (or 100 yen per day if paid in advance).",
+     "zhTW": "2026-27起收費：每趟100日圓（預付每日100日圓）。"
+    },
+    "adult": 100,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.yuzawakogen.com/topics/4shuttle_bus/",
+  "season": "2026-27"
+ }
+}

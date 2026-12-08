@@ -1,0 +1,17 @@
+{
+ "id": "biwako-valley",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.biwako-valley.com/all_season/access",
+  "car": {
+   "en": "About 5 minutes from Shiga IC on the Kosei Road (via Kyoto-Higashi IC on the Meishin Expressway).",
+   "zhTW": "經名神高速京都東IC、湖西道路志賀IC下約5分鐘。"
+  },
+  "transit": {
+   "en": "JR Kosei Line from Kyoto to Shiga Station (no change), then a Kojaku Kotsu route bus for about 10 minutes to the ropeway.",
+   "zhTW": "從京都搭JR湖西線直達志賀站，再搭江若交通路線巴士約10分鐘到纜車站。"
+  }
+ }
+}

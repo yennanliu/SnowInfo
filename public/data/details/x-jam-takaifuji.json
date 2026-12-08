@@ -1,0 +1,54 @@
+{
+ "id": "x-jam-takaifuji",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://x-jam.jp/access/",
+  "car": {
+   "en": "From the Shinshu-Nakano IC on the Joshinetsu Expressway via the Shiga-Nakano toll road, R292 and R403.",
+   "zhTW": "從上信越自動車道信州中野交流道經志賀中野收費道路、國道292號及403號前往。"
+  },
+  "transit": {
+   "en": "JR to Nagano Station, Nagano Electric Railway to Yudanaka, then about 20 min (10 km) by taxi.",
+   "zhTW": "搭JR至長野站，轉長野電鐵至湯田中站，再搭計程車約20分鐘（10公里）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (Takaifuji + Yomase)",
+     "zhTW": "一日券（高井富士＋夜間瀨共通）"
+    },
+    "adult": 5200,
+    "child": 2500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (from 12:00)",
+     "zhTW": "午後券（12:00起）"
+    },
+    "adult": 3800,
+    "child": 2000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning pass (until 13:00)",
+     "zhTW": "上午券（至13:00）"
+    },
+    "adult": 3800,
+    "child": 2000
+   }
+  ],
+  "source": "https://x-jam.jp/liftpass/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Shared ticket with Yomase Onsen. Child = elementary pupils; seniors 50-64 4,600 yen, 65+ 3,600 yen; preschoolers free.",
+   "zhTW": "與夜間瀨溫泉滑雪場共通。兒童為小學生；50至64歲4,600日圓，65歲以上3,600日圓；學齡前免費。"
+  }
+ }
+}

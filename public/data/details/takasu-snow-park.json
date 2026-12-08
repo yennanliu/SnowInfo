@@ -1,0 +1,40 @@
+{
+ "id": "takasu-snow-park",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.takasu.gr.jp/access/",
+  "car": {
+   "en": "About 10 minutes from Takasu IC on the Tokai-Hokuriku Expressway.",
+   "zhTW": "從東海北陸自動車道高鷲IC約10分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (Takasu-Dynaland common)",
+     "zhTW": "一日券（高鷲・Dynaland共通）"
+    },
+    "adult": 6400,
+    "child": 2400
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (12:00-16:30)",
+     "zhTW": "午後券（12:00～16:30）"
+    },
+    "adult": 5200
+   }
+  ],
+  "source": "https://www.takasu.gr.jp/charge/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = age 4 to elementary school. 29 Dec-1 Jan counts as a weekend/holiday.",
+   "zhTW": "兒童為4歲至小學生。12/29～1/1以假日計。"
+  }
+ }
+}

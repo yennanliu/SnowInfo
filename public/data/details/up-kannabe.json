@@ -1,0 +1,66 @@
+{
+ "id": "up-kannabe",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://kannabe.co.jp/access",
+  "car": {
+   "en": "About 11 km / 15 minutes from Hidaka-Kannabe-Kogen IC on the Kita-Kinki-Toyooka Expressway, via Route 482.",
+   "zhTW": "由北近畿豐岡自動車道日高神鍋高原交流道經國道482號約11公里、15分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5800,
+    "child": 3500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass (morning 8:30-13:00 or afternoon 12:00-16:40)",
+     "zhTW": "半日券（上午8:30～13:00或下午12:00～16:40）"
+    },
+    "adult": 5100,
+    "child": 3100
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass (Fri/Sat night-skiing days)",
+     "zhTW": "夜間券（週五、週六夜場營業日）"
+    },
+    "adult": 3500,
+    "child": 3000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Day + night pass (night-skiing days only)",
+     "zhTW": "日夜通用券（僅限夜場營業日）"
+    },
+    "adult": 8300,
+    "child": 5800
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass (consecutive days, daytime)",
+     "zhTW": "二日券（連續兩天，僅日間）"
+    },
+    "adult": 9000
+   }
+  ],
+  "source": "https://kannabe.co.jp/charge",
+  "notes": {
+   "en": "Adult = high school age and over; child = age 3 to junior high school. Weekday discounts with the resort's LINE account (1-day 4,500 / 3,000 yen). The price page does not label the season, but its calendars are for 2026-27.",
+   "zhTW": "大人為高中生以上；兒童為3歲至國中生。加入雪場LINE好友平日有折扣（一日券4,500／3,000日圓）。票價頁未標示雪季，但所附日曆為2026-27季。"
+  }
+ }
+}

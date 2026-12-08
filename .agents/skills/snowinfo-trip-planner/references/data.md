@@ -7,7 +7,7 @@ to build `resorts.json`, then pass `--data public/data` to the helper.
 
 ## Files
 
-### `resorts.json`: one entry per resort (126, Hokkaido first)
+### `resorts.json`: one entry per resort (288: every Hokkaido ski area, and 162 main resorts in the rest of Japan)
 
 | Field | Meaning |
 | --- | --- |
@@ -39,7 +39,7 @@ and highest lift station, at their height (`elevationM`). The main figures are
 for the resort's map point, often in a lower grid cell; quote the summit for
 snow up top and the base for the bottom. All are model estimates.
 
-### `details/<id>.json`: facts read from the official site (about 90 resorts)
+### `details/<id>.json`: facts read from the official site (about 245 resorts)
 
 - `checkedAt`: when the site was read.
 - `courses[]`: `name` (Japanese), `nameEn`, `nameZhTW`, `level` (`beginner`,
@@ -73,7 +73,10 @@ for a typical week.
 `mode` (`bus` or `train`), `operator`, `stops`, `note` (each `{en, zhTW}`),
 `adult`, `child` and `reserved` (one-way yen, left out when the page doesn't
 state them), and `sources` (official pages). Now: New Chitose ↔ Sapporo by
-airport bus and by JR Rapid Airport.
+airport bus and by JR Rapid Airport; Tokyo ↔ Echigo-Yuzawa, Nagano, Karuizawa,
+Morioka and Yamagata by shinkansen; Nagano ↔ Hakuba and Iiyama ↔ Nozawa Onsen by
+bus; Narita and Haneda ↔ Tokyo. Shinkansen fares are worked out from JR East's
+e-ticket tables and fare rules (the note says how).
 
 ### `status-overrides.json`
 

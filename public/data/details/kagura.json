@@ -1,0 +1,48 @@
+{
+ "id": "kagura",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Kagura 1-day pass",
+     "zhTW": "神樂一日券"
+    },
+    "adult": 8500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning pass",
+     "zhTW": "上午券"
+    },
+    "adult": 6700
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass",
+     "zhTW": "午後券"
+    },
+    "adult": 6200
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 15500
+   }
+  ],
+  "source": "https://www.princehotels.co.jp/ski/kagura/winter/lift/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Valid in the Kagura, Mitsumata and Tashiro areas (not the Dragondola). Children up to elementary school free (ticket needed).",
+   "zhTW": "適用神樂、三俣、田代區（不含Dragondola）。小學生以下兒童免費（需領專用票）。"
+  }
+ }
+}

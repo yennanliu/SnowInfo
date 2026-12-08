@@ -1,0 +1,71 @@
+{
+ "id": "ushidake-onsen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://ushidake.com/ski/access/",
+  "car": {
+   "en": "About 30 minutes from Tonami IC, Toyama-Nishi IC or Kosugi IC, 40 minutes from Toyama IC; free parking for 1,800 cars.",
+   "zhTW": "由砺波IC、富山西IC或小杉IC約30分鐘，富山IC約40分鐘；免費停車場1,800台。"
+  },
+  "transit": {
+   "en": "From JR Yatsuo Station take the Toyama city community bus to Yamada Chukaku Chiku Center (25 minutes), then the city bus to the ski area (10 minutes).",
+   "zhTW": "由JR八尾站搭富山市營社區巴士至山田中核型地區中心前（25分鐘），再轉市營巴士至滑雪場（10分鐘）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4000,
+    "child": 2400
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 3000,
+    "child": 2000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 2400,
+    "child": 1400
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 300,
+    "child": 200
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 38000,
+    "child": 21000
+   }
+  ],
+  "source": "https://ushidake.com/ski/liftprice/",
+  "notes": {
+   "en": "Adult = high-school age and over; child = elementary and junior-high pupils; seniors (60+) 3,500 yen for 1 day. Preschoolers free. Saturdays: child 1-day 1,200 yen.",
+   "zhTW": "成人為高中生以上；兒童為國小及國中生；60歲以上長者一日券3,500日圓。學齡前兒童免費。每週六兒童一日券1,200日圓。"
+  }
+ }
+}

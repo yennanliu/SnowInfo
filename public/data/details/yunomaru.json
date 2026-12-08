@@ -1,0 +1,54 @@
+{
+ "id": "yunomaru",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://yunomaru.co.jp/access/",
+  "car": {
+   "en": "About 20 minutes from Tobu-Yunomaru IC (Joshinetsu Expressway) via the Asama Sunline.",
+   "zhTW": "從上信越自動車道東部湯之丸IC經淺間Sunline約20分鐘。"
+  },
+  "transit": {
+   "en": "Take the Hokuriku Shinkansen to Ueda, then the Shinano Railway to Tanaka or Shigeno; from there it is about 25-30 minutes by taxi. The scheduled bus from Sakudaira has been discontinued.",
+   "zhTW": "搭北陸新幹線到上田站，轉信濃鐵道到田中或滋野站，再搭計程車約25～30分鐘。佐久平站出發的定期巴士已停駛。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5600,
+    "child": 3000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4600,
+    "child": 2400
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500,
+    "child": 500
+   }
+  ],
+  "source": "https://yunomaru.co.jp/lift/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Opening (to 18 Dec) and spring (23 Mar-4 Apr) 1-day pass: 4,500 / 2,000 yen. Junior and senior high school students and seniors 4,600 yen.",
+   "zhTW": "開幕期（至12/18）及春季（3/23～4/4）一日券4,500／2,000日圓。國高中生及長者4,600日圓。"
+  }
+ }
+}

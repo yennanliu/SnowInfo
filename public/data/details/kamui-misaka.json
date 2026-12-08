@@ -1,0 +1,79 @@
+{
+ "id": "kamui-misaka",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://misaka.kamuisp.com/access/",
+  "car": {
+   "en": "About 15 min (10 km) from the Ichinomiya-Misaka IC on the Chuo Expressway, or about 25 min from the Kawaguchiko IC.",
+   "zhTW": "從中央自動車道一宮御坂交流道約10公里、15分鐘；河口湖交流道約25分鐘。"
+  },
+  "transit": {
+   "en": "From JR Kofu Station take the Fujikyu bus bound for Fujisan Station and get off at Misaka Ski-jo-mae (about 50 min).",
+   "zhTW": "從JR甲府站搭富士急巴士（往富士山站）於「御坂滑雪場前」下車，約50分鐘。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 4500,
+    "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (13:00-16:30)",
+     "zhTW": "午後券（13:00-16:30）"
+    },
+    "adult": 2500,
+    "child": 2500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning pass (9:00-13:00)",
+     "zhTW": "上午券（9:00-13:00）"
+    },
+    "adult": 2500,
+    "child": 2500
+   }
+  ],
+  "source": "https://misaka.kamuisp.com/price/",
+  "notes": {
+   "en": "Child = elementary school age and under; seniors 60+ 2,700 yen. A short day pass from 11:00 costs 4,000 / 2,700 yen.",
+   "zhTW": "兒童為小學生以下；60歲以上2,700日圓。11:00起的短時一日券為4,000／2,700日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Fujikyu Bus",
+     "zhTW": "富士急巴士"
+    },
+    "from": {
+     "en": "Kofu Station",
+     "zhTW": "甲府站"
+    },
+    "url": "https://misaka.kamuisp.com/access/",
+    "to": {
+     "en": "Misaka Ski-jo-mae",
+     "zhTW": "御坂滑雪場前"
+    },
+    "note": {
+     "en": "Route bus bound for Fujisan Station; fare not shown on the resort page.",
+     "zhTW": "往富士山站的路線巴士；雪場頁面未列票價。"
+    },
+    "minutes": 50,
+    "free": false
+   }
+  ],
+  "source": "https://misaka.kamuisp.com/access/"
+ }
+}

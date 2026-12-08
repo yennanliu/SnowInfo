@@ -1,0 +1,82 @@
+{
+ "id": "sugadaira-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://sugadaira-snowresort.com/access/",
+  "car": {
+   "en": "About 2 hours 30 minutes by car from Tokyo; the road from the Suzaka side has some steep sections.",
+   "zhTW": "從東京開車約2小時30分；須坂方向的道路有部分陡坡。"
+  },
+  "transit": {
+   "en": "From JR Ueda Station take the Ueda Bus direct service to Sugadaira (¥1,000); a ¥100 route bus runs within the plateau.",
+   "zhTW": "從JR上田站搭上田巴士直達班次前往菅平（1,000日圓）；高原內有每趟100日圓的路線巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (Davos/Taro area)",
+     "zhTW": "一日券（Davos・太郎區）"
+    },
+    "adult": 6200,
+    "child": 3800
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass (Davos/Taro area)",
+     "zhTW": "半日券（Davos・太郎區）"
+    },
+    "adult": 5100,
+    "child": 3000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass (Davos/Taro area)",
+     "zhTW": "二日券（Davos・太郎區）"
+    },
+    "adult": 11600,
+    "child": 7100
+   }
+  ],
+  "source": "https://sugadaira-snowresort.com/ticket/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular-season prices (12 Dec 2026 - 31 Mar 2027). Adult = junior high school and older; child = age 4 to elementary school; senior (60+) 1-day ¥5,600. Half-day switches at 12:30. These tickets do not cover the Pine Beak area. ¥500 IC card deposit.",
+   "zhTW": "一般期間價格（2026年12月12日至2027年3月31日）。成人為國中生以上；兒童為4歲至小學生；長者（60歲以上）一日券5,600日圓。半日券以12:30為分界。此票不含Pine Beak區。另收IC卡押金500日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Ueda Bus",
+     "zhTW": "上田巴士"
+    },
+    "from": {
+     "en": "Ueda Station (Onsen exit)",
+     "zhTW": "上田站溫泉口"
+    },
+    "url": "https://uedabus.co.jp/sugadaira/sugadaira_direct.html",
+    "to": {
+     "en": "Sugadaira Kogen Uratarō / Under Armour Sugadaira Arena",
+     "zhTW": "菅平高原裏太郎／Under Armour菅平Arena"
+    },
+    "note": {
+     "en": "Runs Saturdays, Sundays and holidays, 9 Jan - 28 Mar 2027.",
+     "zhTW": "2027年1月9日至3月28日的週六、週日及假日運行。"
+    },
+    "adult": 1000,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://uedabus.co.jp/sugadaira/sugadaira_direct.html",
+  "season": "2026-27"
+ }
+}

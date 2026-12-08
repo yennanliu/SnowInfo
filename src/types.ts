@@ -9,7 +9,7 @@ export const SEASON_AVAILABILITY = ['planned', 'unconfirmed', 'not_operating'] a
 /** Whether the resort plans to operate this season, per the source list. */
 export type SeasonAvailability = (typeof SEASON_AVAILABILITY)[number];
 
-export const LIST_SOURCES = ['navitime', 'snowjapan-hokkaido'] as const;
+export const LIST_SOURCES = ['navitime', 'snowjapan-hokkaido', 'japan-main'] as const;
 export type ListSource = (typeof LIST_SOURCES)[number];
 
 export interface Season {

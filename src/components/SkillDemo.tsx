@@ -17,7 +17,10 @@ const loadHelper = (): Promise<Helper> => import('../../.agents/skills/snowinfo-
 const LEVELS: Level[] = ['firstTimer', 'snowplough', 'sTurns', 'carving', 'steeps', 'expert'];
 const FEATURES: Feature[] = ['night', 'powder', 'moguls', 'forest', 'park', 'longRun', 'family', 'gondola', 'bus'];
 const SORTS: Sort[] = ['cost', 'distance', 'snow', 'fresh', 'price', 'size'];
-export const DEMO_BASES = ['sapporo', 'new-chitose', 'otaru', 'niseko', 'furano', 'asahikawa', 'hakodate', 'obihiro', 'kushiro'] as const;
+export const DEMO_BASES = [
+  'sapporo', 'new-chitose', 'otaru', 'niseko', 'furano', 'asahikawa', 'hakodate', 'obihiro', 'kushiro',
+  'morioka', 'sendai', 'yamagata', 'tokyo', 'echigo-yuzawa', 'karuizawa', 'nagano', 'hakuba', 'matsumoto', 'kanazawa', 'nagoya', 'osaka', 'hiroshima', 'fukuoka',
+] as const;
 export type DemoBase = (typeof DEMO_BASES)[number];
 
 export interface DemoQuery {

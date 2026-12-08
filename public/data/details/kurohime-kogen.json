@@ -1,0 +1,43 @@
+{
+ "id": "kurohime-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day all-area pass (weekdays)",
+     "zhTW": "全區一日券（平日）"
+    },
+    "adult": 5900,
+    "child": 3200
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day all-area pass (regular: weekends, holidays, New Year)",
+     "zhTW": "全區一日券（一般：週末、假日、年末年初）"
+    },
+    "adult": 6400,
+    "child": 3500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "3-hour pass (regular)",
+     "zhTW": "3小時券（一般）"
+    },
+    "adult": 5400,
+    "child": 2900
+   }
+  ],
+  "source": "https://kurohime-kogen.co.jp/winter/fee-guide/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = junior (age 3 to elementary; dogs pay the same); seniors 60+. Regular prices apply on weekends, holidays and 29 Dec-3 Jan; weekday prices are lower.",
+   "zhTW": "兒童為Junior（3歲至小學生，狗狗同價）；60歲以上為長者價。週末、假日及12/29-1/3適用一般價，平日較便宜。"
+  }
+ }
+}

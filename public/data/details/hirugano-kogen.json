@@ -1,0 +1,36 @@
+{
+ "id": "hirugano-kogen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.hiruganokogen.com/access/",
+  "car": {
+   "en": "About 10 minutes from Hirugano Kogen Smart IC (ETC only) and 15 minutes from Takasu IC on the Tokai-Hokuriku Expressway.",
+   "zhTW": "從東海北陸自動車道蛭野高原Smart IC（僅限ETC）約10分鐘，高鷲IC約15分鐘。"
+  },
+  "transit": {
+   "en": "Gifu Bus runs a direct highway bus from Nagoya to Hirugano Kogen Ski Resort (about 2 h 29 min).",
+   "zhTW": "岐阜巴士有從名古屋直達蛭野高原滑雪場的高速巴士（約2小時29分）。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (incl. admission)",
+     "zhTW": "一日券（含入場費）"
+    },
+    "adult": 5200,
+    "child": 3000
+   }
+  ],
+  "source": "https://www.hiruganokogen.com/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = age 4 to elementary school. 29 Dec-3 Jan counts as a weekend/holiday.",
+   "zhTW": "兒童為4歲至小學生。12/29～1/3以假日計。"
+  }
+ }
+}

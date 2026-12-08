@@ -1,0 +1,43 @@
+{
+ "id": "iizuna",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Daytime 1-day pass (8:30-16:00)",
+     "zhTW": "日間一日券（8:30-16:00）"
+    },
+    "adult": 4800,
+    "child": 2800
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "Daytime 4-hour pass",
+     "zhTW": "日間4小時券"
+    },
+    "adult": 4300,
+    "child": 2500
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night 4-hour pass (18:00-22:00)",
+     "zhTW": "夜間4小時券（18:00-22:00）"
+    },
+    "adult": 4100,
+    "child": 2200
+   }
+  ],
+  "source": "https://iizunaresort.com/reservation",
+  "season": "2026-27",
+  "notes": {
+   "en": "Same price on weekends. Adult = high school to 59; child = age 3 to junior high; seniors 60+ 4,300 yen. Night opening from 25 Dec 2026 (planned); night skiing is closed on Sundays and Mondays and some other dates.",
+   "zhTW": "週末同價。大人為高中生至59歲；兒童為3歲至國中生；60歲以上4,300日圓。夜間預定2026/12/25開放，週日、週一及部分日期夜間休業。"
+  }
+ }
+}

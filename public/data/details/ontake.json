@@ -1,0 +1,53 @@
+{
+ "id": "ontake",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://ontakeskijo.com/access/",
+  "car": {
+   "en": "From Nakatsugawa IC (Chuo Expressway) north on Route 19 via Kiso-Fukushima toward Otaki; about 3 hours from Nagoya.",
+   "zhTW": "由中央道中津川IC沿國道19號北上，經木曾福島往王瀧村方向；從名古屋約3小時。"
+  },
+  "transit": {
+   "en": "From JR Kiso-Fukushima Station (Chuo Line, about 1 h 20 min from Nagoya) about 1 hour by taxi or car; a pick-up bus can be booked by phone.",
+   "zhTW": "從JR中央本線木曾福島站（距名古屋約1小時20分）搭計程車或開車約1小時；另可電話預約接送巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5500,
+    "child": 1500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 5000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 48000,
+    "child": 22000
+   }
+  ],
+  "source": "https://ontakeskijo.com/season-pricing/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = elementary and junior high school pupils; high school ¥4,500; senior (50+) ¥5,000 for 1 day; preschoolers free.",
+   "zhTW": "兒童為小學生及國中生；高中生一日券4,500日圓；長者（50歲以上）5,000日圓；學齡前兒童免費。"
+  }
+ }
+}

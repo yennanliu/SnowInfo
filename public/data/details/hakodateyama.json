@@ -1,0 +1,83 @@
+{
+ "id": "hakodateyama",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.hakodateyama.com/winter/access/",
+  "car": {
+   "en": "About 3 minutes from Hiokimae ramp on the Kosei Road; about 70 minutes from Kyoto-Higashi IC, 45 from Kinomoto IC.",
+   "zhTW": "從湖西道路日置前匝道約3分鐘；從京都東IC約70分鐘、木之本IC約45分鐘。"
+  },
+  "transit": {
+   "en": "JR Kosei Line to Omi-Imazu (about 48 minutes from Kyoto), then Kokoku Bus about 20 minutes to the Hakodateyama stop by the gondola.",
+   "zhTW": "搭JR湖西線到近江今津站（從京都約48分鐘），再搭湖國巴士約20分鐘到纜車站旁的「箱館山」站。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "Lift & gondola 1-day pass",
+     "zhTW": "纜椅＋纜車一日券"
+    },
+    "adult": 4900,
+    "child": 3800
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (12:00-close)",
+     "zhTW": "午後券（12:00～營業結束）"
+    },
+    "adult": 4400
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Gondola round trip (no skiing)",
+     "zhTW": "纜車來回票（不滑雪）"
+    },
+    "adult": 2800,
+    "child": 1400
+   }
+  ],
+  "source": "https://www.hakodateyama.com/winter/price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Weekday prices; weekend/holiday prices are higher. Child = 18 and under. Under-3s ride the gondola free.",
+   "zhTW": "以上為平日價格，週末假日較高。兒童為18歲以下。2歲以下搭纜車免費。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kokoku Bus",
+     "zhTW": "湖國巴士"
+    },
+    "from": {
+     "en": "JR Omi-Imazu Station (stand 2)",
+     "zhTW": "JR近江今津站（2號乘車處）"
+    },
+    "url": "https://www.hakodateyama.com/winter/access/",
+    "to": {
+     "en": "Hakodateyama (gondola base)",
+     "zhTW": "箱館山（纜車山腳站）"
+    },
+    "note": {
+     "en": "About 8 round trips a day; timetable shown is 2025-26.",
+     "zhTW": "每天約8班來回；網頁時刻表為2025-26季。"
+    },
+    "minutes": 20,
+    "adult": 220,
+    "child": 110,
+    "free": false,
+    "reservation": false
+   }
+  ],
+  "source": "https://www.hakodateyama.com/winter/access/",
+  "season": "2025-26"
+ }
+}

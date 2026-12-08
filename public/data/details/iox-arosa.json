@@ -1,0 +1,71 @@
+{
+ "id": "iox-arosa",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://iox-arosa.jp/access",
+  "car": {
+   "en": "About 15 minutes from Fukumitsu Smart IC (Tokai-Hokuriku Expressway); about 50 minutes from Toyama IC. Free parking.",
+   "zhTW": "由東海北陸自動車道福光Smart IC約15分鐘；富山IC約50分鐘。停車免費。"
+  },
+  "transit": {
+   "en": "JR Johana Line to Fukumitsu Station, then taxi.",
+   "zhTW": "搭JR城端線至福光站，再轉乘計程車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5000,
+    "child": 2500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4000,
+    "child": 2000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 4000,
+    "child": 2000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Gondola single ride",
+     "zhTW": "纜車單次券"
+    },
+    "adult": 1700,
+    "child": 1000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 49000,
+    "child": 25000
+   }
+  ],
+  "source": "https://iox-arosa.jp/price",
+  "notes": {
+   "en": "Regular-day prices; peak days (29 Dec-3 Jan and January/February weekends and holidays) are 500 yen higher. Adult = high-school age and over; child = elementary and junior-high pupils; seniors 60+ 4,000 yen for 1 day. Preschoolers free.",
+   "zhTW": "上列為一般日價格；特定日（12/29～1/3及1、2月週末假日）加價500日圓。成人為高中生以上；兒童為國小及國中生；60歲以上長者一日券4,000日圓。學齡前兒童免費。"
+  }
+ }
+}

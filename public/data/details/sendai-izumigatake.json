@@ -1,0 +1,41 @@
+{
+ "id": "sendai-izumigatake",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "All-day pass",
+     "zhTW": "全日券"
+    },
+    "adult": 3900,
+    "child": 2200
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 3600
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500,
+    "child": 450
+   }
+  ],
+  "source": "https://www.izumigatake.info/news/%e3%83%aa%e3%83%95%e3%83%88%e6%96%99%e9%87%91%e3%83%bb%e5%90%84%e7%a8%ae%e3%83%ac%e3%83%b3%e3%82%bf%e3%83%ab%e6%96%99%e9%87%91/",
+  "notes": {
+   "en": "Adult = junior high to 59; child = elementary school and younger; senior (60+) all-day 3,000 yen. Ladies' weekday ticket 2,500 yen; students 3,400 yen with ID. Plus a 500 yen IC-card deposit. Prices from an image posted 2 Dec 2026.",
+   "zhTW": "大人為國中生至59歲；兒童為小學生以下；長者（60歲以上）全日券3,000日圓。平日女性票2,500日圓；學生出示學生證3,400日圓。另需500日圓IC卡押金。價格取自2026/12/2公告的圖片。"
+  }
+ }
+}

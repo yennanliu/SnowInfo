@@ -1,0 +1,100 @@
+{
+ "id": "hakusan-ichirino-onsen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://www.sam-hakusan.com/ichirino/bus/",
+  "car": {
+   "en": "Via Route 360 from Komatsu IC, or Route 157 from Hakusan IC or Kanazawa-Nishi IC (Hokuriku Expressway).",
+   "zhTW": "由北陸自動車道小松IC經國道360號，或由白山IC、金澤西IC經國道157號前往。"
+  },
+  "transit": {
+   "en": "A reservation-only White Ring shuttle runs from Komatsu Airport and Komatsu Station (about 60 minutes from the station); Hokutetsu runs a direct ski bus from Kanazawa.",
+   "zhTW": "有需預約的White Ring接駁巴士從小松機場及小松站出發（小松站出發約60分鐘）；北陸鐵道另有從金澤出發的滑雪直達巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5000,
+    "child": 4000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass",
+     "zhTW": "半日券"
+    },
+    "adult": 4000,
+    "child": 3300
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 3000,
+    "child": 2500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 450
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (valid at both SAM Hakusan areas)",
+     "zhTW": "季票（SAM白山兩雪場共通）"
+    },
+    "adult": 46000,
+    "child": 35000
+   }
+  ],
+  "source": "https://www.sam-hakusan.com/ichirino/lift/",
+  "notes": {
+   "en": "Child = age 4 to elementary school; seniors (60+) 4,500 yen for 1 day. Gondola ride uses 2 single tickets.",
+   "zhTW": "兒童為4歲至小學生；60歲以上長者一日券4,500日圓。搭纜車需2張單次券。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "White Ring Bus",
+     "zhTW": "White Ring巴士"
+    },
+    "from": {
+     "en": "Komatsu Station",
+     "zhTW": "小松站"
+    },
+    "url": "https://www.sam-hakusan.com/ichirino/bus/",
+    "to": {
+     "en": "Ichirino Onsen",
+     "zhTW": "一里野溫泉"
+    },
+    "note": {
+     "en": "Also stops at Komatsu Airport; book 5 days ahead; runs December 2026-March 2027 while the ski area is open (not 1-3 Jan). Cash only.",
+     "zhTW": "亦停靠小松機場；需於5天前預約；2026年12月至2027年3月雪場營業期間行駛（1/1～1/3停駛）。僅收現金。"
+    },
+    "minutes": 60,
+    "adult": 2000,
+    "child": 2000,
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://www.sam-hakusan.com/ichirino/bus/",
+  "season": "2026-27"
+ }
+}

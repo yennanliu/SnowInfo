@@ -1,0 +1,80 @@
+{
+ "id": "jam-fukui-katsuyama",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://jamresort.jp/access/",
+  "car": {
+   "en": "About 20 minutes from Katsuyama IC on the Chubu-Jukan Expressway; parking for 3,400 cars (1,000 yen snow-clearing fee in winter).",
+   "zhTW": "由中部縱貫自動車道勝山IC約20分鐘；停車場3,400台（冬季收除雪協力金1,000日圓）。"
+  },
+  "transit": {
+   "en": "A free shuttle open to everyone (web reservation required) runs from Echizen Railway Katsuyama Station; a free shuttle for hotel guests runs from JR Fukui Station.",
+   "zhTW": "越前鐵道勝山站有開放所有人搭乘的免費接駁巴士（需網路預約）；JR福井站另有住宿旅客專用的免費接駁巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 5500,
+    "child": 2900
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 1000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Variety area pass (incl. kids' park)",
+     "zhTW": "Variety區域券（含兒童樂園）"
+    },
+    "adult": 5200,
+    "child": 2800
+   }
+  ],
+  "source": "https://jamresort.jp/activity-white/lift-ticket/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult price is the regular weekday rate; early/late season 4,500 yen, weekends and holidays 6,200 yen, peak days 6,500 yen. Child = elementary school pupils (2,900 yen every day); seniors (60+) 500 yen less than adult. Preschoolers free (500 yen IC deposit).",
+   "zhTW": "成人為一般平日價；季初季末4,500日圓、週末假日6,200日圓、特定日6,500日圓。兒童為小學生（每日2,900日圓）；60歲以上長者比成人便宜500日圓。學齡前兒童免費（需IC卡押金500日圓）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "JAM Fukui Katsuyama Mountain Resort",
+     "zhTW": "JAM福井勝山山岳度假村"
+    },
+    "from": {
+     "en": "Echizen Railway Katsuyama Station",
+     "zhTW": "越前鐵道勝山站"
+    },
+    "url": "https://jamresort.jp/access/",
+    "to": {
+     "en": "JAM Fukui Katsuyama Mountain Resort",
+     "zhTW": "JAM福井勝山山岳度假村"
+    },
+    "note": {
+     "en": "Open to day visitors; also serves the Dinosaur Museum. Book online; reservations for 18 Dec 2026-4 Apr 2027.",
+     "zhTW": "日歸旅客也可搭乘，亦停靠恐龍博物館。需網路預約，預約期間2026/12/18～2027/4/4。"
+    },
+    "free": true,
+    "reservation": true
+   }
+  ],
+  "source": "https://jamresort.jp/access/",
+  "season": "2026-27"
+ }
+}

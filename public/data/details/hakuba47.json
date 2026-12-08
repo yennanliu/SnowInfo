@@ -1,0 +1,69 @@
+{
+ "id": "hakuba47",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://hakuba47.co.jp/ja/getting-here",
+  "car": {
+   "en": "About 1 hour from Azumino IC (Nagano Expressway), Nagano IC (Joshinetsu Expressway) or Itoigawa IC (Hokuriku Expressway) to the Hakuba area; about 2,000 free parking spaces.",
+   "zhTW": "從長野自動車道安曇野IC、上信越自動車道長野IC或北陸自動車道糸魚川IC到白馬地區約1小時；約2,000個免費停車位。"
+  },
+  "transit": {
+   "en": "Nearest station is JR Hakuba Station; from Nagano Station (Hokuriku Shinkansen) the Nagano-Hakuba express bus takes about 1 hour, then use the village or Hakuba Valley shuttle buses.",
+   "zhTW": "最近車站為JR白馬站；從長野站（北陸新幹線）搭長野－白馬高速巴士約1小時，再轉搭村內或Hakuba Valley接駁巴士。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (Hakuba47 & Goryu)",
+     "zhTW": "一日券（Hakuba47＋五竜）"
+    },
+    "adult": 10000,
+    "child": 4500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass",
+     "zhTW": "半日券"
+    },
+    "adult": 8500,
+    "child": 3900
+   }
+  ],
+  "source": "https://hakuba47.co.jp/ja/lift-tickets",
+  "season": "2026-27",
+  "notes": {
+   "en": "Ticket-centre prices, valid at Hakuba47 and Hakuba Goryu; they include a 500 yen IC-card deposit refunded when the card is returned. Adult 23-64, youth 13-22 (6,500 yen/day), child 6-12, senior 65-79 (9,500 yen/day). Online purchase is cheaper (adult day 9,500 yen).",
+   "zhTW": "售票中心價格，可用於Hakuba47與白馬五竜，已含500日圓IC卡押金（歸還可退）。大人23至64歲，青年13至22歲（一日券6,500日圓），兒童6至12歲，65至79歲長者一日券9,500日圓。網路購票較便宜（大人一日券9,500日圓）。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Alpico Kotsu",
+     "zhTW": "Alpico交通"
+    },
+    "from": {
+     "en": "Nagano Station",
+     "zhTW": "長野站"
+    },
+    "url": "https://hakuba47.co.jp/ja/getting-here",
+    "to": {
+     "en": "Hakuba47",
+     "zhTW": "Hakuba47"
+    },
+    "note": {
+     "en": "Direct bus, daily from 30th January to 28th February; fare not shown on the resort page.",
+     "zhTW": "直達巴士，1月30日至2月28日每日行駛；滑雪場網頁未列票價。"
+    }
+   }
+  ],
+  "source": "https://hakuba47.co.jp/ja/getting-here"
+ }
+}

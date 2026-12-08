@@ -1,0 +1,90 @@
+{
+ "id": "nozawa-onsen",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://nozawaski.com/winter/access/train-bus/",
+  "car": {
+   "en": "From Toyota-Iiyama IC (Joshinetsu Expressway).",
+   "zhTW": "由上信越道豐田飯山IC前往。"
+  },
+  "transit": {
+   "en": "Nearest shinkansen station is Iiyama (Hokuriku Shinkansen); free village shuttle buses link the onsen town and the slopes.",
+   "zhTW": "最近的新幹線車站為北陸新幹線飯山站；村內有免費接駁巴士連接溫泉街與雪場。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 7800,
+    "child": 4700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 6700,
+    "child": 4000
+   },
+   {
+    "type": "night",
+    "label": {
+     "en": "Night pass",
+     "zhTW": "夜間券"
+    },
+    "adult": 2850,
+    "child": 1700
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 102500,
+    "child": 62000
+   }
+  ],
+  "source": "https://nozawaski.com/winter/lift_price/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Regular prices, 19 Dec 2026 - 28 Mar 2027 (cheaper in early and spring season). Child = junior high school and younger; one preschooler free per paying adult; senior (60+) 1-day ¥6,300. ¥500 IC card deposit.",
+   "zhTW": "一般期間價格（2026年12月19日至2027年3月28日，初滑與春季期間較便宜）。兒童為國中生以下；每位付費成人可免費帶一名學齡前兒童；長者（60歲以上）一日券6,300日圓。另收IC卡押金500日圓。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Nozawa Onsen village shuttle",
+     "zhTW": "野澤溫泉村內接駁巴士"
+    },
+    "from": {
+     "en": "Nozawa Onsen village (Central Terminal and other stops)",
+     "zhTW": "野澤溫泉村內（中央巴士總站等站）"
+    },
+    "url": "https://nozawaski.com/winter/access/bus/",
+    "to": {
+     "en": "Nagasaka Shuttle Bus Terminal (No. 1 car park)",
+     "zhTW": "長坂接駁巴士總站（第1停車場）"
+    },
+    "note": {
+     "en": "Free loop bus, 12 Dec 2026 - 28 Mar 2027.",
+     "zhTW": "免費循環巴士，2026年12月12日至2027年3月28日運行。"
+    },
+    "free": true,
+    "reservation": false
+   }
+  ],
+  "source": "https://nozawaski.com/winter/access/bus/",
+  "season": "2026-27"
+ }
+}

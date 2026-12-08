@@ -1,0 +1,90 @@
+{
+ "id": "aomori-spring",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://aomorispring.com/ja/access",
+  "car": {
+   "en": "From Owani-Hirosaki IC on the Tohoku Expressway, about 1 hour.",
+   "zhTW": "從東北自動車道大鰐弘前IC下，約1小時。"
+  },
+  "transit": {
+   "en": "About 40 minutes by taxi from JR Hirosaki Station, 20 minutes from JR Ajigasawa Station, or 80 minutes from Shin-Aomori Station / Aomori Airport. In winter 2026-27 the pre-booked Aomori Spring Liner shuttle runs from Shin-Aomori Station and Aomori Airport.",
+   "zhTW": "從JR弘前站搭計程車約40分鐘、JR鰺澤站約20分鐘，從新青森站或青森機場約80分鐘。2026-27冬季另有需預約的「青森春天Liner」接駁車，從新青森站與青森機場發車。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (regular season)",
+     "zhTW": "一日券（一般季）"
+    },
+    "adult": 9400,
+    "child": 5500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (regular season)",
+     "zhTW": "午後券（一般季）"
+    },
+    "adult": 6800,
+    "child": 4100
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (high season, 23 Jan - 14 Feb)",
+     "zhTW": "一日券（旺季，1/23-2/14）"
+    },
+    "adult": 10800,
+    "child": 6300
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (spring season, from 8 Mar)",
+     "zhTW": "一日券（春季，3/8起）"
+    },
+    "adult": 7000,
+    "child": 4100
+   }
+  ],
+  "source": "https://aomorispring.com/ja/ski/lift-passes",
+  "season": "2026-27",
+  "notes": {
+   "en": "Child = up to elementary school; senior (60+) prices also offered. Lift-ticket sales are capped at 1,200 per day (hotel guests and season/advance ticket holders exempt). Tohoku residents get discounts. No night skiing.",
+   "zhTW": "兒童為小學生以下；另有60歲以上長者價。每日限售1,200張纜車票（住宿旅客與季票、預售票持有者除外）。東北地區居民有折扣。無夜間滑雪。"
+  }
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "YKT Co., Ltd. (Aomori Spring Liner)",
+     "zhTW": "YKT株式會社（青森春天Liner）"
+    },
+    "from": {
+     "en": "Shin-Aomori Station / Aomori Airport",
+     "zhTW": "新青森站／青森機場"
+    },
+    "url": "https://aomorispring.com/ja/access",
+    "to": {
+     "en": "Rockwood Hotel & Spa (Aomori Spring Ski Resort)",
+     "zhTW": "Rockwood Hotel & Spa（青森春天滑雪度假村）"
+    },
+    "note": {
+     "en": "Fully pre-booked ski-tour shuttle; timetable and fares are published as an image on the access page.",
+     "zhTW": "完全預約制滑雪接駁車；時刻表與票價以圖片刊登於交通頁面。"
+    },
+    "free": false,
+    "reservation": true
+   }
+  ],
+  "source": "https://aomorispring.com/ja/access",
+  "season": "2026-27"
+ }
+}

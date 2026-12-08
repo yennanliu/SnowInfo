@@ -1,0 +1,50 @@
+{
+ "id": "blanche-takayama",
+ "checkedAt": "2026-12-08",
+ "liveCams": [],
+ "courses": [],
+ "access": {
+  "source": "https://blanche-ski.com/winter/access/",
+  "car": {
+   "en": "30–60 minutes from the nearest interchanges on the Chuo, Nagano and Joshin-etsu expressways; the resort recommends Okaya IC via the toll-free Shin-Wada Tunnel.",
+   "zhTW": "從中央道、長野道、上信越道最近的交流道約30～60分鐘，官方推薦經免費的新和田隧道從岡谷交流道前往。"
+  }
+ },
+ "tickets": {
+  "rows": [
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass",
+     "zhTW": "一日券"
+    },
+    "adult": 6000,
+    "child": 3500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (11:30–close)",
+     "zhTW": "午後券（11:30至結束營業）"
+    },
+    "adult": 5500,
+    "child": 3000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 800,
+    "child": 800
+   }
+  ],
+  "source": "https://blanche-ski.com/winter/fee/",
+  "season": "2026-27",
+  "notes": {
+   "en": "Adult = junior-high age and up; child = elementary school pupils; preschoolers ride free. Senior (55–69) 1-day ¥5,000, 70+ ¥4,500. Elementary pupils ride free on the third Sunday of each month.",
+   "zhTW": "大人為國中生以上，兒童為小學生，學齡前兒童免費。長者（55～69歲）一日券5,000日圓，70歲以上4,500日圓。每月第三個星期日小學生免費。"
+  }
+ }
+}

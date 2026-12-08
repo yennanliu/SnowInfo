@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<title>札幌手稻 Sapporo Teine 5 天滑雪行程 v4（2027/1/28–2/3）</title>
+<style>
+  @page { size: A4; margin: 13mm 12mm; }
+  body { font-family: "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif; font-size: 9.6pt; line-height: 1.5; color: #1a1a1a; }
+  h1 { font-size: 17pt; margin: 0 0 4px; }
+  h2 { font-size: 12.5pt; margin: 16px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #2b5c8a; color: #2b5c8a; break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 10px 0 4px; break-after: avoid; }
+  .sub { color: #555; font-size: 9pt; margin-bottom: 10px; }
+  .box { background: #f2f6fa; border-left: 4px solid #2b5c8a; padding: 8px 12px; margin: 8px 0; }
+  .warn { background: #fff6e8; border-left: 4px solid #d98a00; padding: 6px 12px; margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 8.4pt; }
+  th, td { border: 1px solid #c9d3dc; padding: 3px 5px; vertical-align: top; text-align: left; }
+  th { background: #e4ecf3; }
+  tr { break-inside: avoid; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  .tot td { font-weight: bold; background: #f2f6fa; }
+  .no td { color: #888; }
+  a { color: #1d5fa0; text-decoration: none; }
+  ul { margin: 4px 0 6px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .chk { font-size: 11pt; }
+  .small { font-size: 8.3pt; color: #555; }
+  .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  .map { break-inside: avoid; border: 1px solid #c9d3dc; padding: 4px; }
+  .map img { width: 100%; display: block; }
+  .map .cap { font-size: 8.4pt; padding: 3px 2px 0; }
+  .big { break-inside: avoid; margin: 6px 0 10px; }
+  .big img { width: 100%; border: 1px solid #c9d3dc; }
+  .legend span { display: inline-block; margin-right: 12px; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>札幌手稻 Sapporo Teine 5 天滑雪行程（v4）</h1>
+<div class="sub">2027/1/28（四）–2/3（三）｜兩人一間雙床房 6 晚｜在 Teine 滑 5 天（1/29–2/2）｜金額都是每人、新台幣｜預算 NT$60,000（含機票）｜¥1 = NT$0.21｜官網資料和房價都在 2026-12-08 查詢</div>
+
+<div class="box">
+<b>結論：</b>住 <b>新大谷 Inn 札幌（ニューオータニイン札幌）</b>，在 Teine 滑 5 天，含機票每人大約 <b>NT$55,800–75,400</b>（不含機票 NT$45,800–54,400）。<b>只有機票和房價都在低價時才在六萬預算內</b>；都在高價的話，會超出約 NT$15,400。
+<ul>
+<li><b>飯店本身就是 Big Runs 上車點</b>（4401 班第一站，7:55）。平日在大廳上車，直達雪場，不用轉車。</li>
+<li>走約 11 分鐘到 JR 札幌站。週末夜滑的日子改搭 JR＋手稻山線，最晚一班 20:10 下山。</li>
+<li>雙床房 24 m²；1/28–2/3 連續 6 晚，在樂天還訂得到。</li>
+</ul>
+想確定不超過預算，住 <b>plat hostel keikyu sapporo sky</b>：含機票每人約 <b>NT$49,100–60,600</b>（不含機票約 NT$39,100–39,600），機票不超過約 NT$20,000 就在預算內。房間只有 12 m²，走 6 分鐘到 Big Runs 上車點（MYSTAYS Premier Park，8:05）。
+</div>
+
+<div class="warn">
+<b>v4 和 v3 不一樣的地方：</b>
+<ul>
+<li><b>預算改成含機票來比。</b>v3 寫「不含機票，在六萬預算內」，但六萬預算本來就含機票。加上機票 NT$10,000–21,000 後，新大谷 Inn 高價時會超出預算。</li>
+<li><b>補回住宿稅。</b>札幌市＋北海道，每人每晚 ¥300（房價每人每晚 ¥20,000 以上是 ¥400），v1 有算、v2 和 v3 漏掉了。</li>
+<li><b>補上租借裝備晚上放哪。</b>Teine 官網沒寫連續租借可不可以把裝備寄放在雪場，見第 3 節 ③。</li>
+<li>總金額改用 costs.mjs 計算；第 9 節標題改成中文。</li>
+</ul>
+<b>v3 和 v2 不一樣的地方：</b>原本推薦的 JR Inn 札幌北 2 條，在樂天上雙床房 1/28–1/31 都已經訂滿，只剩 2/1 一晚，所以 v3 改推新大谷 Inn。<br>
+實際房價也比 v2 估的（一晚 ¥12,000–16,000）高很多，市區雙床房一晚多在 ¥26,000–50,000。<b>房間正在賣，越早訂越好</b>，請選可免費取消的方案。
+</div>
+
+<h2>1. 住宿比較（10 間，依「到雪場巴士站多近」與價格排序）</h2>
+<table>
+<tr><th style="width:2%">#</th><th style="width:13%">飯店</th><th class="n">雙床房</th><th class="n">一晚（整間）</th><th class="n">6 晚／人</th><th class="n">全趟／人</th><th style="width:13%">到 Big Runs 上車點</th><th style="width:11%">到 JR／地鐵（夜滑日）</th><th style="width:4%">評分</th><th style="width:9%">空房</th></tr>
+<tr><td>1</td><td><b>新大谷 Inn 札幌</b> ⭐</td><td class="n">24 m²</td><td class="n">¥26,600–40,000</td><td class="n">16,800–25,200</td><td class="n"><b>45,400–53,900</b></td><td><b>就是上車點</b>（紅 1，7:55）</td><td>JR 札幌站 步行 11 分</td><td>4.1</td><td>✅ 6 晚可訂</td></tr>
+<tr><td>2</td><td><b>plat hostel keikyu sapporo sky</b> 💰</td><td class="n">12 m²</td><td class="n">¥15,900–16,800</td><td class="n">10,000–10,600</td><td class="n"><b>38,700–39,200</b></td><td>走 6 分到 Premier Park（紫 2，8:05）</td><td>地鐵豐水薄野站 3 分</td><td>3.9</td><td>✅ 6 晚可訂</td></tr>
+<tr><td>3</td><td>MYSTAYS 札幌 Aspen</td><td class="n">22–29 m²</td><td class="n">¥34,600–42,000（含早）</td><td class="n">21,800–26,500</td><td class="n">50,500–55,100</td><td>就是上車點（紅 3，8:10）</td><td>JR 札幌站北口 6 分</td><td>4.0</td><td>✅ 6 晚可訂</td></tr>
+<tr><td>4</td><td>ANA 皇冠假日 札幌</td><td class="n">21 m²</td><td class="n">¥35,200–53,400</td><td class="n">22,200–33,600</td><td class="n">50,800–62,300</td><td>就是上車點（紅 2，8:00）</td><td>JR 札幌站 9 分</td><td>4.2</td><td>✅ 6 晚可訂</td></tr>
+<tr><td>5</td><td>MYSTAYS Premier 札幌 Park</td><td class="n">27 m²</td><td class="n">¥37,500–52,000（含早）</td><td class="n">23,600–32,800</td><td class="n">52,300–61,400</td><td>就是上車點（紫 2，8:05）</td><td>地鐵中島公園站 4 分</td><td>4.3</td><td>✅ 6 晚可訂</td></tr>
+<tr><td>6</td><td>京王廣場 札幌</td><td class="n">24–33 m²</td><td class="n">¥35,400–66,900</td><td class="n">22,300–42,100</td><td class="n">51,000–70,800</td><td>就是上車點（紅 4，8:20）</td><td>JR 札幌站 約 10–14 分</td><td>4.5</td><td>✅ 6 晚可訂</td></tr>
+<tr><td>7</td><td>札幌 Excel 東急</td><td class="n">30 m²</td><td class="n">¥45,000–54,300</td><td class="n">28,400–34,200</td><td class="n">57,000–62,900</td><td>就是上車點（紫 1，7:55）</td><td>地鐵中島公園站 7 分</td><td>4.4</td><td>✅ 6 晚可訂</td></tr>
+<tr class="no"><td>8</td><td>Fairfield by Marriott 札幌</td><td class="n">24 m²</td><td class="n">¥26,600–46,000</td><td class="n">16,800–29,000</td><td class="n">45,400–57,600</td><td>就是上車點（紫 3，8:15）</td><td>地鐵豐水薄野站 7 分</td><td>4.9</td><td>❌ 1/28、1/29 已滿</td></tr>
+<tr class="no"><td>9</td><td>札幌東急 REI</td><td class="n">18–22 m²</td><td class="n">¥17,300–23,000</td><td class="n">10,900–14,500</td><td class="n">39,600–43,200</td><td>就是上車點（紫 4，8:25）</td><td>地鐵薄野站 3 分</td><td>4.0</td><td>❌ 只剩 2/1</td></tr>
+<tr class="no"><td>10</td><td>手稻 Station Hotel</td><td class="n">17 m²</td><td class="n">¥14,400–18,700</td><td class="n">9,100–11,800</td><td class="n">37,400–40,100</td><td>沒有 Big Runs；手稻山線巴士站走 1 分</td><td>就在 JR 手稻站南口</td><td>4.3</td><td>❌ 1/29、1/30、2/1 已滿</td></tr>
+</table>
+<ul class="small">
+<li><b>房價</b>：2026-12-08 在樂天トラベル查的雙床房價格（兩人一間、含稅）。能連訂 6 晚的取 6 晚平均；否則是單晚價。只是查詢當下的價格，不是報價。</li>
+<li><b>空房</b>：只看樂天的房量。樂天「已滿」不一定代表飯店全滿，可以再查官網。</li>
+<li><b>評分</b>：じゃらん（滿分 5）。Booking 評分沒能自動讀取。</li>
+<li><b>步行時間</b>：用 OpenStreetMap 路網算的步行路線，下雪天請多抓幾分鐘。</li>
+<li><b>全趟</b>：住宿加上第 4 節的其他費用（每人約 NT$28,700；手稻 Station Hotel 每天只搭巴士，約 NT$28,300）。<b>不含機票和住宿稅</b>（住宿稅每人 6 晚約 NT$380–500）。住薄野一帶的話，夜滑日另外要搭地鐵到札幌站，這筆沒有算進去。</li>
+<li><b>沒列入</b>：JR Inn 北 2 條（只剩 2/1）、Hotel Abest 札幌（只剩 2/1）。</li>
+</ul>
+
+<h2>2. 訂購網站一覽</h2>
+<table>
+<tr><th>項目</th><th>網站</th><th>什麼時候用</th></tr>
+<tr><td>機票</td><td><a href="https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20CTS%20on%202027-01-28%20through%202027-02-03">Google Flights</a>、<a href="https://www.skyscanner.com.tw/transport/flights/tpe/cts/270128/270203/">Skyscanner</a></td><td>比價後，到航空公司官網訂</td></tr>
+<tr><td>住宿（推薦）</td><td><a href="https://www.newotanisapporo.com">新大谷 Inn 官網</a>、<a href="https://www.jalan.net/yad321277/">じゃらん</a>；省錢選：<a href="https://plat-hostel-keikyu.com/hostel/sapporo-sky/">plat hostel sky 官網</a>、<a href="https://www.jalan.net/yad370264/">じゃらん</a></td><td><b>現在就訂</b>，選可免費取消的方案</td></tr>
+<tr><td><b>Big Runs 巴士訂票</b></td><td><a href="https://bigruns.com/basu_group/%e5%86%ac%e5%ad%a3%e9%81%8b%e8%a1%8c-%e6%9c%ad%e5%b9%8c%e5%b8%82%e5%86%85%e6%8c%87%e5%ae%9a%e3%83%9b%e3%83%86%e3%83%ab-%e3%82%b5%e3%83%83%e3%83%9d%e3%83%ad%e3%83%86%e3%82%a4%e3%83%8d">Big Runs 預約頁（札幌市內指定飯店⇄Teine）</a><br>說明：<a href="https://sapporo-teine.com/snow/plan/bus-pack">Teine 官網 巴士套票頁</a>｜電話 011-223-5901（9:00–18:00，每人加 ¥500）</td><td>搭車 <b>10 天前 18:00</b> 以前訂</td></tr>
+<tr><td>手稻山線巴士</td><td>不用、也不能預約。看 <a href="https://sapporo-teine.com/snow/wp-content/uploads/2026/11/JRBusTimeTable_JP.pdf">時刻表 PDF</a>、<a href="https://sapporo-teine.com/snow/access/other">交通頁</a></td><td>當天上車，付現金或交通 IC 卡</td></tr>
+<tr><td>雪票</td><td><a href="https://teine.axess.shop/ja/Products/Tickets/">Teine 網路售票</a>（要註冊）、<a href="https://sapporo-teine.com/snow/lift-time">票價頁</a></td><td>前 1–2 天買（不能退款）</td></tr>
+<tr><td>租借</td><td><a href="https://rental.access-kamori.com/sapporo-teine/">Teine 租借預約</a>、<a href="https://sapporo-teine.com/snow/rental/general">價目表</a></td><td>現在可以訂，前 2 天取消免費</td></tr>
+<tr><td>JR</td><td><a href="https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html">JR 北海道</a></td><td>當天在車站買票或刷 IC 卡</td></tr>
+<tr><td>雪況</td><td><a href="https://sapporo-teine.com/">Teine 官網</a>、<a href="https://yennj12.js.org/SnowInfo/resort/sapporo-teine/">SnowInfo</a></td><td>出發前一週，以及每天早上</td></tr>
+</table>
+
+<h2>3. 訂購清單（照順序做，以新大谷 Inn 為例）</h2>
+<table>
+<tr><th style="width:4%"></th><th style="width:14%">項目</th><th>要選什麼</th><th class="n" style="width:15%">價格</th><th style="width:22%">截止日／取消</th></tr>
+<tr><td class="chk">☐</td><td>① 住宿</td><td>新大谷 Inn 札幌，入住 1/28、退房 2/3，6 晚，雙床房（Twin），選<b>可免費取消</b>的方案</td><td class="n">一晚約 ¥26,600–40,000／房</td><td><b>今天就訂</b>：附近飯店已經有好幾晚訂滿</td></tr>
+<tr><td class="chk">☐</td><td>② 機票</td><td>TPE→CTS 1/28、CTS→TPE 2/3</td><td class="n">來回約 NT$10,000–21,000</td><td>依航空公司規定</td></tr>
+<tr><td class="chk">☐</td><td>③ 租借</td><td>大人單板組（板＋鞋）<b>3 日方案 1/29–1/31</b>＋<b>2 日方案 2/1–2/2</b>，取板地點選 Olympia（8:30–20:00）。<b>晚上裝備放哪還沒確認：</b>官網沒寫連續方案能不能免費寄放在雪場，預約時請問租借店。不行的話：寄放在雪場的行李寄放處（官網寫每件 1 晚 ¥2,000，不確定是否適用租借裝備）；或每天帶回飯店（比較累，搭車能不能帶板也請先確認）。Olympia 3 樓的投幣置物櫃最大 60 cm 見方，放不下雪板</td><td class="n">¥25,600＋¥17,400／人</td><td>前 2 天取消免費，前一天 17:00 前 50%，之後 100%</td></tr>
+<tr><td class="chk">☐</td><td>④ Big Runs 套票</td><td>平日 <b>1/29、2/1、2/2</b>：搭 <b>4401 班</b>，在新大谷 Inn <b>7:55</b> 上車，方案選「來回巴士＋7 小時雪票」。回程 Olympia 16:10 發車，送回新大谷 Inn</td><td class="n">¥11,000／人／天</td><td>1/29 那天：<b>1/19 18:00</b> 前<br>2/1：<b>1/22 18:00</b><br>2/2：<b>1/23 18:00</b><br>取消費：7–2 天前 30%、前一天 40%、當天 50%</td></tr>
+<tr><td class="chk">☐</td><td>⑤ 雪票</td><td>週末 <b>1/30、1/31</b>（夜滑日）：網路買大人一日券，可以用到夜場結束</td><td class="n">¥8,800／人／天</td><td>不能退款：前 1–2 天看天氣再買</td></tr>
+<tr><td class="chk">☐</td><td>⑥ IC 卡</td><td>Suica、Kitaca 或 SAPICA 都可以，各儲值約 ¥5,000（手稻山線只收現金或交通 IC 卡）</td><td class="n">—</td><td>到札幌當天處理</td></tr>
+<tr><td class="chk">☐</td><td>⑦ 保險</td><td>旅遊險要包含滑雪受傷</td><td class="n">—</td><td>出發前</td></tr>
+</table>
+
+<h2>4. 費用（每人，以新大谷 Inn 為例）</h2>
+<table>
+<tr><th>項目</th><th>算法</th><th class="n">日圓</th><th class="n">NT$</th></tr>
+<tr><td>機票</td><td>TPE⇄CTS 來回（搜尋 2026-12-08）</td><td class="n">—</td><td class="n">10,000–21,000</td></tr>
+<tr><td>住宿</td><td>一晚 ¥26,600–40,000 × 6 晚 ÷ 2 人</td><td class="n">79,800–120,000</td><td class="n">16,758–25,200</td></tr>
+<tr><td>住宿稅</td><td>札幌市＋北海道 ¥300–400 × 6 晚（每人）</td><td class="n">1,800–2,400</td><td class="n">378–504</td></tr>
+<tr><td>Big Runs 套票（平日）</td><td>¥11,000 × 3 天（1/29、2/1、2/2）</td><td class="n">33,000</td><td class="n">6,930</td></tr>
+<tr><td>雪票（週末）</td><td>網購一日券 ¥8,800 × 2 天</td><td class="n">17,600</td><td class="n">3,696</td></tr>
+<tr><td>板＋鞋</td><td>3 日方案 ¥25,600 ＋ 2 日方案 ¥17,400</td><td class="n">43,000</td><td class="n">9,030</td></tr>
+<tr><td>交通</td><td>週末 JR ¥720＋手稻山線 ¥2,000，× 2 天；機場 JR ¥1,230 × 2</td><td class="n">7,900</td><td class="n">1,659</td></tr>
+<tr><td>餐費</td><td>¥5,000 × 7 天</td><td class="n">35,000</td><td class="n">7,350</td></tr>
+<tr class="tot"><td>合計（含機票）</td><td></td><td class="n">¥218,100–258,900＋機票</td><td class="n">55,801–75,369</td></tr>
+<tr><td>預算 NT$60,000</td><td colspan="2">機票和房價都在低價時剩 4,199；都在高價時超出 15,369</td><td class="n"></td></tr>
+</table>
+<ul class="small">
+<li><b>不含：</b>保險，以及下面這些另外租的裝備：
+  <ul>
+  <li>雪衣褲：1 天 ¥7,300，建議自己帶</li>
+  <li>安全帽：1 天 ¥3,300</li>
+  <li>手套＋帽子＋護目鏡：一套 1 天 ¥3,500</li>
+  </ul></li>
+<li>雪票、Big Runs、租借、JR 都是 2026-27 官網價格。房價和機票是 2026-12-08 查到的價格，餐費是估的。合計用 costs.mjs 計算（每一列先四捨五入再加總）。住宿稅：<a href="https://www.city.sapporo.jp/citytax/shukuhakuzei/index.html">札幌市宿泊税</a>（2026/4/1 起，含北海道的部分），通常在飯店現場付。</li>
+</ul>
+
+<h2>5. 每日行程（新大谷 Inn）</h2>
+<table>
+<tr><th>日期</th><th>班表</th><th>安排</th></tr>
+<tr><td>1/28（四）</td><td>—</td><td>抵達新千歲，搭 JR 快速 Airport 到札幌（¥1,230），走約 11 分鐘到新大谷 Inn</td></tr>
+<tr><td>1/29（五）</td><td>B</td><td>第 1 天。7:55 在新大谷 Inn 搭 <b>Big Runs 4401</b>，9:25 到 Olympia；回程 16:10</td></tr>
+<tr><td>1/30（六）</td><td><b>A</b></td><td>第 2 天，<b>夜滑</b>。走到 JR 札幌站，搭 JR 到手稻站，再搭手稻山線上山；回程 Olympia 前 19:15 或 20:10</td></tr>
+<tr><td>1/31（日）</td><td><b>A</b></td><td>第 3 天，可以夜滑（或者休息）</td></tr>
+<tr><td>2/1（一）</td><td>B</td><td>第 4 天，Big Runs 7:55（腿痠的話，這天改成下午才去：JR＋巴士，搭手稻站 12:30 那班）</td></tr>
+<tr><td>2/2（二）</td><td>B</td><td>第 5 天，Big Runs 7:55。下午在 Olympia 還租借，搭 16:10 回程車</td></tr>
+<tr><td>2/3（三）</td><td>—</td><td>搭 JR 到新千歲，回台灣</td></tr>
+</table>
+
+<h2 class="pb">6. 地圖：巴士從飯店開到雪場</h2>
+<p class="small">地圖：© OpenStreetMap contributors。路線是用 OpenStreetMap 路網算的示意圖，巴士實際走哪條路由巴士公司決定（可能會走高速公路）。JR 線是示意直線。</p>
+
+<div class="big"><img src="maps_v3/city-stops.png"><div class="small legend"><span>🔴 紅＝Big Runs <b>4401 班</b>：新大谷 Inn 7:55 → ANA 皇冠 8:00 → MYSTAYS Aspen 8:10 → 京王廣場 8:20 → 札幌王子 8:35</span><br><span>🟣 紫＝Big Runs <b>4403 班</b>：Excel 東急 7:55 → MYSTAYS Premier Park 8:05 → Fairfield 8:15 → 東急 REI 8:25 → Abest 8:35</span></div></div>
+
+<div class="maps">
+<div class="map"><img src="maps_v3/route-jr.png"><div class="cap"><b>JR＋手稻山線（夜滑日用）</b>：JR 札幌站 → 手稻站約 11 分（¥360）；南口 3 號乘車處搭巴士 → Olympia 前 16 分、Highland 28 分（¥1,000）。</div></div>
+<div class="map"><img src="maps_v3/route-4401.png"><div class="cap"><b>Big Runs 4401 班（紅）</b>：札幌站周邊 5 間飯店 → Teine Olympia 9:25。路網算出來約 22 km。</div></div>
+<div class="map"><img src="maps_v3/route-4403.png"><div class="cap"><b>Big Runs 4403 班（紫）</b>：薄野、中島公園周邊 5 間飯店 → Teine Olympia 9:25。約 21 km。</div></div>
+</div>
+
+<h2>7. 地圖：從飯店走到上車點（每間飯店）</h2>
+<p class="small">🟠 飯店　🔴 紅點線＝走到 Big Runs 上車點　🔵 藍點線＝走到 JR／地鐵站（週末夜滑走 JR＋手稻山線用）。時間是 OpenStreetMap 步行路線的估計。</p>
+<div class="maps">
+<div class="map"><img src="maps_v3/h01.png"><div class="cap"><b>1 新大谷 Inn ⭐</b>：飯店門口就是 Big Runs（紅 1，7:55）。到 JR 札幌站約 840 m，走 11 分。</div></div>
+<div class="map"><img src="maps_v3/h02.png"><div class="cap"><b>2 plat hostel sky 💰</b>：走約 470 m（6 分）到 MYSTAYS Premier Park 搭 Big Runs（紫 2，8:05）。到地鐵豐水薄野站 3 分，坐東豐線到さっぽろ站，再轉 JR。</div></div>
+<div class="map"><img src="maps_v3/h03.png"><div class="cap"><b>3 MYSTAYS Aspen</b>：飯店就是上車點（紅 3，8:10）。到 JR 札幌站北口約 480 m，走 6 分。</div></div>
+<div class="map"><img src="maps_v3/h04.png"><div class="cap"><b>4 ANA 皇冠</b>：飯店就是上車點（紅 2，8:00）。到 JR 札幌站約 700 m，走 9 分。</div></div>
+<div class="map"><img src="maps_v3/h05.png"><div class="cap"><b>5 MYSTAYS Premier Park</b>：飯店就是上車點（紫 2，8:05）。到地鐵中島公園站 4 分，坐南北線到さっぽろ站。</div></div>
+<div class="map"><img src="maps_v3/h06.png"><div class="cap"><b>6 京王廣場</b>：飯店就是上車點（紅 4，8:20）。到 JR 札幌站約 10–14 分，車站西側出入口比較近。</div></div>
+<div class="map"><img src="maps_v3/h07.png"><div class="cap"><b>7 Excel 東急</b>：飯店就是上車點（紫 1，7:55）。到地鐵中島公園站 7 分。</div></div>
+<div class="map"><img src="maps_v3/h08.png"><div class="cap"><b>8 Fairfield</b>（1/28、1/29 已滿）：飯店就是上車點（紫 3，8:15）。到地鐵豐水薄野站 7 分。</div></div>
+<div class="map"><img src="maps_v3/h09.png"><div class="cap"><b>9 東急 REI</b>（只剩 2/1）：飯店就是上車點（紫 4，8:25）。到地鐵薄野站 3 分。</div></div>
+<div class="map"><img src="maps_v3/h10.png"><div class="cap"><b>10 手稻 Station Hotel</b>（3 晚已滿）：走 1 分到手稻站南口 3 號乘車處，搭手稻山線上山。沒有 Big Runs 停靠。</div></div>
+</div>
+
+<h2>8. 交通細節</h2>
+<h3>① JR＋手稻山線（JR 北海道巴士，不用預約）</h3>
+<ul>
+<li>JR 札幌 → 手稻約 11 分鐘，¥360。手稻站南口 3 號乘車處搭巴士，全程 ¥1,000。只收現金或交通 IC 卡，JR Pass、信用卡都不能用。運行期間 2026/12/5–2027/3/28。</li>
+</ul>
+<table>
+<tr><th>班表</th><th>手稻站南口 → 雪場</th><th>Olympia 前 → 手稻站</th></tr>
+<tr><td>A（1/30、1/31）</td><td>8:15、8:35、8:55、9:15、9:35、9:55、10:20、10:50、11:20、11:50、12:30、14:25、15:20</td><td>13:15、14:50、15:15、15:45、16:10、16:25、16:40、16:55、17:20、17:45、18:25、<b>19:15</b>、<b>20:10</b></td></tr>
+<tr><td>B（1/29、2/1、2/2）</td><td>8:15、8:35、9:15、9:35、10:20、11:20、12:30、14:25、15:20</td><td>13:15、15:15、15:45、16:10、16:40、16:55、17:20、18:25、<b>20:10</b></td></tr>
+</table>
+<h3>② Big Runs（ビッグランズ號）直達巴士（要預約）</h3>
+<table>
+<tr><th>方案</th><th class="n">大人</th><th class="n">兒童（4 歲以上）</th></tr>
+<tr><td>來回巴士＋7 小時雪票套票 ⭐</td><td class="n">¥11,000</td><td class="n">¥7,500</td></tr>
+<tr><td>純來回巴士（只能網購）</td><td class="n">¥8,000</td><td class="n">¥6,000</td></tr>
+<tr><td>純單程巴士（只能網購）</td><td class="n">¥4,000</td><td class="n">¥3,000</td></tr>
+</table>
+<ul>
+<li><b>回程</b>：Highland 16:00、Olympia 16:10 發車，17:10–18:10 送回各飯店。搭 Big Runs 的日子不能夜滑。</li>
+<li><b>預約</b>：搭車 10 天前 18:00 以前訂。還有空位的話，可以訂到 2 天前 9:00。請提早 10 分鐘到上車點。</li>
+</ul>
+<h3>③ 夜滑</h3>
+<ul>
+<li>夜場在 Olympia 區，16:00–20:00，最後一班纜車 19:40。</li>
+<li>手稻站上山最後一班 15:20；Olympia 前下山最後一班 20:10（週末多一班 19:15）。</li>
+<li>錯過 20:10 的話，計程車到手稻站約 ¥3,000–4,000，到札幌約 ¥8,000–10,000。這是估的，晚上不一定叫得到車。</li>
+</ul>
+
+<h2>9. 可信度</h2>
+<table>
+<tr><th>項目</th><th>可信度</th><th>說明</th></tr>
+<tr><td>雪票、租借、Big Runs、手稻山線</td><td>高</td><td>2026-27 Teine 官網和官方時刻表 PDF，2026-12-08 讀取</td></tr>
+<tr><td>飯店是否營業、地址、房間大小</td><td>高／中</td><td>官網和樂天、じゃらん</td></tr>
+<tr><td>房價、空房</td><td><b>中／低</b></td><td>樂天 2026-12-08 的查詢結果，會變動，訂房時再確認</td></tr>
+<tr><td>步行時間、巴士路線圖</td><td>中</td><td>OpenStreetMap 路網估算；巴士路線是示意</td></tr>
+<tr><td>雪場有沒有開、雪深</td><td>中</td><td>預定 2026/11 下旬–2027/5/5 營業；雪深是模型估計，出發前看官網</td></tr>
+<tr><td>住宿稅</td><td>高</td><td>札幌市官網，2026-12-08 讀取；稅額以每人每晚房價分級，房價剛好在 ¥20,000 附近時可能是 ¥400</td></tr>
+<tr><td>機票</td><td>低</td><td>搜尋結果的價格範圍，不是報價</td></tr>
+<tr><td>租借裝備可否在雪場過夜</td><td>未確認</td><td>官網沒寫，預約時問租借店</td></tr>
+<tr><td>計程車費、餐費</td><td>低</td><td>估計</td></tr>
+</table>
+<p class="small">出處：
+Teine 官網（<a href="https://sapporo-teine.com/snow/lift-time">雪票</a>、<a href="https://sapporo-teine.com/snow/access/other">交通</a>、<a href="https://sapporo-teine.com/snow/wp-content/uploads/2026/11/JRBusTimeTable_JP.pdf">手稻山線時刻表</a>、<a href="https://sapporo-teine.com/snow/plan/bus-pack">Big Runs 套票</a>、<a href="https://sapporo-teine.com/snow/rental/general">租借</a>）。<br>
+飯店官網：
+<a href="https://www.newotanisapporo.com">新大谷 Inn</a>、<a href="https://plat-hostel-keikyu.com/hostel/sapporo-sky/">plat hostel sky</a>、<a href="https://www.mystays.com/hotel-mystays-sapporo-aspen-hokkaido/">MYSTAYS Aspen</a>、<a href="https://www.anacpsapporo.com">ANA 皇冠</a>、<a href="https://www.mystays.com/hotel-mystays-premier-sapporo-park-hokkaido/">MYSTAYS Premier Park</a>、<a href="https://www.keioplaza-sapporo.co.jp">京王廣場</a>、<a href="https://www.tokyuhotels.co.jp/sapporo-e/">Excel 東急</a>、<a href="https://www.jalan.net/yad350195/">Fairfield（じゃらん）</a>、<a href="https://www.tokyuhotels.co.jp/sapporo-r/">東急 REI</a>、<a href="https://www.station-hotel.co.jp">手稻 Station Hotel</a>。<br>
+房價：樂天トラベル。地圖：OpenStreetMap，路線由 routing.openstreetmap.de 計算。<a href="https://yennj12.js.org/SnowInfo/resort/sapporo-teine/">SnowInfo Teine</a></p>
+
+</body>
+</html>

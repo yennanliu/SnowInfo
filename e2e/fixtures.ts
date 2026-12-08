@@ -67,13 +67,23 @@ async function mockApis(page: Page, opts: { weatherFails?: boolean } = {}): Prom
     const body = lats.length === 1 ? forecastFor(lats[0]!) : lats.map(forecastFor);
     return route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
   });
-  // Resort pages compare with past seasons; an empty history keeps the tests offline and the page on forecast only.
-  await page.route('https://archive-api.open-meteo.com/**', (route) =>
-    route.fulfill({
+  // Resort pages compare with past seasons. Winter windows (asked with hourly snow depth) get a steady fake
+  // season, 1 cm a day with snow 50 cm deep from December 15; the 10-season normals request gets an empty history.
+  await page.route('https://archive-api.open-meteo.com/**', (route) => {
+    const q = new URL(route.request().url()).searchParams;
+    const time: string[] = [];
+    if (q.get('hourly')) {
+      for (let d = q.get('start_date')!; d <= q.get('end_date')!; d = new Date(Date.parse(d) + 864e5).toISOString().slice(0, 10)) time.push(d);
+    }
+    const deep = (d: string) => (d.slice(5) >= '12-15' || d.slice(5) <= '04-30' ? 0.5 : 0);
+    return route.fulfill({
       contentType: 'application/json',
-      body: JSON.stringify({ daily: { time: [], snowfall_sum: [], temperature_2m_max: [], temperature_2m_min: [] } }),
-    }),
-  );
+      body: JSON.stringify({
+        daily: { time, snowfall_sum: time.map(() => 1), temperature_2m_max: time.map(() => 0), temperature_2m_min: time.map(() => -8) },
+        hourly: { time: time.map((d) => `${d}T12:00`), snow_depth: time.map(deep) },
+      }),
+    });
+  });
   for (const host of ['https://tiles.opensnowmap.org/**', 'https://cyberjapandata.gsi.go.jp/**']) {
     await page.route(host, (route) => route.fulfill({ contentType: 'image/png', body: PNG }));
   }

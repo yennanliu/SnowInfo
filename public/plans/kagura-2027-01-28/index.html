@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>神樂 Kagura 5 天滑雪行程（2027/1/28–2/3）</title>
+<script>
+  // Theme before first paint: saved choice, else the system setting.
+  (() => { const t = localStorage.getItem('plan-theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (t === 'dark') document.documentElement.classList.add('dark'); })();
+</script>
+<style>
+  :root {
+    --bg: #ffffff; --card: #ffffff; --soft: #f5f5f4; --ink: #0a0a0a; --text: #262626; --muted: #737373; --line: #e7e5e4;
+    --brand: #0a0a0a; --brand-ink: #ffffff; --brand-soft: #f5f5f4;
+    --ok: #15803d; --ok-soft: #ecfdf3; --warn: #b45309; --warn-soft: #fffbeb; --bad: #b91c1c; --bad-soft: #fef2f2;
+    --red: #d6453d; --purple: #7b4fc9; --radius: 12px;
+  }
+  /* Dark theme: html.dark, set by the toggle (or the system setting on first visit). Screen only; print stays light. */
+  @media screen {
+    :root.dark {
+      --bg: #0a0a0a; --card: #141414; --soft: #1c1c1c; --ink: #fafafa; --text: #e5e5e5; --muted: #a3a3a3; --line: #262626;
+      --brand: #fafafa; --brand-ink: #0a0a0a; --brand-soft: #1c1c1c;
+      --ok: #4ade80; --ok-soft: #10251a; --warn: #fbbf24; --warn-soft: #2a2110; --bad: #f87171; --bad-soft: #2c1414;
+    }
+    :root.dark .map img { filter: brightness(.9); }
+    :root.dark { color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.7 "PingFang TC", "Noto Sans TC", "Heiti TC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; letter-spacing: .01em; }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  a:hover { text-decoration-color: var(--ink); }
+  b, strong { font-weight: 600; color: var(--ink); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Nav */
+  nav.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+  nav.toc .links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+  .theme { flex: none; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .theme:hover { border-color: var(--ink); }
+  .theme svg { width: 15px; height: 15px; }
+  .theme .sun { display: none; } :root.dark .theme .sun { display: block; } :root.dark .theme .moon { display: none; }
+  nav.toc a { flex: none; font-size: 13.5px; color: var(--muted); padding: 5px 12px; border-radius: 999px; text-decoration: none; }
+  nav.toc a:hover { color: var(--ink); }
+  nav.toc a.on { background: var(--brand); color: var(--brand-ink); }
+
+  /* Header */
+  header.hero { padding: 56px 0 28px; }
+  .hero .kicker { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--muted); }
+  .hero h1 { font-size: 40px; line-height: 1.15; margin: 10px 0 18px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; color: var(--muted); font-size: 14px; }
+
+  /* Sections */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  section { margin: 64px 0; }
+  section > h2 { font-size: 24px; letter-spacing: -.01em; margin: 0 0 6px; color: var(--ink); display: flex; align-items: baseline; gap: 12px; }
+  section > h2 .n { font-size: 15px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 22px; }
+  section > .lead { color: var(--muted); margin: 0 0 20px; font-size: 14.5px; }
+  h3 { font-size: 16px; margin: 22px 0 10px; color: var(--ink); }
+  .muted { color: var(--muted); } .small { font-size: 13.5px; }
+  ul { padding-left: 18px; margin: 6px 0; } li { margin: 4px 0; } li::marker { color: var(--muted); }
+
+  /* Summary */
+  .summary { padding: 28px; }
+  .verdict { font-size: 18px; line-height: 1.75; margin: 0 0 24px; color: var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 26px; }
+  .stat { background: var(--card); padding: 14px 16px; }
+  .stat .k { font-size: 12.5px; color: var(--muted); }
+  .stat .v { font-size: 22px; font-weight: 700; line-height: 1.35; margin-top: 4px; color: var(--ink); letter-spacing: -.01em; }
+  .stat .s { font-size: 12.5px; color: var(--muted); }
+  .stat.warn .v { color: var(--bad); }
+
+  .budget { margin: 8px 0 26px; }
+  .budget .row { display: grid; grid-template-columns: 120px 1fr 120px; align-items: center; gap: 14px; margin: 12px 0; font-size: 13.5px; }
+  .budget .row .num { text-align: right; color: var(--muted); }
+  .track { position: relative; height: 8px; background: var(--soft); border-radius: 999px; }
+  .track .range { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+  /* --in: the share of the bar inside the budget; the rest is red. */
+  .track .range { background: linear-gradient(90deg, var(--ink) 0 var(--in, 100%), var(--bad) var(--in, 100%) 100%); }
+  .track .limit { position: absolute; top: -7px; bottom: -7px; width: 0; border-left: 1.5px dashed var(--muted); }
+  .row:first-child .track .limit::after { content: attr(data-label); position: absolute; top: -20px; left: 0; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .axis { display: grid; grid-template-columns: 120px 1fr 120px; gap: 14px; font-size: 11px; color: var(--muted); }
+  .axis div:nth-child(2) { display: flex; justify-content: space-between; }
+  .budget-key { display: flex; gap: 18px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .budget-key i { display: inline-block; width: 14px; height: 6px; border-radius: 999px; margin-right: 6px; vertical-align: 2px; }
+
+  .picks { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+  .pick { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .pick.main { border: 1.5px solid var(--ink); }
+  .pick h3 { margin: 8px 0 6px; font-size: 17px; }
+  .pick ul { margin: 0; font-size: 14px; }
+
+  /* Badges */
+  .badge { display: inline-block; font-size: 12px; font-weight: 500; padding: 1px 9px; border-radius: 999px; line-height: 1.7; white-space: nowrap; vertical-align: 1px; border: 1px solid var(--line); color: var(--text); background: var(--card); }
+  .b-brand { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .b-mute { color: var(--muted); }
+  .b-ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+  .b-warn { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+  .b-bad { color: var(--bad); background: var(--bad-soft); border-color: transparent; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .dot.red { background: var(--red); } .dot.purple { background: var(--purple); }
+
+  /* Callouts */
+  details.changes { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+  details.changes summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink); list-style: none; }
+  details.changes summary::-webkit-details-marker { display: none; }
+  details.changes summary::after { content: "＋"; margin-left: 8px; color: var(--muted); }
+  details.changes[open] summary::after { content: "－"; }
+  details.changes h4 { margin: 14px 0 4px; font-size: 13.5px; color: var(--ink); }
+  details.changes .small, details.changes ul { color: var(--text); }
+  .note { border-left: 2px solid var(--warn); background: var(--warn-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 13.5px; margin-top: 10px; }
+
+  /* Tables */
+  .tbl { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; border-bottom: 1px solid var(--ink); }
+  td.r, th.r { text-align: right; }
+  tr.off td { color: var(--muted); }
+  tr.off .hotel-name { color: var(--muted); font-weight: 500; }
+  tr.top td { background: var(--soft); }
+  tr.total td { font-weight: 700; color: var(--ink); border-top: 1px solid var(--ink); border-bottom: 0; }
+  .hotel-name { font-weight: 600; color: var(--ink); }
+  /* Sortable tables: the header buttons sort the rows. */
+  table.sortable th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; white-space: nowrap; }
+  table.sortable th button::after { content: '↕'; margin-left: 4px; opacity: .35; }
+  table.sortable th[aria-sort="ascending"] button::after { content: '↑'; opacity: 1; }
+  table.sortable th[aria-sort="descending"] button::after { content: '↓'; opacity: 1; }
+  table.sortable th[aria-sort="ascending"], table.sortable th[aria-sort="descending"] { color: var(--ink); }
+  .book { margin-top: 4px; font-size: 12px; font-weight: 400; }
+  .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .fine b { color: var(--text); }
+
+  /* Sites */
+  .sites { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+  .site { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .site .t { font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .site .when { font-size: 12.5px; color: var(--muted); font-weight: 400; text-align: right; }
+  .site .links { margin-top: 4px; font-size: 14px; }
+
+  /* Checklist */
+  .progress { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+  .progress .bar { flex: 1; height: 4px; background: var(--soft); border-radius: 999px; overflow: hidden; }
+  .progress .bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .3s; }
+  .todo { display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 16px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); transition: opacity .2s; }
+  .todo:last-child { border-bottom: 1px solid var(--line); }
+  .todo input { appearance: none; width: 20px; height: 20px; margin: 3px 0 0; border: 1.5px solid var(--muted); border-radius: 6px; cursor: pointer; display: grid; place-items: center; }
+  .todo input:checked { background: var(--ink); border-color: var(--ink); }
+  .todo input:checked::after { content: ""; width: 5px; height: 10px; border: solid var(--bg); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+  .todo .title { font-weight: 600; font-size: 16px; color: var(--ink); }
+  .todo .what { font-size: 14px; margin-top: 2px; }
+  .todo .price { text-align: right; font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .todo .due { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; margin-top: 6px; align-items: center; }
+  .todo.done { opacity: .45; }
+  .todo.done .title { text-decoration: line-through; }
+
+  /* Cost */
+  .stack { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 4px 0 10px; gap: 2px; }
+  .stack span { display: block; height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .c1 { background: #0a0a0a; } .c2 { background: #404040; } :root.dark .c3 { background: #737373; } :root.dark .c4 { background: #a3a3a3; } .c5 { background: #c4c4c4; } .c6 { background: #e0e0e0; }
+  @media screen { :root.dark .c1 { background: #fafafa; } :root.dark .c2 { background: #c4c4c4; } :root.dark .c3 { background: #a3a3a3; } :root.dark .c4 { background: #737373; } :root.dark .c5 { background: #525252; } :root.dark .c6 { background: #3a3a3a; } }
+
+  /* Timeline */
+  .timeline { position: relative; }
+  .day { display: grid; grid-template-columns: 112px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .day:last-child { border-bottom: 1px solid var(--line); }
+  .day .date { font-weight: 700; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .day .dn { font-size: 12.5px; color: var(--muted); }
+  .day .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .day .body { font-size: 14.5px; }
+
+  /* Maps */
+  .map img { width: 100%; display: block; border-radius: 8px; cursor: zoom-in; border: 1px solid var(--line); }
+  .maps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 24px; }
+  .map { margin: 0; }
+  .hero-map { margin: 0 0 28px; }
+  .map figcaption { font-size: 13.5px; padding: 10px 2px 0; color: var(--text); }
+  dialog.lb { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  dialog.lb::backdrop { background: rgba(0,0,0,.88); }
+  dialog.lb img { max-width: 96vw; max-height: 90vh; display: block; border-radius: 6px; }
+  dialog.lb p { color: #e5e5e5; text-align: center; margin: 10px 0 0; font-size: 14px; }
+
+  /* Timetables */
+  .times { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .times span.last { color: var(--bad); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  footer { border-top: 1px solid var(--line); margin: 64px 0 80px; padding-top: 20px; font-size: 13px; color: var(--muted); line-height: 1.9; }
+  footer a { color: var(--muted); }
+  .fab { position: fixed; right: 24px; bottom: 24px; z-index: 20; border: 0; border-radius: 999px; padding: 11px 20px; font: inherit; font-size: 14px; font-weight: 600; color: var(--brand-ink); background: var(--brand); box-shadow: 0 8px 24px rgba(0,0,0,.18); cursor: pointer; }
+
+  @media screen and (max-width: 760px) {
+    body { font-size: 14.5px; }
+    .wrap { padding: 0 18px; }
+    header.hero { padding: 36px 0 20px; }
+    .hero h1 { font-size: 30px; }
+    .hero .meta { flex-direction: column; gap: 2px; }
+    .summary { padding: 20px; }
+    .verdict { font-size: 16.5px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .picks, .sites, .maps, .grid2 { grid-template-columns: 1fr; }
+    .budget .row, .axis { grid-template-columns: 84px 1fr; }
+    .budget .row .num, .axis div:nth-child(3) { display: none; }
+    .todo { grid-template-columns: 26px 1fr; }
+    .todo .price { grid-column: 2; text-align: left; }
+    .todo .due { grid-column: 2; }
+    .day { grid-template-columns: 1fr; gap: 6px; }
+    .day .dn { display: inline; margin-left: 8px; }
+    section { margin: 48px 0; }
+    .yen { display: none; }
+    .tbl.wide table { min-width: 860px; }
+    .swipe { display: block !important; margin: 0 0 6px; }
+    .fab { padding: 12px 14px; } .fab span { display: none; }
+  }
+  .swipe { display: none; }
+  .tbl.wide td:nth-child(2) { min-width: 150px; }
+
+  /* Print / PDF */
+  @page { size: A4; margin: 14mm 12mm; }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --soft: #f4f4f4; --ink: #000; --text: #1a1a1a; --muted: #666; --line: #ddd; --brand: #000; --brand-ink: #fff; }
+    body { font-size: 9.6pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    nav.toc, .fab, dialog, .swipe { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    header.hero { padding: 0 0 14px; }
+    .hero h1 { font-size: 22pt; margin: 4px 0 8px; }
+    .summary { padding: 16px 18px; }
+    section { margin: 26px 0; }
+    section > h2 { font-size: 15pt; break-after: avoid; }
+    .card, .todo, .day, .map, .site, tr, .pick, .stat, .stats { break-inside: avoid; }
+    .pb { break-before: page; }
+    table { font-size: 8.6pt; } th, td { padding: 5px 7px; }
+    .tbl { overflow: visible; }
+    table.sortable th button::after { content: none; }
+    table.sortable thead { display: table-row-group; }
+    .stat .v { font-size: 14pt; }
+    .todo { padding: 10px 0; }
+    .todo .title { text-decoration: none !important; } .todo.done { opacity: 1; }
+    .todo input:checked { background: none; } .todo input:checked::after { display: none; }
+    .map img { cursor: auto; }
+    footer { margin: 30px 0 0; }
+  }
+</style>
+</head>
+<body data-start="2027-01-28" data-checked="2026-12-08">
+
+<nav class="toc" aria-label="目錄">
+  <div class="wrap">
+    <div class="links"><a href="../../#/plans">← 行程列表</a><a href="#summary">總覽</a><a href="#todo">訂購清單</a><a href="#days">每日行程</a><a href="#cost">費用</a><a href="#hotels">住宿比較</a><a href="#sites">訂購網站</a><a href="#transport">交通細節</a><a href="#trust">可信度</a></div>
+    <button class="theme" type="button" id="theme" aria-label="切換淺色／深色">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span id="theme-label"></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">KAGURA · 滑雪行程 v1</div>
+    <h1>神樂 Kagura 5 天滑雪行程</h1>
+    <div class="meta">
+      <span>2027/1/28（四）– 2/3（三）</span>
+      <span>兩人一間 · 6 晚</span>
+      <span>滑 5 天（1/29–2/2）</span>
+      <span>每人、新台幣 · ¥1 = NT$0.21</span>
+      <span id="countdown">資料查詢於 2026-12-08</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="card summary" id="summary">
+  <p class="verdict"><b>結論：</b>住在雪場旁邊的 <b>Kagura Mitsumata Cottage</b>（走約 2 分鐘到みつまたステーション），滑 5 天不用每天搭巴士。從成田搭 Skyliner＋上越新幹線到越後湯沢，再搭路線巴士 18 分鐘到かぐら三俣。含機票每人大約 <b class="num">NT$50,400–65,400</b>。<b>機票在 NT$15,600 以下就不會超過六萬預算</b>；機票貴到 NT$21,000 的話，超出約 NT$5,400。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">每人總花費（含機票）</div><div class="v num">5.0–6.5 萬</div><div class="s">不含機票 NT$40,400–44,400</div></div>
+    <div class="stat warn"><div class="k">預算 NT$60,000</div><div class="v">機票貴時超出</div><div class="s">低價剩 9,561／高價超出 5,366</div></div>
+    <div class="stat"><div class="k">最先要做</div><div class="v">訂房</div><div class="s">越後湯沢這週 73% 的住宿已訂不到</div></div>
+    <div class="stat warn"><div class="k">雪場現況</div><div class="v">12/7 起暫停營業</div><div class="s">融雪，恢復日期未定</div></div>
+  </div>
+
+  <div class="budget" aria-label="每人總花費與預算">
+    <div class="row"><b>Mitsumata Cottage</b><div class="track"><div class="range" style="left:63.05%;width:18.66%;--in:64.1%"></div><div class="limit" style="left:75%" data-label="預算 6 萬"></div></div><span class="num">50,439–65,366</span></div>
+    <div class="row"><b>悠客山荘</b><div class="track"><div class="range" style="left:59.32%;width:18.66%;--in:84.0%"></div><div class="limit" style="left:75%"></div></div><span class="num">47,456–62,383</span></div>
+    <div class="row"><b>住越後湯沢站前</b><div class="track"><div class="range" style="left:72.21%;width:18.66%;--in:15.0%"></div><div class="limit" style="left:75%"></div></div><span class="num">57,767–72,694</span></div>
+    <div class="axis"><div></div><div><span>0</span><span>2 萬</span><span>4 萬</span><span>6 萬</span><span>8 萬</span></div><div></div></div>
+    <div class="budget-key"><span><i style="background:var(--ink)"></i>預算內</span><span><i style="background:var(--bad)"></i>超出預算</span><span>每人，含機票，NT$</span></div>
+  </div>
+
+  <div class="note" style="margin:14px 0 14px"><b>先看這個：</b>かぐら官網 12/6 公告，因為高溫和下雨融雪，<b>12/7（一）起暫停營業</b>，恢復日期會在官網和社群公布。查詢當天（12/8）的模型積雪是 0 cm（估計，不是實測）。出發前一定要看官網。所以住宿請選<b>可以免費取消</b>的方案，雪票等確定營業再買。<a href="https://www.princehotels.co.jp/ski/kagura/informations/2026winter_close/">暫停營業公告</a></div>
+
+  <div class="picks">
+    <div class="pick main">
+      <span class="badge b-brand">推薦</span>
+      <h3>Kagura Mitsumata Cottage</h3>
+      <ul>
+        <li>走 145 m（約 2 分）到 <b>みつまたステーション</b>。5 天都不用搭巴士，可以一大早上山。</li>
+        <li>和室 15 m²、<b>共用衛浴</b>。6 晚整間 ¥150,411（Booking.com，含稅），<b>2026/12/29 前免費取消</b>，12/27 前不用付款。Booking.com 只剩 1 間。</li>
+        <li>第三方評論說<b>不供餐</b>、附近晚餐選擇很少（未確認）。往三俣的末班巴士是越後湯沢 18:40 發，晚上到湯沢吃飯就回不來，所以抵達那天在越後湯沢先買好吃的。</li>
+      </ul>
+    </div>
+    <div class="pick">
+      <span class="badge b-ok">比較便宜</span>
+      <h3>悠客山荘</h3>
+      <ul>
+        <li>也在三俣，含機票每人約 <b class="num">NT$47,500–62,400</b>。第三方網站寫館內有餐廳。</li>
+        <li>雙人房（布團 3 組）6 晚 ¥122,000，<b>不可退款</b>。在雪場暫停營業的情況下風險較高。</li>
+        <li>到みつまたステーション直線約 240 m，但 OpenStreetMap 算出的步行路線要繞 2.5 km，<b>實際走路時間未確認</b>。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section id="todo">
+  <h2><span class="n">01</span>訂購清單</h2>
+  <p class="lead">照順序做，以 Kagura Mitsumata Cottage 為例。勾選會存在這台裝置的瀏覽器裡。</p>
+  <div class="progress"><span id="prog-text"></span><div class="bar"><i id="prog-bar"></i></div></div>
+
+  <div class="todo"><input type="checkbox" id="t1" aria-label="住宿">
+    <div><div class="title">① 住宿</div><div class="what">Kagura Mitsumata Cottage，入住 1/28、退房 2/3，6 晚，和室スタンダードルーム，選 <b>12/29 前可免費取消</b>的方案。<a href="https://www.booking.com/hotel/jp/kagura-mistumata-cottages-yuzawa-machi.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a>
+      <div class="note">官網沒找到。入住 15:00、退房 10:00 是第三方網站寫的，訂房時確認。共用衛浴；5 天租的板子能不能放在住宿，也請先問。</div></div></div>
+    <div class="price num">¥150,411／房／6 晚</div>
+    <div class="due"><span class="badge b-bad">今天就訂</span><span class="muted">Booking.com 只剩 1 間；12/29 前可免費取消</span></div>
+  </div>
+
+  <div class="todo"><input type="checkbox" id="t2" aria-label="機票">
+    <div><div class="title">② 機票</div><div class="what">台北→東京（成田）1/28、東京→台北 2/3。去程要<b>18:40 以前到越後湯沢站東口</b>（往三俣的末班巴士），所以選上午到成田的班機。羽田也可以，但這份行程的交通是用成田算的。<a href="https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20NRT%20on%202027-01-28%20through%202027-02-03">Google Flights</a>・<a href="https://www.skyscanner.com.tw/transport/flights/tpe/tyo/270128/270203/">Skyscanner</a>
+      <div class="note">機票價格是估計（參考 ANA 官網票價頁），這次沒有查到指定日期的實際報價。</div></div></div>
+    <div class="price num">來回 NT$10,000–21,000</div>
+    <div class="due"><span class="badge b-mute">依航空公司規定</span></div>
+  </div>
+
+  <div class="todo"><input type="checkbox" id="t3" aria-label="新幹線">
+    <div><div class="title">③ 上越新幹線（指定席）</div><div class="what">1/28 上野或東京→越後湯沢、2/3 越後湯沢→上野或東京。在 <a href="https://www.eki-net.com/">えきねっと</a> 訂指定席；成田到上野搭 <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/">Skyliner</a>。
+      <div class="note">新幹線 ¥6,900 是東京站出發的指定席價；從上野上車可能便宜一點（沒查）。班次時間請在えきねっと查。</div></div></div>
+    <div class="price num">¥9,480／人／單程</div>
+    <div class="due"><span class="badge b-mute">機票訂好後</span></div>
+  </div>
+
+  <div class="todo"><input type="checkbox" id="t4" aria-label="雪票">
+    <div><div class="title">④ 雪票 × 5 天（Webket）</div><div class="what">かぐら 1 日券，1/29–2/2。<b>兩人一起買「2 名セット」</b>每人平日 ¥7,600、週末 ¥7,800；單人券平日 ¥7,700、週末 ¥8,000。<a href="https://webket.jp/pc/ticket/index?fc=00137&amp;ac=0320">Webket 購票</a>・<a href="https://www.princehotels.co.jp/ski/kagura/winter/lift/">票價頁</a>
+      <div class="note">網路購票到<b>使用日前一天 23:00</b>，可以取消到使用當天（以一次付款為單位，部分已使用就不能取消）。雪場暫停營業中，<b>等官網宣布恢復營業再買</b>。</div></div></div>
+    <div class="price num">¥38,400–39,100／人／5 天</div>
+    <div class="due"><span class="badge b-warn">前一天 23:00 前</span><span class="muted">確定營業後再買</span></div>
+  </div>
+
+  <div class="todo"><input type="checkbox" id="t5" aria-label="租借">
+    <div><div class="title">⑤ 租借（みつまたレンタル）</div><div class="what">「セット」（板＋雪鞋）連租 5 天：2 日 ¥13,000＋追加 1 日 ¥6,000 × 3 ＝ ¥31,000。每天分開租是 ¥7,000 × 5 ＝ ¥35,000。雪衣褲另計（2 日 ¥11,000，追加 1 日 ¥5,000），建議自己帶。<a href="https://www.princehotels.co.jp/ski/kagura/winter/info/">租借價目</a></div></div>
+    <div class="price num">¥31,000–35,000／人</div>
+    <div class="due"><span class="badge b-mute">現場租</span><span class="muted">要帶身分證件；手套、護目鏡、帽子不出租</span></div>
+  </div>
+
+  <div class="todo"><input type="checkbox" id="t6" aria-label="巴士">
+    <div><div class="title">⑥ 越後湯沢⇄かぐら三俣 路線巴士</div><div class="what"><b>不用預約</b>，上車付現或 IC 卡（IC 卡能不能用沒確認，備好現金）。越後湯沢站<b>東口</b>上車，大人 ¥400；大件行李、雪板每件 ¥100。<a href="https://www.princehotels.co.jp/ski/kagura/winter/access/pdf/bus_time01.pdf">時刻表 PDF</a>・<a href="https://www.princehotels.co.jp/ski/kagura/winter/access/pdf/deguchi.pdf">東口乘車處</a></div></div>
+    <div class="price num">¥400＋行李 ¥100</div>
+    <div class="due"><span class="badge b-mute">不用預約</span><span class="muted">1/28 末班 18:40</span></div>
+  </div>
+
+  <div class="todo"><input type="checkbox" id="t7" aria-label="保險">
+    <div><div class="title">⑦ 保險</div><div class="what">旅遊險要包含滑雪受傷；雪場停業、行程取消的話能不能理賠也看一下。</div></div>
+    <div class="price">—</div>
+    <div class="due"><span class="badge b-mute">出發前</span></div>
+  </div>
+</section>
+
+<section id="days">
+  <h2><span class="n">02</span>每日行程</h2>
+  <p class="lead">住 Kagura Mitsumata Cottage，走路到みつまたステーション。雪票每天各買一張，想休息的那天不買就好。</p>
+  <div class="timeline">
+    <div class="day"><div><div class="date">1/28（四）</div><div class="dn">抵達</div></div><div><div class="tags"><span class="badge b-mute">平日班次</span><span class="badge">路線巴士</span></div><div class="body">成田 → Skyliner 到上野 → 上越新幹線到越後湯沢。在車站買好晚餐和隔天早餐，東口搭往苗場的巴士，在<b>かぐら三俣スキー場</b>下車（國道 17 號上的站牌）。末班 <b style="color:var(--bad)">18:40</b> → 18:58。</div></div></div>
+    <div class="day"><div><div class="date">1/29（五）</div><div class="dn">第 1 天</div></div><div><div class="tags"><span class="badge b-mute">平日</span><span class="badge">走路</span></div><div class="body">走 2 分鐘到みつまたステーション，先到みつまたレンタル租 5 天的板和雪鞋，Webket 雪票照官網指示兌換。</div></div></div>
+    <div class="day"><div><div class="date">1/30（六）</div><div class="dn">第 2 天</div></div><div><div class="tags"><span class="badge b-mute">週末</span><span class="badge">走路</span></div><div class="body">同上。週末雪票每人貴 ¥200。</div></div></div>
+    <div class="day"><div><div class="date">1/31（日）</div><div class="dn">第 3 天</div></div><div><div class="tags"><span class="badge b-mute">週末</span><span class="badge">走路</span></div><div class="body">同上。想休息的話這天不買雪票（租借是連租，休息日照樣算錢）。</div></div></div>
+    <div class="day"><div><div class="date">2/1（一）</div><div class="dn">第 4 天</div></div><div><div class="tags"><span class="badge b-mute">平日</span><span class="badge">走路</span></div><div class="body">同第 1 天。</div></div></div>
+    <div class="day"><div><div class="date">2/2（二）</div><div class="dn">第 5 天</div></div><div><div class="tags"><span class="badge b-mute">平日</span><span class="badge">走路</span></div><div class="body">最後一天，滑完到みつまたレンタル還板。</div></div></div>
+    <div class="day"><div><div class="date">2/3（三）</div><div class="dn">回程</div></div><div><div class="tags"><span class="badge b-mute">平日班次</span><span class="badge">路線巴士</span></div><div class="body">退房後搭巴士回越後湯沢：かぐら三俣 9:44 → 10:08（普通），或 9:59 → 10:20（急行）、11:04 → 11:28。再搭新幹線和 Skyliner 到成田，選下午以後的班機。</div></div></div>
+  </div>
+  <p class="fine"><b>雪場停業備案：</b>出發前還沒恢復營業的話，用同一條巴士可以到二居田代（往苗場方向）和苗場；它們都是同一家公司的雪場，營業狀況和票價請另外查，這份行程沒算。</p>
+</section>
+
+<section id="cost">
+  <h2><span class="n">03</span>費用</h2>
+  <p class="lead">每人，以 Kagura Mitsumata Cottage 為例。比例用高價計算。</p>
+  <div class="stack" aria-hidden="true"><span class="c1" style="width:32.1%"></span><span class="c2" style="width:24.2%"></span><span class="c3" style="width:12.6%"></span><span class="c4" style="width:11.2%"></span><span class="c5" style="width:6.4%"></span><span class="c6" style="width:13.5%"></span></div>
+  <div class="legend"><span><i class="c1"></i>機票 32%</span><span><i class="c2"></i>住宿 24%</span><span><i class="c3"></i>雪票 13%</span><span><i class="c4"></i>租借 11%</span><span><i class="c5"></i>交通 6%</span><span><i class="c6"></i>餐費 13%</span></div>
+  <div class="tbl"><table>
+    <tr><th>項目</th><th>算法</th><th class="r yen">日圓</th><th class="r">NT$</th></tr>
+    <tr><td>機票</td><td>台北⇄東京 來回（估計）</td><td class="r num yen">—</td><td class="r num">10,000–21,000</td></tr>
+    <tr><td>住宿</td><td>6 晚整間 ¥150,411 ÷ 2 人</td><td class="r num yen">75,206</td><td class="r num">15,793</td></tr>
+    <tr><td>雪票</td><td>Webket 1 日券 × 5 天（平日 3、週末 2；2 名セット～單人）</td><td class="r num yen">38,400–39,100</td><td class="r num">8,064–8,211</td></tr>
+    <tr><td>租借</td><td>板＋雪鞋，連租 5 天 ¥31,000～每天租 ¥7,000 × 5</td><td class="r num yen">31,000–35,000</td><td class="r num">6,510–7,350</td></tr>
+    <tr><td>成田⇄越後湯沢</td><td>Skyliner ¥2,580＋新幹線指定席 ¥6,900，× 2</td><td class="r num yen">18,960</td><td class="r num">3,982</td></tr>
+    <tr><td>路線巴士</td><td>越後湯沢⇄かぐら三俣 ¥400＋行李 ¥100，× 2</td><td class="r num yen">1,000</td><td class="r num">210</td></tr>
+    <tr><td>餐費</td><td>¥4,000–6,000 × 7 天（估計）</td><td class="r num yen">28,000–42,000</td><td class="r num">5,880–8,820</td></tr>
+    <tr class="total"><td>合計（含機票）</td><td></td><td class="r num yen">¥192,566–211,266＋機票</td><td class="r num">50,439–65,366</td></tr>
+    <tr><td>預算 NT$60,000</td><td colspan="3">低價時 <span class="badge b-ok">剩 9,561</span>；高價時 <span class="badge b-bad">超出 5,366</span></td></tr>
+  </table></div>
+  <ul class="fine">
+    <li><b>超出的主要是機票：</b>其他項目都在高價時，機票 NT$15,600 以下還是在預算內。</li>
+    <li><b>不含：</b>保險、雪衣褲租借（連租 5 天約 ¥26,000，建議自己帶）、安全帽、置物櫃、計程車。</li>
+    <li><b>住宿稅：</b>沒有找到湯沢町或新潟縣的宿泊稅；Booking.com 的價格標示「税・手数料込」。溫泉設施可能另收入湯稅，這次沒確認。</li>
+    <li>雪票、租借、巴士是かぐら官網 2026-27 價格；房價是 2026-12-08 在 Booking.com 查到的價格，機票和餐費是估的。合計用 costs.mjs 計算（每一列先四捨五入再加總）。</li>
+  </ul>
+</section>
+
+<section id="hotels">
+  <h2><span class="n">04</span>住宿比較</h2>
+  <p class="lead">1/28–2/3 連續 6 晚、兩人一間還訂得到的地方。越後湯沢站周邊這週很滿，價格也高（Booking.com 顯示 73% 的住宿已訂不到）。點表頭可以依價格、房間大小、到雪場時間、評分排序。灰色是每天要另外想辦法到越後湯沢站的。</p>
+  <p class="swipe small muted">← 表格可以左右滑動 →</p>
+  <div class="tbl wide"><table class="sortable">
+    <thead><tr><th data-sort="num">#</th><th data-sort="text">住宿</th><th class="r" data-sort="num">房間大小</th><th class="r" data-sort="num">6 晚（整間）</th><th class="r" data-sort="num">6 晚／人</th><th class="r" data-sort="num">全趟／人（含機票）</th><th data-sort="num">到みつまたステーション</th><th class="r" data-sort="num">評分</th><th>取消</th></tr></thead><tbody>
+    <tr class="top"><td>1</td><td><span class="hotel-name">Kagura Mitsumata Cottage</span> <span class="badge b-brand">推薦</span><div class="small muted">和室，共用衛浴</div><div class="book"><a href="https://www.booking.com/hotel/jp/kagura-mistumata-cottages-yuzawa-machi.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">15 m²</td><td class="r num">¥150,411</td><td class="r num">15,793</td><td class="r num"><b>50,439–65,366</b></td><td data-v="2">走 145 m，約 2 分</td><td class="r" data-v="8.2">8.2</td><td><span class="badge b-ok">12/29 前免費</span></td></tr>
+    <tr><td>2</td><td><span class="hotel-name">悠客山荘</span> <span class="badge b-ok">省錢</span><div class="small muted">雙人房，布團 3 組</div><div class="book"><a href="https://www.booking.com/hotel/jp/you-ke-shan-zhuang-tang-ze-ting.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num" data-v="">未確認</td><td class="r num">¥122,000</td><td class="r num">12,810</td><td class="r num"><b>47,456–62,383</b></td><td data-v="">直線約 240 m；步行路線未確認</td><td class="r" data-v="8.8">8.8</td><td><span class="badge b-bad">不可退款</span></td></tr>
+    <tr><td>3</td><td><span class="hotel-name">Kaido Yuzawa Track House</span><div class="small muted">經濟雙床，共用衛浴</div><div class="book"><a href="https://www.booking.com/hotel/jp/kaido-yuzawa-track-house.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num" data-v="">未確認</td><td class="r num">¥214,200</td><td class="r num">22,491</td><td class="r num">57,767–72,694</td><td data-v="20">走到越後湯沢站約 2 分＋巴士 18 分</td><td class="r" data-v="7.0">7.0</td><td><span class="badge b-mute">未確認</span></td></tr>
+    <tr><td>4</td><td><span class="hotel-name">Kaido Yuzawa Onsen Hostel</span><div class="small muted">三人房（含上下鋪）</div><div class="book"><a href="https://www.booking.com/hotel/jp/souqyue-hou-tang-ze.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num" data-v="">未確認</td><td class="r num">¥226,800</td><td class="r num">23,814</td><td class="r num">59,090–74,017</td><td data-v="">離車站 250 m（Booking.com）＋巴士 18 分</td><td class="r" data-v="7.3">7.3</td><td><span class="badge b-mute">未確認</span></td></tr>
+    <tr><td>5</td><td><span class="hotel-name">Yuzawa house2</span><div class="small muted">四人房，布團 4 組</div><div class="book"><a href="https://www.booking.com/hotel/jp/yuzawa-house2.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num" data-v="">未確認</td><td class="r num">¥229,536</td><td class="r num">24,101</td><td class="r num">59,377–74,304</td><td data-v="">離車站 400 m（Booking.com）＋巴士 18 分</td><td class="r" data-v="7.9">7.9</td><td><span class="badge b-mute">未確認</span></td></tr>
+    <tr><td>6</td><td><span class="hotel-name">湯沢粉雪の宿</span><div class="small muted">雙床，獨立衛浴</div><div class="book"><a href="https://www.booking.com/hotel/jp/tang-ze-fen-xue-nosu.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num" data-v="">未確認</td><td class="r num">¥240,000</td><td class="r num">25,200</td><td class="r num">60,476–75,403</td><td data-v="">離車站 150 m（Booking.com）＋巴士 18 分</td><td class="r" data-v="7.0">7.0</td><td><span class="badge b-mute">未確認</span></td></tr>
+    <tr><td>7</td><td><span class="hotel-name">リブマックスリゾート越後湯沢 ANNEX</span><div class="small muted">和美麗ツイン，含早</div><div class="book"><a href="https://www.livemax-resort.com/">官網</a>・<a href="https://www.booking.com/hotel/jp/ribumatukusurizototang-ze-wen-quan-anetukusu.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com</a></div></td><td class="r num">25 m²</td><td class="r num">¥466,992</td><td class="r num">49,034</td><td class="r num">84,310–99,237</td><td data-v="28">到車站走約 10 分（樂天）＋巴士 18 分</td><td class="r" data-v="7.64">3.82<br><span class="small muted">樂天／5</span></td><td><span class="badge b-mute">未確認</span></td></tr>
+    <tr class="off"><td>8</td><td><span class="hotel-name">あざみ亭（石打）</span><div class="small muted">雙床，衛浴共用</div><div class="book"><a href="https://travel.rakuten.co.jp/HOTEL/38965/38965.html">樂天</a>・<a href="https://www.booking.com/searchresults.html?ss=%E3%81%82%E3%81%96%E3%81%BF%E4%BA%AD&amp;checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Booking.com（搜尋）</a></div></td><td class="r num" data-v="">未確認</td><td class="r num">¥56,800</td><td class="r num">5,964</td><td class="r num" data-v="">未計算</td><td data-v="">越後湯沢站車程約 10 分（樂天），每天的交通未確認</td><td class="r" data-v="8.84">4.42<br><span class="small muted">樂天／5</span></td><td><span class="badge b-warn">14 天前起收費</span></td></tr>
+  </tbody></table></div>
+  <ul class="fine">
+    <li><b>房價</b>：2026-12-08 在 Booking.com（1–6）和樂天トラベル（7、8）查的 6 晚整間價格（兩人、含稅），只是查詢當下的價格，不是報價。Booking.com 有些是會員或特價，訂的時候以頁面為準。</li>
+    <li><b>評分</b>：Booking.com 滿分 10，樂天滿分 5；排序時把樂天分數乘 2。</li>
+    <li><b>步行</b>：用 OpenStreetMap 路網算的步行路線（每分鐘 80 m），下雪天請多抓幾分鐘。巴士 18 分是越後湯沢 8:40 → かぐら三俣 8:58 的急行。</li>
+    <li><b>全趟</b>：含機票和費用一節的其他項目。住越後湯沢的話，巴士改成每天來回 ¥800 × 5 天。あざみ亭在南魚沼市石打，每天要先到越後湯沢站，交通方式和費用沒算，所以沒有全趟價格。石打的スポーツプラザ白樺（樂天 ¥54,736）也一樣。</li>
+    <li><b>排序</b>：沒確認的數字排在最後。<b>訂房連結</b>：已經帶入日期和人數的 Booking.com 頁面；標「搜尋」的是 Booking.com 上搜尋名稱的結果，請確認是同一間。</li>
+  </ul>
+</section>
+
+<section id="sites">
+  <h2><span class="n">05</span>訂購網站一覽</h2>
+  <p class="lead">每一項要去哪裡訂、什麼時候訂。</p>
+  <div class="sites">
+    <div class="site"><div class="t">機票<span class="when">比價後，到航空公司官網訂</span></div><div class="links"><a href="https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20NRT%20on%202027-01-28%20through%202027-02-03">Google Flights</a>・<a href="https://www.skyscanner.com.tw/transport/flights/tpe/tyo/270128/270203/">Skyscanner</a></div></div>
+    <div class="site"><div class="t">住宿<span class="when"><b>現在就訂</b>，選可免費取消的方案</span></div><div class="links">推薦：<a href="https://www.booking.com/hotel/jp/kagura-mistumata-cottages-yuzawa-machi.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">Kagura Mitsumata Cottage（Booking.com）</a><br>省錢：<a href="https://www.booking.com/hotel/jp/you-ke-shan-zhuang-tang-ze-ting.html?checkin=2027-01-28&amp;checkout=2027-02-03&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0">悠客山荘（Booking.com）</a></div></div>
+    <div class="site"><div class="t">新幹線<span class="when">機票訂好後</span></div><div class="links"><a href="https://www.eki-net.com/">えきねっと</a>・<a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/">京成 Skyliner</a></div></div>
+    <div class="site"><div class="t">雪票<span class="when">使用日前一天 <b>23:00</b> 前；確定營業再買</span></div><div class="links"><a href="https://webket.jp/pc/ticket/index?fc=00137&amp;ac=0320">Webket 購票</a>・<a href="https://www.princehotels.co.jp/ski/kagura/winter/lift/">票價頁</a></div></div>
+    <div class="site"><div class="t">路線巴士<span class="when">不用預約</span></div><div class="links"><a href="https://www.princehotels.co.jp/ski/kagura/winter/access/pdf/bus_time01.pdf">時刻表 PDF</a>・<a href="https://www.princehotels.co.jp/ski/kagura/winter/access/">交通</a></div></div>
+    <div class="site"><div class="t">租借<span class="when">現場租</span></div><div class="links"><a href="https://www.princehotels.co.jp/ski/kagura/winter/info/">租借價目</a></div></div>
+    <div class="site"><div class="t">雪況、營業狀態<span class="when">出發前一週，以及每天早上</span></div><div class="links"><a href="https://www.princehotels.co.jp/ski/kagura/winter/">かぐら官網</a>・<a href="https://www.princehotels.co.jp/ski/kagura/informations/?tab=businesshours">營業時間與公告</a>・<a href="https://yennj12.js.org/SnowInfo/resort/kagura/">SnowInfo</a></div></div>
+  </div>
+</section>
+
+<section id="transport">
+  <h2><span class="n">06</span>交通細節</h2>
+
+  <div class="card">
+    <h3 style="margin-top:0">越後湯沢駅 ⇄ かぐら三俣（往苗場的路線巴士） <span class="badge b-ok">不用預約</span></h3>
+    <p class="small" style="margin:0 0 12px">越後湯沢站<b>東口</b>上車。大人 ¥400，大件行李、雪板每件 ¥100。急行在越後湯沢和みつまたステーション之間不停；普通車停國道 17 號上的「かぐら三俣スキー場」站牌，不開進停車場。下面是 2026/12/11–2027/3/22 的官網時刻表；1/28、2/3 是平日。</p>
+    <div class="tbl"><table>
+      <tr><th>去程：越後湯沢站前發（平日）</th><th class="r">急行</th><th class="r">普通</th><th class="r">急行</th><th class="r">急行</th><th class="r">普通</th><th class="r">普通</th><th class="r">普通</th><th class="r">普通（末班）</th></tr>
+      <tr><td>越後湯沢站前</td><td class="r num">7:40</td><td class="r num">8:20</td><td class="r num">8:40</td><td class="r num">9:15</td><td class="r num">13:10</td><td class="r num">15:30</td><td class="r num">17:15</td><td class="r num" style="color:var(--bad)"><b>18:40</b></td></tr>
+      <tr class="total"><td>かぐら三俣</td><td class="r num">8:00</td><td class="r num">8:38</td><td class="r num">8:58</td><td class="r num">9:33</td><td class="r num">13:28</td><td class="r num">15:48</td><td class="r num">17:33</td><td class="r num">18:58</td></tr>
+    </table></div>
+    <div class="tbl" style="margin-top:14px"><table>
+      <tr><th>回程：かぐら三俣發（平日）</th><th class="r">普通</th><th class="r">急行</th><th class="r">急行</th><th class="r">普通</th><th class="r">急行</th><th class="r">急行</th><th class="r">普通</th><th class="r">普通（末班）</th></tr>
+      <tr><td>かぐら三俣</td><td class="r num"><b>9:44</b></td><td class="r num">9:59</td><td class="r num">10:34</td><td class="r num">11:04</td><td class="r num">16:34</td><td class="r num">16:59</td><td class="r num">17:09</td><td class="r num" style="color:var(--bad)">19:56</td></tr>
+      <tr class="total"><td>越後湯沢站前</td><td class="r num">10:08</td><td class="r num">10:20</td><td class="r num">10:55</td><td class="r num">11:28</td><td class="r num">16:55</td><td class="r num">17:20</td><td class="r num">17:33</td><td class="r num">20:20</td></tr>
+    </table></div>
+    <p class="fine">只列這份行程會用到的班次，完整時刻表看官網 PDF。週末時刻表不同（例如週末早上還有 7:40 → 7:58 的急行），住越後湯沢的人請看 PDF 的「土・休日型」。</p>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h3 style="margin-top:0">成田 ⇄ 越後湯沢</h3>
+      <ul class="small">
+        <li>成田機場 → 京成 Skyliner → 上野，¥2,580。</li>
+        <li>上野（或東京）→ 上越新幹線 → 越後湯沢，指定席 ¥6,900（東京出發的價格）。</li>
+        <li>去程要趕 <b>18:40</b> 的末班巴士；錯過的話要搭計程車到三俣，<b>價格未確認</b>。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">雪場</h3>
+      <ul class="small">
+        <li>かぐら、みつまた、田代三個區域，一張かぐら雪票都能用。</li>
+        <li>預定營業 2026/12/2–2027/5/16，但 <b>12/7 起暫停營業</b>，恢復日期未定。</li>
+        <li>每天的纜車營業時間這次沒讀到，請看官網的營業時間頁。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="trust">
+  <h2><span class="n">07</span>可信度</h2>
+  <p class="lead">哪些是官網確定的，哪些是估計，出發前要再確認什麼。</p>
+  <div class="tbl"><table>
+    <tr><th>項目</th><th>可信度</th><th>說明</th></tr>
+    <tr><td>巴士時刻、車資</td><td><span class="badge b-ok">高</span></td><td>かぐら官網 2026-27 時刻表 PDF，2026-12-08 讀取</td></tr>
+    <tr><td>雪票、租借價格</td><td><span class="badge b-ok">高</span></td><td>Webket 和かぐら官網 2026-27，2026-12-08 讀取</td></tr>
+    <tr><td>雪場有沒有開</td><td><span class="badge b-bad">低</span></td><td>12/7 起暫停營業（官網 12/6 公告）；查詢當天模型積雪 0 cm（估計）。出發前看官網</td></tr>
+    <tr><td>步行時間</td><td><span class="badge b-warn">中</span></td><td>OpenStreetMap 路網估算；悠客山荘算出的路線不合理，沒採用</td></tr>
+    <tr><td>房價、空房</td><td><span class="badge b-warn">中</span>／<span class="badge b-bad">低</span></td><td>Booking.com、樂天 2026-12-08 的查詢結果，會變動</td></tr>
+    <tr><td>Skyliner、新幹線票價</td><td><span class="badge b-warn">中</span></td><td>京成、JR 東日本的票價；新幹線用東京出發的價格</td></tr>
+    <tr><td>機票</td><td><span class="badge b-bad">低</span></td><td>估計，沒有查到指定日期的報價</td></tr>
+    <tr><td>餐費</td><td><span class="badge b-bad">低</span></td><td>估計</td></tr>
+    <tr><td>住宿稅</td><td><span class="badge b-mute">未確認</span></td><td>沒找到湯沢町的宿泊稅；入湯稅沒確認</td></tr>
+    <tr><td>Cottage 的餐點、入住時間、放板子的地方</td><td><span class="badge b-mute">未確認</span></td><td>只有第三方網站和評論，訂房時問住宿</td></tr>
+    <tr><td>巴士能不能刷 IC 卡、計程車價格、纜車營業時間</td><td><span class="badge b-mute">未確認</span></td><td>官網這次沒讀到</td></tr>
+  </table></div>
+</section>
+
+<footer><b>出處</b><br>
+  かぐら官網：<a href="https://www.princehotels.co.jp/ski/kagura/informations/2026winter_close/">12/7 起暫停營業公告</a>、<a href="https://www.princehotels.co.jp/ski/kagura/winter/lift/">雪票</a>、<a href="https://www.princehotels.co.jp/ski/kagura/winter/info/">租借</a>、<a href="https://www.princehotels.co.jp/ski/kagura/winter/access/">交通</a>、<a href="https://www.princehotels.co.jp/ski/kagura/winter/access/pdf/bus_time01.pdf">巴士時刻表 PDF</a>、<a href="https://www.princehotels.co.jp/ski/kagura/winter/access/pdf/deguchi.pdf">越後湯沢站東口乘車處</a>。<a href="https://webket.jp/pc/ticket/index?fc=00137&amp;ac=0320">Webket かぐら</a>。<br>
+  住宿：Booking.com 越後湯沢、苗場搜尋結果與各住宿頁面，<a href="https://travel.rakuten.co.jp/">樂天トラベル</a>越後湯沢區域搜尋（2026-12-08）。交通：<a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/">京成 Skyliner</a>、<a href="https://www.eki-net.com/">えきねっと</a>。機票參考：<a href="https://www.ana.co.jp/plan-book/zh-tw/flights-from-taipei-to-tokyo">ANA 台北⇄東京</a>。步行：OpenStreetMap（routing.openstreetmap.de）。雪況：<a href="https://yennj12.js.org/SnowInfo/resort/kagura/">SnowInfo</a>（Open-Meteo 模型估計）。
+</footer>
+
+</main>
+
+<button class="fab" type="button" onclick="window.print()" id="print"></button>
+<dialog class="lb" id="lb"><img alt=""><p></p></dialog>
+
+<script>
+  // Words the script shows, by <html lang>. Add a language here if you need one.
+  const T = {
+    en: { done: (d, n) => `${d} / ${n} done`, dark: 'Dark', light: 'Light', print: 'Print / PDF',
+      countdown: (d, c) => `${d} days to go · checked on ${c}` },
+    'zh-TW': { done: (d, n) => `${d}／${n} 完成`, dark: '深色', light: '淺色', print: '列印／PDF',
+      countdown: (d, c) => `距出發 ${d} 天・資料查詢於 ${c}` },
+  }[document.documentElement.lang] ?? null;
+  const t = T ?? { done: (d, n) => `${d} / ${n}`, dark: 'Dark', light: 'Light', print: 'Print / PDF', countdown: (d, c) => `${d} days · ${c}` };
+  document.getElementById('print').textContent = t.print;
+
+  // Checklist: remember ticks in this browser, one list per plan file.
+  const KEY = `plan-checklist:${location.pathname}`;
+  const boxes = [...document.querySelectorAll('.todo input')];
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const update = () => {
+    const done = boxes.filter((b) => b.checked).length;
+    document.getElementById('prog-text').textContent = t.done(done, boxes.length);
+    document.getElementById('prog-bar').style.width = `${boxes.length ? (done / boxes.length) * 100 : 0}%`;
+  };
+  boxes.forEach((b) => {
+    b.checked = !!saved[b.id];
+    b.closest('.todo').classList.toggle('done', b.checked);
+    b.addEventListener('change', () => {
+      saved[b.id] = b.checked;
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      b.closest('.todo').classList.toggle('done', b.checked);
+      update();
+    });
+  });
+  update();
+
+  // Light / dark toggle.
+  const themeBtn = document.getElementById('theme');
+  const showTheme = () => {
+    const dark = document.documentElement.classList.contains('dark');
+    document.getElementById('theme-label').textContent = dark ? t.light : t.dark;
+    themeBtn.setAttribute('aria-pressed', dark);
+  };
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('plan-theme', dark ? 'dark' : 'light');
+    showTheme();
+  });
+  showTheme();
+
+  // Days to departure (Japan time).
+  const { start, checked } = document.body.dataset;
+  const days = Math.ceil((new Date(`${start}T00:00:00+09:00`) - new Date()) / 86400000);
+  if (days > 0) document.getElementById('countdown').textContent = t.countdown(days, checked);
+
+  // Click a map to enlarge it.
+  const lb = document.getElementById('lb');
+  document.querySelectorAll('.map img').forEach((img) => img.addEventListener('click', () => {
+    lb.querySelector('img').src = img.src;
+    lb.querySelector('p').textContent = img.closest('figure').querySelector('figcaption')?.textContent ?? '';
+    lb.showModal();
+  }));
+  lb.addEventListener('click', () => lb.close());
+
+  // Highlight the section in view.
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${e.target.id}`));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('#summary, main section').forEach((s) => io.observe(s));
+
+  // Sortable tables: click a header to sort, click again to reverse. A cell's data-v,
+  // if set, is what it sorts by; otherwise its first number. Empty values go last.
+  document.querySelectorAll('table.sortable').forEach((table) => {
+    const heads = [...table.tHead.rows[0].cells];
+    const value = (row, i) => {
+      const cell = row.cells[i];
+      const raw = cell.dataset.v ?? cell.textContent;
+      if (heads[i].dataset.sort === 'text') return raw.trim();
+      const n = raw.replace(/,/g, '').match(/\d+(\.\d+)?/);
+      return n ? Number(n[0]) : null;
+    };
+    heads.forEach((th, i) => {
+      if (!th.dataset.sort) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.append(...th.childNodes);
+      th.append(btn);
+      th.setAttribute('aria-sort', 'none');
+      btn.addEventListener('click', () => {
+        const dir = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+        heads.forEach((h) => h.dataset.sort && h.setAttribute('aria-sort', 'none'));
+        th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+        const rows = [...table.tBodies[0].rows].map((r, j) => ({ r, v: value(r, i), j }));
+        rows.sort((a, b) => (a.v === null) - (b.v === null)
+          || (a.v === null ? 0 : dir * (typeof a.v === 'string' ? a.v.localeCompare(b.v) : a.v - b.v))
+          || a.j - b.j);
+        table.tBodies[0].append(...rows.map((x) => x.r));
+      });
+    });
+  });
+
+  // Print with "What changed" open.
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => { d.dataset.was = d.open; d.open = true; }));
+  addEventListener('afterprint', () => document.querySelectorAll('details').forEach((d) => { d.open = d.dataset.was === 'true'; }));
+</script>
+</body>
+</html>

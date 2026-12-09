@@ -1,7 +1,15 @@
 {
  "id": "geihoku-kogen-osa",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Rest house",
+    "zhTW": "休息站"
+   },
+   "url": "https://www.youtube.com/watch?v=7zqiau7Nzu8"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://osaski.co.jp/access/",

@@ -1,7 +1,29 @@
 {
  "id": "hunter-mountain-shiobara",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Summit (Wall St.)",
+    "zhTW": "山頂（Wall St.）"
+   },
+   "url": "https://www.hunter.co.jp/winter/livecamera/"
+  },
+  {
+   "label": {
+    "en": "Base (Broadway)",
+    "zhTW": "山麓（Broadway）"
+   },
+   "url": "https://www.hunter.co.jp/winter/livecamera/"
+  },
+  {
+   "label": {
+    "en": "Kids Park",
+    "zhTW": "兒童樂園"
+   },
+   "url": "https://www.hunter.co.jp/winter/livecamera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.hunter.co.jp/winter/access/",
@@ -15,22 +37,73 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
     "label": {
-     "en": "1-day pass",
-     "zhTW": "一日券"
+     "en": "1-day pass (weekdays)",
+     "zhTW": "一日券（平日）"
     },
-    "adult": 6000
+    "adult": 6000,
+    "senior": 5500
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (holidays)",
+     "zhTW": "一日券（假日）"
+    },
+    "adult": 6500,
+    "child": 5500,
+    "senior": 6000
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (peak days)",
+     "zhTW": "一日券（特定日）"
+    },
+    "adult": 7500,
+    "child": 6000,
+    "senior": 6500
    },
    {
     "type": "hours",
     "label": {
-     "en": "4-hour pass",
-     "zhTW": "4小時券"
+     "en": "4-hour pass (weekdays)",
+     "zhTW": "4小時券（平日）"
     },
-    "adult": 5700
+    "adult": 5700,
+    "senior": 5200
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass (holidays)",
+     "zhTW": "4小時券（假日）"
+    },
+    "adult": 6200,
+    "child": 5200,
+    "senior": 5700
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass (peak days)",
+     "zhTW": "4小時券（特定日）"
+    },
+    "adult": 6700,
+    "child": 5700,
+    "senior": 6200
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "10-point ticket (can be shared)",
+     "zhTW": "10點券（可多人共用）"
+    },
+    "adult": 6000
    },
    {
     "type": "single",
@@ -41,11 +114,11 @@
     "adult": 700
    }
   ],
-  "source": "https://www.hunter.co.jp/winter/ticket/",
   "notes": {
-   "en": "Weekday prices; adult = junior-high age and up. Holiday price for a 1-day pass is 6,500 yen (child 5,500) and peak-day price 7,500 yen (child 6,000). Elementary pupils ski free on weekdays.",
-   "zhTW": "平日價格；大人為國中生以上。假日一日券6,500日圓（兒童5,500日圓），特定日7,500日圓（兒童6,000日圓）。平日小學生免費。"
-  }
+   "en": "Season 28 Nov 2026 - 5 May 2027; prices follow the day calendar on the page (New Year 26 Dec - 3 Jan). Adult = junior high to 59; child = age 4 to elementary school; senior = 60+. Elementary pupils ride free on weekdays; preschoolers always free. Points needed: gondola round trip 3, Hunter Quad 2, other lifts 1.",
+   "zhTW": "雪季2026/11/28～2027/5/5，依頁面上的日期月曆區分價格（年末年始12/26～1/3）。大人為國中生至59歲，兒童為4歲至小學生，長者為60歲以上。平日小學生免費；學齡前兒童全天免費。所需點數：纜車來回3點、Hunter Quad 2點、其他吊椅1點。"
+  },
+  "source": "https://www.hunter.co.jp/winter/ticket/"
  },
  "bus": {
   "routes": [

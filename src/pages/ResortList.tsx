@@ -6,6 +6,8 @@ import { ResortCard } from '../components/ResortCard';
 import { ResortMap } from '../components/ResortMap';
 import { filterViews, LIST_MODES, profileCounts, sortViews, statusCounts, townOptions, type Filters, type ResortView } from '../filters';
 import { displayName, t, type Lang } from '../i18n';
+import { resortHref } from '../router';
+import { suggestResorts } from '../search';
 import { lastChecked, openSummary } from '../stats';
 import { useMediaQuery } from '../useMediaQuery';
 
@@ -88,7 +90,23 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
 
   let cards;
   if (shown.length === 0) {
-    cards = <p class="empty">{t(lang, 'list.empty')}</p>;
+    const near = filters.q ? suggestResorts(views, filters.q, 3) : [];
+    cards = (
+      <div class="empty">
+        <p>{t(lang, 'list.empty')}</p>
+        {near.length > 0 && (
+          <p class="empty__near">
+            {t(lang, 'list.didYouMean')}{' '}
+            {near.map((v, i) => (
+              <span key={v.resort.id}>
+                {i > 0 && t(lang, 'list.or')}
+                <a href={resortHref(v.resort.id)}>{displayName(v.resort, lang).primary}</a>
+              </span>
+            ))}
+          </p>
+        )}
+      </div>
+    );
   } else if (weather.status === 'loading') {
     // Status and order depend on weather; hold the space until it arrives so cards don't jump.
     cards = (

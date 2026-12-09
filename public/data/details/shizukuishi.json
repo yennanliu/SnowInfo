@@ -1,7 +1,15 @@
 {
  "id": "shizukuishi",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Ropeway summit",
+    "zhTW": "纜車山頂"
+   },
+   "url": "https://www.princehotels.co.jp/ski/shizukuishi/livecamera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.princehotels.co.jp/ski/shizukuishi/winter/access/",
@@ -35,5 +43,53 @@
  "contact": {
   "phone": "019-693-1111",
   "source": "https://www.princehotels.co.jp/ski/shizukuishi/winter/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Shizukuishi Prince Hotel free shuttle",
+     "zhTW": "雫石王子大飯店免費接駁巴士"
+    },
+    "from": {
+     "en": "JR Morioka Station",
+     "zhTW": "JR盛岡站"
+    },
+    "to": {
+     "en": "Shizukuishi Prince Hotel",
+     "zhTW": "雫石王子大飯店"
+    },
+    "free": true,
+    "reservation": true,
+    "note": {
+     "en": "For hotel guests; book 3 days ahead; winter schedule Dec 18 2026 - Mar 28 2027",
+     "zhTW": "限飯店住客，需3天前預約；冬季班表2026/12/18至2027/3/28"
+    },
+    "url": "https://www.princehotels.co.jp/shizukuishi/access/"
+   },
+   {
+    "operator": {
+     "en": "Shizukuishi Prince Hotel free shuttle",
+     "zhTW": "雫石王子大飯店免費接駁巴士"
+    },
+    "from": {
+     "en": "JR Shizukuishi Station",
+     "zhTW": "JR雫石站"
+    },
+    "to": {
+     "en": "Shizukuishi Prince Hotel",
+     "zhTW": "雫石王子大飯店"
+    },
+    "free": true,
+    "reservation": true,
+    "note": {
+     "en": "For hotel guests; book 3 days ahead; winter schedule Dec 18 2026 - Mar 28 2027",
+     "zhTW": "限飯店住客，需3天前預約；冬季班表2026/12/18至2027/3/28"
+    },
+    "url": "https://www.princehotels.co.jp/shizukuishi/access/"
+   }
+  ],
+  "source": "https://www.princehotels.co.jp/ski/shizukuishi/winter/access/"
  }
 }

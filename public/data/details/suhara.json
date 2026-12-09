@@ -1,7 +1,15 @@
 {
  "id": "suhara",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://weathernews.jp/onebox/livecam/chubu/niigata/7CDDE907C5A8/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.suhara-ski.com/access.html",

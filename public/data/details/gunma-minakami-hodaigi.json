@@ -1,7 +1,36 @@
 {
  "id": "gunma-minakami-hodaigi",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Family slope 1",
+    "zhTW": "家庭雪道 1"
+   },
+   "url": "https://www.youtube.com/live/FNrVE0yzEpA"
+  },
+  {
+   "label": {
+    "en": "Family slope 2",
+    "zhTW": "家庭雪道 2"
+   },
+   "url": "https://www.youtube.com/live/GDPb7Iizh4s"
+  },
+  {
+   "label": {
+    "en": "No.2 pair lift",
+    "zhTW": "第2雙人吊椅"
+   },
+   "url": "https://www.youtube.com/live/8fCqY_QNJ0o"
+  },
+  {
+   "label": {
+    "en": "No.2 parking entrance",
+    "zhTW": "第2停車場入口"
+   },
+   "url": "https://www.youtube.com/live/QVt4Yb6W1ww"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://hodaigi.jp/access/",
@@ -11,16 +40,8 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
-   {
-    "type": "day",
-    "label": {
-     "en": "1-day pass (weekdays)",
-     "zhTW": "一日券（平日）"
-    },
-    "adult": 7100,
-    "child": 4400
-   },
    {
     "type": "day",
     "label": {
@@ -28,7 +49,18 @@
      "zhTW": "一日券（週末、假日、年末年初）"
     },
     "adult": 7400,
-    "child": 4700
+    "child": 4700,
+    "senior": 6800
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekdays)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 7100,
+    "child": 4400,
+    "senior": 6500
    },
    {
     "type": "hours",
@@ -37,13 +69,47 @@
      "zhTW": "5小時券"
     },
     "adult": 6900
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "10-hour pass (use any time in the season)",
+     "zhTW": "10小時券（雪季中任意時間使用）"
+    },
+    "adult": 12200
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "20-hour pass (use any time in the season)",
+     "zhTW": "20小時券（雪季中任意時間使用）"
+    },
+    "adult": 22500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 1100
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (from 1 Dec)",
+     "zhTW": "季票（12/1起）"
+    },
+    "adult": 70000,
+    "child": 23000,
+    "senior": 55000
    }
   ],
-  "source": "https://hodaigi.jp/lift-price/",
   "notes": {
-   "en": "Child = elementary pupils; junior/senior high 5,400 (weekdays) / 5,700 yen; seniors 55+ 6,500 / 6,800 yen; preschoolers free. The kids' land needs a separate 1,500 yen ticket.",
-   "zhTW": "兒童為小學生；國高中生平日5,400／假日5,700日圓；55歲以上6,500／6,800日圓；學齡前免費。兒童雪地樂園需另購1,500日圓入場券。"
-  }
+   "en": "Child = elementary pupils; junior/senior high 5,700 (weekend) / 5,400 yen (weekday); senior = 55+; preschoolers free. Opening week 12-18 Dec 2026: 1-day 4,500 / 3,000 yen and free parking. The kids' land needs a separate 1,500 yen ticket. One note on the page still says \"2025-26 season\" for IC tickets, but the events and opening dates are for 2026-27.",
+   "zhTW": "兒童為小學生；國高中生週末5,700日圓／平日5,400日圓；長者為55歲以上；學齡前免費。開幕週2026/12/12～12/18一日券大人4,500日圓／兒童3,000日圓且免費停車。兒童樂園需另購1,500日圓入場券。頁面中IC票券說明仍寫「2025-26雪季」，但活動及開幕日期均為2026-27雪季。"
+  },
+  "source": "https://hodaigi.jp/lift-price/"
  },
  "bus": {
   "routes": [

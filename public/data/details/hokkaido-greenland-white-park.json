@@ -1,6 +1,6 @@
 {
  "id": "hokkaido-greenland-white-park",
- "checkedAt": "2026-12-07",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -99,5 +99,51 @@
  "contact": {
   "phone": "0126-22-2121",
   "source": "https://h-greenland.com/ski/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus",
+     "zhTW": "北海道中央巴士"
+    },
+    "from": {
+     "en": "Iwamizawa Bus Terminal (by JR Iwamizawa Station)",
+     "zhTW": "岩見澤巴士總站（JR岩見澤站旁）"
+    },
+    "to": {
+     "en": "Greenland Ski Area",
+     "zhTW": "Greenland滑雪場"
+    },
+    "minutes": 15,
+    "note": {
+     "en": "Route 14, weekends, holidays and Dec 29-30; 7 a day",
+     "zhTW": "14號系統，週末、假日及12/29至12/30行駛；每日7班"
+    },
+    "url": "https://h-greenland.com/ski/?page_id=6701"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus",
+     "zhTW": "北海道中央巴士"
+    },
+    "from": {
+     "en": "Iwamizawa Bus Terminal (by JR Iwamizawa Station)",
+     "zhTW": "岩見澤巴士總站（JR岩見澤站旁）"
+    },
+    "to": {
+     "en": "Sukijo-guchi (ski area entrance)",
+     "zhTW": "滑雪場口站"
+    },
+    "minutes": 14,
+    "adult": 250,
+    "note": {
+     "en": "Route 13 (Iwamizawa Koen line), weekdays; 7 a day",
+     "zhTW": "13號系統（岩見澤公園線），平日行駛；每日7班"
+    },
+    "url": "https://h-greenland.com/ski/?page_id=6701"
+   }
+  ],
+  "source": "https://h-greenland.com/ski/?page_id=6701"
  }
 }

@@ -1,7 +1,15 @@
 {
  "id": "madarao",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "From the Information Center",
+    "zhTW": "從服務中心"
+   },
+   "url": "https://www.madarao.jp/ski/live-camera"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.madarao.jp/ski/access",
@@ -60,5 +68,91 @@
   "phone": "0269-64-3214",
   "form": "https://www.madarao.jp/contact/",
   "source": "https://www.madarao.jp/contact/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "source": "https://www.madarao.jp/ski/access",
+  "routes": [
+   {
+    "operator": {
+     "en": "Community bus, Madarao Line",
+     "zhTW": "社區巴士 斑尾線"
+    },
+    "from": {
+     "en": "Iiyama Station (Chikumagawa exit, stop 1)",
+     "zhTW": "飯山站（千曲川口1號乘車處）"
+    },
+    "to": {
+     "en": "Madarao Kogen Hotel",
+     "zhTW": "斑尾高原飯店"
+    },
+    "adult": 500,
+    "note": {
+     "en": "Dec 12 2026 – Mar 31 2027; children half price",
+     "zhTW": "2026/12/12至2027/3/31；兒童半價"
+    },
+    "url": "https://www.madarao.jp/system/wp-content/uploads/2026/12/JP2026-27_to_madarao.pdf"
+   },
+   {
+    "operator": {
+     "en": "Express bus, Madarao Line",
+     "zhTW": "急行巴士 斑尾線"
+    },
+    "from": {
+     "en": "Iiyama Station (Chikumagawa exit, stop 1)",
+     "zhTW": "飯山站（千曲川口1號乘車處）"
+    },
+    "to": {
+     "en": "Madarao Kogen Hotel",
+     "zhTW": "斑尾高原飯店"
+    },
+    "adult": 800,
+    "note": {
+     "en": "Dec 12 2026 – Mar 28 2027; children half price",
+     "zhTW": "2026/12/12至2027/3/28；兒童半價"
+    },
+    "url": "https://www.madarao.jp/system/wp-content/uploads/2026/12/JP2026-27_to_madarao.pdf"
+   },
+   {
+    "operator": {
+     "en": "Express bus, Madarao Kogen–Tangram Line",
+     "zhTW": "急行巴士 斑尾高原・Tangram線"
+    },
+    "from": {
+     "en": "Iiyama Station (Chikumagawa exit, stop 1)",
+     "zhTW": "飯山站（千曲川口1號乘車處）"
+    },
+    "to": {
+     "en": "Madarao Kogen Hotel / Tangram Madarao",
+     "zhTW": "斑尾高原飯店／Tangram斑尾"
+    },
+    "adult": 800,
+    "note": {
+     "en": "Dec 19 2026 – Mar 31 2027; children half price; Madarao–Tangram ¥500",
+     "zhTW": "2026/12/19至2027/3/31；兒童半價；斑尾至Tangram 500日圓"
+    },
+    "url": "https://www.madarao.jp/system/wp-content/uploads/2026/12/JP2026-27_to_madarao.pdf"
+   },
+   {
+    "operator": {
+     "en": "NOTOMA Bus (express)",
+     "zhTW": "NOTOMA巴士（急行）"
+    },
+    "from": {
+     "en": "Nozawa Onsen (via Iiyama Station)",
+     "zhTW": "野澤溫泉（經飯山站）"
+    },
+    "to": {
+     "en": "Madarao Kogen",
+     "zhTW": "斑尾高原"
+    },
+    "adult": 1400,
+    "note": {
+     "en": "Nozawa leg Dec 26 2026 – Mar 7 2027; Iiyama–Madarao ¥800 (Dec 12–Mar 28); children half price",
+     "zhTW": "野澤段2026/12/26至2027/3/7；飯山至斑尾800日圓（12/12至3/28）；兒童半價"
+    },
+    "url": "http://www.no-to-ma-bus.com/"
+   }
+  ]
  }
 }

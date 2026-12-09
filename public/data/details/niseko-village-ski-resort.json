@@ -1,7 +1,15 @@
 {
  "id": "niseko-village-ski-resort",
- "checkedAt": "2026-12-07",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Gondola base, Upper Village gondola and more",
+    "zhTW": "纜車山麓站、Upper Village纜車等"
+   },
+   "url": "https://www.niseko-village.com/ja/nisekovillage/webcam/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.niseko-village.com/ja/nisekovillage/access/",

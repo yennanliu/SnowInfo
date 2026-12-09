@@ -1,6 +1,6 @@
 {
  "id": "taira",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -15,6 +15,7 @@
   }
  },
  "tickets": {
+  "season": "2024-25",
   "rows": [
    {
     "type": "day",

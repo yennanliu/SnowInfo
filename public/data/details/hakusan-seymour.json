@@ -1,6 +1,6 @@
 {
  "id": "hakusan-seymour",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -15,6 +15,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -63,5 +64,32 @@
   "email": "info@sam-hakusan.com",
   "form": "https://www.sam-hakusan.com/seymour/contactus/",
   "source": "https://www.sam-hakusan.com/seymour/contactus/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Hokuriku Railroad (Hokutetsu)",
+     "zhTW": "北陸鐵道（北鐵巴士）"
+    },
+    "from": {
+     "en": "Kanazawa Station",
+     "zhTW": "金澤站"
+    },
+    "to": {
+     "en": "Hakusan Seymour Ski Area",
+     "zhTW": "白山Seymour滑雪場"
+    },
+    "adult": 1250,
+    "child": 630,
+    "note": {
+     "en": "Direct ski bus on set dates only, Dec 26 2026 - Mar 14 2027 (mostly weekends); bus + lift packages 6,400 yen",
+     "zhTW": "滑雪直達巴士，僅指定日期運行，2026/12/26至2027/3/14（多為週末）；巴士＋一日券套票6,400日圓"
+    },
+    "url": "https://www.sam-hakusan.com/seymour/bus/"
+   }
+  ],
+  "source": "https://www.sam-hakusan.com/seymour/access/"
  }
 }

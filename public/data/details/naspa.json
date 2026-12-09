@@ -1,27 +1,19 @@
 {
  "id": "naspa",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
     "label": {
-     "en": "1-day pass",
-     "zhTW": "一日券"
+     "en": "1-day pass (8:30-17:00)",
+     "zhTW": "一日券（8:30-17:00）"
     },
     "adult": 7000,
     "child": 4800
-   },
-   {
-    "type": "hours",
-    "label": {
-     "en": "5-hour pass",
-     "zhTW": "5小時券"
-    },
-    "adult": 5800,
-    "child": 3800
    },
    {
     "type": "other",
@@ -33,6 +25,15 @@
     "child": 7300
    },
    {
+    "type": "hours",
+    "label": {
+     "en": "5-hour pass",
+     "zhTW": "5小時券"
+    },
+    "adult": 5800,
+    "child": 3800
+   },
+   {
     "type": "night",
     "label": {
      "en": "Night First Track (18:00-19:30)",
@@ -40,13 +41,32 @@
     },
     "adult": 2000,
     "child": 2000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 700,
+    "child": 700
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Full season pass",
+     "zhTW": "全季季票"
+    },
+    "adult": 55000,
+    "child": 40000,
+    "senior": 48000
    }
   ],
-  "source": "https://www.naspa.co.jp/ski/lift/",
   "notes": {
-   "en": "Adult = junior-high and over; child = elementary and under. Free lifts for NASPA New Otani hotel guests.",
-   "zhTW": "大人為國中生以上，兒童為小學生以下。NASPA New Otani住宿旅客纜椅免費。"
-  }
+   "en": "Day-ticket table has no year, but its discount notes give 2026-27 dates (town-resident pass 24 Dec 2026 - 22 Mar 2027; spring 1-day 5,000 / 3,300 yen from 23 to 28 Mar 2027; NASPA Day Wednesdays 13 Jan - 17 Mar 2027 at 4,500 yen). Adult = junior high and over; child = elementary and under; season-pass senior = 60+. NASPA New Otani hotel guests ride free.",
+   "zhTW": "一日票價格表未標年份，但折扣說明列出2026-27雪季日期（町民優惠2026/12/24～2027/3/22；春季一日券2027/3/23～3/28大人5,000日圓／兒童3,300日圓；NASPA Day為2027/1/13～3/17每週三，4,500日圓）。大人為國中生以上，兒童為小學生以下；季票長者為60歲以上。NASPA New Otani住宿旅客吊椅免費。"
+  },
+  "source": "https://www.naspa.co.jp/ski/lift/"
  },
  "bus": {
   "routes": [

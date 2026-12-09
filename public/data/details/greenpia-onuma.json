@@ -1,6 +1,6 @@
 {
  "id": "greenpia-onuma",
- "checkedAt": "2026-12-07",
+ "checkedAt": "2026-12-09",
  "liveCams": [
   {
    "label": {
@@ -89,13 +89,13 @@
   }
  },
  "tickets": {
-  "season": "2025-26",
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
     "label": {
-     "en": "1-day pass",
-     "zhTW": "一日券"
+     "en": "1-day pass (no night skiing)",
+     "zhTW": "一日券（不含夜間滑雪）"
     },
     "adult": 5500,
     "child": 2500,
@@ -104,8 +104,8 @@
    {
     "type": "hours",
     "label": {
-     "en": "4-hour pass",
-     "zhTW": "4小時券"
+     "en": "4-hour pass (night OK)",
+     "zhTW": "4小時券（可用於夜間）"
     },
     "adult": 4700,
     "child": 2300,
@@ -114,8 +114,8 @@
    {
     "type": "hours",
     "label": {
-     "en": "2-hour pass",
-     "zhTW": "2小時券"
+     "en": "2-hour pass (night OK)",
+     "zhTW": "2小時券（可用於夜間）"
     },
     "adult": 3700,
     "child": 1900,
@@ -124,8 +124,8 @@
    {
     "type": "night",
     "label": {
-     "en": "Night pass",
-     "zhTW": "夜間券"
+     "en": "Night pass (17:00-20:45)",
+     "zhTW": "夜間券（17:00～20:45）"
     },
     "adult": 2000,
     "child": 800,
@@ -142,21 +142,21 @@
     "senior": 350
    },
    {
-    "type": "season",
+    "type": "other",
     "label": {
-     "en": "Season pass",
-     "zhTW": "季票"
+     "en": "11-ride ticket",
+     "zhTW": "11次回數券"
     },
-    "adult": 38000,
-    "child": 29000,
-    "senior": 33000
+    "adult": 4500,
+    "child": 3000,
+    "senior": 3500
    }
   ],
-  "source": "https://www.gp-onuma.com/ski/ski_lift/",
   "notes": {
-   "en": "Day-visitor prices; hotel guests get 10% off. Child = elementary school; senior = 60+ (junior high to university students pay the senior price). Preschoolers free. Night skiing on weekends only. Season year not stated on the price page.",
-   "zhTW": "為當日來回價格，住宿旅客享9折。兒童為小學生；長者為60歲以上（國中至大學生同長者價）。學齡前兒童免費。夜間滑雪僅限週末。價格頁未標示適用季度。"
-  }
+   "en": "Day-visitor prices from the 2026-27 brochure (season Dec 25, 2026 - Mar 7, 2027); hotel guests pay less (day pass 4,950 / 2,250 / 4,050). Child = elementary school; the 'senior' price is for seniors 60+ and for junior high to university students. Preschoolers free. Night skiing Fri and Sat, Jan 8 - Mar 6. From Jan 12 the 1-day, 4-hour, 2-hour and night passes are half price on service days (seniors every weekday, men Tue, women Wed, elementary pupils Sat; not on public holidays). Lift tickets half price on opening day. Season pass (from the lift ticket page https://www.gp-onuma.com/ski/ski_lift/, season not named there): 38,000 / 29,000 / 33,000 yen list price, 5-20% off when bought Aug-Nov.",
+   "zhTW": "以下為2026-27季簡介中的當日來訪價格（雪季2026年12月25日～2027年3月7日）；住宿旅客較便宜（一日券4,950／2,250／4,050日圓）。兒童為小學生；「長者」價格適用60歲以上及國中至大學生。學齡前兒童免費。夜間滑雪1月8日～3月6日每週五、六。1月12日起服務日一日券、4小時券、2小時券、夜間券半價（長者平日每天、男性週二、女性週三、小學生週六；國定假日除外）。開幕日纜車票半價。季票（取自纜車票頁面 https://www.gp-onuma.com/ski/ski_lift/ ，該頁未註明雪季）：定價38,000／29,000／33,000日圓，8～11月購買享5～20%折扣。"
+  },
+  "source": "https://www.gp-onuma.com/wp/wp-content/themes/gp-onuma_ver2/img/ski/pamphlet2026-2027.pdf"
  },
  "bus": {
   "routes": [

@@ -1,7 +1,15 @@
 {
  "id": "ojiro",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slope live camera",
+    "zhTW": "雪場即時攝影機"
+   },
+   "url": "https://www.ojiro.or.jp/condition/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.ojiro.or.jp/access/",
@@ -68,5 +76,30 @@
   "phone": "0796-97-2717",
   "form": "https://www.ojiro.or.jp/contact/",
   "source": "https://www.ojiro.or.jp/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Zentan Bus",
+     "zhTW": "全但巴士"
+    },
+    "from": {
+     "en": "JR Yoka Station",
+     "zhTW": "JR八鹿站"
+    },
+    "to": {
+     "en": "Ojiro Ski Resort",
+     "zhTW": "小代滑雪場"
+    },
+    "minutes": 60,
+    "note": {
+     "en": "Route bus, about 60 min; ask Zentan Bus Yoka office for times",
+     "zhTW": "路線巴士，約60分鐘；時刻請洽全但巴士八鹿營業所"
+    },
+    "url": "https://www.ojiro.or.jp/access/"
+   }
+  ],
+  "source": "https://www.ojiro.or.jp/access/"
  }
 }

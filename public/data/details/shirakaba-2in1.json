@@ -1,7 +1,15 @@
 {
  "id": "shirakaba-2in1",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Pleasure course upper and lower (plus Shirakaba Kogen Kokusai)",
+    "zhTW": "Pleasure雪道上段及下段（另有白樺高原國際）"
+   },
+   "url": "https://whitebirch.co.jp/winter-season/live-camera/"
+  }
+ ],
  "courses": [],
  "tickets": {
   "rows": [
@@ -43,5 +51,52 @@
  "contact": {
   "phone": "0267-55-6868",
   "source": "https://whitebirch.co.jp/winter-season/shirakaba2in1/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Alpico Kotsu",
+     "zhTW": "Alpico交通"
+    },
+    "from": {
+     "en": "JR Chino Station (west exit, stop 3)",
+     "zhTW": "JR茅野站（西口3號乘車處）"
+    },
+    "to": {
+     "en": "Higashi-Shirakabako",
+     "zhTW": "東白樺湖站"
+    },
+    "minutes": 42,
+    "adult": 2000,
+    "child": 1000,
+    "note": {
+     "en": "Shirakabako-Kurumayama line, 4 a day (2 on weekends/holidays only), Oct 26 2026 - Apr 30 2027; change to the ski-area shuttle at Lakeside Plaza",
+     "zhTW": "白樺湖・車山高原線，每日4班（其中2班僅週末假日），2026/10/26至2027/4/30；於Lakeside Plaza轉乘滑雪場接駁巴士"
+    },
+    "url": "https://www.alpico.co.jp/traffic/local/chino/shirakabako/"
+   },
+   {
+    "operator": {
+     "en": "Shirakaba Kogen Co. (ski-area shuttle)",
+     "zhTW": "白樺高原株式會社（滑雪場循環巴士）"
+    },
+    "from": {
+     "en": "Shirakabako Lakeside Plaza",
+     "zhTW": "白樺湖Lakeside Plaza"
+    },
+    "to": {
+     "en": "Shirakaba 2in1 (Core House / Lumiere)",
+     "zhTW": "白樺2in1（Core House／Lumiere）"
+    },
+    "note": {
+     "en": "Free with the Shirakaba Kogen Kokusai/2in1 day ticket; otherwise day pass ¥1,000 (13+) / ¥500 (3-12); daily Dec 19 2026 - Mar 28 2027",
+     "zhTW": "持白樺高原國際／2in1共通一日券免費；否則一日乘車券13歲以上1,000日圓、3至12歲500日圓；2026/12/19至2027/3/28每日行駛"
+    },
+    "url": "https://whitebirch.co.jp/winter-season/menu-winter/"
+   }
+  ],
+  "source": "https://whitebirch.co.jp/winter-season/menu-winter/"
  }
 }

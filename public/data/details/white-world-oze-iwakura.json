@@ -1,7 +1,36 @@
 {
  "id": "white-world-oze-iwakura",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Gondola base station",
+    "zhTW": "纜車山麓站"
+   },
+   "url": "https://www.youtube.com/watch?v=bB5w9bVNA9s"
+  },
+  {
+   "label": {
+    "en": "Gondola summit station",
+    "zhTW": "纜車山頂站"
+   },
+   "url": "https://www.youtube.com/watch?v=TDTe8m3Z1MY"
+  },
+  {
+   "label": {
+    "en": "Kokutai Joshizawa, Riesen, Expert courses",
+    "zhTW": "國體女子澤・Riesen・Expert雪道"
+   },
+   "url": "https://www.youtube.com/watch?v=Isvsz0lBjrk"
+  },
+  {
+   "label": {
+    "en": "Romance, Champion A courses",
+    "zhTW": "Romance・Champion A雪道"
+   },
+   "url": "https://www.youtube.com/watch?v=FXvg0fHpwic"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.oze-iwakura.co.jp/ski/access/",

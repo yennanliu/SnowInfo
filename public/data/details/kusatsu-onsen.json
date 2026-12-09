@@ -1,7 +1,22 @@
 {
  "id": "kusatsu-onsen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Tenguyama slope base",
+    "zhTW": "天狗山雪場山麓"
+   },
+   "url": "https://www.932-onsen.com/common/live/"
+  },
+  {
+   "label": {
+    "en": "Tenguyama slope summit",
+    "zhTW": "天狗山雪場山頂"
+   },
+   "url": "https://www.932-onsen.com/common/live/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.932-onsen.com/common/access/",
@@ -51,5 +66,50 @@
   "phone": "0279-88-8111",
   "form": "https://www.932-onsen.com/common/info/contact/",
   "source": "https://www.932-onsen.com/winter/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kusatsu Onsen Ski Resort",
+     "zhTW": "草津溫泉滑雪場"
+    },
+    "from": {
+     "en": "Kusatsu Onsen Bus Terminal",
+     "zhTW": "草津溫泉巴士總站"
+    },
+    "to": {
+     "en": "Kusatsu Onsen Ski Resort",
+     "zhTW": "草津溫泉滑雪場"
+    },
+    "free": true,
+    "note": {
+     "en": "Free shuttle between the onsen town and the ski area; winter times not published on the site",
+     "zhTW": "溫泉街與滑雪場間的免費接駁巴士；官網未公布冬季時刻"
+    },
+    "url": "https://www.932-onsen.com/common/access/"
+   },
+   {
+    "operator": {
+     "en": "JR Bus Kanto",
+     "zhTW": "JR巴士關東"
+    },
+    "from": {
+     "en": "Naganohara-Kusatsuguchi Station",
+     "zhTW": "長野原草津口站"
+    },
+    "to": {
+     "en": "Kusatsu Onsen",
+     "zhTW": "草津溫泉"
+    },
+    "minutes": 25,
+    "note": {
+     "en": "Route bus, about 15 a day; then the free shuttle to the ski area",
+     "zhTW": "路線巴士，每日約15班；再轉乘免費接駁巴士至滑雪場"
+    },
+    "url": "https://www.jrbuskanto.co.jp/bus_etc/cntimep01.cfm?pa=1&pb=1&pc=j0450121&pd=0&st=1"
+   }
+  ],
+  "source": "https://www.932-onsen.com/common/access/"
  }
 }

@@ -1,7 +1,29 @@
 {
  "id": "naeba",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Hotel front",
+    "zhTW": "飯店前"
+   },
+   "url": "https://skiday.app/qNZn0zI8wvmOV2CZ3OFY/869223047442742/embed"
+  },
+  {
+   "label": {
+    "en": "Daishamen slope",
+    "zhTW": "大斜面雪道"
+   },
+   "url": "https://skiday.app/qNZn0zI8wvmOV2CZ3OFY/869223047452949/embed"
+  },
+  {
+   "label": {
+    "en": "Takenoko-daira slope",
+    "zhTW": "筍平雪道"
+   },
+   "url": "https://skiday.app/qNZn0zI8wvmOV2CZ3OFY/869223047446750/embed"
+  }
+ ],
  "courses": [],
  "tickets": {
   "rows": [
@@ -48,5 +70,96 @@
  "contact": {
   "phone": "025-789-4117",
   "source": "https://www.princehotels.co.jp/ski/naeba/winter/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Naeba Prince Hotel (Minami Echigo Kanko Bus)",
+     "zhTW": "苗場王子大飯店（南越後觀光巴士）"
+    },
+    "from": {
+     "en": "Echigo-Yuzawa Station (east exit)",
+     "zhTW": "越後湯澤站（東口）"
+    },
+    "to": {
+     "en": "Naeba Prince Hotel",
+     "zhTW": "苗場王子大飯店"
+    },
+    "minutes": 40,
+    "free": true,
+    "reservation": true,
+    "note": {
+     "en": "Hotel guests only, 9 a day, Dec 12 2026 – Apr 4 2027; book online 1 month to 2 days before",
+     "zhTW": "限住宿旅客，每日9班，2026/12/12至2027/4/4；需於1個月前至2天前網路預約"
+    },
+    "url": "https://www.princehotels.co.jp/naeba/informations/hotelguestbus_winter"
+   },
+   {
+    "operator": {
+     "en": "Goryo Bus",
+     "zhTW": "五稜巴士"
+    },
+    "from": {
+     "en": "Narita Airport",
+     "zhTW": "成田機場"
+    },
+    "to": {
+     "en": "Naeba Prince Hotel",
+     "zhTW": "苗場王子大飯店"
+    },
+    "adult": 8000,
+    "child": 4000,
+    "reservation": true,
+    "note": {
+     "en": "Highway bus, Dec 12 2026 – Mar 22 2027; walk-ons only if seats are free",
+     "zhTW": "高速巴士，2026/12/12至2027/3/22；有空位才可不預約搭乘"
+    },
+    "url": "https://www.goryobus.co.jp/naeba.php"
+   },
+   {
+    "operator": {
+     "en": "Naeba White Snow Shuttle",
+     "zhTW": "苗場White Snow接駁巴士"
+    },
+    "from": {
+     "en": "Sunshine City Prince Hotel (Ikebukuro)",
+     "zhTW": "池袋太陽城王子大飯店"
+    },
+    "to": {
+     "en": "Naeba Prince Hotel",
+     "zhTW": "苗場王子大飯店"
+    },
+    "reservation": true,
+    "note": {
+     "en": "Via Sarugakyo Onsen, Dec 19 2026 – Mar 22 2027; book online in advance",
+     "zhTW": "經猿之京溫泉，2026/12/19至2027/3/22；需事先網路預約"
+    },
+    "url": "https://www.princehotels.co.jp/naeba/access/"
+   },
+   {
+    "operator": {
+     "en": "JAMJAM Liner",
+     "zhTW": "JAMJAM Liner"
+    },
+    "from": {
+     "en": "Haneda Airport Terminal 3",
+     "zhTW": "羽田機場第3航廈"
+    },
+    "to": {
+     "en": "Naeba Prince Hotel",
+     "zhTW": "苗場王子大飯店"
+    },
+    "minutes": 240,
+    "fareType": "package",
+    "note": {
+     "en": "JAMJAM Tour package, 1 a day (08:00), Dec 18 2026 – Mar 25 2027; price not yet published",
+     "zhTW": "JAMJAM Tour旅遊套裝，每日1班（08:00），2026/12/18至2027/3/25；價格尚未公布"
+    },
+    "url": "https://spur.jamjamliner.jp/jp/"
+   }
+  ],
+  "source": "https://www.princehotels.co.jp/naeba/access/"
  }
 }

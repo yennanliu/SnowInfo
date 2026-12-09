@@ -1,7 +1,15 @@
 {
  "id": "up-kannabe",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://kannabe.co.jp/live_camera"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://kannabe.co.jp/access",
@@ -11,6 +19,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -59,13 +68,37 @@
   ],
   "source": "https://kannabe.co.jp/charge",
   "notes": {
-   "en": "Adult = high school age and over; child = age 3 to junior high school. Weekday discounts with the resort's LINE account (1-day 4,500 / 3,000 yen). The price page does not label the season, but its calendars are for 2026-27.",
-   "zhTW": "大人為高中生以上；兒童為3歲至國中生。加入雪場LINE好友平日有折扣（一日券4,500／3,000日圓）。票價頁未標示雪季，但所附日曆為2026-27季。"
+   "en": "Adult = high school age and over; child = age 3 to junior high school. Weekday discounts with the resort's LINE account (1-day 4,500 / 3,000 yen).",
+   "zhTW": "大人為高中生以上；兒童為3歲至國中生。加入雪場LINE好友平日有折扣（一日券4,500／3,000日圓）。"
   }
  },
  "contact": {
   "phone": "0796-45-1545",
   "form": "https://kannabe.co.jp/contact",
   "source": "https://kannabe.co.jp/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Zentan Bus",
+     "zhTW": "全但巴士"
+    },
+    "from": {
+     "en": "JR Ebara Station",
+     "zhTW": "JR江原站"
+    },
+    "to": {
+     "en": "Kannabe Onsen Yutorogi-mae",
+     "zhTW": "神鍋溫泉Yutorogi前"
+    },
+    "note": {
+     "en": "Kannabe Kogen Line, about 25-35 min; 5-min walk to the resort's rental",
+     "zhTW": "神鍋高原線，約25-35分鐘；下車步行5分鐘到租借處"
+    },
+    "url": "https://kannabe.co.jp/access"
+   }
+  ],
+  "source": "https://kannabe.co.jp/access"
  }
 }

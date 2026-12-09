@@ -1,9 +1,18 @@
 {
  "id": "kita-nikko-takahata",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://www.takahata-ski.net/"
+  }
+ ],
  "courses": [],
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -12,16 +21,8 @@
      "zhTW": "一日券"
     },
     "adult": 5300,
-    "child": 3000
-   },
-   {
-    "type": "hours",
-    "label": {
-     "en": "4-hour pass",
-     "zhTW": "4小時券"
-    },
-    "adult": 4800,
-    "child": 2600
+    "child": 3000,
+    "senior": 4800
    },
    {
     "type": "other",
@@ -30,7 +31,18 @@
      "zhTW": "二日券"
     },
     "adult": 9500,
-    "child": 5500
+    "child": 5500,
+    "senior": 8500
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour pass",
+     "zhTW": "4小時券"
+    },
+    "adult": 4800,
+    "child": 2600,
+    "senior": 4300
    },
    {
     "type": "single",
@@ -39,13 +51,23 @@
      "zhTW": "單次券"
     },
     "adult": 600
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 30000,
+    "child": 20000,
+    "senior": 30000
    }
   ],
-  "source": "https://www.takahata-ski.net/lift/",
   "notes": {
-   "en": "Child = elementary school pupils; junior-high and high-school students pay 3,500 yen for a 1-day pass, seniors (60+) 4,800 yen. Preschoolers ski free. Closed Wednesdays and Thursdays from 13 January and on 23-24 December (open 11 February).",
-   "zhTW": "兒童為小學生；國高中生一日券3,500日圓，60歲以上長者4,800日圓。學齡前兒童免費。12月23、24日及1月13日起的週三、週四休館（2月11日照常營業）。"
-  }
+   "en": "No year on the table, but the closing days listed (Wed/Thu 23-24 Dec, open on Thu 11 Feb) match 2026-27, and the page offers the 2026-27 season pass. Child = elementary pupils; junior/senior high 1-day 3,500 yen; senior = 60+; preschoolers free. Lifts 8:30-16:00; closed Wed and Thu from 13 Jan except holidays. Early-bird season pass (1 Oct - 30 Nov) 20,000 / 10,000 yen.",
+   "zhTW": "價格表未標年份，但所列休業日（12/23、12/24為週三、週四，2/11週四照常營業）符合2026-27雪季，頁面也販售2026-27季票。兒童為小學生；國高中生一日券3,500日圓；長者為60歲以上；學齡前免費。吊椅8:30-16:00；1/13起每週三、四休息（假日除外）。早鳥季票（10/1～11/30）大人20,000日圓／兒童10,000日圓。"
+  },
+  "source": "https://www.takahata-ski.net/lift/"
  },
  "contact": {
   "phone": "0241-76-2231",

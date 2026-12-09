@@ -1,7 +1,15 @@
 {
  "id": "grandeco",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Summit",
+    "zhTW": "山頂"
+   },
+   "url": "https://grandecoresort.co.jp/snow/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://grandecoresort.co.jp/snow/access/",
@@ -11,6 +19,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",

@@ -1,6 +1,6 @@
 {
  "id": "norn-minakami",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -15,6 +15,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -23,7 +24,8 @@
      "zhTW": "一日券"
     },
     "adult": 6300,
-    "child": 4000
+    "child": 4000,
+    "senior": 5300
    },
    {
     "type": "hours",
@@ -32,7 +34,18 @@
      "zhTW": "4小時券"
     },
     "adult": 5800,
-    "child": 3600
+    "child": 3600,
+    "senior": 4900
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Early morning pass (weekends, 7:00-10:00)",
+     "zhTW": "早場券（週末7:00-10:00）"
+    },
+    "adult": 3800,
+    "child": 2300,
+    "senior": 3300
    },
    {
     "type": "half",
@@ -41,7 +54,8 @@
      "zhTW": "黃昏券（13:00-20:00）"
     },
     "adult": 5800,
-    "child": 3600
+    "child": 3600,
+    "senior": 4900
    },
    {
     "type": "night",
@@ -50,14 +64,40 @@
      "zhTW": "夜間券（16:30-22:00）"
     },
     "adult": 3000,
-    "child": 2200
+    "child": 2200,
+    "senior": 2800
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket (valid all season)",
+     "zhTW": "11次回數券（全季有效）"
+    },
+    "adult": 7000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride (valid all season)",
+     "zhTW": "單次券（全季有效）"
+    },
+    "adult": 700
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "All-season pass",
+     "zhTW": "全季季票"
+    },
+    "adult": 53000,
+    "child": 25000
    }
   ],
-  "source": "https://norn.co.jp/winter/lift/",
   "notes": {
-   "en": "Regular-season prices (21 Dec 2026-22 Mar 2027); opening days 18-20 Dec cost 3,800 yen. Child = elementary pupils. Twilight and night passes are sold on Fridays to Sundays from 8 Jan to 21 Mar.",
-   "zhTW": "常規季價格（2026/12/21至2027/3/22），開幕日12/18至12/20為3,800日圓。兒童為小學生。黃昏券與夜間券僅於1/8至3/21的週五至週日販售。"
-  }
+   "en": "Regular-season prices (21 Dec 2026 - 22 Mar 2027); opening days 18-20 Dec 2026: 1-day 3,800 / 2,300 / 3,300 yen. Adult = junior high and over; child = elementary pupils; senior = 55+; 70+ \"master\" 1-day 4,700 yen; preschoolers free. Night skiing Fri-Sun from 8 Jan to 21 Mar 2027.",
+   "zhTW": "常規季價格（2026/12/21～2027/3/22）；開幕日2026/12/18～12/20一日券大人3,800日圓、兒童2,300日圓、長者3,300日圓。大人為國中生以上，兒童為小學生，長者為55歲以上；70歲以上「Master」一日券4,700日圓；學齡前免費。夜場為2027/1/8～3/21的週五至週日。"
+  },
+  "source": "https://norn.co.jp/winter/lift/"
  },
  "bus": {
   "routes": [

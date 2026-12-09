@@ -1,7 +1,15 @@
 {
  "id": "pippu",
- "checkedAt": "2026-12-07",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://pippu.ski/"
+  }
+ ],
  "courses": [
   {
    "name": "カッパコース",

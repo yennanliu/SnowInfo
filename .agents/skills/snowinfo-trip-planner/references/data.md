@@ -54,6 +54,7 @@ snow up top and the base for the bottom. All are model estimates.
 - `access`: `car`, `transit`, `airport`, `parking` text, with `source`.
 - `liveCams[]`: `label`, `url`.
 - `contact`: `phone` (Japanese format, e.g. `011-682-6000`), `email`, `form`
+- `areas` (with `areasSource`): the ski areas of a resort that is several on one ticket, now only Shiga Kogen (18 areas in 4 zones): name in ja/en/zh-TW, zone, lifts, runs, base/top elevation, longest run, official course map and page. Use it to plan which part of Shiga Kogen to ski or stay near.
   (official enquiry form), `source`. Some town-run hills give the town
   office's number. Staff usually answer in Japanese.
 

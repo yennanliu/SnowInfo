@@ -1,7 +1,22 @@
 {
  "id": "washigatake",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slope camera",
+    "zhTW": "雪場攝影機"
+   },
+   "url": "https://ski.washigatake.jp/condition/#livecamera"
+  },
+  {
+   "label": {
+    "en": "No. 1 quad lift base",
+    "zhTW": "第1四人吊椅乘車處"
+   },
+   "url": "https://ski.washigatake.jp/condition/#livecamera"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://ski.washigatake.jp/access/",
@@ -54,5 +69,73 @@
   "phone": "0575-72-5105",
   "form": "https://ski.washigatake.jp/contact/",
   "source": "https://ski.washigatake.jp/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Gifu Bus",
+     "zhTW": "岐阜巴士"
+    },
+    "from": {
+     "en": "Meitetsu Bus Center (Nagoya)",
+     "zhTW": "名鐵巴士中心（名古屋）"
+    },
+    "to": {
+     "en": "Kosoku Hiruganokogen bus stop",
+     "zhTW": "高速蛭野高原巴士站"
+    },
+    "minutes": 100,
+    "reservation": true,
+    "note": {
+     "en": "Nagoya-Shirakawa-go highway bus; fare varies by date (fare calendar); change to the free Takasu Snow Shuttle",
+     "zhTW": "名古屋－白川鄉高速巴士；票價依日期而異（見票價日曆）；轉乘免費的Takasu Snow Shuttle"
+    },
+    "url": "https://www.gifubus.co.jp/highway/shirakawa/"
+   },
+   {
+    "operator": {
+     "en": "Takasu Snow Shuttle",
+     "zhTW": "Takasu Snow Shuttle"
+    },
+    "from": {
+     "en": "Hiruganokogen SA bus stop",
+     "zhTW": "蛭野高原SA巴士站"
+    },
+    "to": {
+     "en": "Washigatake Ski Area",
+     "zhTW": "鷲岳滑雪場"
+    },
+    "free": true,
+    "note": {
+     "en": "Washigatake line; also links WhitePIA Takasu and Dynaland",
+     "zhTW": "鷲岳線；亦串連WhitePIA高鷲與Dynaland"
+    },
+    "url": "https://www.takasu.gr.jp/access/"
+   },
+   {
+    "operator": {
+     "en": "Rado Kanko (Quick Liner)",
+     "zhTW": "Rado觀光（Quick Liner）"
+    },
+    "from": {
+     "en": "Osaka",
+     "zhTW": "大阪"
+    },
+    "to": {
+     "en": "Washigatake Ski Area",
+     "zhTW": "鷲岳滑雪場"
+    },
+    "reservation": true,
+    "fareType": "package",
+    "note": {
+     "en": "Day trip: overnight bus Dec 11 - Mar 21, 11,300-16,300 yen; morning bus Dec 19 - Mar 13, 9,500-13,300 yen",
+     "zhTW": "當日來回：夜行巴士12/11至3/21，11,300至16,300日圓；早班巴士12/19至3/13，9,500至13,300日圓"
+    },
+    "url": "https://www.quickliner.com/ski/gelende/washi/"
+   }
+  ],
+  "source": "https://ski.washigatake.jp/access/"
  }
 }

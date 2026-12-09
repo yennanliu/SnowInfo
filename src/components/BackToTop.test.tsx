@@ -1,19 +1,46 @@
 import { act, fireEvent, render, screen } from '@testing-library/preact';
-import { BackToTop } from './BackToTop';
+import { BackToTop, backToTopShown } from './BackToTop';
+
+const scrollTo = (y: number) =>
+  act(() => {
+    Object.defineProperty(window, 'scrollY', { value: y, configurable: true });
+    fireEvent.scroll(window);
+  });
+
+describe('backToTopShown', () => {
+  const base = { lastY: 2000, atEnd: false, gutter: false, was: false };
+  it('stays hidden near the top', () => {
+    expect(backToTopShown({ ...base, y: 800, lastY: 1000, gutter: true })).toBe(false);
+  });
+  it('always shows far down when it sits in the margin', () => {
+    expect(backToTopShown({ ...base, y: 3000, gutter: true })).toBe(true);
+  });
+  it('over the content, shows on the way up or at the end and hides on the way down', () => {
+    expect(backToTopShown({ ...base, y: 2500 })).toBe(false);
+    expect(backToTopShown({ ...base, y: 1800 })).toBe(true);
+    expect(backToTopShown({ ...base, y: 2500, atEnd: true })).toBe(true);
+    expect(backToTopShown({ ...base, y: 2002, was: true })).toBe(true);
+  });
+});
 
 describe('BackToTop', () => {
-  it('appears after scrolling down and scrolls back to the top', () => {
-    const scrollTo = vi.fn();
-    vi.stubGlobal('scrollTo', scrollTo);
-    render(<BackToTop lang="en" />);
-    expect(screen.queryByRole('button', { name: 'Back to top' })).toBeNull();
-    act(() => {
-      Object.defineProperty(window, 'scrollY', { value: 2000, configurable: true });
-      fireEvent.scroll(window);
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Back to top' }));
-    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+  afterEach(() => {
     Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
     vi.unstubAllGlobals();
+  });
+
+  it('appears when scrolling back up from far down and scrolls to the top', () => {
+    const go = vi.fn();
+    vi.stubGlobal('scrollTo', go);
+    Object.defineProperty(document.documentElement, 'scrollHeight', { value: 10_000, configurable: true });
+    render(<BackToTop lang="en" />);
+    expect(screen.queryByRole('button', { name: 'Back to top' })).toBeNull();
+    scrollTo(3000);
+    expect(screen.queryByRole('button', { name: 'Back to top' })).toBeNull();
+    scrollTo(2600);
+    fireEvent.click(screen.getByRole('button', { name: 'Back to top' }));
+    expect(go).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+    scrollTo(2900);
+    expect(screen.queryByRole('button', { name: 'Back to top' })).toBeNull();
   });
 });

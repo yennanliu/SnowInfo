@@ -1,7 +1,15 @@
 {
  "id": "hachimantai-resort-panorama",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Panorama Ski Area",
+    "zhTW": "Panorama 滑雪場"
+   },
+   "url": "https://www.youtube.com/channel/UCIJILlnhQs_OpQeT2VK910A/live"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.hachimantai.co.jp/winter/panorama/lift/",

@@ -1,7 +1,22 @@
 {
  "id": "kashimayari",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Central slope",
+    "zhTW": "中央雪場"
+   },
+   "url": "https://www.kashimayari.net/snow/fields/#cams"
+  },
+  {
+   "label": {
+    "en": "Summit",
+    "zhTW": "山頂"
+   },
+   "url": "https://www.kashimayari.net/snow/fields/#cams"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.kashimayari.net/snow/access/",

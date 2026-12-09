@@ -1,7 +1,15 @@
 {
  "id": "kiso-fukushima",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slope camera",
+    "zhTW": "雪場攝影機"
+   },
+   "url": "https://kisofukushima-ski.com/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://kisofukushima-ski.com/access/",
@@ -11,6 +19,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",

@@ -1,6 +1,6 @@
 {
  "id": "daisen-mountain",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -64,5 +64,31 @@
   "phone": "0859-52-2315",
   "form": "https://daisen-mountain.jp/contact",
   "source": "https://daisen-mountain.jp/"
+ },
+ "bus": {
+  "source": "https://daisen-mountain.jp/access",
+  "routes": [
+   {
+    "operator": {
+     "en": "Nihon Kotsu",
+     "zhTW": "日本交通"
+    },
+    "from": {
+     "en": "JR Yonago Station",
+     "zhTW": "JR米子站"
+    },
+    "to": {
+     "en": "Daisenji bus stop",
+     "zhTW": "大山寺站"
+    },
+    "minutes": 50,
+    "adult": 730,
+    "note": {
+     "en": "Daisen Line via the scenic road; delays or cancellations possible on icy roads",
+     "zhTW": "觀光道路經由大山線；冬季路面結冰可能誤點或停駛"
+    },
+    "url": "http://www.nihonkotsu.jp/bus_local/yonago/index.html"
+   }
+  ]
  }
 }

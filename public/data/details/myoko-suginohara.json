@@ -1,6 +1,6 @@
 {
  "id": "myoko-suginohara",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "tickets": {
@@ -32,5 +32,31 @@
  "contact": {
   "phone": "0255-86-6211",
   "source": "https://www.princehotels.co.jp/ski/myoko/winter/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "source": "https://www.princehotels.co.jp/ski/myoko/winter/access/",
+  "routes": [
+   {
+    "operator": {
+     "en": "Myoko City Bus (Suginosawa Line)",
+     "zhTW": "妙高市營巴士（杉野澤線）"
+    },
+    "from": {
+     "en": "Myoko-Kogen Station",
+     "zhTW": "妙高高原站"
+    },
+    "to": {
+     "en": "Suginohara Ski Area (gondola parking)",
+     "zhTW": "杉之原滑雪場（纜車停車場）"
+    },
+    "adult": 480,
+    "note": {
+     "en": "3 a day to the ski area, Dec 1 2026 – mid-Mar 2027; ages 1–11 half price",
+     "zhTW": "每日3班到滑雪場，2026/12/1至2027/3月中旬；1至11歲半價"
+    },
+    "url": "https://www.city.myoko.niigata.jp/docs/892.html"
+   }
+  ]
  }
 }

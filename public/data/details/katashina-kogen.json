@@ -1,7 +1,15 @@
 {
  "id": "katashina-kogen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Main slope, Kaede course (4K) and Child Lodge area",
+    "zhTW": "正面雪道、楓雪道（4K）及兒童小屋區"
+   },
+   "url": "https://katashinakogen.co.jp/live"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://katashinakogen.co.jp/access-way/",

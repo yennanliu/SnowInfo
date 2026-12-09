@@ -1,7 +1,15 @@
 {
  "id": "sugadaira-kogen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Uradaro family slope",
+    "zhTW": "裏太郎家庭雪道"
+   },
+   "url": "https://www.youtube.com/watch?v=Pb4ITxXazSU"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://sugadaira-snowresort.com/access/",

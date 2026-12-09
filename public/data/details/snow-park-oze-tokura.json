@@ -1,6 +1,6 @@
 {
  "id": "snow-park-oze-tokura",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -15,24 +15,45 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
     "label": {
-     "en": "1-day pass",
-     "zhTW": "一日券"
+     "en": "1-day pass (weekdays)",
+     "zhTW": "一日券（平日）"
     },
     "adult": 4700,
-    "child": 3900
+    "child": 3900,
+    "senior": 4200
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends/holidays, New Year)",
+     "zhTW": "一日券（週末假日、年末年始）"
+    },
+    "adult": 5400,
+    "child": 3900,
+    "senior": 4700
    },
    {
     "type": "half",
     "label": {
-     "en": "Morning / afternoon pass",
-     "zhTW": "上午／下午券"
+     "en": "Morning / afternoon pass (weekdays)",
+     "zhTW": "上午／午後券（平日）"
     },
     "adult": 3900,
     "child": 3000
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Morning / afternoon pass (weekends/holidays)",
+     "zhTW": "上午／午後券（週末假日）"
+    },
+    "adult": 4600,
+    "child": 3100
    },
    {
     "type": "single",
@@ -53,11 +74,11 @@
     "child": 28000
    }
   ],
-  "source": "https://www.ozetokura.co.jp/",
   "notes": {
-   "en": "Weekday prices; child = elementary school pupils. Weekends, holidays and New Year: 1-day 5,400 yen adult (child 3,900), half-day 4,600 / 3,100 yen. Seniors 60+ pay 4,200 yen weekdays. Under-school-age children ride free with a guardian. Season pass is the 2026-27 regular price.",
-   "zhTW": "平日價格；兒童為小學生。週末、國定假日及年末年始一日券大人5,400日圓（兒童3,900日圓），半日券4,600／3,100日圓。60歲以上長者平日4,200日圓。學齡前兒童由家長陪同可免費搭乘。季票為2026-27季一般價格。"
-  }
+   "en": "Opens Mon Dec 21, 2026. Child = elementary pupils; senior 60+. Repeater 1-day: 4,200 / 4,700 yen (child 3,300). Wednesdays (Men's Day) and Fridays: 3,600 yen with a 1,200 yen meal ticket.",
+   "zhTW": "2026年12月21日（一）開幕。兒童為小學生；長者60歲以上。回訪者一日券4,200／4,700日圓（兒童3,300）。週三（男士日）及週五3,600日圓，附1,200日圓餐券。"
+  },
+  "source": "https://www.ozetokura.co.jp/snowpark/"
  },
  "bus": {
   "routes": [

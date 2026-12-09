@@ -1,6 +1,6 @@
 {
  "id": "maiko",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -15,6 +15,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -24,6 +25,24 @@
     },
     "adult": 7300,
     "child": 3600
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 13300,
+    "child": 6600
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "3-day pass",
+     "zhTW": "三日券"
+    },
+    "adult": 19100,
+    "child": 9400
    },
    {
     "type": "hours",
@@ -42,13 +61,30 @@
     },
     "adult": 2300,
     "child": 1200
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "3-point ticket (lift 1 point, gondola 3 points)",
+     "zhTW": "3點券（吊椅1點、纜車3點）"
+    },
+    "adult": 2100,
+    "child": 1650
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Gondola priority lane (all ages, 1 day)",
+     "zhTW": "纜車優先通道（不分年齡，1日）"
+    },
+    "adult": 2500
    }
   ],
-  "source": "https://www.maiko-resort.com/winter/lift.html",
   "notes": {
-   "en": "Child = elementary school pupils; junior/senior high 6,300 yen. Up to two preschoolers ride free per adult.",
-   "zhTW": "兒童為小學生；國高中生6,300日圓。每位大人可帶2名學齡前兒童免費。"
-  }
+   "en": "The page says the 2026-2027 season opens Sat 19 Dec; night skiing 29 Dec 2026 - 1 Jan 2027 and weekends 2 Jan - 13 Mar. Child = elementary pupils; junior/senior high 1-day 6,300 yen. Up to two preschoolers ride free per adult. 4-day and 5-day passes also sold.",
+   "zhTW": "頁面公告2026-2027雪季於12/19（六）開幕；夜場2026/12/29～2027/1/1及1/2～3/13的週末。兒童為小學生；國高中生一日券6,300日圓。每位大人可帶2名學齡前兒童免費。另有4日券、5日券。"
+  },
+  "source": "https://www.maiko-resort.com/winter/lift.html"
  },
  "bus": {
   "routes": [

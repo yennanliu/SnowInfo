@@ -1,6 +1,6 @@
 {
  "id": "biwako-valley",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -18,5 +18,30 @@
   "phone": "077-592-1155",
   "form": "https://reg31.smp.ne.jp/regist/is?SMPFORM=las-ogr-ffcfb38b6abc8cc34e34fa54898e60a8",
   "source": "https://www.biwako-valley.com/winter/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Kojak Bus (Ekō Kōtsū)",
+     "zhTW": "江若交通"
+    },
+    "from": {
+     "en": "JR Shiga Station",
+     "zhTW": "JR志賀站"
+    },
+    "to": {
+     "en": "Biwako Valley-mae",
+     "zhTW": "琵琶湖Valley前"
+    },
+    "minutes": 10,
+    "note": {
+     "en": "Runs only on days the resort is open; check the winter timetable",
+     "zhTW": "僅於滑雪場營業日行駛；請確認冬季時刻表"
+    },
+    "url": "https://www.biwako-valley.com/all_season/access"
+   }
+  ],
+  "source": "https://www.biwako-valley.com/all_season/access"
  }
 }

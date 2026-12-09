@@ -1,7 +1,22 @@
 {
  "id": "shiga-kogen",
  "checkedAt": "2026-12-09",
- "liveCams": [],
+ "liveCams": [
+  {
+   "label": {
+    "en": "Kumanoyu Ski Area",
+    "zhTW": "熊之湯滑雪場"
+   },
+   "url": "https://www.youtube.com/live/n4G4iQTme1g"
+  },
+  {
+   "label": {
+    "en": "Yakebitaiyama Ski Area",
+    "zhTW": "燒額山滑雪場"
+   },
+   "url": "https://www.princehotels.co.jp/ski/shiga/livecamera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.shigakogen-ski.or.jp/access/index.html",
@@ -55,5 +70,432 @@
   "phone": "0269-34-2404",
   "form": "https://www.shigakogen.gr.jp/contact/index.html",
   "source": "https://www.shigakogen.gr.jp/contact/index.html"
+ },
+ "areas": [
+  {
+   "name": "サンバレースキー場",
+   "nameEn": "Sunvalley",
+   "nameZhTW": "太陽谷滑雪場",
+   "zone": {
+    "en": "Sun Valley / Maruike / Hasuike / Giant",
+    "zhTW": "太陽谷・丸池・蓮池・巨人"
+   },
+   "lifts": 1,
+   "runs": 3,
+   "baseM": 1415,
+   "topM": 1585,
+   "longestM": 800,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/sunvalley-14.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/sunvalley/",
+   "note": {
+    "en": "Night skiing 19:00-20:30 (2026-27, set days)",
+    "zhTW": "夜間滑雪 19:00-20:30（2026-27，指定日）"
+   }
+  },
+  {
+   "name": "丸池スキー場",
+   "nameEn": "Maruike",
+   "nameZhTW": "丸池滑雪場",
+   "zone": {
+    "en": "Sun Valley / Maruike / Hasuike / Giant",
+    "zhTW": "太陽谷・丸池・蓮池・巨人"
+   },
+   "lifts": 2,
+   "runs": 4,
+   "baseM": 1465,
+   "topM": 1565,
+   "longestM": 800,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/maruike-13.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/maruike/",
+   "note": {
+    "en": "Kids snow park (Maruike Snow Land) on site",
+    "zhTW": "設有兒童雪地樂園（丸池Snow Land）"
+   }
+  },
+  {
+   "name": "蓮池スキー場",
+   "nameEn": "Hasuike",
+   "nameZhTW": "蓮池滑雪場",
+   "zone": {
+    "en": "Sun Valley / Maruike / Hasuike / Giant",
+    "zhTW": "太陽谷・丸池・蓮池・巨人"
+   },
+   "lifts": 1,
+   "runs": 3,
+   "baseM": 1505,
+   "topM": 1590,
+   "longestM": 700,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/hasuike-12.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/hasuike/",
+   "note": {
+    "en": "Gentle slopes for kids and beginners",
+    "zhTW": "緩坡多，適合兒童與初學者"
+   }
+  },
+  {
+   "name": "ジャイアントスキー場",
+   "nameEn": "Giant",
+   "nameZhTW": "巨人滑雪場",
+   "zone": {
+    "en": "Sun Valley / Maruike / Hasuike / Giant",
+    "zhTW": "太陽谷・丸池・蓮池・巨人"
+   },
+   "lifts": 2,
+   "runs": 3,
+   "baseM": 1330,
+   "topM": 1590,
+   "longestM": 1000,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/giant-11.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/giant/",
+   "note": {
+    "en": "1,000 m race slope, max pitch 34 degrees",
+    "zhTW": "全長1000m、最大坡度34度的競賽雪道"
+   }
+  },
+  {
+   "name": "発哺ブナ平スキー場",
+   "nameEn": "Hoppo Bunadaira",
+   "nameZhTW": "發哺山毛櫸平滑雪場",
+   "zone": {
+    "en": "Ichinose / Takamagahara / Tateyama",
+    "zhTW": "一之瀨・高天原・館山"
+   },
+   "lifts": 1,
+   "runs": 1,
+   "baseM": 1330,
+   "topM": 1570,
+   "longestM": 1500,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/hoppobuna-08.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/hoppobunadaira/",
+   "note": {
+    "en": "One wide slope up to 160 m across",
+    "zhTW": "最寬160m的寬廣雪道"
+   }
+  },
+  {
+   "name": "西館山スキー場",
+   "nameEn": "Nishidateyama",
+   "nameZhTW": "西館山滑雪場",
+   "zone": {
+    "en": "Ichinose / Takamagahara / Tateyama",
+    "zhTW": "一之瀨・高天原・館山"
+   },
+   "lifts": 3,
+   "runs": 7,
+   "baseM": 1460,
+   "topM": 1730,
+   "longestM": 1000,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/nishitateyama-07.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/nishitateyma/",
+   "note": {
+    "en": "World Cup course",
+    "zhTW": "有世界盃雪道"
+   }
+  },
+  {
+   "name": "東館山スキー場",
+   "nameEn": "Higashidateyama",
+   "nameZhTW": "東館山滑雪場",
+   "zone": {
+    "en": "Ichinose / Takamagahara / Tateyama",
+    "zhTW": "一之瀨・高天原・館山"
+   },
+   "lifts": 1,
+   "runs": 6,
+   "baseM": 1540,
+   "topM": 1970,
+   "longestM": 4000,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/higashitateyama-09.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/higashitateyama/",
+   "note": {
+    "en": "Gondola to the top; 4,000 m forest run",
+    "zhTW": "搭纜車上山頂；4000m林間雪道"
+   }
+  },
+  {
+   "name": "寺小屋スキー場",
+   "nameEn": "Terakoya",
+   "nameZhTW": "寺小屋滑雪場",
+   "zone": {
+    "en": "Ichinose / Takamagahara / Tateyama",
+    "zhTW": "一之瀨・高天原・館山"
+   },
+   "lifts": 2,
+   "runs": 4,
+   "baseM": 1905,
+   "topM": 2060,
+   "longestM": 940,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/terakoya-20.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/terakoya/",
+   "note": {
+    "en": "Above Higashidateyama; top 2,060 m",
+    "zhTW": "位於東館山更上方；山頂2060m"
+   }
+  },
+  {
+   "name": "高天ヶ原マンモススキー場",
+   "nameEn": "Takamagahara Mammoth",
+   "nameZhTW": "高天原猛獁滑雪場",
+   "zone": {
+    "en": "Ichinose / Takamagahara / Tateyama",
+    "zhTW": "一之瀨・高天原・館山"
+   },
+   "lifts": 3,
+   "runs": 2,
+   "baseM": 1670,
+   "topM": 1900,
+   "longestM": 500,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/takamagahara-10.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/takamagahara/",
+   "note": {
+    "en": "Night skiing 18:30-21:00 (2026-27, set days); daycare on site",
+    "zhTW": "夜間滑雪 18:30-21:00（2026-27，指定日）；設托兒所"
+   }
+  },
+  {
+   "name": "タンネの森オコジョスキー場",
+   "nameEn": "Tannenomori Okojo",
+   "nameZhTW": "冷杉之森白鼬滑雪場",
+   "zone": {
+    "en": "Ichinose / Takamagahara / Tateyama",
+    "zhTW": "一之瀨・高天原・館山"
+   },
+   "lifts": 1,
+   "runs": 1,
+   "baseM": 1660,
+   "topM": 1815,
+   "longestM": 500,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/tannenomoriokojo-19.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/tannenomoriokojo/",
+   "note": {
+    "en": "Tree runs; buy tickets at Ichinose Family or Takamagahara",
+    "zhTW": "樹林間滑行；票券請至一之瀨家庭或高天原售票處購買"
+   }
+  },
+  {
+   "name": "一の瀬ファミリースキー場",
+   "nameEn": "Ichinose Family",
+   "nameZhTW": "一之瀨家庭滑雪場",
+   "zone": {
+    "en": "Ichinose / Takamagahara / Tateyama",
+    "zhTW": "一之瀨・高天原・館山"
+   },
+   "lifts": 4,
+   "runs": 7,
+   "baseM": 1620,
+   "topM": 1940,
+   "longestM": 3200,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/ichinose-family-18.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/ichinosefamily/",
+   "note": {
+    "en": "Night skiing 18:30-21:00 (2026-27, set days)",
+    "zhTW": "夜間滑雪 18:30-21:00（2026-27，指定日）"
+   }
+  },
+  {
+   "name": "一の瀬ダイヤモンドスキー場",
+   "nameEn": "Ichinose Diamond",
+   "nameZhTW": "一之瀨鑽石滑雪場",
+   "zone": {
+    "en": "Ichinose / Takamagahara / Tateyama",
+    "zhTW": "一之瀨・高天原・館山"
+   },
+   "lifts": 2,
+   "runs": 2,
+   "baseM": 1615,
+   "topM": 1700,
+   "longestM": 600,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/ichinosediamond-06.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/ichinosediamond/",
+   "note": {
+    "en": "Night skiing 18:30-21:00 (2026-27, set days)",
+    "zhTW": "夜間滑雪 18:30-21:00（2026-27，指定日）"
+   }
+  },
+  {
+   "name": "一の瀬山の神スキー場",
+   "nameEn": "Ichinose Yamanokami",
+   "nameZhTW": "一之瀨山之神滑雪場",
+   "zone": {
+    "en": "Ichinose / Takamagahara / Tateyama",
+    "zhTW": "一之瀨・高天原・館山"
+   },
+   "lifts": 1,
+   "runs": 2,
+   "baseM": 1595,
+   "topM": 1700,
+   "longestM": 800,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/ichinoseyamanokami-01.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/ichinoseyamanokami/",
+   "note": {
+    "en": "Ski link to Yakebitaiyama and Okushiga",
+    "zhTW": "可滑行連接燒額山、奧志賀"
+   }
+  },
+  {
+   "name": "焼額山スキー場",
+   "nameEn": "Yakebitaiyama",
+   "nameZhTW": "燒額山滑雪場",
+   "zone": {
+    "en": "Okushiga / Yakebitai",
+    "zhTW": "奧志賀・燒額山"
+   },
+   "lifts": 5,
+   "runs": 20,
+   "baseM": 1555,
+   "topM": 2000,
+   "longestM": 2230,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/yakebitai-17.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/yakebitaiyama/",
+   "note": {
+    "en": "Night skiing 18:00-20:00 (2026-27, set days)",
+    "zhTW": "夜間滑雪 18:00-20:00（2026-27，指定日）"
+   }
+  },
+  {
+   "name": "奥志賀高原スキー場",
+   "nameEn": "Okushiga Kogen",
+   "nameZhTW": "奧志賀高原滑雪場",
+   "zone": {
+    "en": "Okushiga / Yakebitai",
+    "zhTW": "奧志賀・燒額山"
+   },
+   "lifts": 5,
+   "runs": 13,
+   "baseM": 1470,
+   "topM": 2000,
+   "longestM": 2200,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/okushigakougen-16.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/okushigakogen/",
+   "note": {
+    "en": "Season mid-December to Golden Week",
+    "zhTW": "雪季12月中旬至黃金週"
+   }
+  },
+  {
+   "name": "熊の湯スキー場",
+   "nameEn": "Kumanoyu",
+   "nameZhTW": "熊之湯滑雪場",
+   "zone": {
+    "en": "Kumanoyu / Yokoteyama / Shibutoge",
+    "zhTW": "熊之湯・橫手山・澀峠"
+   },
+   "lifts": 5,
+   "runs": 16,
+   "baseM": 1690,
+   "topM": 1960,
+   "longestM": 1600,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/kumanoyu-03.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/kumanoyu/",
+   "note": {
+    "en": "Night skiing 18:30-21:00 (2026-27, set days)",
+    "zhTW": "夜間滑雪 18:30-21:00（2026-27，指定日）"
+   }
+  },
+  {
+   "name": "横手山スキー場",
+   "nameEn": "Yokoteyama",
+   "nameZhTW": "橫手山滑雪場",
+   "zone": {
+    "en": "Kumanoyu / Yokoteyama / Shibutoge",
+    "zhTW": "熊之湯・橫手山・澀峠"
+   },
+   "lifts": 8,
+   "runs": 12,
+   "baseM": 1705,
+   "topM": 2307,
+   "longestM": 3700,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/yokoteshibu-02.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/yokoteyama-shibutoge/",
+   "note": {
+    "en": "Summit 2,307 m; open until late May",
+    "zhTW": "山頂標高2307m；營業至5月下旬"
+   }
+  },
+  {
+   "name": "渋峠スキー場",
+   "nameEn": "Shibutoge",
+   "nameZhTW": "澀峠滑雪場",
+   "zone": {
+    "en": "Kumanoyu / Yokoteyama / Shibutoge",
+    "zhTW": "熊之湯・橫手山・澀峠"
+   },
+   "lifts": 1,
+   "runs": 3,
+   "baseM": 2100,
+   "topM": 2307,
+   "longestM": 2000,
+   "trailMap": "https://www.shigakogen-ski.or.jp/assets/images/lift/area/yokoteshibu-02.svg",
+   "url": "https://www.shigakogen-ski.or.jp/lift/yokoteyama-shibutoge/",
+   "note": {
+    "en": "Same operator and page as Yokoteyama",
+    "zhTW": "與橫手山同一經營者、同一介紹頁"
+   }
+  }
+ ],
+ "areasSource": "https://www.shigakogen-ski.or.jp/lift/index.php",
+ "bus": {
+  "season": "2026-27",
+  "source": "https://www.shigakogen-ski.or.jp/winter/access/index.html",
+  "routes": [
+   {
+    "operator": {
+     "en": "Nagaden Bus (Express Shiga Kogen Line Ex23)",
+     "zhTW": "長電巴士（急行志賀高原線 Ex23）"
+    },
+    "from": {
+     "en": "Nagano Station East Exit",
+     "zhTW": "長野站東口"
+    },
+    "to": {
+     "en": "Shigakogen Yamanoeki (continues to Okushiga Kogen Hotel)",
+     "zhTW": "志賀高原山之站（續行至奧志賀高原飯店）"
+    },
+    "minutes": 78,
+    "adult": 3000,
+    "note": {
+     "en": "7 a day, Dec 5 2026 - Apr 5 2027; extra 8:15 run on some Saturdays; Fri 21:00 'Weekend Shiga' by reservation",
+     "zhTW": "每日7班，2026/12/5至2027/4/5；部分週六加開8:15班次；週五21:00「Weekend志賀」需預約"
+    },
+    "url": "https://www.nagadenbus.co.jp/news/2026/10/2026-2027.php"
+   },
+   {
+    "operator": {
+     "en": "Nagaden Bus (route bus)",
+     "zhTW": "長電巴士（路線巴士）"
+    },
+    "from": {
+     "en": "Yudanaka Station",
+     "zhTW": "湯田中站"
+    },
+    "to": {
+     "en": "Shigakogen Yamanoeki / Hasuike",
+     "zhTW": "志賀高原山之站／蓮池"
+    },
+    "minutes": 41,
+    "adult": 1100,
+    "note": {
+     "en": "Okushiga Kogen and Shirane Volcano lines, about hourly 7:10 - 18:20, Dec 5 2026 - Apr 5 2027",
+     "zhTW": "奧志賀高原線、白根火山線，約每小時1班（7:10至18:20），2026/12/5至2027/4/5"
+    },
+    "url": "https://www.nagadenbus.co.jp/local/fare/fare.php?route=YDS02"
+   },
+   {
+    "operator": {
+     "en": "Nagaden Bus (ski shuttle)",
+     "zhTW": "長電巴士（滑雪接駁巴士）"
+    },
+    "from": {
+     "en": "Stops inside Shiga Kogen (Yamanoeki, Ichinose, Okushiga, Kumanoyu, Yokoteyama)",
+     "zhTW": "志賀高原區內各站（山之站、一之瀨、奧志賀、熊之湯、橫手山）"
+    },
+    "free": true,
+    "note": {
+     "en": "Daytime runs within Shiga Kogen are a free ski shuttle until May 5 2027",
+     "zhTW": "志賀高原區內白天班次為免費滑雪接駁巴士，至2027/5/5"
+    },
+    "url": "https://www.nagadenbus.co.jp/news/5ff48ce7c91d0e8e54a96eb22a5918bb3e39ebc0.pdf"
+   }
+  ]
  }
 }

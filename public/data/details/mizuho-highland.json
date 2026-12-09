@@ -1,7 +1,15 @@
 {
  "id": "mizuho-highland",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Restaurant Beach",
+    "zhTW": "Beach餐廳"
+   },
+   "url": "https://www.youtube.com/live/NRnwIRFx5pI"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.mizuhohighland.com/access/",

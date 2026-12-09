@@ -50,6 +50,14 @@ describe('ResortList', () => {
   it('says when nothing matches', () => {
     render(<ResortList {...props} filters={{ ...DEFAULT_FILTERS, q: 'zzz' }} state={{ status: 'ready', views: [view('f', 'Furano')] }} />);
     expect(screen.getByText('No resorts match these filters.')).toBeTruthy();
+    expect(screen.queryByText(/Did you mean/)).toBeNull();
+  });
+
+  it('offers names a typo away when a search finds nothing', () => {
+    const views = [view('furano', 'Furano'), view('kiroro', 'Kiroro'), view('rusutsu', 'Rusutsu')];
+    render(<ResortList {...props} filters={{ ...DEFAULT_FILTERS, q: 'furnao' }} state={{ status: 'ready', views }} />);
+    expect(screen.getByText(/Did you mean/).textContent).toBe('Did you mean Furano');
+    expect(screen.getByRole('link', { name: 'Furano' }).getAttribute('href')).toBe('#/resort/furano');
   });
 
   it('renders 60 cards at a time with a show-more button', () => {

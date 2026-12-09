@@ -1,6 +1,6 @@
 {
  "id": "pirika",
- "checkedAt": "2026-12-07",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -18,5 +18,30 @@
   "phone": "0137-83-7111",
   "form": "https://kurplazapirika.net/contact/",
   "source": "https://kurplazapirika.net/contact/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hakodate Bus",
+     "zhTW": "函館巴士"
+    },
+    "from": {
+     "en": "JR Oshamambe Station",
+     "zhTW": "JR長萬部站"
+    },
+    "to": {
+     "en": "Kur Plaza Pirika",
+     "zhTW": "Kur Plaza Pirika"
+    },
+    "minutes": 30,
+    "note": {
+     "en": "Route bus bound for Setana Sanbonsugi; tell the driver you are getting off at Kur Plaza Pirika",
+     "zhTW": "往瀨棚三本杉的路線巴士；上車時請告知司機在Kur Plaza Pirika下車"
+    },
+    "url": "https://kurplazapirika.net/access/"
+   }
+  ],
+  "source": "https://kurplazapirika.net/access/"
  }
 }

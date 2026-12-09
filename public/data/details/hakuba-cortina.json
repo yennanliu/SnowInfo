@@ -1,6 +1,6 @@
 {
  "id": "hakuba-cortina",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "tickets": {
@@ -23,6 +23,34 @@
  },
  "contact": {
   "phone": "0261-82-2236",
+  "source": "https://www.hgp.co.jp/cortina/ski/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Alpico Kotsu",
+     "zhTW": "Alpico交通"
+    },
+    "from": {
+     "en": "Nagano Station (East exit)",
+     "zhTW": "長野站（東口）"
+    },
+    "to": {
+     "en": "Hakuba Cortina",
+     "zhTW": "白馬Cortina"
+    },
+    "minutes": 110,
+    "adult": 3800,
+    "reservation": true,
+    "note": {
+     "en": "Nagano-Hakuba express bus, 1 a day (Nagano 9:40, back from Cortina 15:15), Dec 12 2026 - Mar 26 2027; child half fare",
+     "zhTW": "長野－白馬特急巴士，每日1班（長野9:40發，Cortina 15:15回程），2026/12/12至2027/3/26；兒童半價"
+    },
+    "url": "https://www.alpico.co.jp/traffic/express/nagano_hakuba/"
+   }
+  ],
   "source": "https://www.hgp.co.jp/cortina/ski/"
  }
 }

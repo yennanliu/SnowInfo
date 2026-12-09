@@ -1,7 +1,22 @@
 {
  "id": "niseko-moiwa-ski-resort",
- "checkedAt": "2026-12-07",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera 1",
+    "zhTW": "即時攝影機 1"
+   },
+   "url": "https://www.youtube.com/watch?v=SxplboqEXb4"
+  },
+  {
+   "label": {
+    "en": "Live camera 2",
+    "zhTW": "即時攝影機 2"
+   },
+   "url": "https://www.youtube.com/watch?v=nZ0cCQpWPqk"
+  }
+ ],
  "courses": [
   {
    "name": "Giant Run",

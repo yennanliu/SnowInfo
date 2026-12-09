@@ -1,7 +1,15 @@
 {
  "id": "sakae-club",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "http://220.254.144.208/CgiStart?page=Single&Language=1"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://sakaeclub.jp/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9%e6%94%b9%e8%89%af/",

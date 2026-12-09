@@ -1,7 +1,15 @@
 {
  "id": "manza-onsen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Prince slope",
+    "zhTW": "Prince雪道"
+   },
+   "url": "https://www.princehotels.co.jp/ski/manza/livecamera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.princehotels.co.jp/ski/manza/winter/access/",

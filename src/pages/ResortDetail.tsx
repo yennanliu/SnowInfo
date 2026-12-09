@@ -1,7 +1,7 @@
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { markersFor } from '../components/mapMarkers';
-import { BusRoutes, ContactPanel, Courses, GettingThere, LiveCams, TicketPrices } from '../components/ResortExtras';
+import { BusRoutes, ContactPanel, Courses, GettingThere, LiveCams, SkiAreas, TicketPrices } from '../components/ResortExtras';
 import { ResortMap } from '../components/ResortMap';
 import { SnowChart } from '../components/SnowChart';
 import { SnowDepthMeter } from '../components/SnowDepthMeter';
@@ -304,6 +304,8 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
           )}
           <p class="muted">{t(lang, pisteData ? 'detail.pisteNoteOsm' : 'detail.pisteNote')}</p>
         </section>
+
+        {details?.areas && <SkiAreas areas={details.areas} source={details.areasSource} lang={lang} />}
 
         {details?.courses.length ? (
           <Courses courses={details.courses} lang={lang} source={details.coursesSource} canPick={canPick} onPick={pick} picked={picked} />

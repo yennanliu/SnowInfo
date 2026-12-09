@@ -1,6 +1,6 @@
 {
  "id": "asarigawa-onsen",
- "checkedAt": "2026-12-07",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [
   {
@@ -219,6 +219,51 @@
  "contact": {
   "phone": "0134-54-0101",
   "form": "https://www.asari-ski.com/contact/",
+  "source": "https://www.asari-ski.com/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus",
+     "zhTW": "北海道中央巴士"
+    },
+    "from": {
+     "en": "Otaru Station",
+     "zhTW": "小樽站前"
+    },
+    "to": {
+     "en": "Onsen-minami (5 min walk)",
+     "zhTW": "溫泉南（步行5分鐘）"
+    },
+    "minutes": 30,
+    "note": {
+     "en": "Asarigawa Onsen Line, about 30 min",
+     "zhTW": "朝里川溫泉線，約30分鐘"
+    },
+    "url": "https://www.asari-ski.com/"
+   },
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus",
+     "zhTW": "北海道中央巴士"
+    },
+    "from": {
+     "en": "Otaru-Chikko Station",
+     "zhTW": "小樽築港站"
+    },
+    "to": {
+     "en": "Onsen-minami (5 min walk)",
+     "zhTW": "溫泉南（步行5分鐘）"
+    },
+    "minutes": 15,
+    "note": {
+     "en": "Asarigawa Onsen Line, about 15 min",
+     "zhTW": "朝里川溫泉線，約15分鐘"
+    },
+    "url": "https://www.asari-ski.com/"
+   }
+  ],
   "source": "https://www.asari-ski.com/"
  }
 }

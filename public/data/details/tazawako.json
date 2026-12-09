@@ -1,7 +1,15 @@
 {
  "id": "tazawako",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Management center",
+    "zhTW": "管理中心前"
+   },
+   "url": "http://122.249.124.12/viewer/live/index.html?lang=ja"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.tazawako-ski.com/acc/",
@@ -15,6 +23,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -23,7 +32,8 @@
      "zhTW": "一日券"
     },
     "adult": 5800,
-    "child": 1900
+    "child": 1900,
+    "senior": 4800
    },
    {
     "type": "hours",
@@ -31,7 +41,8 @@
      "en": "5-hour pass",
      "zhTW": "5小時券"
     },
-    "adult": 5300
+    "adult": 5300,
+    "senior": 4400
    },
    {
     "type": "single",
@@ -40,7 +51,8 @@
      "zhTW": "單次券（四人吊椅需兩張）"
     },
     "adult": 500,
-    "child": 500
+    "child": 500,
+    "senior": 500
    },
    {
     "type": "season",
@@ -49,14 +61,15 @@
      "zhTW": "季票"
     },
     "adult": 65000,
-    "child": 15000
+    "child": 15000,
+    "senior": 55000
    }
   ],
-  "source": "https://www.tazawako-ski.com/lif/",
   "notes": {
-   "en": "Child = elementary school pupils. Ages 60+: 4,800 yen day / 4,400 yen 5-hour; junior and senior high school students: 3,600 yen day / 3,400 yen 5-hour. Pre-school children ride free with a guardian but need a lift ticket.",
-   "zhTW": "兒童為小學生。60歲以上一日券 4,800 日圓、5小時券 4,400 日圓；國高中生一日券 3,600 日圓、5小時券 3,400 日圓。學齡前兒童由監護人陪同免費，但需領取吊椅票。"
-  }
+   "en": "Season Dec 19, 2026 - Mar 28, 2027. Child = elementary pupils; senior 60+. Junior and senior high school students: 3,600 yen day / 3,400 yen 5-hour. Season pass: 70+ 30,000, high school 30,000, junior high 25,000 yen. Preschoolers ride free with a guardian but need a lift ticket.",
+   "zhTW": "營業期間2026年12月19日至2027年3月28日。兒童為小學生；長者60歲以上。國高中生一日券3,600日圓、5小時券3,400日圓。季票：70歲以上30,000、高中生30,000、國中生25,000日圓。學齡前兒童由監護人陪同免費，但需領取吊椅票。"
+  },
+  "source": "https://www.tazawako-ski.com/lif/"
  },
  "bus": {
   "routes": [

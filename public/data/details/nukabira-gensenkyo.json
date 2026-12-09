@@ -1,6 +1,6 @@
 {
  "id": "nukabira-gensenkyo",
- "checkedAt": "2026-12-07",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [
   {
@@ -96,6 +96,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -103,9 +104,9 @@
      "en": "1-day pass",
      "zhTW": "一日券"
     },
-    "adult": 4500,
-    "child": 2000,
-    "senior": 4000
+    "adult": 5000,
+    "child": 2500,
+    "senior": 4500
    },
    {
     "type": "hours",
@@ -113,8 +114,8 @@
      "en": "4-hour pass",
      "zhTW": "4小時券"
     },
-    "adult": 4000,
-    "senior": 3500
+    "adult": 4500,
+    "senior": 4000
    },
    {
     "type": "single",
@@ -122,15 +123,16 @@
      "en": "Single ride",
      "zhTW": "單次券"
     },
-    "adult": 800
+    "adult": 1000,
+    "child": 700,
+    "senior": 1000
    }
   ],
-  "source": "https://ichida54.wixsite.com/nukabiraskijyo",
-  "season": "2025-26",
   "notes": {
-   "en": "Junior high students pay ¥3,000 for a 1-day pass. Age ranges for senior and child are not stated. Cash only.",
-   "zhTW": "國中生一日券3,000日圓。長者及兒童年齡範圍未註明。僅收現金。"
-  }
+   "en": "Child = elementary school; senior = 60+. Junior high students pay 3,500 yen for a 1-day pass and 800 yen for a single ride. No 4-hour pass for students. Cash only. Prices are from the 2026-2027 price table image on the lift ticket page.",
+   "zhTW": "兒童為小學生；長者為60歲以上。國中生一日券3,500日圓、單次券800日圓。學生無4小時券。僅收現金。價格取自纜車票頁面的2026-2027票價表圖片。"
+  },
+  "source": "https://ichida54.wixsite.com/nukabiraskijyo/%E3%83%AA%E3%83%95%E3%83%88%E5%88%B8"
  },
  "contact": {
   "phone": "01564-4-2201",

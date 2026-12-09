@@ -1,7 +1,15 @@
 {
  "id": "takasu-snow-park",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Gondola summit, base center house and parking",
+    "zhTW": "纜車山頂、山麓中心及停車場"
+   },
+   "url": "https://www.takasu.gr.jp/condition/#livecamera"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.takasu.gr.jp/access/",
@@ -41,5 +49,94 @@
   "phone": "0575-72-7000",
   "form": "https://www.takasu.gr.jp/contact/",
   "source": "https://www.takasu.gr.jp/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Gifu Bus",
+     "zhTW": "岐阜巴士"
+    },
+    "from": {
+     "en": "Meitetsu Bus Center (Nagoya)",
+     "zhTW": "名鐵巴士中心（名古屋）"
+    },
+    "to": {
+     "en": "Kosoku Hiruganokogen bus stop",
+     "zhTW": "高速蛭野高原巴士站"
+    },
+    "minutes": 100,
+    "reservation": true,
+    "note": {
+     "en": "Nagoya-Shirakawa-go highway bus; fare varies by date (fare calendar); change to the free Takasu Snow Shuttle",
+     "zhTW": "名古屋－白川鄉高速巴士；票價依日期而異（見票價日曆）；轉乘免費的Takasu Snow Shuttle"
+    },
+    "url": "https://www.gifubus.co.jp/highway/shirakawa/"
+   },
+   {
+    "operator": {
+     "en": "Takasu Snow Shuttle",
+     "zhTW": "Takasu Snow Shuttle"
+    },
+    "from": {
+     "en": "Hiruganokogen SA bus stop",
+     "zhTW": "蛭野高原SA巴士站"
+    },
+    "to": {
+     "en": "Takasu Snow Park",
+     "zhTW": "高鷲雪場"
+    },
+    "free": true,
+    "note": {
+     "en": "Dainichi line linking Dynaland, Takasu Snow Park and Hiruganokogen, Dec 19 2026 - Mar 22 2027; stops marked ★ are for booked lodging guests; February morning and evening runs may fill up",
+     "zhTW": "大日岳線，串連Dynaland、高鷲雪場與蛭野高原，2026/12/19至2027/3/22；★站點限已預約的住宿旅客；2月早晚班次可能客滿"
+    },
+    "url": "https://www.takasu.gr.jp/access/"
+   },
+   {
+    "operator": {
+     "en": "Rado Kanko (Quick Liner)",
+     "zhTW": "Rado觀光（Quick Liner）"
+    },
+    "from": {
+     "en": "Osaka (Shin-Osaka Station)",
+     "zhTW": "大阪（新大阪站）"
+    },
+    "to": {
+     "en": "Takasu Snow Park",
+     "zhTW": "高鷲雪場"
+    },
+    "reservation": true,
+    "fareType": "package",
+    "note": {
+     "en": "Overnight-bus day trip, Dec 11 - Mar 27, 11,300-16,300 yen per person",
+     "zhTW": "夜行巴士當日來回行程，12/11至3/27，每人11,300至16,300日圓"
+    },
+    "url": "https://www.quickliner.com/ski/gelende/takasu/"
+   },
+   {
+    "operator": {
+     "en": "Tripal Tour (Mie Kotsu)",
+     "zhTW": "Tripal Tour（三重交通）"
+    },
+    "from": {
+     "en": "JR Nagoya Station (Taiko-dori exit)",
+     "zhTW": "JR名古屋站（太閤通口）"
+    },
+    "to": {
+     "en": "Takasu Snow Park",
+     "zhTW": "高鷲雪場"
+    },
+    "reservation": true,
+    "fareType": "package",
+    "note": {
+     "en": "Day-trip ski bus, departs 7:50, mid-Dec to late Mar",
+     "zhTW": "當日來回滑雪巴士，7:50出發，12月中旬至3月下旬"
+    },
+    "url": "https://www.sanq-tripal.com/item/ski/daytrip/ski_bus.php?eid=00064"
+   }
+  ],
+  "source": "https://www.takasu.gr.jp/access/"
  }
 }

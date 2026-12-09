@@ -1,7 +1,15 @@
 {
  "id": "wing-hills-shirotori",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Center house",
+    "zhTW": "中心大樓前"
+   },
+   "url": "https://winghills.net/snow/coursemap/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://winghills.net/access/",

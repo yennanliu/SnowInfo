@@ -1,6 +1,6 @@
 {
  "id": "akakura-onsen",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -15,24 +15,27 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
-   {
-    "type": "day",
-    "label": {
-     "en": "1-day pass",
-     "zhTW": "一日券"
-    },
-    "adult": 7000,
-    "child": 2500
-   },
    {
     "type": "other",
     "label": {
-     "en": "1-day passport (incl. night, 8:30-21:00)",
-     "zhTW": "一日通行證（含夜間，8:30-21:00）"
+     "en": "1-day passport (8:30-21:00, incl. night)",
+     "zhTW": "一日通行證（8:30-21:00，含夜場）"
     },
     "adult": 8500,
-    "child": 2500
+    "child": 2500,
+    "senior": 6800
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (8:30-17:00)",
+     "zhTW": "一日券（8:30-17:00）"
+    },
+    "adult": 7000,
+    "child": 2500,
+    "senior": 5600
    },
    {
     "type": "hours",
@@ -41,27 +44,92 @@
      "zhTW": "5小時券"
     },
     "adult": 6500,
-    "child": 1500
+    "child": 1500,
+    "senior": 5200
    },
    {
     "type": "night",
     "label": {
-     "en": "Night pass",
-     "zhTW": "夜間券"
+     "en": "Night pass (17:00-21:00)",
+     "zhTW": "夜間券（17:00-21:00）"
     },
     "adult": 3500,
-    "child": 1100
+    "child": 1100,
+    "senior": 3500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride (valid until the next day)",
+     "zhTW": "單次券（購買隔天前有效）"
+    },
+    "adult": 800
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 70000,
+    "senior": 60000
    }
   ],
-  "source": "https://akakura-ski.com/",
   "notes": {
-   "en": "Child = up to 6th grade (preschoolers free). Senior (60+) and junior-high 1-day 5,600 yen. Akakura all-mountain 1-day pass (with Akakura Kanko) 10,000 yen.",
-   "zhTW": "兒童為小學六年級以下（學齡前免費）。60歲以上及國中生一日券5,600日圓。赤倉全山共通一日券（含赤倉觀光）10,000日圓。"
-  }
+   "en": "Season 12 Dec 2026 - 31 Mar 2027; night skiing 19 Dec - 14 Mar. Child = up to 6th grade (preschoolers free). Senior = 60+; the senior price also applies to junior-high students. Akakura all-mountain 1-day pass (with Akakura Kanko) 10,000 yen, senior/child 8,000 yen, sold 19 Dec 2026 - 22 Mar 2027.",
+   "zhTW": "雪季2026/12/12～2027/3/31；夜場12/19～3/14。兒童為小學六年級以下（學齡前免費）。長者為60歲以上，國中生也適用長者價格。赤倉全山共通一日券（含赤倉觀光）大人10,000日圓、長者及兒童8,000日圓，販售期間2026/12/19～2027/3/22。"
+  },
+  "source": "https://akakura-ski.com/"
  },
  "contact": {
   "phone": "0255-87-2125",
   "form": "https://akakura-ski.com/contact/",
   "source": "https://akakura-ski.com/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Myoko City Bus",
+     "zhTW": "妙高市營巴士"
+    },
+    "from": {
+     "en": "Myoko-Kogen Station",
+     "zhTW": "妙高高原站"
+    },
+    "to": {
+     "en": "Akakura Ginza",
+     "zhTW": "赤倉銀座"
+    },
+    "minutes": 14,
+    "note": {
+     "en": "Akakura Line, 9 a day, Dec 1 2026 to mid-March 2027",
+     "zhTW": "赤倉線，每日9班，2026/12/1至2027年3月中旬"
+    },
+    "url": "https://www.city.myoko.niigata.jp/fs/2/9/9/4/4/5/_/akakurasennR8.12%E6%9C%88%EF%BD%9ER9.3%E6%9C%88%E4%B8%AD%E6%97%AC.pdf"
+   },
+   {
+    "operator": {
+     "en": "Akakura Onsen Ski Area",
+     "zhTW": "赤倉溫泉滑雪場"
+    },
+    "from": {
+     "en": "Akakura Parking",
+     "zhTW": "赤倉停車場"
+    },
+    "to": {
+     "en": "Kumado slope entrance",
+     "zhTW": "Kumado雪道入口"
+    },
+    "free": true,
+    "note": {
+     "en": "Loop shuttle every 20 min via Yodel info and the onsen town",
+     "zhTW": "循環接駁巴士，每20分鐘一班，經Yodel info及溫泉街"
+    },
+    "url": "https://akakura-ski.com/access/"
+   }
+  ],
+  "source": "https://akakura-ski.com/access/"
  }
 }

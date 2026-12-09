@@ -1,7 +1,29 @@
 {
  "id": "fujimi-panorama",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Summit",
+    "zhTW": "山頂"
+   },
+   "url": "https://www.fujimipanorama.com/Livecam/sanchou.php"
+  },
+  {
+   "label": {
+    "en": "Base area",
+    "zhTW": "山麓"
+   },
+   "url": "https://www.fujimipanorama.com/Livecam/sanroku.php"
+  },
+  {
+   "label": {
+    "en": "Summit (HD)",
+    "zhTW": "山頂（高畫質）"
+   },
+   "url": "https://www.fujimipanorama.com/snow/livecamera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.fujimipanorama.com/snow/access/",

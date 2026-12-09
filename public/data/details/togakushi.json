@@ -1,7 +1,36 @@
 {
  "id": "togakushi",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "No.1 parking",
+    "zhTW": "第1停車場"
+   },
+   "url": "https://skiday.app/w7GhBcSWfKE0GAXVYsxT/869223047442841/embed"
+  },
+  {
+   "label": {
+    "en": "No.6 quad lift top",
+    "zhTW": "第6四人吊椅下車處"
+   },
+   "url": "https://skiday.app/w7GhBcSWfKE0GAXVYsxT/869223047445760/embed"
+  },
+  {
+   "label": {
+    "en": "No.3 quad lift base",
+    "zhTW": "第3四人吊椅山麓"
+   },
+   "url": "https://skiday.app/w7GhBcSWfKE0GAXVYsxT/869223046912240/embed"
+  },
+  {
+   "label": {
+    "en": "Champion course",
+    "zhTW": "Champion雪道"
+   },
+   "url": "https://skiday.app/w7GhBcSWfKE0GAXVYsxT/869223046914691/embed"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.togakusi.com/ski/access/",
@@ -55,5 +84,31 @@
   "phone": "026-254-2106",
   "form": "https://www.togakusi.com/ski/contact/",
   "source": "https://www.togakusi.com/ski/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Alpico Kotsu",
+     "zhTW": "Alpico交通"
+    },
+    "from": {
+     "en": "JR Nagano Station",
+     "zhTW": "JR長野站"
+    },
+    "to": {
+     "en": "Togakushi Ski Area",
+     "zhTW": "戶隱滑雪場"
+    },
+    "minutes": 77,
+    "note": {
+     "en": "Route 70 via Loop Bridge, winter timetable Dec 5 2026 - Mar 31 2027; most runs extended to the ski area",
+     "zhTW": "70號經環形橋戶隱線，冬季班表2026/12/5至2027/3/31；多數班次延駛至滑雪場"
+    },
+    "url": "https://www.alpico.co.jp/traffic/local/nagano/togakushi/"
+   }
+  ],
+  "source": "https://www.togakusi.com/ski/access/"
  }
 }

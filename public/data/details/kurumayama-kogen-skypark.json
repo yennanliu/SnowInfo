@@ -1,7 +1,22 @@
 {
  "id": "kurumayama-kogen-skypark",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Restaurant Plaza 2F (Lift 1)",
+    "zhTW": "餐廳Plaza 2樓（第1吊椅附近）"
+   },
+   "url": "https://www.youtube.com/watch?v=0e8CjLgkqcs"
+  },
+  {
+   "label": {
+    "en": "TOP'S toward the summit",
+    "zhTW": "TOP'S 望向山頂"
+   },
+   "url": "https://www.youtube.com/watch?v=lKO3ywDrYnM"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://winter.kurumayama-skypark.com/access",

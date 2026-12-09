@@ -1,7 +1,36 @@
 {
  "id": "hakuba-goryu",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Alps-daira",
+    "zhTW": "Alps平"
+   },
+   "url": "https://www.hakubagoryu.jp/live-camera/"
+  },
+  {
+   "label": {
+    "en": "No. 2 parking (820m)",
+    "zhTW": "第2停車場（820m）"
+   },
+   "url": "https://www.hakubagoryu.jp/live-camera/"
+  },
+  {
+   "label": {
+    "en": "Escal Plaza entrance (820m)",
+    "zhTW": "Escal Plaza入口（820m）"
+   },
+   "url": "https://www.hakubagoryu.jp/live-camera/"
+  },
+  {
+   "label": {
+    "en": "Gondola Tomi station (840m)",
+    "zhTW": "纜車Tomi站（840m）"
+   },
+   "url": "https://www.hakubagoryu.jp/live-camera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.hakubagoryu.jp/faq/",
@@ -51,5 +80,75 @@
   "phone": "0261-75-2101",
   "form": "https://www.hakubagoryu.jp/contact/",
   "source": "https://www.hakubagoryu.jp/contact/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Alpico Kotsu",
+     "zhTW": "Alpico交通"
+    },
+    "from": {
+     "en": "JR Nagano Station (East Exit)",
+     "zhTW": "JR長野站（東口）"
+    },
+    "to": {
+     "en": "Hakuba Goryu / Goryu Escal Plaza",
+     "zhTW": "白馬五竜／五竜Escal Plaza"
+    },
+    "minutes": 60,
+    "adult": 3500,
+    "reservation": true,
+    "note": {
+     "en": "Nagano-Hakuba express, winter timetable Dec 12 2026 - Mar 26 2027; most runs stop at Hakuba Goryu, 2 a day at Escal Plaza; some runs need booking; child half fare",
+     "zhTW": "長野白馬線特急巴士，冬季時刻 2026/12/12至2027/3/26；多數班次停白馬五竜，五竜Escal Plaza每日2班；部分班次需預約；兒童半價"
+    },
+    "url": "https://www.alpico.co.jp/traffic/express/nagano_hakuba/"
+   },
+   {
+    "operator": {
+     "en": "Alpico Kotsu",
+     "zhTW": "Alpico交通"
+    },
+    "from": {
+     "en": "Busta Shinjuku",
+     "zhTW": "新宿高速巴士總站（Busta新宿）"
+    },
+    "to": {
+     "en": "Hakuba Goryu",
+     "zhTW": "白馬五竜"
+    },
+    "minutes": 301,
+    "reservation": true,
+    "note": {
+     "en": "Shinjuku-Hakuba highway bus, winter timetable from Dec 5 2026; fare 6,400-7,800 yen by day type; some runs also stop at Escal Plaza",
+     "zhTW": "新宿白馬線高速巴士，2026/12/5起冬季時刻；票價依日期6,400至7,800日圓；部分班次停五竜Escal Plaza"
+    },
+    "url": "https://www.alpico.co.jp/traffic/express/hakuba_shinjuku/"
+   },
+   {
+    "operator": {
+     "en": "Hakuba Valley",
+     "zhTW": "白馬Valley"
+    },
+    "from": {
+     "en": "Hakuba Village (Happo, Hakuba Station and other stops)",
+     "zhTW": "白馬村（八方、白馬站等站）"
+    },
+    "to": {
+     "en": "Able Hakuba Goryu",
+     "zhTW": "Able白馬五竜"
+    },
+    "adult": 1000,
+    "child": 500,
+    "note": {
+     "en": "Hakuba Valley shuttle, per ride, cashless only; free with Hakuba Valley Pass; mid-Dec to mid-Mar",
+     "zhTW": "白馬Valley接駁巴士，單趟計費，僅限無現金支付；持白馬Valley通票免費；12月中至3月中"
+    },
+    "url": "https://www.hakubavalley.com/access/shuttlebus/"
+   }
+  ],
+  "source": "https://www.hakubagoryu.jp/getting-here/"
  }
 }

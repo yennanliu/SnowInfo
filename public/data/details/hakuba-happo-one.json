@@ -1,7 +1,15 @@
 {
  "id": "hakuba-happo-one",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Happo-one, Usagidaira, Panorama, gondola station and parking cameras",
+    "zhTW": "八方尾根、兔平、全景雪道、纜車站及停車場攝影機"
+   },
+   "url": "https://www.happo-one.jp/gelande/livecamera"
+  }
+ ],
  "courses": [],
  "tickets": {
   "rows": [
@@ -39,5 +47,53 @@
    "en": "Ticket-window prices. Adult 18-64, child 6-17; seniors (65+) 9,500 yen for a high-season day; under-6s free. High season 19th December 2026 to 22nd March 2027; season-in from 1st December, spring season 23rd March to 5th May 2027.",
    "zhTW": "售票窗口價格。大人18至64歲，兒童6至17歲；65歲以上旺季一日券9,500日圓；未滿6歲免費。旺季為2026年12月19日至2027年3月22日；12月1日起為初滑期，2027年3月23日至5月5日為春季。"
   }
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Alpico Kotsu",
+     "zhTW": "Alpico交通"
+    },
+    "from": {
+     "en": "Nagano Station (East exit)",
+     "zhTW": "長野站（東口）"
+    },
+    "to": {
+     "en": "Hakuba Happo Bus Terminal",
+     "zhTW": "白馬八方巴士總站"
+    },
+    "minutes": 75,
+    "adult": 3500,
+    "reservation": true,
+    "note": {
+     "en": "Nagano-Hakuba express bus, winter timetable Dec 12 2026 - Mar 26 2027; child half fare",
+     "zhTW": "長野－白馬特急巴士，冬季時刻2026/12/12至2027/3/26；兒童半價"
+    },
+    "url": "https://www.alpico.co.jp/traffic/express/nagano_hakuba/"
+   },
+   {
+    "operator": {
+     "en": "Alpico Kotsu",
+     "zhTW": "Alpico交通"
+    },
+    "from": {
+     "en": "Busta Shinjuku",
+     "zhTW": "新宿高速巴士總站（Busta新宿）"
+    },
+    "to": {
+     "en": "Hakuba Happo",
+     "zhTW": "白馬八方"
+    },
+    "reservation": true,
+    "note": {
+     "en": "Shinjuku-Hakuba highway bus, about 5 h 13 min; winter fare (from Dec 5 2026) 6,400-7,800 yen by day; child half fare",
+     "zhTW": "新宿－白馬高速巴士，約5小時13分；冬季票價（2026/12/5起）依日期6,400至7,800日圓；兒童半價"
+    },
+    "url": "https://www.alpico.co.jp/traffic/express/hakuba_shinjuku/"
+   }
+  ],
+  "source": "https://www.happo-one.jp/access/tokyo"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "new-greenpia-tsunan",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -15,6 +15,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -63,5 +64,32 @@
   "phone": "025-765-4611",
   "form": "https://new-greenpia.com/form/",
   "source": "https://new-greenpia.com/form/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "New Greenpia Tsunan",
+     "zhTW": "New Greenpia津南"
+    },
+    "from": {
+     "en": "JR Echigo-Yuzawa Station (East Exit, car park 50 m to the right)",
+     "zhTW": "JR越後湯澤站（東口出站右手50公尺停車場）"
+    },
+    "to": {
+     "en": "New Greenpia Tsunan",
+     "zhTW": "New Greenpia津南"
+    },
+    "minutes": 50,
+    "reservation": true,
+    "note": {
+     "en": "Hotel shuttle, 5 a day from Yuzawa in winter (Dec 20 - Mar 31); book 3 days ahead; up to 1.5 h in bad road conditions; fare not stated",
+     "zhTW": "飯店接駁巴士，冬季（12/20至3/31）湯澤發每日5班；需3天前預約；路況差時最長約1.5小時；未註明票價"
+    },
+    "url": "https://new-greenpia.com/access_top/"
+   }
+  ],
+  "source": "https://new-greenpia.com/access_top/"
  }
 }

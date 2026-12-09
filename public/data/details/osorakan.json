@@ -1,7 +1,15 @@
 {
  "id": "osorakan",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Lodge front, Tateyama, Bunazaka/Hiebatake slopes, Kayabata summit",
+    "zhTW": "小屋前、立山、山毛櫸坂／稗田雪道、Kayabata山頂"
+   },
+   "url": "https://osorakan.co.jp/winter/live-camera"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://osorakan.co.jp/winter/access",

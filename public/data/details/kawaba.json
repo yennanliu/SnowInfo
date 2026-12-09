@@ -1,7 +1,29 @@
 {
  "id": "kawaba",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Base",
+    "zhTW": "山麓"
+   },
+   "url": "https://www.kawaba.co.jp/live-camera/"
+  },
+  {
+   "label": {
+    "en": "Flux Park",
+    "zhTW": "Flux 地形公園"
+   },
+   "url": "https://www.kawaba.co.jp/live-camera/"
+  },
+  {
+   "label": {
+    "en": "Panorama House",
+    "zhTW": "Panorama House"
+   },
+   "url": "https://www.kawaba.co.jp/live-camera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.kawaba.co.jp/access/",
@@ -15,15 +37,37 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
     "label": {
-     "en": "1-day pass (weekday)",
-     "zhTW": "一日券（平日）"
+     "en": "1-day pass (weekdays, top season)",
+     "zhTW": "一日券（平日，旺季）"
     },
     "adult": 7600,
-    "child": 5000
+    "child": 5000,
+    "senior": 7100
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekends/holidays, top season)",
+     "zhTW": "一日券（週末及假日，旺季）"
+    },
+    "adult": 7900,
+    "child": 5200,
+    "senior": 7300
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (peak days)",
+     "zhTW": "一日券（特定日）"
+    },
+    "adult": 8400,
+    "child": 5800,
+    "senior": 7900
    },
    {
     "type": "hours",
@@ -32,7 +76,28 @@
      "zhTW": "TEN FIVE（10點起5小時）"
     },
     "adult": 7000,
-    "child": 5000
+    "child": 5000,
+    "senior": 6000
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Early-season 1-day pass",
+     "zhTW": "初滑雪季一日券"
+    },
+    "adult": 5900,
+    "child": 3500,
+    "senior": 5700
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Spring 1-day pass",
+     "zhTW": "春季一日券"
+    },
+    "adult": 6900,
+    "child": 4000,
+    "senior": 6600
    },
    {
     "type": "single",
@@ -43,15 +108,62 @@
     "adult": 1200
    }
   ],
-  "source": "https://www.kawaba.co.jp/lift-prices/",
   "notes": {
-   "en": "Top-season prices. Child = elementary and junior-high pupils; seniors are 50+ (7,100 yen); preschoolers 3+ pay 2,500 yen. Weekends 7,900 / 5,200 yen; peak days 8,400 / 5,800 yen. Cheaper early-season (5,900 / 3,500) and spring (6,900 / 4,000) 1-day passes.",
-   "zhTW": "旺季價格。兒童為國小及國中生；長者為50歲以上（7,100日圓）；3歲以上學齡前兒童2,500日圓。週末7,900／5,200日圓，特定日8,400／5,800日圓。初滑季（5,900／3,500）與春滑季（6,900／4,000）一日券較便宜。"
-  }
+   "en": "No year on the table, but the peak days listed (30 Dec; 2, 9, 10 Jan; 6, 13, 20, 27 Feb) are weekends in 2026-27. Child = elementary and junior-high pupils; senior = 50+; preschoolers 3+ pay 2,500 yen for 1 day; age 2 and under free (500 yen IC card deposit). First Step slope only: 2,500 yen.",
+   "zhTW": "價格表未標年份，但所列特定日（12/30；1/2、1/9、1/10；2/6、2/13、2/20、2/27）正是2026-27雪季的週末。兒童為小學生及國中生；長者為50歲以上；3歲以上學齡前兒童一日券2,500日圓；2歲以下免費（需500日圓IC卡押金）。僅使用First Step初學雪道：2,500日圓。"
+  },
+  "source": "https://www.kawaba.co.jp/lift-prices/"
  },
  "contact": {
   "phone": "0278-52-3346",
   "form": "https://forms.gle/Yc9ezRxp45q3T8Ti7",
   "source": "https://www.kawaba.co.jp/company/"
+ },
+ "bus": {
+  "season": "2025-26",
+  "routes": [
+   {
+    "operator": {
+     "en": "Big Holiday (Shinkansen + station bus plan)",
+     "zhTW": "Big Holiday（新幹線＋車站巴士方案）"
+    },
+    "from": {
+     "en": "Jomo-Kogen Station",
+     "zhTW": "上毛高原站"
+    },
+    "to": {
+     "en": "Kawaba Ski Resort",
+     "zhTW": "川場滑雪場"
+    },
+    "fareType": "package",
+    "reservation": true,
+    "note": {
+     "en": "Shuttle only with the Big Holiday package; last season until Mar 22 2026 plus Mar 28-29",
+     "zhTW": "僅限Big Holiday套裝方案；上季運行至2026/3/22及3/28-29"
+    },
+    "url": "https://www.kawaba.co.jp/access/#train"
+   },
+   {
+    "operator": {
+     "en": "Kawaba Ski Resort free shuttle",
+     "zhTW": "川場滑雪場免費接駁巴士"
+    },
+    "from": {
+     "en": "Michi-no-Eki Kawaba Denen Plaza (Parking Lot 4)",
+     "zhTW": "道之驛川場田園廣場（第4停車場）"
+    },
+    "to": {
+     "en": "Kawaba Ski Resort",
+     "zhTW": "川場滑雪場"
+    },
+    "free": true,
+    "note": {
+     "en": "Park-and-ride; 5 runs weekdays, 6 on weekends/holidays; last season until Mar 22 2026",
+     "zhTW": "停車轉乘；平日5班、週末假日6班；上季運行至2026/3/22"
+    },
+    "url": "https://www.kawaba.co.jp/access/"
+   }
+  ],
+  "source": "https://www.kawaba.co.jp/access/"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "shirakabako-royal-hill",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -15,6 +15,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -63,5 +64,31 @@
   "phone": "0266-68-2120",
   "form": "https://royalhill.co.jp/contact/",
   "source": "https://royalhill.co.jp/contact/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Suwa Bus",
+     "zhTW": "諏訪巴士"
+    },
+    "from": {
+     "en": "JR Chino Station (West exit, stop 3)",
+     "zhTW": "JR茅野站（西口3號乘車處）"
+    },
+    "to": {
+     "en": "Minami-Shirakabako stop",
+     "zhTW": "南白樺湖站"
+    },
+    "minutes": 50,
+    "note": {
+     "en": "Shirakabako–Kurumayama Kogen Line, daily; 4 a day plus 4 more on weekends, holidays and Dec 29 – Jan 4; 2-3 min walk to the slopes",
+     "zhTW": "白樺湖・車山高原線，每日行駛；每日4班，週末、假日及12/29至1/4加開4班；下車步行2～3分鐘到滑雪場"
+    },
+    "url": "https://royalhill.co.jp/access/#bus"
+   }
+  ],
+  "source": "https://royalhill.co.jp/access/"
  }
 }

@@ -1,7 +1,15 @@
 {
  "id": "cupid-valley",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slopes",
+    "zhTW": "雪場"
+   },
+   "url": "https://www.yukidaruma-kogen.com/winter/camera.html"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.yukidaruma-kogen.com/winter/access.html",

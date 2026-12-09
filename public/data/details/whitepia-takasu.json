@@ -1,6 +1,6 @@
 {
  "id": "whitepia-takasu",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -50,6 +50,53 @@
  "contact": {
   "phone": "0575-72-6311",
   "form": "https://whitepia.jp/contact/",
+  "source": "https://whitepia.jp/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Rado Kanko (Quick Liner)",
+     "zhTW": "Rado觀光（Quick Liner）"
+    },
+    "from": {
+     "en": "Osaka",
+     "zhTW": "大阪"
+    },
+    "to": {
+     "en": "WhitePIA Takasu",
+     "zhTW": "WhitePIA高鷲"
+    },
+    "reservation": true,
+    "fareType": "package",
+    "note": {
+     "en": "Overnight-bus day trip, Dec 18 - Mar 20, 11,300-15,300 yen per person",
+     "zhTW": "夜行巴士當日來回行程，12/18至3/20，每人11,300至15,300日圓"
+    },
+    "url": "https://www.quickliner.com/ski/gelende/whitepia/"
+   },
+   {
+    "operator": {
+     "en": "Takasu Snow Shuttle",
+     "zhTW": "Takasu Snow Shuttle"
+    },
+    "from": {
+     "en": "Hiruganokogen SA bus stop",
+     "zhTW": "蛭野高原SA巴士站"
+    },
+    "to": {
+     "en": "WhitePIA Takasu",
+     "zhTW": "WhitePIA高鷲"
+    },
+    "free": true,
+    "note": {
+     "en": "Washigatake line route 1 (Washigatake - WhitePIA Takasu - Hiruganokogen SA), Dec 19 2026 - Mar 22 2027",
+     "zhTW": "鷲岳線路線1（鷲岳－WhitePIA高鷲－蛭野高原SA），2026/12/19至2027/3/22"
+    },
+    "url": "https://www.takasu.gr.jp/access/"
+   }
+  ],
   "source": "https://whitepia.jp/"
  }
 }

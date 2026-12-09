@@ -1,6 +1,6 @@
 {
  "id": "windsor-snow-village",
- "checkedAt": "2026-12-07",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "tickets": {
@@ -35,5 +35,32 @@
   "phone": "0142-73-1111",
   "form": "https://www.windsor-hotels.co.jp/ja/contact/",
   "source": "https://www.windsor-hotels.co.jp/ja/contact/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "The Windsor Hotel Toya (hotel shuttle)",
+     "zhTW": "洞爺溫莎飯店（飯店接駁巴士）"
+    },
+    "from": {
+     "en": "JR Toya Station",
+     "zhTW": "JR洞爺站"
+    },
+    "to": {
+     "en": "The Windsor Hotel Toya",
+     "zhTW": "洞爺溫莎飯店"
+    },
+    "minutes": 40,
+    "free": true,
+    "reservation": true,
+    "note": {
+     "en": "5 a day; book by 18:00 the day before, runs without bookings are cancelled",
+     "zhTW": "每日5班；需於前一天18:00前預約，無人預約的班次停駛"
+    },
+    "url": "https://www.windsor-hotels.co.jp/ja/access/"
+   }
+  ],
+  "source": "https://www.windsor-hotels.co.jp/ja/access/"
  }
 }

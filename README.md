@@ -21,11 +21,12 @@ npm run e2e            # Playwright smoke + accessibility tests (desktop and mob
 npm run build          # production build in dist/, plus resort share pages (resort/<id>/) and sitemap.xml
 npm run og-image       # re-renders public/og-image.jpg (the link preview) from scripts/og/og-image.html
 npm run normals        # saves 10-season weather normals (public/data/normals/), 25 resorts a run
+npm run check-links    # checks every official link in the data; lists what is gone (404) or moved to another site
 ```
 
 `public/data/resorts.json` is generated from `data/resort-list.csv` before every `dev` and `build`; do not edit it by hand.
 
-CI runs data validation, typecheck, lint, unit tests, build and the Playwright tests on every pull request. The Playwright tests mock Open-Meteo and the map tiles, so they never depend on live services.
+CI runs data validation, typecheck, lint, unit tests, build and the Playwright tests on every pull request. Every Monday the "Check links" workflow checks the official links and files the ones that are gone or moved as one issue. The Playwright tests mock Open-Meteo and the map tiles, so they never depend on live services.
 
 ## Google Maps (optional)
 

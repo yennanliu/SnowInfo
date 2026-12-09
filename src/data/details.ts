@@ -95,6 +95,26 @@ export interface Contact {
   source: string;
 }
 
+/** One ski area of a resort that is really several on one ticket, such as Shiga Kogen's 18. */
+export interface SkiArea {
+  /** As the official site writes it, usually Japanese. */
+  name: string;
+  nameEn?: string;
+  nameZhTW?: string;
+  /** The group of linked areas it belongs to, if the site groups them. */
+  zone?: Localized;
+  lifts?: number;
+  runs?: number;
+  baseM?: number;
+  topM?: number;
+  longestM?: number;
+  /** The area's official course map. */
+  trailMap?: string;
+  /** The area's official page. */
+  url: string;
+  note?: Localized;
+}
+
 /** 011-681-3191, 0120-12-3456, 0570-000-000: a Japanese number with its area code. */
 export const PHONE_RE = /^0\d{1,4}-\d{1,4}-\d{3,4}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
@@ -113,6 +133,9 @@ export interface ResortDetails {
   tickets?: Tickets;
   bus?: Bus;
   contact?: Contact;
+  areas?: SkiArea[];
+  /** Official page listing the areas. */
+  areasSource?: string;
 }
 
 type Obj = Record<string, unknown>;
@@ -303,12 +326,44 @@ export function parseDetails(raw: unknown): { details: ResortDetails | null; err
     }
   }
 
+  const areas: SkiArea[] = [];
+  list('areas').forEach((a, i) => {
+    if (!isObj(a) || !isText(a.name) || !isUrl(a.url)) return errors.push(`areas[${i}] needs a name and an official url`);
+    const area: SkiArea = { name: a.name, url: a.url };
+    for (const k of ['nameEn', 'nameZhTW'] as const) {
+      if (a[k] == null) continue;
+      if (isText(a[k])) area[k] = a[k];
+      else errors.push(`areas[${i}].${k} must be text`);
+    }
+    for (const k of ['zone', 'note'] as const) {
+      if (a[k] == null) continue;
+      if (isLocalized(a[k])) area[k] = a[k];
+      else errors.push(`areas[${i}].${k} needs en and zhTW`);
+    }
+    for (const [k, max] of [['lifts', 100], ['runs', 200], ['baseM', 4000], ['topM', 4000], ['longestM', 15000]] as const) {
+      if (a[k] == null) continue;
+      if (isNum(a[k], max) && Number.isInteger(a[k])) area[k] = a[k];
+      else errors.push(`areas[${i}].${k} must be a whole number from 1 to ${max}`);
+    }
+    if (area.baseM && area.topM && area.baseM > area.topM) errors.push(`areas[${i}] base is above its top`);
+    if (a.trailMap != null) {
+      if (isUrl(a.trailMap)) area.trailMap = a.trailMap;
+      else errors.push(`areas[${i}].trailMap must be an http(s) url`);
+    }
+    areas.push(area);
+  });
+  if (areas.length) {
+    out.areas = areas;
+    if (isUrl(raw.areasSource)) out.areasSource = raw.areasSource;
+    else errors.push('areasSource must be the official page listing the areas');
+  }
+
   return { details: out, errors };
 }
 
 /** True when a details file has anything to show. */
 export const hasDetails = (d: ResortDetails): boolean =>
-  d.liveCams.length > 0 || d.courses.length > 0 || Boolean(d.access) || Boolean(d.tickets) || Boolean(d.bus) || Boolean(d.contact);
+  d.liveCams.length > 0 || d.courses.length > 0 || Boolean(d.access) || Boolean(d.tickets) || Boolean(d.bus) || Boolean(d.contact) || Boolean(d.areas);
 
 /** The saved details for a resort, or null when there are none. */
 export async function loadDetails(

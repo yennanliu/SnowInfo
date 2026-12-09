@@ -1,7 +1,15 @@
 {
  "id": "gransnow-okuibuki",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera (24 hours)",
+    "zhTW": "即時攝影機（24小時）"
+   },
+   "url": "https://www.okuibuki.co.jp/live_camera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.okuibuki.co.jp/access/",
@@ -45,5 +53,53 @@
  "contact": {
   "phone": "0749-55-0123",
   "source": "https://www.okuibuki.co.jp/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Gransnow Okuibuki shuttle bus",
+     "zhTW": "奧伊吹滑雪場接駁巴士"
+    },
+    "from": {
+     "en": "JR Maibara Station",
+     "zhTW": "JR米原站"
+    },
+    "to": {
+     "en": "Gransnow Okuibuki",
+     "zhTW": "奧伊吹滑雪場"
+    },
+    "adult": 1000,
+    "child": 500,
+    "reservation": true,
+    "note": {
+     "en": "Reservation only (web), 2 runs each way daily, timed to JR trains; free daily through Dec 11 2026",
+     "zhTW": "需網路預約，每日往返各2班，配合JR班次；2026/12/11前每日免費"
+    },
+    "url": "https://www.okuibuki.co.jp/access/public_transport/"
+   },
+   {
+    "operator": {
+     "en": "Direct bus tour (booked via orion-ski.jp)",
+     "zhTW": "直達巴士旅遊團（orion-ski.jp預訂）"
+    },
+    "from": {
+     "en": "Osaka Umeda / Namba / Kyoto / Sannomiya / Nagoya Station",
+     "zhTW": "大阪梅田／難波／京都／三宮／名古屋站"
+    },
+    "to": {
+     "en": "Gransnow Okuibuki",
+     "zhTW": "奧伊吹滑雪場"
+    },
+    "fareType": "package",
+    "reservation": true,
+    "note": {
+     "en": "Day tour incl. 1-day lift ticket; irregular dates, check tour site",
+     "zhTW": "含一日券的一日遊行程，不定期出發，請上旅遊網站確認日期"
+    },
+    "url": "https://www.okuibuki.co.jp/access/direct_bus/"
+   }
+  ],
+  "source": "https://www.okuibuki.co.jp/access/"
  }
 }

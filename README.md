@@ -27,7 +27,7 @@ npm run cross-check    # compares our data with other sources: weather vs JMA AM
 
 `public/data/resorts.json` is generated from `data/resort-list.csv` before every `dev` and `build`; do not edit it by hand.
 
-CI runs data validation, typecheck, lint, unit tests, build and the Playwright tests on every pull request. Every Monday the "Check links" workflow checks the official links and files the ones that are gone or moved as one issue. Every Wednesday the "Data cross-check" workflow compares the data with independent sources and files the disagreements as one issue; on pull requests CI runs its offline part (resort locations against OpenStreetMap). The Playwright tests mock Open-Meteo and the map tiles, so they never depend on live services.
+CI runs data validation, typecheck, lint, unit tests, build and the Playwright tests on every pull request. Every Monday the "Check links" workflow checks the official links and files the ones that are gone or moved as one issue. The "Data cross-check" workflow runs after the data is updated: after the first "Update weather data" run each morning (09:00-11:59 JST) it compares the weather and resort data with independent sources, on Wednesdays the lift tickets too, and files the disagreements as one issue; on pull requests CI runs its offline part (resort locations against OpenStreetMap). The Playwright tests mock Open-Meteo and the map tiles, so they never depend on live services.
 
 ## Data cross-check
 
@@ -40,7 +40,7 @@ CI runs data validation, typecheck, lint, unit tests, build and the Playwright t
 | Elevations | Official base and top; Open-Meteo 90 m terrain at the lift stations | GSI 標高API (5-10 m terrain) at the same lift stations |
 | Lift ticket prices and season | `public/data/details` | The official ticket page fetched now; an LLM reads it when the numbers alone don't match |
 
-Each finding is an error (fix the data) or a warning (worth a look). The LLM is Gemini when `GEMINI_API_KEY` is set, else OpenAI with `OPENAI_API_KEY` (`LLM_PROVIDER` and `LLM_MODEL` override); without a key the ticket differences are listed unread. Locally: `node --env-file=<your .env> --import tsx scripts/cross-check.ts`. For the weekly workflow, add the key as a repository secret.
+Each finding is an error (fix the data) or a warning (worth a look). The LLM is Gemini when `GEMINI_API_KEY` is set, else OpenAI with `OPENAI_API_KEY` (`LLM_PROVIDER` and `LLM_MODEL` override); without a key the ticket differences are listed unread. Locally: `node --env-file=<your .env> --import tsx scripts/cross-check.ts`. For the workflow, add the key as a repository secret.
 
 ## Google Maps (optional)
 

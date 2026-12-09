@@ -6,13 +6,19 @@ name: Data cross-check
 #   lifts and two terrain models (Open-Meteo and GSI)
 # - lift tickets: saved prices vs the official ticket pages today; an LLM
 #   reads a page when the numbers alone don't match
-# Runs every Wednesday (and by hand). The report goes to the run summary and
-# an artifact; error-level findings are filed as one issue, updated in place.
+# Runs right after the data it checks is updated, so it validates what was just
+# saved: when an "Update weather data" run succeeds, the first one each morning
+# (09:00-11:59 JST) is checked (weather and resort data), and on Wednesday the
+# lift tickets too, which costs LLM calls. Resort and ticket data change only
+# through pull requests, where CI runs the offline resort check. Also by hand.
+# The report goes to the run summary and an artifact; error-level findings are
+# filed as one issue, updated in place.
 # The LLM part needs a GEMINI_API_KEY or OPENAI_API_KEY repository secret;
 # without one, ticket differences are listed unread.
 on:
-  schedule:
-    - cron: '37 1 * * 3' # Wednesday 10:37 JST, after the 09:00 JST weather run
+  workflow_run:
+    workflows: [Update weather data]
+    types: [completed]
   workflow_dispatch:
     inputs:
       only:
@@ -31,7 +37,39 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Decides whether this weather run is the one to check, and which checks to run.
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      only: ${{ steps.plan.outputs.only }}
+    steps:
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          STARTED: ${{ github.event.workflow_run.run_started_at }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            only="${ONLY:-resort,tickets,weather}"
+          elif [ "$CONCLUSION" != success ]; then
+            only=''
+          else
+            hour=$(TZ=Asia/Tokyo date -d "$STARTED" +%-H)
+            weekday=$(TZ=Asia/Tokyo date -d "$STARTED" +%u)
+            only=''
+            if [ "$hour" -ge 9 ] && [ "$hour" -lt 12 ]; then
+              only='resort,weather'
+              [ "$weekday" = 3 ] && only='resort,tickets,weather'
+            fi
+          fi
+          echo "only=$only" >> "$GITHUB_OUTPUT"
+          echo "Checks to run: ${only:-none}"
+
   check:
+    needs: plan
+    if: needs.plan.outputs.only != ''
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -47,7 +85,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          if npm run --silent cross-check -- --only "${{ inputs.only || 'resort,tickets,weather' }}" \
+          if npm run --silent cross-check -- --only "${{ needs.plan.outputs.only }}" \
               --llm-max "${{ inputs.llm_max || '40' }}" --report cross-check.md --json cross-check.json --strict > /dev/null; then
             echo "errors=false" >> "$GITHUB_OUTPUT"
           else

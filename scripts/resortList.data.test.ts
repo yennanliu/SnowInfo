@@ -21,6 +21,22 @@ describe('data/resort-list.csv', () => {
     }
   });
 
+  it('offers the PDF, not a blurry image, where a resort publishes a sharp PDF map', () => {
+    // Their images were under 1200 px on the long side (npm run trail-maps); see data/README.md.
+    const pdfFirst = [
+      'sapporo-teine', 'iwate-kogen', 'pirika', 'mount-racey', 'akakura-onsen', 'wassamu-higashiyama',
+      'hakuba-tsugaike', 'engaru-rock-valley', 'kiroro-snow-world', 'jangle-jungle', 'hakodate-nanae-snow-park',
+    ];
+    for (const id of pdfFirst) {
+      const tm = resorts.find((r) => r.id === id)?.trailMap;
+      expect(tm?.imageUrl, id).toBeUndefined();
+      expect(tm?.pdfUrl, id).toMatch(/^https:\/\/.+\.pdf$/);
+    }
+    expect(resorts.find((r) => r.id === 'sapporo-teine')?.trailMap?.pdfUrl).toBe(
+      'https://sapporo-teine.com/snow/wp-content/themes/teine-snow/files/course/course_map.pdf',
+    );
+  });
+
   it('only has seasons in the 2026-27 winter', () => {
     for (const r of resorts) {
       if (!r.season) continue;

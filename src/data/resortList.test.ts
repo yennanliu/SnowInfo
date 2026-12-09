@@ -1,4 +1,4 @@
-import { CSV_COLUMNS, rowToResort, validateRows } from './resortList';
+import { CSV_COLUMNS, rowToResort, TRAIL_MAP_MIN_PX, validateRows } from './resortList';
 
 function row(over: Partial<Record<string, string>> = {}): Record<string, string> {
   const base: Record<string, string> = {
@@ -19,6 +19,7 @@ function row(over: Partial<Record<string, string>> = {}): Record<string, string>
     snowjapan_url: 'https://www.snowjapan.com/ski-areas-in-japan/hokkaido/furano-city/furano',
     official_url: '',
     trail_map_image: '',
+    trail_map_image_px: '',
     trail_map_pdf: '',
     trail_map_page: '',
     intro_en: '',
@@ -77,6 +78,7 @@ describe('rowToResort', () => {
     const r = rowToResort(row({
       official_url: 'https://www.kamui-skilinks.com/',
       trail_map_image: 'https://media.kamui-skilinks.com/map.webp',
+      trail_map_image_px: '1200',
       trail_map_pdf: 'https://media.kamui-skilinks.com/map.pdf',
       trail_map_page: 'https://www.kamui-skilinks.com/courses/',
     }));
@@ -122,13 +124,39 @@ describe('validateRows', () => {
   it('requires https trail map links and a page for any map file', () => {
     const errors = validateRows(
       [
-        row({ id: 'a', trail_map_image: 'http://x.jp/map.jpg', trail_map_page: 'https://x.jp/' }),
+        row({ id: 'a', trail_map_image: 'http://x.jp/map.jpg', trail_map_image_px: '2000', trail_map_page: 'https://x.jp/' }),
         row({ id: 'b', name_ja: 'b', trail_map_pdf: 'https://x.jp/map.pdf' }),
       ],
       CSV_COLUMNS,
     );
     expect(errors.join('\n')).toMatch(/\(a\): trail_map_image must start with https/);
     expect(errors.join('\n')).toMatch(/\(b\): trail_map_page is required when trail_map_image or trail_map_pdf is set/);
+  });
+
+  describe('trail map image size', () => {
+    const map = (over: Record<string, string>) =>
+      validateRows([row({ trail_map_image: 'https://x.jp/map.jpg', trail_map_page: 'https://x.jp/', ...over })], CSV_COLUMNS);
+
+    it('requires the long side of every image, as a whole number', () => {
+      expect(map({})).toEqual([expect.stringMatching(/trail_map_image_px must be the image's long side/)]);
+      expect(map({ trail_map_image_px: '1200.5' })).toHaveLength(1);
+      expect(map({ trail_map_image_px: '480' })).toEqual([]);
+    });
+
+    it('rejects a size with no image', () => {
+      expect(validateRows([row({ trail_map_image_px: '1600' })], CSV_COLUMNS)).toEqual([
+        expect.stringMatching(/trail_map_image_px is set but trail_map_image is empty/),
+      ]);
+    });
+
+    it('rejects a blurry image when the resort has a PDF, so the page offers the PDF', () => {
+      const pdf = 'https://x.jp/map.pdf';
+      expect(map({ trail_map_image_px: '480', trail_map_pdf: pdf })).toEqual([
+        expect.stringMatching(/\(furano\): trail_map_image is blurry \(480 px, under 1200\)/),
+      ]);
+      expect(map({ trail_map_image_px: String(TRAIL_MAP_MIN_PX - 1), trail_map_pdf: pdf })).toHaveLength(1);
+      expect(map({ trail_map_image_px: String(TRAIL_MAP_MIN_PX), trail_map_pdf: pdf })).toEqual([]);
+    });
   });
 
   it('checks intros come in both languages, stats are numbers, and facts have a source', () => {

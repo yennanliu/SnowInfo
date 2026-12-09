@@ -1,7 +1,9 @@
 // @vitest-environment node
 // Integration test: the committed CSV must always be valid and parse sensibly.
-import { rowToResort, validateRows } from '../src/data/resortList';
-import { loadResortList } from './loadResortList';
+import { readFileSync } from 'node:fs';
+import { formatCsv } from '../src/data/csv';
+import { rowToResort, TRAIL_MAP_MIN_PX, validateRows } from '../src/data/resortList';
+import { loadResortList, RESORT_LIST_PATH } from './loadResortList';
 
 const { header, rows } = loadResortList();
 const resorts = rows.map(rowToResort);
@@ -21,20 +23,19 @@ describe('data/resort-list.csv', () => {
     }
   });
 
-  it('offers the PDF, not a blurry image, where a resort publishes a sharp PDF map', () => {
-    // Their images were under 1200 px on the long side (npm run trail-maps); see data/README.md.
-    const pdfFirst = [
-      'sapporo-teine', 'iwate-kogen', 'pirika', 'mount-racey', 'akakura-onsen', 'wassamu-higashiyama',
-      'hakuba-tsugaike', 'engaru-rock-valley', 'kiroro-snow-world', 'jangle-jungle', 'hakodate-nanae-snow-park',
-    ];
-    for (const id of pdfFirst) {
-      const tm = resorts.find((r) => r.id === id)?.trailMap;
-      expect(tm?.imageUrl, id).toBeUndefined();
-      expect(tm?.pdfUrl, id).toMatch(/^https:\/\/.+\.pdf$/);
+  it('round-trips byte for byte, so npm run trail-maps rewrites only the sizes it changes', () => {
+    const text = readFileSync(RESORT_LIST_PATH, 'utf-8');
+    expect(formatCsv(header, rows, text.includes('\r\n') ? '\r\n' : '\n')).toBe(text);
+  });
+
+  it('records the size of every trail map image and shows none that is blurry next to a PDF', () => {
+    const withImage = rows.filter((r) => r.trail_map_image);
+    expect(withImage.length).toBeGreaterThan(100);
+    for (const r of withImage) {
+      const px = Number(r.trail_map_image_px);
+      expect(px, r.id).toBeGreaterThan(0);
+      if (r.trail_map_pdf) expect(px, r.id).toBeGreaterThanOrEqual(TRAIL_MAP_MIN_PX);
     }
-    expect(resorts.find((r) => r.id === 'sapporo-teine')?.trailMap?.pdfUrl).toBe(
-      'https://sapporo-teine.com/snow/wp-content/themes/teine-snow/files/course/course_map.pdf',
-    );
   });
 
   it('only has seasons in the 2026-27 winter', () => {

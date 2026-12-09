@@ -1,6 +1,7 @@
 /**
  * Reads an image's pixel size from its header bytes: PNG, GIF, JPEG and WebP
- * (VP8, VP8L, VP8X). Returns null for anything else or a truncated file.
+ * (VP8, VP8L, VP8X). Returns null for anything else or for bytes that end
+ * before the size, so a caller reading a stream can wait for more.
  */
 export interface ImageSize {
   width: number;
@@ -13,16 +14,16 @@ export function imageSize(b: Uint8Array): ImageSize | null {
   try {
     if (ascii(1, 3) === 'PNG') return { width: v.getUint32(16), height: v.getUint32(20) };
     if (ascii(0, 3) === 'GIF') return { width: v.getUint16(6, true), height: v.getUint16(8, true) };
-    if (ascii(0, 4) === 'RIFF' && ascii(8, 4) === 'WEBP') return webpSize(b, v, ascii(12, 4));
-    if (b[0] === 0xff && b[1] === 0xd8) return jpegSize(b, v);
+    if (ascii(0, 4) === 'RIFF' && ascii(8, 4) === 'WEBP') return webpSize(v, ascii(12, 4));
+    if (b[0] === 0xff && b[1] === 0xd8) return jpegSize(v);
   } catch {
-    // Read past the end: a truncated file.
+    // A read past the end (DataView throws): the size is not in these bytes yet.
   }
   return null;
 }
 
-function webpSize(b: Uint8Array, v: DataView, chunk: string): ImageSize | null {
-  const u24 = (at: number) => (b[at] ?? 0) | ((b[at + 1] ?? 0) << 8) | ((b[at + 2] ?? 0) << 16);
+function webpSize(v: DataView, chunk: string): ImageSize | null {
+  const u24 = (at: number) => v.getUint16(at, true) | (v.getUint8(at + 2) << 16);
   if (chunk === 'VP8X') return { width: u24(24) + 1, height: u24(27) + 1 };
   if (chunk === 'VP8L') {
     const bits = v.getUint32(21, true);
@@ -32,16 +33,15 @@ function webpSize(b: Uint8Array, v: DataView, chunk: string): ImageSize | null {
   return null;
 }
 
-function jpegSize(b: Uint8Array, v: DataView): ImageSize | null {
+function jpegSize(v: DataView): ImageSize | null {
   let at = 2;
-  while (at + 9 < b.length) {
-    if (b[at] !== 0xff) return null;
-    const marker = b[at + 1] ?? 0;
+  for (;;) {
+    if (v.getUint8(at) !== 0xff) return null;
+    const marker = v.getUint8(at + 1);
     // Start-of-frame markers carry the size; C4, C8 and CC are not frames.
     if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
       return { width: v.getUint16(at + 7), height: v.getUint16(at + 5) };
     }
     at += 2 + v.getUint16(at + 2);
   }
-  return null;
 }

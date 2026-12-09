@@ -1,6 +1,6 @@
 {
  "id": "shiga-kogen",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -50,5 +50,10 @@
    "en": "Window prices. Child = age 0 to elementary school; junior/high school students (13-18) ¥6,500 for 1 day; seniors (60+) ¥8,000. Children ride free on 'Ski Children's Day' (third Sunday of each month, Dec-Apr).",
    "zhTW": "窗口售價。兒童為未就學至小學生；國高中生（13至18歲）一日券6,500日圓；長者（60歲以上）8,000日圓。12月至4月每月第三個星期日「滑雪兒童日」小學生以下免費。"
   }
+ },
+ "contact": {
+  "phone": "0269-34-2404",
+  "form": "https://www.shigakogen.gr.jp/contact/index.html",
+  "source": "https://www.shigakogen.gr.jp/contact/index.html"
  }
 }

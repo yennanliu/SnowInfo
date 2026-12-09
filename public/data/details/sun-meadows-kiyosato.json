@@ -58,5 +58,10 @@
    "en": "Window prices. Child = elementary pupils; preschoolers 3+ pay 3,000 yen; seniors 65+ 6,000 yen. Web advance day passes are cheaper (5,500 yen weekdays / 6,000 yen weekends).",
    "zhTW": "現場售價。兒童為小學生；3歲以上學齡前3,000日圓；65歲以上6,000日圓。網路預購一日券較便宜（平日5,500／假日6,000日圓）。"
   }
+ },
+ "contact": {
+  "phone": "0551-48-4111",
+  "form": "https://reg31.smp.ne.jp/regist/is?SMPFORM=las-ogp-ff1ff1a5f8d25937a2835e6909cf7780",
+  "source": "https://www.sunmeadows.co.jp/winter/"
  }
 }

@@ -36,5 +36,10 @@
    "en": "Child = age 4 to elementary school. 29 Dec-1 Jan counts as a weekend/holiday.",
    "zhTW": "兒童為4歲至小學生。12/29～1/1以假日計。"
   }
+ },
+ "contact": {
+  "phone": "0575-72-7000",
+  "form": "https://www.takasu.gr.jp/contact/",
+  "source": "https://www.takasu.gr.jp/"
  }
 }

@@ -57,5 +57,10 @@
    "en": "Child = age 4 to elementary school. A ¥500 IC card deposit is extra. The page says these are 2025-26 prices and 2026-27 prices are still to come.",
    "zhTW": "兒童為4歲至小學生。另需IC卡押金500日圓。頁面註明這是2025-26季價格，2026-27季價格尚未公布。"
   }
+ },
+ "contact": {
+  "phone": "0575-72-6636",
+  "form": "https://www.dynaland.co.jp/contact/",
+  "source": "https://www.dynaland.co.jp/"
  }
 }

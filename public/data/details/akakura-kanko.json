@@ -85,5 +85,10 @@
   ],
   "source": "https://akr-ski.com/access/",
   "season": "2026-27"
+ },
+ "contact": {
+  "phone": "0255-87-2503",
+  "form": "https://akr-ski.com/contact/",
+  "source": "https://akr-ski.com/"
  }
 }

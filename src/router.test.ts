@@ -1,4 +1,4 @@
-import { listHref, parseRoute, resortHref } from './router';
+import { listHref, parseRoute, resortHref, trailMapHref } from './router';
 
 describe('parseRoute', () => {
   it('routes the landing, list and resort pages', () => {
@@ -14,6 +14,8 @@ describe('parseRoute', () => {
     expect(parseRoute('#/?q=niseko')).toEqual({ name: 'list' });
     expect(parseRoute('#/resort/furano')).toEqual({ name: 'resort', id: 'furano' });
     expect(parseRoute('#/resort/furano?from=x')).toEqual({ name: 'resort', id: 'furano' });
+    expect(parseRoute('#/resort/furano/map')).toEqual({ name: 'trailmap', id: 'furano' });
+    expect(parseRoute('#/resort/furano/other')).toEqual({ name: 'not_found' });
   });
 
   it('decodes ids and rejects unknown paths', () => {
@@ -26,6 +28,7 @@ describe('parseRoute', () => {
 describe('resortHref', () => {
   it('builds a hash link to a resort', () => {
     expect(resortHref('furano')).toBe('#/resort/furano');
+    expect(trailMapHref('a b')).toBe('#/resort/a%20b/map');
   });
   it('builds a link to the list with its filters', () => {
     expect(listHref('')).toBe('#/resorts');

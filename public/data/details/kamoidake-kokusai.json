@@ -35,5 +35,9 @@
    "nameZhTW": "第2滑雪區"
   }
  ],
- "coursesSource": "https://www.kamoidake.co.jp/"
+ "coursesSource": "https://www.kamoidake.co.jp/",
+ "contact": {
+  "email": "ski@kamoidake.co.jp",
+  "source": "https://www.kamoidake.co.jp/"
+ }
 }

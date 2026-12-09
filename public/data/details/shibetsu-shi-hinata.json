@@ -105,5 +105,10 @@
    "en": "Adult = high school and older; child = junior high and younger. Shibetsu residents get a discount (1-day ¥2,200). Cash or QR payment only.",
    "zhTW": "大人為高中生以上；兒童為國中生以下。士別市民享優惠（一日券2,200日圓）。僅收現金或QR碼支付。"
   }
+ },
+ "contact": {
+  "phone": "0165-26-2577",
+  "form": "https://www.city.shibetsu.lg.jp/cgi-bin/inquiry.php/56?page_no=1351",
+  "source": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.html"
  }
 }

@@ -44,26 +44,69 @@ export function localize(style: StyleSpecification, lang: Lang): StyleSpecificat
   return { ...style, layers };
 }
 
-/** `idx` is the run's index in PisteData.runs (-1 for lifts), so a run can be highlighted. */
-export type PisteCollection = FeatureCollection<LineString, { kind: 'run' | 'lift'; difficulty: string; label: string; idx: number }>;
+/**
+ * `idx` is the run's index in PisteData.runs (-1 for lifts), so a run can be
+ * highlighted. `label` is the hover text; `name` is what the map writes along
+ * the line when run names are shown.
+ */
+export type PisteCollection = FeatureCollection<LineString, { kind: 'run' | 'lift'; difficulty: string; label: string; name: string; idx: number }>;
+
+/** Fonts for run and lift names; OpenFreeMap serves them for any base map. */
+export const GLYPHS = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
+const LABEL_FONT = ['Noto Sans Bold'];
 
 /** Layer filter for the highlighted runs. */
 export const highlightFilter = (runs: number[]): ExpressionSpecification =>
   ['all', ['==', ['get', 'kind'], 'run'], ['in', ['get', 'idx'], ['literal', runs]]];
 
-export function pisteGeoJSON(data: PisteData, runLabel: (r: Run) => string, liftLabel: (l: Lift) => string): PisteCollection {
+export function pisteGeoJSON(
+  data: PisteData,
+  runLabel: (r: Run) => string,
+  liftLabel: (l: Lift) => string,
+  runName: (r: Run, idx: number) => string = (r) => r.name ?? '',
+): PisteCollection {
   const line = (points: [number, number][]): LineString => ({ type: 'LineString', coordinates: points.map(([lat, lon]) => [lon, lat]) });
   return {
     type: 'FeatureCollection',
     features: [
-      ...data.runs.map((r, idx) => ({ type: 'Feature' as const, properties: { kind: 'run' as const, difficulty: r.difficulty, label: runLabel(r), idx }, geometry: line(r.line) })),
-      ...data.lifts.map((l) => ({ type: 'Feature' as const, properties: { kind: 'lift' as const, difficulty: '', label: liftLabel(l), idx: -1 }, geometry: line(l.line) })),
+      ...data.runs.map((r, idx) => ({ type: 'Feature' as const, properties: { kind: 'run' as const, difficulty: r.difficulty, label: runLabel(r), name: runName(r, idx), idx }, geometry: line(r.line) })),
+      ...data.lifts.map((l) => ({ type: 'Feature' as const, properties: { kind: 'lift' as const, difficulty: '', label: liftLabel(l), name: l.name ?? '', idx: -1 }, geometry: line(l.line) })),
     ],
   };
 }
 
 const byDifficulty = <T,>(pick: (s: (typeof RUN_STYLE)[keyof typeof RUN_STYLE]) => T, fallback: T): ExpressionSpecification =>
   ['match', ['get', 'difficulty'], ...Object.entries(RUN_STYLE).flatMap(([d, s]) => [d, pick(s)]), fallback] as unknown as ExpressionSpecification;
+
+/** Run and lift names written along their lines, for the full trail map. */
+export function pisteLabelLayers(dark: boolean): LayerSpecification[] {
+  const halo = dark ? '#0b1118' : '#ffffff';
+  const named: ExpressionSpecification = ['!=', ['get', 'name'], ''];
+  return [
+    {
+      id: 'lifts-label', type: 'symbol', source: 'pistes', minzoom: 13,
+      filter: ['all', ['==', ['get', 'kind'], 'lift'], named],
+      layout: {
+        'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': LABEL_FONT, 'text-size': 11,
+        'text-letter-spacing': 0.02, 'symbol-spacing': 320, 'text-max-angle': 30,
+      },
+      paint: { 'text-color': LIFT_STYLE.color, 'text-halo-color': halo, 'text-halo-width': 1.6 },
+    },
+    {
+      id: 'runs-label', type: 'symbol', source: 'pistes', minzoom: 12.5,
+      filter: ['all', ['==', ['get', 'kind'], 'run'], named],
+      layout: {
+        'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': LABEL_FONT,
+        'text-size': ['interpolate', ['linear'], ['zoom'], 13, 11, 16, 14], 'symbol-spacing': 260, 'text-max-angle': 35,
+        'text-padding': 4,
+      },
+      paint: {
+        'text-color': dark ? byDifficulty((s) => (s.color === '#111827' ? '#e6edf3' : s.color), '#9aa8b5') : byDifficulty((s) => s.color, '#4b5563'),
+        'text-halo-color': halo, 'text-halo-width': 1.8, 'text-halo-blur': 0.4,
+      },
+    },
+  ];
+}
 
 /** Runs (Japanese trail-map colours, white casing so they read on photos) and dashed lifts. */
 function pisteLayers(): LayerSpecification[] {
@@ -120,6 +163,8 @@ export interface StyleOptions {
   snowMap: boolean;
   /** Use the raster pale map instead of the vector map, e.g. when OpenFreeMap is unreachable. */
   noVector?: boolean;
+  /** Write run and lift names along their lines. */
+  pisteNames?: boolean;
 }
 
 /** The full map style: base map, optional hill shading, then the piste overlays. */
@@ -145,9 +190,11 @@ export async function buildStyle(o: StyleOptions, fetchFn: (u: string) => Promis
     layers.push({ id: 'snowmap', type: 'raster', source: 'snowmap' });
   }
   layers.push(...pisteLayers());
+  if (o.pisteNames) layers.push(...pisteLabelLayers(o.dark));
 
   return {
     ...base,
+    ...(o.pisteNames && !base.glyphs ? { glyphs: GLYPHS } : {}),
     sources: {
       ...base.sources,
       dem: DEM_SOURCE,

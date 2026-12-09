@@ -81,5 +81,9 @@
    }
   ],
   "source": "https://kijimadaira-ski.com/access"
+ },
+ "contact": {
+  "form": "https://kijimadaira-ski.com/contact",
+  "source": "https://kijimadaira-ski.com/contact"
  }
 }

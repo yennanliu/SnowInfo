@@ -42,3 +42,28 @@ export function resortSearchText(r: Resort): string {
     ].join('\n'),
   );
 }
+
+/** The resort's names, folded like resortSearchText, for ranking name matches first. */
+const nameKeys = (r: Resort) => [r.name.en, r.name.ja, r.name.zhTW ?? ''].filter(Boolean).map(searchKey);
+
+/**
+ * Resorts to suggest while typing: names that start with the query, then names
+ * that contain it, then resorts matched by town, prefecture or region. Each
+ * group keeps the input order. Empty for a blank query.
+ */
+export function suggestResorts<T extends { resort: Resort }>(items: readonly T[], query: string, limit = 6): T[] {
+  const q = searchKey(query);
+  if (!q) return [];
+  const rank = (r: Resort) => {
+    const names = nameKeys(r);
+    if (names.some((n) => n.startsWith(q))) return 0;
+    if (names.some((n) => n.includes(q))) return 1;
+    return resortSearchText(r).includes(q) ? 2 : -1;
+  };
+  return items
+    .map((item, i) => ({ item, i, rank: rank(item.resort) }))
+    .filter((x) => x.rank >= 0)
+    .sort((a, b) => a.rank - b.rank || a.i - b.i)
+    .slice(0, limit)
+    .map((x) => x.item);
+}

@@ -84,6 +84,24 @@ export interface Bus {
   source: string;
 }
 
+/** How to reach the ski area, as its official site gives it. */
+export interface Contact {
+  /** Japanese format, as the site writes it: 011-681-3191. */
+  phone?: string;
+  email?: string;
+  /** The official enquiry form. */
+  form?: string;
+  /** Official page the phone and email were read from. */
+  source: string;
+}
+
+/** 011-681-3191, 0120-12-3456, 0570-000-000: a Japanese number with its area code. */
+export const PHONE_RE = /^0\d{1,4}-\d{1,4}-\d{3,4}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+
+/** "tel:+81116813191" for a Japanese number, so it dials from abroad too. */
+export const telHref = (phone: string): string => `tel:+81${phone.replace(/\D/g, '').slice(1)}`;
+
 export interface ResortDetails {
   id: string;
   /** YYYY-MM-DD the official site was read. */
@@ -94,6 +112,7 @@ export interface ResortDetails {
   access?: Access;
   tickets?: Tickets;
   bus?: Bus;
+  contact?: Contact;
 }
 
 type Obj = Record<string, unknown>;
@@ -262,12 +281,34 @@ export function parseDetails(raw: unknown): { details: ResortDetails | null; err
     }
   }
 
+  if (raw.contact != null) {
+    const c = raw.contact;
+    if (!isObj(c) || !isUrl(c.source)) errors.push('contact needs a source url');
+    else {
+      const contact: Contact = { source: c.source };
+      if (c.phone != null) {
+        if (typeof c.phone === 'string' && PHONE_RE.test(c.phone)) contact.phone = c.phone;
+        else errors.push('contact.phone must look like 011-681-3191');
+      }
+      if (c.email != null) {
+        if (typeof c.email === 'string' && EMAIL_RE.test(c.email)) contact.email = c.email;
+        else errors.push('contact.email is not an email address');
+      }
+      if (c.form != null) {
+        if (typeof c.form === 'string' && c.form.startsWith('https://') && isUrl(c.form)) contact.form = c.form;
+        else errors.push('contact.form must be an https url');
+      }
+      if (contact.phone || contact.email || contact.form) out.contact = contact;
+      else errors.push('contact needs a phone, email or form');
+    }
+  }
+
   return { details: out, errors };
 }
 
 /** True when a details file has anything to show. */
 export const hasDetails = (d: ResortDetails): boolean =>
-  d.liveCams.length > 0 || d.courses.length > 0 || Boolean(d.access) || Boolean(d.tickets) || Boolean(d.bus);
+  d.liveCams.length > 0 || d.courses.length > 0 || Boolean(d.access) || Boolean(d.tickets) || Boolean(d.bus) || Boolean(d.contact);
 
 /** The saved details for a resort, or null when there are none. */
 export async function loadDetails(

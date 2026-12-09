@@ -14,5 +14,9 @@
    }
   }
  ],
- "coursesSource": "https://www.town.shikaoi.lg.jp/ski/"
+ "coursesSource": "https://www.town.shikaoi.lg.jp/ski/",
+ "contact": {
+  "phone": "0156-66-3441",
+  "source": "https://www.town.shikaoi.lg.jp/ski/"
+ }
 }

@@ -228,5 +228,10 @@
    }
   ],
   "source": "https://onze.jp/access/"
+ },
+ "contact": {
+  "phone": "0134-62-2228",
+  "form": "https://onze.jp/contact/",
+  "source": "https://onze.jp/"
  }
 }

@@ -5,6 +5,7 @@ import { ResortCard } from '../components/ResortCard';
 import { ResortMap } from '../components/ResortMap';
 import { DEFAULT_FILTERS, filterViews, filtersToQuery, FRESH_SNOW_CM, profileCounts, statusCounts, type Filters, type ProfileCounts } from '../filters';
 import { ProfileFilters } from '../components/ProfileFilters';
+import { SearchBox } from '../components/SearchBox';
 import { formatUpdated, t, type Lang } from '../i18n';
 import { AI_PATH, listHref } from '../router';
 import { deepestSnow, openSummary } from '../stats';
@@ -18,6 +19,10 @@ interface Props {
 }
 
 const FEATURED = 6;
+const SEARCH_EXAMPLES: Record<Lang, string[]> = {
+  en: ['Niseko', 'Hakuba', 'Nagano', 'Tohoku'],
+  'zh-TW': ['二世谷', '白馬', '長野', '東北'],
+};
 
 interface MapFiltersProps {
   filters: Filters;
@@ -128,13 +133,11 @@ export function Landing({ state, weather, lang }: Props) {
     () => REGIONS.map((r) => ({ region: r, count: views.filter((v) => v.resort.region === r).length })).filter((r) => r.count > 0),
     [views],
   );
-  const [q, setQ] = useState('');
   const layerNames = { standard: t(lang, 'map.standard'), photo: t(lang, 'map.photo'), terrain: t(lang, 'map.terrain') };
 
   const deepest = featured[0]?.conditions;
-  const search = (e: Event) => {
-    e.preventDefault();
-    window.location.hash = listHref(filtersToQuery({ ...DEFAULT_FILTERS, q: q.trim() }));
+  const search = (q: string) => {
+    window.location.hash = listHref(filtersToQuery({ ...DEFAULT_FILTERS, q }));
   };
 
   return (
@@ -143,16 +146,7 @@ export function Landing({ state, weather, lang }: Props) {
         <div class="hero__body">
           <h1 class="hero__title">{t(lang, 'landing.title')}</h1>
           <p class="hero__lead">{t(lang, 'landing.lead', { n: ready ? views.length : '…' })}</p>
-          <form role="search" class="hero__search" onSubmit={search}>
-            <input
-              type="search"
-              aria-label={t(lang, 'landing.searchLabel')}
-              placeholder={t(lang, 'filters.search')}
-              value={q}
-              onInput={(e) => setQ((e.target as HTMLInputElement).value)}
-            />
-            <button type="submit" class="button button--primary">{t(lang, 'landing.searchButton')}</button>
-          </form>
+          <SearchBox views={views} onSearch={search} lang={lang} examples={SEARCH_EXAMPLES[lang]} />
           <p class="hero__actions">
             <a class="button button--primary" href={listHref('')}>{t(lang, 'landing.browse')}</a>
             <a class="button" href={listHref('status=open')}>{t(lang, 'landing.openOnly')}</a>

@@ -134,5 +134,11 @@
   ],
   "source": "https://www.nekoma.co.jp/access/",
   "season": "2026-27"
+ },
+ "contact": {
+  "phone": "0242-74-5000",
+  "email": "info_nekoma@nekoma.co.jp",
+  "form": "https://www.nekoma.co.jp/contact/inquiry/",
+  "source": "https://www.nekoma.co.jp/contact/"
  }
 }

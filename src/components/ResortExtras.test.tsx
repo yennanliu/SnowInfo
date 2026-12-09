@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/preact';
-import { BusRoutes, Courses, GettingThere, LiveCams, TicketPrices } from './ResortExtras';
+import { BusRoutes, ContactPanel, Courses, GettingThere, LiveCams, TicketPrices } from './ResortExtras';
 import type { Bus, Course, Tickets } from '../data/details';
 
 const L = (en: string, zhTW = `${en}中`) => ({ en, zhTW });
@@ -169,5 +169,29 @@ describe('BusRoutes', () => {
     expect(screen.getByRole('row', { name: /新千歲機場/ })).toBeTruthy();
     expect(screen.getByText('每小時一班')).toBeTruthy();
     expect(screen.getByText(/2025–26 雪季/, { selector: '.card__note' })).toBeTruthy();
+  });
+});
+
+describe('ContactPanel', () => {
+  it('links the phone to dial, the email to write and the form to open, with the source', () => {
+    render(
+      <ContactPanel
+        contact={{ phone: '011-681-3191', email: 'info@teine.jp', form: 'https://sapporo-teine.com/contact/', source: 'https://sapporo-teine.com/snow/' }}
+        lang="zh-TW"
+      />,
+    );
+    expect(screen.getByRole('heading', { name: '聯絡雪場' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /電話 011-681-3191/ }).getAttribute('href')).toBe('tel:+81116813191');
+    expect(screen.getByRole('link', { name: /Email info@teine.jp/ }).getAttribute('href')).toBe('mailto:info@teine.jp');
+    const form = screen.getByRole('link', { name: /線上詢問表單/ });
+    expect(form.getAttribute('href')).toBe('https://sapporo-teine.com/contact/');
+    expect(form.getAttribute('target')).toBe('_blank');
+    expect(screen.getByRole('link', { name: 'sapporo-teine.com' }).getAttribute('href')).toBe('https://sapporo-teine.com/snow/');
+  });
+
+  it('shows only what the resort gives', () => {
+    render(<ContactPanel contact={{ phone: '0261-72-2236', source: 'https://x.jp/' }} lang="en" />);
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
+    expect(screen.queryByText('Email')).toBeNull();
   });
 });

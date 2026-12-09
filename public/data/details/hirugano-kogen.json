@@ -32,5 +32,10 @@
    "en": "Child = age 4 to elementary school. 29 Dec-3 Jan counts as a weekend/holiday.",
    "zhTW": "兒童為4歲至小學生。12/29～1/3以假日計。"
   }
+ },
+ "contact": {
+  "phone": "0575-73-2311",
+  "form": "https://www.hiruganokogen.com/contact/",
+  "source": "https://www.hiruganokogen.com/"
  }
 }

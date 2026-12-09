@@ -23,6 +23,7 @@
     "levels": "tsx scripts/update-levels.ts",
     "season-check": "tsx scripts/season-check.ts",
     "trail-maps": "tsx scripts/check-trail-maps.ts",
+    "check-links": "tsx scripts/check-links.ts",
     "evals": "node evals/run.mjs",
     "skill:zip": "tsx scripts/build-skill-zip.ts",
     "postbuild": "tsx scripts/build-share-pages.ts && tsx scripts/build-skill-zip.ts"

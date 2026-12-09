@@ -1,0 +1,51 @@
+name: Check links
+
+# Every Monday, checks each official link in the data (resort list and
+# public/data/details) and files what is gone or has moved to another site as
+# one issue, updated in place while it stays open. A move usually means a new
+# operator or a new site, so the facts around it need a fresh look.
+on:
+  schedule:
+    - cron: '17 0 * * 1' # Monday 09:17 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-links
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check links
+        id: check
+        run: |
+          if npm run --silent check-links -- --report links.md --strict; then
+            echo "problems=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "problems=true" >> "$GITHUB_OUTPUT"
+          fi
+          cat links.md >> "$GITHUB_STEP_SUMMARY"
+      - name: File or update the issue
+        if: steps.check.outputs.problems == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title='Official links gone or moved'
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file links.md
+          else
+            gh issue create --title "$title" --body-file links.md
+          fi

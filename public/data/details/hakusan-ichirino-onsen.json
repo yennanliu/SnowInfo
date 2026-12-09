@@ -1,6 +1,6 @@
 {
  "id": "hakusan-ichirino-onsen",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -15,6 +15,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -23,13 +24,23 @@
      "zhTW": "一日券"
     },
     "adult": 5000,
-    "child": 4000
+    "child": 4000,
+    "senior": 4500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass",
+     "zhTW": "二日券"
+    },
+    "adult": 9500,
+    "child": 7500
    },
    {
     "type": "half",
     "label": {
-     "en": "Half-day pass",
-     "zhTW": "半日券"
+     "en": "Half-day pass (open-13:00 or 12:00-16:45)",
+     "zhTW": "半日券（開始營業～13:00或12:00～16:45）"
     },
     "adult": 4000,
     "child": 3300
@@ -52,20 +63,36 @@
     "adult": 450
    },
    {
+    "type": "other",
+    "label": {
+     "en": "Gondola ticket (winter, one way)",
+     "zhTW": "纜車票（冬季單程）"
+    },
+    "adult": 900
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket book (valid at both SAM Hakusan areas)",
+     "zhTW": "11次回數券（SAM白山兩雪場共通）"
+    },
+    "adult": 4500
+   },
+   {
     "type": "season",
     "label": {
-     "en": "Season pass (valid at both SAM Hakusan areas)",
-     "zhTW": "季票（SAM白山兩雪場共通）"
+     "en": "2026-27 season pass (both SAM Hakusan areas)",
+     "zhTW": "2026-27季票（SAM白山兩雪場共通）"
     },
     "adult": 46000,
     "child": 35000
    }
   ],
-  "source": "https://www.sam-hakusan.com/ichirino/lift/",
   "notes": {
-   "en": "Child = age 4 to elementary school; seniors (60+) 4,500 yen for 1 day. Gondola ride uses 2 single tickets.",
-   "zhTW": "兒童為4歲至小學生；60歲以上長者一日券4,500日圓。搭纜車需2張單次券。"
-  }
+   "en": "The page says the 26-27 season opens 19 Dec. Child = age 4 to elementary school; senior = 60+. A gondola ride uses 2 single tickets. Early-bird season pass (until 30 Nov 2026) was 36,000 yen adult, 21,000 junior high, 12,000 child.",
+   "zhTW": "頁面公告26-27雪季12/19開幕。兒童為4歲至小學生；長者為60歲以上。搭纜車需2張單次券。季票早鳥價（至2026/11/30）大人36,000日圓、國中生21,000日圓、兒童12,000日圓。"
+  },
+  "source": "https://www.sam-hakusan.com/ichirino/lift/"
  },
  "bus": {
   "routes": [

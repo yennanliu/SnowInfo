@@ -1,7 +1,15 @@
 {
  "id": "yunomaru",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "2nd slope and slope cameras",
+    "zhTW": "第2雪道及雪場攝影機"
+   },
+   "url": "https://yunomaru.co.jp/live-camera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://yunomaru.co.jp/access/",

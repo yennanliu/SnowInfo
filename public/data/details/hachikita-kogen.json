@@ -1,7 +1,15 @@
 {
  "id": "hachikita-kogen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://www.hachi-hachikita.co.jp/hachikita/livecamera.html"
+  }
+ ],
  "courses": [],
  "tickets": {
   "rows": [
@@ -33,5 +41,52 @@
   "phone": "0796-96-0201",
   "form": "https://www.hachi-hachikita.co.jp/contact/index.html",
   "source": "https://www.hachi-hachikita.co.jp/hachikita/index.html"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Zentan Bus",
+     "zhTW": "全但巴士"
+    },
+    "from": {
+     "en": "JR Yoka Station",
+     "zhTW": "JR八鹿站"
+    },
+    "to": {
+     "en": "Hachikita",
+     "zhTW": "八北"
+    },
+    "minutes": 60,
+    "adult": 1110,
+    "note": {
+     "en": "About 60 min: bus for Yumura/Akioka/Muraoka to Hachikita-guchi (3 min walk), or change at Fukuoka-Yokomachi; some runs do not operate on weekends and holidays",
+     "zhTW": "約60分鐘：搭往湯村／秋岡／村岡的巴士至八北口（步行3分鐘），或於福岡橫町轉乘；部分班次週末假日停駛"
+    },
+    "url": "https://www.hachi-hachikita.co.jp/hachikita/access_train.html"
+   },
+   {
+    "operator": {
+     "en": "Ryobi Tours (Friends Pack)",
+     "zhTW": "兩備旅遊（Friends Pack）"
+    },
+    "from": {
+     "en": "Okayama",
+     "zhTW": "岡山"
+    },
+    "to": {
+     "en": "Hachi / Hachikita",
+     "zhTW": "八／八北"
+    },
+    "reservation": true,
+    "fareType": "package",
+    "note": {
+     "en": "Hachikita Liner day trip with Hachi-Hachikita 1-day lift ticket, from 14,000 yen per adult",
+     "zhTW": "八北Liner當日來回，含八・八北共通纜車一日券，每位成人14,000日圓起"
+    },
+    "url": "https://www.hachi-hachikita.co.jp/bustour/index.html"
+   }
+  ],
+  "source": "https://www.hachi-hachikita.co.jp/hachikita/access.html"
  }
 }

@@ -1,7 +1,22 @@
 {
  "id": "furano",
- "checkedAt": "2026-12-07",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Ropeway summit",
+    "zhTW": "纜車山頂"
+   },
+   "url": "https://skiday.app/qjjomrGpZ2icbbkYBQxh/869223040349118/embed"
+  },
+  {
+   "label": {
+    "en": "Ropeway summit snow depth",
+    "zhTW": "纜車山頂積雪"
+   },
+   "url": "https://skiday.app/qjjomrGpZ2icbbkYBQxh/865036042047983/embed"
+  }
+ ],
  "courses": [
   {
    "name": "D1コース",

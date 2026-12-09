@@ -1,6 +1,6 @@
 {
  "id": "hida-hounoki-daira",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -46,5 +46,31 @@
   "phone": "0577-79-2244",
   "form": "https://hounoki-daira.com/contact/",
   "source": "https://hounoki-daira.com/"
+ },
+ "bus": {
+  "source": "https://hounoki-daira.com/access/",
+  "routes": [
+   {
+    "operator": {
+     "en": "Nohi Bus",
+     "zhTW": "濃飛巴士"
+    },
+    "from": {
+     "en": "Takayama Nohi Bus Center (JR Takayama Station)",
+     "zhTW": "高山濃飛巴士中心（JR高山站）"
+    },
+    "to": {
+     "en": "Hounoki-daira (stop in front of the ski area)",
+     "zhTW": "朴木平（滑雪場前站）"
+    },
+    "minutes": 40,
+    "adult": 1230,
+    "note": {
+     "en": "Hirayu / Shin-Hotaka line; elementary pupils half price",
+     "zhTW": "平湯・新穗高線；小學生半價"
+    },
+    "url": "https://www.nouhibus.co.jp/route_bus/shinhotaka-line/"
+   }
+  ]
  }
 }

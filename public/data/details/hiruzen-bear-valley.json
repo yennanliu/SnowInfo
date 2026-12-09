@@ -4,5 +4,14 @@
  "contact": {
   "phone": "0867-66-5333",
   "source": "https://sites.google.com/view/hiruzen-bearvalleyski/"
- }
+ },
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slope live camera (Weathernews)",
+    "zhTW": "雪場即時攝影機（Weathernews）"
+   },
+   "url": "https://weathernews.jp/ski/spot/36607/"
+  }
+ ]
 }

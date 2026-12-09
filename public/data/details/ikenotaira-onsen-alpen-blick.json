@@ -1,7 +1,15 @@
 {
  "id": "ikenotaira-onsen-alpen-blick",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Near Kayaba slope base",
+    "zhTW": "Kayaba雪場山麓附近"
+   },
+   "url": "https://alpenblick-resort.com/livecam"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://alpenblick-resort.com/access",
@@ -51,5 +59,32 @@
   "phone": "0255-86-2370",
   "form": "https://alpenblick-resort.com/contact",
   "source": "https://alpenblick-resort.com/ski"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Alpen Blick Resort",
+     "zhTW": "Alpen Blick度假村"
+    },
+    "from": {
+     "en": "Myoko-Kogen Station",
+     "zhTW": "妙高高原站"
+    },
+    "to": {
+     "en": "Ikenotaira Onsen Alpen Blick Ski Area",
+     "zhTW": "池之平溫泉Alpen Blick滑雪場"
+    },
+    "minutes": 18,
+    "free": true,
+    "note": {
+     "en": "Free shuttle, 6 a day, Dec 19 2026 – Mar 28 2027 (tentative); goes on to Hotel Alpen Blick",
+     "zhTW": "免費接駁巴士，每日6班，2026/12/19至2027/3/28（暫定）；續駛至Alpen Blick飯店"
+    },
+    "url": "https://alpenblick-resort.com/wp-content/uploads/2026/11/Shuttle-Bus-Timetable-2026-27-RT.pdf"
+   }
+  ],
+  "source": "https://alpenblick-resort.com/access"
  }
 }

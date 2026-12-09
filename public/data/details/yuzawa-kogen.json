@@ -1,7 +1,15 @@
 {
  "id": "yuzawa-kogen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Restaurant Edelweiss",
+    "zhTW": "Edelweiss餐廳前"
+   },
+   "url": "https://www.yuzawakogen.com/live_camera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.yuzawakogen.com/",
@@ -51,5 +59,32 @@
   "phone": "025-784-3326",
   "form": "https://reg31.smp.ne.jp/regist/is?SMPFORM=las-ogq-7835a2913c7063dcff156adfdf8bfe36",
   "source": "https://www.yuzawakogen.com/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "4-resort shared shuttle bus",
+     "zhTW": "四雪場共通接駁巴士"
+    },
+    "from": {
+     "en": "Echigo-Yuzawa Station area",
+     "zhTW": "越後湯澤站周邊"
+    },
+    "to": {
+     "en": "Yuzawa Kogen, GALA Yuzawa, Ishiuchi Maruyama, NASPA",
+     "zhTW": "湯澤高原、GALA湯澤、石打丸山、NASPA"
+    },
+    "adult": 100,
+    "child": 100,
+    "note": {
+     "en": "Dec 24 2026 - Mar 22 2027; 100 yen a ride, or 100 yen a day if bought in advance; same fare from elementary age up; card or code payment only",
+     "zhTW": "2026/12/24至2027/3/22；單次100日圓，事先購買則100日圓一日無限搭乘；小學生以上同價；僅限信用卡感應或條碼支付"
+    },
+    "url": "https://www.yuzawakogen.com/topics/4shuttle_bus/"
+   }
+  ],
+  "source": "https://www.yuzawakogen.com/winter/area_guide/"
  }
 }

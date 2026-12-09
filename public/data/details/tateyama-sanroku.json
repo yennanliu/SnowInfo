@@ -1,7 +1,15 @@
 {
  "id": "tateyama-sanroku",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Gokuraku 3rd, Utopia and Raicho 4th slopes",
+    "zhTW": "極樂第3、Utopia及雷鳥第4雪道"
+   },
+   "url": "https://www.tateyama36.co.jp/live/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.tateyama36.co.jp/access/",

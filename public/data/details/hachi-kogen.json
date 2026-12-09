@@ -1,7 +1,15 @@
 {
  "id": "hachi-kogen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Central slope",
+    "zhTW": "中央雪道"
+   },
+   "url": "https://www.hachi-hachikita.co.jp/hachi/livecamera.html"
+  }
+ ],
  "courses": [],
  "tickets": {
   "rows": [
@@ -33,5 +41,47 @@
   "phone": "079-667-8036",
   "form": "https://www.hachi-hachikita.co.jp/contact/index.html",
   "source": "https://www.hachi-hachikita.co.jp/hachi/index.html"
+ },
+ "bus": {
+  "source": "https://www.hachi-hachikita.co.jp/hachi/access_train.html",
+  "routes": [
+   {
+    "operator": {
+     "en": "Zentan Bus",
+     "zhTW": "全但巴士"
+    },
+    "from": {
+     "en": "JR Yoka Station",
+     "zhTW": "JR八鹿站"
+    },
+    "to": {
+     "en": "Hachi (Tando minshuku village)",
+     "zhTW": "Hachi（丹戶民宿街）"
+    },
+    "minutes": 55,
+    "adult": 960,
+    "note": {
+     "en": "Bound for Hachibuse; ¥930 to Tando/Nashigahara; some runs suspended on weekends and holidays",
+     "zhTW": "往鉢伏方向；到丹戶・梨ヶ原930日圓；週末及假日部分班次停駛"
+    },
+    "url": "https://www.hachi-hachikita.co.jp/hachi/access_train.html"
+   },
+   {
+    "operator": {
+     "en": "Shinki Kanko (LIMON ski bus tour)",
+     "zhTW": "神姬觀光（LIMON滑雪巴士團）"
+    },
+    "from": {
+     "en": "Namba / Shin-Osaka / Sannomiya / Himeji",
+     "zhTW": "難波／新大阪／三宮／姬路"
+    },
+    "fareType": "package",
+    "note": {
+     "en": "From ¥7,900; day trip includes the Hachi/Hachi-Kita one-day lift ticket",
+     "zhTW": "7,900日圓起；當日來回含Hachi／Hachi北共通一日券"
+    },
+    "url": "https://www.hachi-hachikita.co.jp/bustour/index.html"
+   }
+  ]
  }
 }

@@ -1,7 +1,22 @@
 {
  "id": "saku-ski-garden-parada",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "North Parada slope",
+    "zhTW": "北Parada雪道"
+   },
+   "url": "https://www.youtube.com/watch?v=U4lgc436cWY"
+  },
+  {
+   "label": {
+    "en": "View from South Parada",
+    "zhTW": "南Parada景觀"
+   },
+   "url": "https://www.youtube.com/watch?v=Q18wNlSzxL8"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.saku-parada.jp/ski/",
@@ -15,6 +30,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -23,7 +39,8 @@
      "zhTW": "一日券（平日）"
     },
     "adult": 5600,
-    "child": 3200
+    "child": 3200,
+    "senior": 4800
    },
    {
     "type": "day",
@@ -32,7 +49,8 @@
      "zhTW": "一日券（週末及假日）"
     },
     "adult": 5900,
-    "child": 3500
+    "child": 3500,
+    "senior": 5100
    },
    {
     "type": "half",
@@ -41,7 +59,28 @@
      "zhTW": "午後券（11:30起，平日）"
     },
     "adult": 5200,
-    "child": 3000
+    "child": 3000,
+    "senior": 4500
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Afternoon pass (from 11:30, weekends & holidays)",
+     "zhTW": "午後券（11:30起，週末及假日）"
+    },
+    "adult": 5500,
+    "child": 3300,
+    "senior": 4800
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Evening pass (from 15:00)",
+     "zhTW": "傍晚券（15:00起）"
+    },
+    "adult": 2000,
+    "child": 1700,
+    "senior": 2000
    },
    {
     "type": "night",
@@ -50,14 +89,25 @@
      "zhTW": "夜間券（17:00～22:00）"
     },
     "adult": 2300,
-    "child": 1500
+    "child": 1500,
+    "senior": 2300
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket (valid for the season)",
+     "zhTW": "11次回數券（當季有效）"
+    },
+    "adult": 6500,
+    "child": 4100,
+    "senior": 5700
    }
   ],
-  "source": "https://www.saku-parada.jp/ski/",
   "notes": {
-   "en": "Adult = high school and older; child = elementary and junior high school pupils. Afternoon pass on weekends/holidays 5,500 / 3,300 yen.",
-   "zhTW": "大人為高中生以上，兒童為國中小學生。週末及假日午後券5,500／3,300日圓。"
-  }
+   "en": "The page announces the 2026-2027 season and its packs exclude 30 Dec 2026 - 3 Jan 2027. Adult = high school and older; child = elementary and junior high pupils; senior = 60+; under school age (\"kinder\") 1-day 2,200 yen weekdays / 2,500 yen weekends.",
+   "zhTW": "頁面公告2026-2027雪季資訊，優惠套票排除日期為2026/12/30～2027/1/3。大人為高中生以上，兒童為國中小學生，長者為60歲以上；學齡前兒童一日券平日2,200日圓／週末2,500日圓。"
+  },
+  "source": "https://www.saku-parada.jp/ski/"
  },
  "bus": {
   "routes": [

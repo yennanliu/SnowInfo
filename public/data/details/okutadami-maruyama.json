@@ -1,7 +1,15 @@
 {
  "id": "okutadami-maruyama",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://www.okutadami.co.jp/ski/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.okutadami.co.jp/ski/access3.html",
@@ -54,5 +62,32 @@
   "phone": "025-795-2750",
   "email": "info@okutadami.co.jp",
   "source": "https://www.okutadami.co.jp/inquire.html"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Okutadami Maruyama Ski Resort",
+     "zhTW": "奧只見丸山滑雪場"
+    },
+    "from": {
+     "en": "Urasa Station (east exit)",
+     "zhTW": "浦佐站（東口）"
+    },
+    "to": {
+     "en": "Okutadami Maruyama Ski Resort",
+     "zhTW": "奧只見丸山滑雪場"
+    },
+    "minutes": 80,
+    "free": true,
+    "reservation": true,
+    "note": {
+     "en": "1 round trip a day (8:45 out, 16:00 back), runs only when booked; phone by 15:00 the day before",
+     "zhTW": "每日往返1班（去程8:45，回程16:00），有預約才運行；需於前一天15:00前電話預約"
+    },
+    "url": "https://www.okutadami.co.jp/ski/access3.html"
+   }
+  ],
+  "source": "https://www.okutadami.co.jp/ski/access3.html"
  }
 }

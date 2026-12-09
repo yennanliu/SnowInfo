@@ -1,7 +1,22 @@
 {
  "id": "ushidake-onsen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Upper slope (still image, every 30 s)",
+    "zhTW": "雪道上段（每30秒更新靜態影像）"
+   },
+   "url": "http://www.knei.jp/~ushicam/"
+  },
+  {
+   "label": {
+    "en": "Lower slope (YouTube live)",
+    "zhTW": "雪道下段（YouTube直播）"
+   },
+   "url": "https://www.youtube.com/live/xgunijcLVVs"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://ushidake.com/ski/access/",
@@ -15,6 +30,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -23,7 +39,8 @@
      "zhTW": "一日券"
     },
     "adult": 4000,
-    "child": 2400
+    "child": 2400,
+    "senior": 3500
    },
    {
     "type": "hours",
@@ -32,7 +49,8 @@
      "zhTW": "4小時券"
     },
     "adult": 3000,
-    "child": 2000
+    "child": 2000,
+    "senior": 2500
    },
    {
     "type": "night",
@@ -41,7 +59,8 @@
      "zhTW": "夜間券"
     },
     "adult": 2400,
-    "child": 1400
+    "child": 1400,
+    "senior": 1800
    },
    {
     "type": "single",
@@ -50,7 +69,8 @@
      "zhTW": "單次券"
     },
     "adult": 300,
-    "child": 200
+    "child": 200,
+    "senior": 300
    },
    {
     "type": "season",
@@ -59,18 +79,46 @@
      "zhTW": "季票"
     },
     "adult": 38000,
-    "child": 21000
+    "child": 21000,
+    "senior": 30000
    }
   ],
-  "source": "https://ushidake.com/ski/liftprice/",
   "notes": {
-   "en": "Adult = high-school age and over; child = elementary and junior-high pupils; seniors (60+) 3,500 yen for 1 day. Preschoolers free. Saturdays: child 1-day 1,200 yen.",
-   "zhTW": "成人為高中生以上；兒童為國小及國中生；60歲以上長者一日券3,500日圓。學齡前兒童免費。每週六兒童一日券1,200日圓。"
-  }
+   "en": "Adult = high-school age and over; child = elementary and junior-high pupils; senior 60+. Preschoolers free. Saturdays: child 1-day 1,200 yen. Toyama City pupils: season pass 10,500 yen.",
+   "zhTW": "大人為高中生以上；兒童為國小及國中生；長者60歲以上。學齡前兒童免費。每週六兒童一日券1,200日圓。富山市國中小學生季票10,500日圓。"
+  },
+  "source": "https://ushidake.com/ski/liftprice/"
  },
  "contact": {
   "phone": "076-457-2044",
   "form": "https://ushidake.com/ski/contact/",
   "source": "https://ushidake.com/ski/contact/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Toyama City community bus (Yamada)",
+     "zhTW": "富山市社區巴士（山田）"
+    },
+    "from": {
+     "en": "JR Yatsuo Station",
+     "zhTW": "JR八尾站"
+    },
+    "to": {
+     "en": "Ushidake Onsen Ski Area",
+     "zhTW": "牛岳溫泉滑雪場"
+    },
+    "minutes": 32,
+    "adult": 200,
+    "note": {
+     "en": "Winter extra runs, 2 a day, Dec 26 2026 - Mar 7 2027; no service Dec 29 - Jan 3; change at Yamada Center on weekdays; elementary and junior high students free",
+     "zhTW": "冬季加開班次，每日2班，2026/12/26至2027/3/7；12/29至1/3停駛；平日需在山田中核型地區中心前轉乘；國中小學生免費"
+    },
+    "url": "https://www.city.toyama.lg.jp/shisei/machizukuri/1015396/1010291/1015795/1014152.html"
+   }
+  ],
+  "source": "https://ushidake.com/ski/access/"
  }
 }

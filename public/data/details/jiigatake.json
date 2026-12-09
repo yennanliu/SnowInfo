@@ -1,7 +1,15 @@
 {
  "id": "jiigatake",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://jiigatake.com/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://jiigatake.com/",
@@ -15,6 +23,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -23,7 +32,18 @@
      "zhTW": "一日券（一般期間）"
     },
     "adult": 5500,
-    "child": 3300
+    "child": 3300,
+    "senior": 4500
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "1-day pass (weekdays)",
+     "zhTW": "一日券（平日）"
+    },
+    "adult": 4900,
+    "child": 2900,
+    "senior": 3900
    },
    {
     "type": "half",
@@ -32,14 +52,41 @@
      "zhTW": "半日券（8:30～12:30或12:00～16:00）"
     },
     "adult": 4000,
-    "child": 2500
+    "child": 2500,
+    "senior": 3300
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Family pack 1-day (1 adult + 1 child)",
+     "zhTW": "家庭套票一日券（大人1名＋兒童1名）"
+    },
+    "adult": 7000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "10-ride ticket",
+     "zhTW": "10次回數券"
+    },
+    "adult": 4000,
+    "child": 3000
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride",
+     "zhTW": "單次券"
+    },
+    "adult": 500,
+    "child": 400
    }
   ],
-  "source": "https://jiigatake.com/beginner/",
   "notes": {
-   "en": "Child = age 3 to junior high school. Weekday 1-day pass 4,900 / 2,900 yen.",
-   "zhTW": "兒童為3歲至國中生。平日一日券4,900／2,900日圓。"
-  }
+   "en": "Page marks these as the 2026-2027 regular prices. Adult = high school and up; child = age 3 to junior high; the senior price (60+) also applies to students. Under 3 free. Family pack with 2 children 8,800 yen.",
+   "zhTW": "頁面標示為2026-2027雪季正規價格。大人為高中生以上，兒童為3歲至國中生；長者價（60歲以上）也適用學生。未滿3歲免費。家庭套票（大人1名＋兒童2名）8,800日圓。"
+  },
+  "source": "https://jiigatake.com/beginner/"
  },
  "bus": {
   "routes": [

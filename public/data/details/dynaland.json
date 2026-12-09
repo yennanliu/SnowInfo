@@ -1,7 +1,29 @@
 {
  "id": "dynaland",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Base area",
+    "zhTW": "山麓"
+   },
+   "url": "https://www.youtube.com/watch?v=QWE3L8TqpqA"
+  },
+  {
+   "label": {
+    "en": "Mid-mountain (Downhill course)",
+    "zhTW": "山腰（Downhill雪道）"
+   },
+   "url": "https://www.youtube.com/watch?v=ikfqLX7pPUc"
+  },
+  {
+   "label": {
+    "en": "Conditions page cameras",
+    "zhTW": "雪況頁攝影機"
+   },
+   "url": "https://www.dynaland.co.jp/condition/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.dynaland.co.jp/access/",
@@ -62,5 +84,52 @@
   "phone": "0575-72-6636",
   "form": "https://www.dynaland.co.jp/contact/",
   "source": "https://www.dynaland.co.jp/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Gifu Bus",
+     "zhTW": "岐阜巴士"
+    },
+    "from": {
+     "en": "Meitetsu Bus Center (Nagoya)",
+     "zhTW": "名鐵巴士中心（名古屋）"
+    },
+    "to": {
+     "en": "Kosoku Hiruganokogen bus stop",
+     "zhTW": "高速蛭野高原巴士站"
+    },
+    "minutes": 100,
+    "reservation": true,
+    "note": {
+     "en": "Nagoya-Shirakawa-go highway bus; fare varies by date; change to the free Takasu Snow Shuttle",
+     "zhTW": "名古屋－白川鄉高速巴士；票價依日期而異；轉乘免費的Takasu Snow Shuttle"
+    },
+    "url": "https://www.gifubus.co.jp/highway/shirakawa/"
+   },
+   {
+    "operator": {
+     "en": "Takasu Snow Shuttle",
+     "zhTW": "Takasu Snow Shuttle"
+    },
+    "from": {
+     "en": "Hiruganokogen SA bus stop",
+     "zhTW": "蛭野高原SA巴士站"
+    },
+    "to": {
+     "en": "Dynaland",
+     "zhTW": "Dynaland"
+    },
+    "free": true,
+    "note": {
+     "en": "Dainichi line via Takasu Snow Park, Dec 19 2026 - Mar 22 2027; February morning and evening runs may fill up",
+     "zhTW": "大日岳線，經高鷲雪場，2026/12/19至2027/3/22；2月早晚班次可能客滿"
+    },
+    "url": "https://www.takasu.gr.jp/access/"
+   }
+  ],
+  "source": "https://www.dynaland.co.jp/access/"
  }
 }

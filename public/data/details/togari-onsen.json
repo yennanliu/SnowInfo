@@ -1,6 +1,6 @@
 {
  "id": "togari-onsen",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -64,5 +64,52 @@
   "phone": "0269-65-2359",
   "form": "https://togari.jp/winter/contact/",
   "source": "https://togari.jp/winter/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Togari Onsen shuttle bus",
+     "zhTW": "戶狩溫泉接駁巴士"
+    },
+    "from": {
+     "en": "JR Iiyama Station",
+     "zhTW": "JR飯山站"
+    },
+    "to": {
+     "en": "Togari Onsen Ski Area",
+     "zhTW": "戶狩溫泉滑雪場"
+    },
+    "minutes": 20,
+    "adult": 500,
+    "note": {
+     "en": "5 a day each way while the ski area is open; children half fare",
+     "zhTW": "滑雪場營業期間每日單向5班；兒童半價"
+    },
+    "url": "https://togari.jp/winter/access/"
+   },
+   {
+    "operator": {
+     "en": "NOTOMA Bus",
+     "zhTW": "NOTOMA巴士"
+    },
+    "from": {
+     "en": "Nozawa Chuo Terminal",
+     "zhTW": "野澤中央巴士總站"
+    },
+    "to": {
+     "en": "Togari",
+     "zhTW": "戶狩"
+    },
+    "adult": 600,
+    "note": {
+     "en": "Iiyama Station - Togari - Nozawa Onsen, 2 a day each way, Dec 26 2026 - Mar 28 2027 (planned); children half fare",
+     "zhTW": "飯山站－戶狩－野澤溫泉，每日單向2班，2026/12/26至2027/3/28（預定）；兒童半價"
+    },
+    "url": "https://togari.jp/winter/access/"
+   }
+  ],
+  "source": "https://togari.jp/winter/access/"
  }
 }

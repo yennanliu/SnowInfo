@@ -1,7 +1,15 @@
 {
  "id": "sapporo-teine",
- "checkedAt": "2026-12-07",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Highland summit, Shirakaba Sunshine course and slope cameras",
+    "zhTW": "Highland山頂、白樺Sunshine雪道及雪場攝影機"
+   },
+   "url": "https://sapporo-teine.com/snow/gelande-report"
+  }
+ ],
  "courses": [
   {
    "name": "シティビュークルーズ",

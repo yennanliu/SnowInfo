@@ -1,6 +1,6 @@
 {
  "id": "mashike-choei-syokanbetsudake",
- "checkedAt": "2026-12-07",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -19,6 +19,7 @@
   }
  },
  "tickets": {
+  "season": "2025-26",
   "rows": [
    {
     "type": "day",
@@ -80,12 +81,39 @@
   ],
   "source": "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html",
   "notes": {
-   "en": "Age groups are not defined on the page, and it does not say which season the prices are for. Two pair chairlifts (857 m and 568 m).",
-   "zhTW": "官網未定義年齡區分，也未註明票價適用季度。設有兩座雙人吊椅（857公尺及568公尺）。"
+   "en": "Age groups are not defined on the page. The prices are not dated; the only dated item on the page is the 2025-26 ski bus timetable, so they are taken as last season's. Two pair chairlifts (857 m and 568 m).",
+   "zhTW": "官網未定義年齡區分。票價未標明年度；頁面上唯一有日期的是2025-26雪季的滑雪巴士時刻表，因此視為上季票價。設有兩座雙人吊椅（857公尺及568公尺）。"
   }
  },
  "contact": {
   "phone": "0164-53-3002",
+  "source": "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html"
+ },
+ "bus": {
+  "season": "2025-26",
+  "routes": [
+   {
+    "operator": {
+     "en": "Mashike Shokanbetsudake Ski Area",
+     "zhTW": "增毛暑寒別岳滑雪場"
+    },
+    "from": {
+     "en": "Michi-no-Eki Rumoi",
+     "zhTW": "留萌公路休息站"
+    },
+    "to": {
+     "en": "Shokanbetsudake Ski Area",
+     "zhTW": "暑寒別岳滑雪場"
+    },
+    "minutes": 45,
+    "free": true,
+    "note": {
+     "en": "Free ski bus, 1 round trip on Sat, Sun and holidays, Jan 4 – Feb 28 (2025-26 timetable)",
+     "zhTW": "免費滑雪巴士，1/4至2/28的週六、週日及假日每日往返1班（2025-26時刻表）"
+    },
+    "url": "https://www.town.mashike.hokkaido.jp/documents/m_files/1767860594.pdf"
+   }
+  ],
   "source": "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html"
  }
 }

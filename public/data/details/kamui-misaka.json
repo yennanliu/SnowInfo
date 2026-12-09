@@ -1,6 +1,6 @@
 {
  "id": "kamui-misaka",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -15,6 +15,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -23,7 +24,8 @@
      "zhTW": "一日券"
     },
     "adult": 4500,
-    "child": 3000
+    "child": 3000,
+    "senior": 2700
    },
    {
     "type": "half",

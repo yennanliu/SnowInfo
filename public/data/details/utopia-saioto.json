@@ -1,6 +1,6 @@
 {
  "id": "utopia-saioto",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -58,5 +58,33 @@
  "contact": {
   "phone": "0826-35-1234",
   "source": "https://www.saioto.co.jp/"
+ },
+ "bus": {
+  "source": "https://www.saioto.co.jp/access/",
+  "routes": [
+   {
+    "operator": {
+     "en": "Hiroko Kanko (ski bus tour)",
+     "zhTW": "廣交觀光（滑雪巴士團）"
+    },
+    "from": {
+     "en": "Hiroshima Station / Hiroshima Bus Center",
+     "zhTW": "廣島站／廣島巴士中心"
+    },
+    "to": {
+     "en": "Utopia Saioto",
+     "zhTW": "Utopia Saioto滑雪場"
+    },
+    "adult": 7500,
+    "child": 6000,
+    "fareType": "package",
+    "reservation": true,
+    "note": {
+     "en": "Round trip, bus only; with lift ticket adult ¥9,500–10,500, child ¥7,000",
+     "zhTW": "來回，僅巴士；含纜車票大人9,500至10,500日圓、兒童7,000日圓"
+    },
+    "url": "http://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html"
+   }
+  ]
  }
 }

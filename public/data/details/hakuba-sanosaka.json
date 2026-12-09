@@ -1,6 +1,6 @@
 {
  "id": "hakuba-sanosaka",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -13,6 +13,54 @@
  "contact": {
   "phone": "0261-75-2452",
   "form": "https://sanosaka.jp/contact/",
+  "source": "https://sanosaka.jp/access/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Hakuba Sanosaka & Kashimayari (joint)",
+     "zhTW": "白馬Sanosaka與鹿島槍滑雪場（共同運行）"
+    },
+    "from": {
+     "en": "Misorano / Echoland area, Hakuba",
+     "zhTW": "白馬Misorano・Echoland地區"
+    },
+    "to": {
+     "en": "White Resort Hakuba Sanosaka",
+     "zhTW": "White Resort白馬Sanosaka"
+    },
+    "minutes": 28,
+    "free": true,
+    "note": {
+     "en": "Route 1, 2 a day each way, Dec 19 2026 – Mar 22 2027; 28 min from Misorano Rotary; stops at hotels",
+     "zhTW": "路線1，每日往返各2班，2026/12/19至2027/3/22；自Misorano圓環約28分鐘；停靠各飯店"
+    },
+    "url": "http://sanosaka.jp/wp/wp-content/uploads/2026/09/shuttlebus26-27.pdf"
+   },
+   {
+    "operator": {
+     "en": "Hakuba Sanosaka & Kashimayari (joint)",
+     "zhTW": "白馬Sanosaka與鹿島槍滑雪場（共同運行）"
+    },
+    "from": {
+     "en": "Hakuba Highland Hotel",
+     "zhTW": "白馬高地飯店"
+    },
+    "to": {
+     "en": "White Resort Hakuba Sanosaka",
+     "zhTW": "White Resort白馬Sanosaka"
+    },
+    "minutes": 50,
+    "free": true,
+    "note": {
+     "en": "Route 2 via Hotel Hakuba, 2 a day each way, Dec 19 2026 – Mar 22 2027",
+     "zhTW": "路線2，經白馬飯店，每日往返各2班，2026/12/19至2027/3/22"
+    },
+    "url": "http://sanosaka.jp/wp/wp-content/uploads/2026/09/shuttlebus26-27.pdf"
+   }
+  ],
   "source": "https://sanosaka.jp/access/"
  }
 }

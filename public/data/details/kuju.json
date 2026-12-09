@@ -1,7 +1,22 @@
 {
  "id": "kuju",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera 1",
+    "zhTW": "即時攝影機 1"
+   },
+   "url": "https://www.youtube.com/watch?v=QfCoziGT8s8"
+  },
+  {
+   "label": {
+    "en": "Live camera 2",
+    "zhTW": "即時攝影機 2"
+   },
+   "url": "https://www.youtube.com/watch?v=jxRJVW-FRUI"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.kujyuski.co.jp/facility/access",
@@ -15,24 +30,27 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "hours",
     "label": {
-     "en": "8-hour set (lift + entry), weekday",
-     "zhTW": "8小時套票（纜椅＋入場），平日"
+     "en": "8-hour set (lift + entry), weekdays",
+     "zhTW": "8小時套票（吊椅＋入場），平日"
     },
     "adult": 6500,
-    "child": 3500
+    "child": 3500,
+    "senior": 6000
    },
    {
     "type": "hours",
     "label": {
      "en": "8-hour set (lift + entry), weekends/holidays",
-     "zhTW": "8小時套票（纜椅＋入場），週末及假日"
+     "zhTW": "8小時套票（吊椅＋入場），週末及假日"
     },
     "adult": 7000,
-    "child": 4000
+    "child": 4000,
+    "senior": 6500
    },
    {
     "type": "day",
@@ -41,16 +59,36 @@
      "zhTW": "全日套票含夜場，週末及假日（僅限夜場營業日）"
     },
     "adult": 7500,
-    "child": 5000
+    "child": 5000,
+    "senior": 7000
    },
    {
     "type": "hours",
     "label": {
-     "en": "4-hour set (lift + entry), weekday",
-     "zhTW": "4小時套票（纜椅＋入場），平日"
+     "en": "4-hour set (lift + entry), weekdays",
+     "zhTW": "4小時套票（吊椅＋入場），平日"
     },
     "adult": 5500,
-    "child": 2500
+    "child": 2500,
+    "senior": 5000
+   },
+   {
+    "type": "hours",
+    "label": {
+     "en": "4-hour set (lift + entry), weekends/holidays",
+     "zhTW": "4小時套票（吊椅＋入場），週末及假日"
+    },
+    "adult": 6000,
+    "child": 3000,
+    "senior": 5500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Entry only (all day, snow escalator use)",
+     "zhTW": "僅入場（全日，可用雪地手扶梯）"
+    },
+    "adult": 2500
    },
    {
     "type": "single",
@@ -61,19 +99,21 @@
     "adult": 500
    },
    {
-    "type": "other",
+    "type": "season",
     "label": {
-     "en": "Entry only (all day, snow escalator use)",
-     "zhTW": "僅入場（全日，可用雪地手扶梯）"
+     "en": "2026-27 season pass (12 Dec - 31 Dec)",
+     "zhTW": "2026-27季票（12/12～12/31購買）"
     },
-    "adult": 2500
+    "adult": 55000,
+    "child": 20000,
+    "senior": 45000
    }
   ],
-  "source": "https://www.kujyuski.co.jp/price",
   "notes": {
-   "en": "Adult = junior high school and over; child = elementary school pupils; under school age 2,500 yen (8-hour set). All prices include a 500-yen IC ticket deposit refunded on return. Weekdays have no all-day pass; the 8-hour set is the day ticket.",
-   "zhTW": "大人為國中生以上；兒童為小學生；學齡前8小時套票2,500日圓。所有票價皆含500日圓IC票押金，歸還退費。平日無全日券，以8小時套票作為一日票。"
-  }
+   "en": "Day prices carry no year, but they sit on the same page as the 2026-2027 season pass. Adult = junior high and over (season pass: 18+); child = elementary pupils (season pass: elementary to high school); senior = 60+; under school age 2,500 yen (8-hour set). All day-ticket prices include a 500 yen IC deposit, refunded on return. Season pass bought from 1 Jan: 50,000 / 15,000 / 40,000 yen.",
+   "zhTW": "一日票價格未標年份，但與2026-2027季票列在同一頁。大人為國中生以上（季票為18歲以上）；兒童為小學生（季票為小學至高中生）；長者為60歲以上；學齡前8小時套票2,500日圓。各票價皆含500日圓IC票押金，歸還退費。1/1起購買季票：大人50,000日圓、兒童15,000日圓、長者40,000日圓。"
+  },
+  "source": "https://www.kujyuski.co.jp/price"
  },
  "bus": {
   "routes": [

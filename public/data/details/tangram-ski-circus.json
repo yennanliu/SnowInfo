@@ -1,7 +1,22 @@
 {
  "id": "tangram-ski-circus",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Hotel front slope",
+    "zhTW": "飯店正面雪道"
+   },
+   "url": "https://www.youtube.com/watch?v=UF22mEAJyxM"
+  },
+  {
+   "label": {
+    "en": "Lake Nojiri terrace",
+    "zhTW": "野尻湖露台"
+   },
+   "url": "https://www.youtube.com/watch?v=AGIFCdilLbQ"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.tangram.jp/ski/access/train.php",

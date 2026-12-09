@@ -1,7 +1,15 @@
 {
  "id": "minakami-kogen-ski-resort",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "No.3 Romance lift area",
+    "zhTW": "第3浪漫吊椅一帶"
+   },
+   "url": "https://www.minakami-ski.jp/information/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.minakami-ski.jp/access/",
@@ -11,6 +19,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",

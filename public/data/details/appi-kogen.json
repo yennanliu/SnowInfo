@@ -1,7 +1,22 @@
 {
  "id": "appi-kogen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "From Appi Resort Center",
+    "zhTW": "安比度假中心"
+   },
+   "url": "https://www.appi.co.jp/live-camera/"
+  },
+  {
+   "label": {
+    "en": "Appi Gondola summit station",
+    "zhTW": "安比纜車山頂站"
+   },
+   "url": "https://www.appi.co.jp/live-camera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.appi.co.jp/snow-mountain-resort/access/",

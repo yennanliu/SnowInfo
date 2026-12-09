@@ -1,9 +1,18 @@
 {
  "id": "gozaisho",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Near the summit",
+    "zhTW": "山頂附近"
+   },
+   "url": "https://www.gozaisho.co.jp/livecamera/"
+  }
+ ],
  "courses": [],
  "tickets": {
+  "season": "2025-26",
   "rows": [
    {
     "type": "day",
@@ -22,14 +31,41 @@
     "adult": 300
    }
   ],
-  "source": "https://www.gozaisho.co.jp/ski/",
   "notes": {
    "en": "Sold at the beginner slope ticket booth; sales may stop depending on snow or ropeway operation. Ropeway fare is separate.",
    "zhTW": "於初級滑道售票處購買；視積雪或纜車運行狀況可能停售。纜車（Ropeway）票另計。"
-  }
+  },
+  "source": "https://www.gozaisho.co.jp/ski/"
  },
  "contact": {
   "phone": "059-392-2261",
   "source": "https://www.gozaisho.co.jp/ski/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Mie Kotsu",
+     "zhTW": "三重交通"
+    },
+    "from": {
+     "en": "Kintetsu Yunoyama-Onsen Station",
+     "zhTW": "近鐵湯之山溫泉站"
+    },
+    "to": {
+     "en": "Yunoyama-Onsen / Gozaisho Ropeway (ski area at the top)",
+     "zhTW": "湯之山溫泉・御在所纜車站（滑雪場位於山頂）"
+    },
+    "minutes": 9,
+    "adult": 460,
+    "child": 230,
+    "note": {
+     "en": "Fares from Dec 1 2025; timetable posted is for Apr 1 - Nov 30, winter times not on the page",
+     "zhTW": "票價自2025/12/1起適用；網站公布的是4/1至11/30時刻表，冬季時刻未列出"
+    },
+    "url": "https://www.gozaisho.co.jp/wordpress/wp-content/uploads/2026/04/yunoyamabus-4-11.pdf"
+   }
+  ],
+  "source": "https://www.gozaisho.co.jp/access/"
  }
 }

@@ -1,7 +1,15 @@
 {
  "id": "fujiten",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "http://202.174.60.121/viewer/live/index.html?lang=ja"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.fujiten.net/access/",
@@ -11,6 +19,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",

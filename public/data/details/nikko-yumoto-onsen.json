@@ -1,6 +1,6 @@
 {
  "id": "nikko-yumoto-onsen",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "tickets": {
@@ -60,5 +60,32 @@
  "contact": {
   "phone": "0288-62-2532",
   "source": "https://nikkoyumoto-ski.com/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Tobu Bus Nikko",
+     "zhTW": "東武巴士日光"
+    },
+    "from": {
+     "en": "Tobu-Nikko Station / JR Nikko Station",
+     "zhTW": "東武日光站／JR日光站"
+    },
+    "to": {
+     "en": "Yumoto Onsen",
+     "zhTW": "湯元溫泉"
+    },
+    "minutes": 86,
+    "adult": 1950,
+    "note": {
+     "en": "Route bus via Chuzenji Onsen, winter timetable Dec 1 2026 – Mar 31 2027",
+     "zhTW": "路線巴士，經中禪寺溫泉，冬季時刻表2026/12/1至2027/3/31"
+    },
+    "url": "https://www.tobu-bus.com/pc/area/nikko/"
+   }
+  ],
+  "source": "https://www.nikkoyumoto-ski.com/access.html"
  }
 }

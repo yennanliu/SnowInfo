@@ -1,7 +1,22 @@
 {
  "id": "meiho",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Base area",
+    "zhTW": "山麓"
+   },
+   "url": "https://www.meihoski.co.jp/winter/"
+  },
+  {
+   "label": {
+    "en": "Summit",
+    "zhTW": "山頂"
+   },
+   "url": "https://www.meihoski.co.jp/winter/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.meihoski.co.jp/winter/access/",

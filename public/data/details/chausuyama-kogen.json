@@ -1,18 +1,28 @@
 {
  "id": "chausuyama-kogen",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
     "label": {
-     "en": "Lift & conveyor 1-day pass",
-     "zhTW": "纜車＋輸送帶一日券"
+     "en": "Lift & conveyor 1-day pass (weekdays)",
+     "zhTW": "纜車＋輸送帶一日券（平日）"
     },
     "adult": 2500,
     "child": 1000
+   },
+   {
+    "type": "day",
+    "label": {
+     "en": "Lift & conveyor 1-day pass (weekends/holidays)",
+     "zhTW": "纜車＋輸送帶一日券（週末及假日）"
+    },
+    "adult": 3000,
+    "child": 2500
    },
    {
     "type": "hours",
@@ -21,12 +31,20 @@
      "zhTW": "纜車＋輸送帶4小時券"
     },
     "adult": 2000
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "Conveyor 1-day pass",
+     "zhTW": "輸送帶一日券"
+    },
+    "adult": 500
    }
   ],
-  "source": "https://www.chausuyama.jp/exercise/2014022119103644.html",
   "notes": {
-   "en": "Weekday prices; weekends and holidays the 1-day pass is ¥3,000 adult / ¥2,500 child.",
-   "zhTW": "以上為平日價格；週末及假日一日券大人3,000日圓、兒童2,500日圓。"
-  }
+   "en": "The page announces the 26-27 season opening on 24 Dec (Thu). Pass holders of the \"Honokuni Passport\" ride free. Saturdays: children (elementary and under) ride free; Mon-Fri ladies'/men's days cut the weekday 1-day pass to 1,500 yen.",
+   "zhTW": "頁面公告26-27雪季於12/24（四）開始營業。持「ほの国パスポート」者纜車免費。每週六小學生以下免費；週一至週五的女士日／男士日，平日一日券降為1,500日圓。"
+  },
+  "source": "https://www.chausuyama.jp/exercise/2014022119103644.html"
  }
 }

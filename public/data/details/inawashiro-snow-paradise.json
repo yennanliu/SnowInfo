@@ -1,7 +1,15 @@
 {
  "id": "inawashiro-snow-paradise",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://www.inawashiro-ski.com/livecamera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.inawashiro-ski.com/access/",

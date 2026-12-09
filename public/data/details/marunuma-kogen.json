@@ -1,7 +1,36 @@
 {
  "id": "marunuma-kogen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Violet Course (1,500m)",
+    "zhTW": "Violet雪道（1,500m）"
+   },
+   "url": "https://www.marunuma.jp/winter/live/"
+  },
+  {
+   "label": {
+    "en": "Central parking (1,400m)",
+    "zhTW": "中央停車場（1,400m）"
+   },
+   "url": "https://www.marunuma.jp/winter/live/"
+  },
+  {
+   "label": {
+    "en": "Ropeway summit station, Mt. Nikko-Shirane (2,000m)",
+    "zhTW": "纜車山頂站・日光白根山（2,000m）"
+   },
+   "url": "https://www.marunuma.jp/winter/live/"
+  },
+  {
+   "label": {
+    "en": "Ropeway summit station, Sky Terrace (2,000m)",
+    "zhTW": "纜車山頂站・天空露台（2,000m）"
+   },
+   "url": "https://www.marunuma.jp/winter/live/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.marunuma.jp/winter/access/",

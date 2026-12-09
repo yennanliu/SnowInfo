@@ -1,6 +1,6 @@
 {
  "id": "akan-royal-valley",
- "checkedAt": "2026-12-07",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -25,5 +25,29 @@
  "contact": {
   "phone": "0154-66-3422",
   "source": "https://www.akanroyalvalley.jp/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Akan Bus",
+     "zhTW": "阿寒巴士"
+    },
+    "from": {
+     "en": "Kushiro (Akan Line / Akan Honmachi Line)",
+     "zhTW": "釧路（阿寒線／阿寒本町線）"
+    },
+    "to": {
+     "en": "Akan Koko-mae stop",
+     "zhTW": "阿寒高校前站"
+    },
+    "note": {
+     "en": "Get off at Akan Koko-mae, then about 10 min on foot",
+     "zhTW": "於阿寒高校前站下車，步行約10分鐘"
+    },
+    "url": "https://www.akanroyalvalley.jp/アクセス"
+   }
+  ],
+  "source": "https://www.akanroyalvalley.jp/アクセス"
  }
 }

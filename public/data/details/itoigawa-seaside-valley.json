@@ -1,6 +1,6 @@
 {
  "id": "itoigawa-seaside-valley",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -15,6 +15,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -23,16 +24,8 @@
      "zhTW": "一日券"
     },
     "adult": 5000,
-    "child": 3000
-   },
-   {
-    "type": "half",
-    "label": {
-     "en": "Half-day pass",
-     "zhTW": "半日券"
-    },
-    "adult": 4500,
-    "child": 2500
+    "child": 3000,
+    "senior": 4000
    },
    {
     "type": "other",
@@ -41,14 +34,61 @@
      "zhTW": "日間券（10:00-15:00）"
     },
     "adult": 4800,
-    "child": 2800
+    "child": 2800,
+    "senior": 3800
+   },
+   {
+    "type": "half",
+    "label": {
+     "en": "Half-day pass (8:30-13:00 or 12:00-close)",
+     "zhTW": "半日券（8:30-13:00或12:00至結束）"
+    },
+    "adult": 4500,
+    "child": 2500,
+    "senior": 3500
+   },
+   {
+    "type": "single",
+    "label": {
+     "en": "Single ride (all lifts)",
+     "zhTW": "單次券（所有吊椅通用）"
+    },
+    "adult": 700,
+    "child": 400
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "11-ride ticket book",
+     "zhTW": "11次回數券"
+    },
+    "adult": 7000,
+    "child": 4000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass",
+     "zhTW": "季票"
+    },
+    "adult": 48000,
+    "child": 28000,
+    "senior": 38000
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Weekday season pass",
+     "zhTW": "平日季票"
+    },
+    "adult": 38000
    }
   ],
-  "source": "https://seasidevalley.com/price/",
   "notes": {
-   "en": "Child = age 3 to junior-high. Senior (60+) and high-school 1-day 4,000 yen.",
-   "zhTW": "兒童為3歲至國中生。60歲以上長者及高中生一日券4,000日圓。"
-  }
+   "en": "The price table has no year, but its season-pass prices match the linked 2026-2027 season-pass form, and the page banner says the season opens 18 Dec 2026. Child = age 3 to junior high; the senior price is for 60+ and also high-school students. Itoigawa residents pay less (1-day 3,900 yen).",
+   "zhTW": "價格表未標年份，但季票價格與頁面連結的2026-2027季票申請書一致，橫幅也標示2026/12/18開幕。兒童為3歲至國中生；長者價適用60歲以上及高中生。糸魚川市民另有優惠（一日券3,900日圓）。"
+  },
+  "source": "https://seasidevalley.com/price/"
  },
  "bus": {
   "routes": [

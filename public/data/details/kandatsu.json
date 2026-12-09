@@ -1,7 +1,22 @@
 {
  "id": "kandatsu",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slopes (Pollux, Regulus, C lift summit)",
+    "zhTW": "雪道（Pollux、Regulus、C吊椅山頂）"
+   },
+   "url": "https://www.kandatsu.com/live-skislope/"
+  },
+  {
+   "label": {
+    "en": "Base area (Polaris lower, entrance road)",
+    "zhTW": "山麓（Polaris下段、入口道路）"
+   },
+   "url": "https://www.kandatsu.com/live-ksr/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.kandatsu.com/access/",

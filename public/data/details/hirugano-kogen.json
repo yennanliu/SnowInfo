@@ -1,7 +1,15 @@
 {
  "id": "hirugano-kogen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://www.hiruganokogen.com/condition/#gelande"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.hiruganokogen.com/access/",
@@ -37,5 +45,96 @@
   "phone": "0575-73-2311",
   "form": "https://www.hiruganokogen.com/contact/",
   "source": "https://www.hiruganokogen.com/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Gifu Bus",
+     "zhTW": "岐阜巴士"
+    },
+    "from": {
+     "en": "Meitetsu Bus Center (Nagoya)",
+     "zhTW": "名鐵巴士中心（名古屋）"
+    },
+    "to": {
+     "en": "Hirugano Kogen Ski Resort",
+     "zhTW": "蛭野高原滑雪場"
+    },
+    "minutes": 149,
+    "adult": 2800,
+    "reservation": true,
+    "note": {
+     "en": "Nagoya Gujo Hirugano Line, direct to the ski area; runs on set days only, winter 2026-27 calendar to be announced; child half fare",
+     "zhTW": "名古屋郡上蛭野線，直達滑雪場；僅特定日行駛，2026-27冬季班表另行公布；兒童半價"
+    },
+    "url": "https://www.gifubus.co.jp/highway/hirugano.html"
+   },
+   {
+    "operator": {
+     "en": "Gifu Bus",
+     "zhTW": "岐阜巴士"
+    },
+    "from": {
+     "en": "Meitetsu Bus Center (Nagoya)",
+     "zhTW": "名鐵巴士中心（名古屋）"
+    },
+    "to": {
+     "en": "Hirugano Kogen Ski Resort",
+     "zhTW": "蛭野高原滑雪場"
+    },
+    "adult": 6800,
+    "reservation": true,
+    "fareType": "package",
+    "note": {
+     "en": "Takasu Mountains Ski Kippu: one-way bus + 1-day lift ticket + 1,000 yen meal coupon (9,200 yen round trip); valid Dec 19 2026 - Mar 22 2027; no child price",
+     "zhTW": "高鷲Mountains滑雪票：單程巴士＋一日券＋1,000日圓餐券（來回9,200日圓）；2026/12/19至2027/3/22有效；無兒童票"
+    },
+    "url": "https://www.gifubus.co.jp/info/kousokubus/post891"
+   },
+   {
+    "operator": {
+     "en": "Gifu Bus",
+     "zhTW": "岐阜巴士"
+    },
+    "from": {
+     "en": "Meitetsu Bus Center (Nagoya)",
+     "zhTW": "名鐵巴士中心（名古屋）"
+    },
+    "to": {
+     "en": "Kosoku Hirugano Kogen bus stop",
+     "zhTW": "高速蛭野高原站"
+    },
+    "minutes": 100,
+    "adult": 2800,
+    "note": {
+     "en": "Nagoya-Shirakawago Line; change to the free Takasu Snow Shuttle at the bus stop",
+     "zhTW": "名古屋白川鄉線；在站牌轉乘免費高鷲雪地接駁巴士"
+    },
+    "url": "https://www.gifubus.co.jp/highway/shirakawa/"
+   },
+   {
+    "operator": {
+     "en": "Takasu Snow Shuttle",
+     "zhTW": "高鷲雪地接駁巴士"
+    },
+    "from": {
+     "en": "Hirugano Kogen SA bus stop and Hirugano area stops",
+     "zhTW": "蛭野高原SA站及蛭野地區各站"
+    },
+    "to": {
+     "en": "Hirugano Kogen Ski Resort",
+     "zhTW": "蛭野高原滑雪場"
+    },
+    "free": true,
+    "note": {
+     "en": "Dainichidake Line, Dec 19 2026 - Mar 22 2027; runs marked ★ for hotel guests only, booked by the hotel; Feb morning/evening runs can fill up",
+     "zhTW": "大日岳線，2026/12/19至2027/3/22；標★班次限住宿旅客，須由住宿設施預約；2月早晚班次可能客滿"
+    },
+    "url": "https://www.hiruganokogen.com/access/"
+   }
+  ],
+  "source": "https://www.hiruganokogen.com/access/"
  }
 }

@@ -1,7 +1,15 @@
 {
  "id": "sun-meadows-kiyosato",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Mid-slope, Mt. Akadake and Mt. Fuji views",
+    "zhTW": "雪道中段、赤岳及富士山景觀"
+   },
+   "url": "https://www.sunmeadows.co.jp/winter/today/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.sunmeadows.co.jp/winter/access/",

@@ -1,7 +1,15 @@
 {
  "id": "hyounosen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live video (YouTube channel)",
+    "zhTW": "即時影像（YouTube頻道）"
+   },
+   "url": "https://www.youtube.com/@kokusaihyounosen9456/streams"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.hyounosen.jp/access/",
@@ -41,5 +49,26 @@
   "phone": "079-667-7219",
   "form": "https://www.hyounosen.jp/contact",
   "source": "https://www.hyounosen.jp/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Zentan Bus",
+     "zhTW": "全但巴士"
+    },
+    "from": {
+     "en": "JR Yoka Station",
+     "zhTW": "JR八鹿站"
+    },
+    "minutes": 50,
+    "note": {
+     "en": "Route bus bound for Hachibuse-guchi; ask Zentan Bus Yoka office (079-662-6151) for fares and times",
+     "zhTW": "開往鉢伏口的路線巴士；票價及時刻請洽全但巴士八鹿營業所（079-662-6151）"
+    },
+    "url": "https://www.hyounosen.jp/access/"
+   }
+  ],
+  "source": "https://www.hyounosen.jp/access/"
  }
 }

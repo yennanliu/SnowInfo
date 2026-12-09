@@ -1,7 +1,22 @@
 {
  "id": "hida-nagareha",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slope 1 / No. 2 pair lift base",
+    "zhTW": "第1雪場・第2雙人吊椅乘車處"
+   },
+   "url": "https://hida-nagareha.com/ski-area/#skiAeraNow"
+  },
+  {
+   "label": {
+    "en": "No. 11 pair lift base",
+    "zhTW": "第11雙人吊椅乘車處"
+   },
+   "url": "https://hida-nagareha.com/ski-area/#skiAeraNow"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://hida-nagareha.com/access/",

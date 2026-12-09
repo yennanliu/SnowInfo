@@ -1,7 +1,15 @@
 {
  "id": "hakuba47",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://www.youtube.com/watch?v=nzJj0EZxMqg"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://hakuba47.co.jp/ja/getting-here",

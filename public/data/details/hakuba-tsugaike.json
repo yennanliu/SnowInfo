@@ -1,7 +1,36 @@
 {
  "id": "hakuba-tsugaike",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Gondola summit (Tsuganomori)",
+    "zhTW": "纜車山頂（栂之森站）"
+   },
+   "url": "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/ie9KVgBJ5G9R1jlmtfxp/embed"
+  },
+  {
+   "label": {
+    "en": "Ropeway summit station",
+    "zhTW": "空中纜車山頂站"
+   },
+   "url": "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/865036042041226/embed"
+  },
+  {
+   "label": {
+    "en": "Kane-no-naru-oka slope",
+    "zhTW": "鐘之鳴丘雪道"
+   },
+   "url": "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/ZOnFf6zRy8AEphO7dA1q/embed"
+  },
+  {
+   "label": {
+    "en": "Central parking",
+    "zhTW": "中央停車場"
+   },
+   "url": "https://www.youtube.com/watch?v=2yuXHxRIBBY"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.tsugaike.gr.jp/access",
@@ -60,5 +89,74 @@
   "phone": "050-1809-2606",
   "form": "https://forms.gle/doLqZS2ZDZNpF3Nn8",
   "source": "https://www.tsugaike.gr.jp/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Alpico Kotsu",
+     "zhTW": "Alpico交通"
+    },
+    "from": {
+     "en": "JR Nagano Station (East exit)",
+     "zhTW": "JR長野站（東口）"
+    },
+    "to": {
+     "en": "Tsugaike Kogen",
+     "zhTW": "栂池高原"
+    },
+    "minutes": 95,
+    "adult": 3800,
+    "reservation": true,
+    "note": {
+     "en": "Nagano–Hakuba limited express, 8 a day to Tsugaike, Dec 12 2026 – Mar 26 2027; child half fare",
+     "zhTW": "長野－白馬特急巴士，每日8班到栂池，2026/12/12至2027/3/26；兒童半價"
+    },
+    "url": "https://www.alpico.co.jp/traffic/express/nagano_hakuba/"
+   },
+   {
+    "operator": {
+     "en": "Hakuba Valley free shuttle",
+     "zhTW": "白馬山谷免費接駁巴士"
+    },
+    "from": {
+     "en": "Hakuba Happo Bus Terminal area (Happo Gondola / La Vigne Hakuba)",
+     "zhTW": "白馬八方巴士總站一帶（八方纜車站／La Vigne白馬）"
+    },
+    "to": {
+     "en": "Tsugaike Gondola",
+     "zhTW": "栂池纜車站"
+    },
+    "free": true,
+    "note": {
+     "en": "Routes T-1/T-2, only for skiers of Happo, Iwatake or Tsugaike that day; latest map is 2025-26 (Dec 19 – Mar 29)",
+     "zhTW": "T-1／T-2路線，限當日使用八方、岩岳或栂池滑雪場者搭乘；目前公布的是2025-26季（12/19至3/29）"
+    },
+    "url": "https://www.tsugaike.gr.jp/winter/wp-content/themes/tsugaike/common/pdf/shuttlebus_timetable.pdf"
+   },
+   {
+    "operator": {
+     "en": "Otari Village bus",
+     "zhTW": "小谷村巴士"
+    },
+    "from": {
+     "en": "Minami-Otari Station",
+     "zhTW": "南小谷站"
+    },
+    "to": {
+     "en": "Tsugaike Kogen",
+     "zhTW": "栂池高原"
+    },
+    "minutes": 26,
+    "adult": 580,
+    "note": {
+     "en": "1 a day to Tsugaike (7:32), via Hakuba-Oike Station, Dec 1 2026 – Mar 31 2027",
+     "zhTW": "每日1班往栂池（7:32發），經白馬大池站，2026/12/1至2027/3/31"
+    },
+    "url": "https://info-otari.jp/acsess/"
+   }
+  ],
+  "source": "https://www.tsugaike.gr.jp/access/"
  }
 }

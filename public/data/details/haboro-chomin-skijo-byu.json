@@ -1,6 +1,6 @@
 {
  "id": "haboro-chomin-skijo-byu",
- "checkedAt": "2026-12-07",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -77,6 +77,31 @@
  "contact": {
   "phone": "0164-62-6800",
   "form": "https://www.town.haboro.lg.jp/form/shakai_taiiku.html",
+  "source": "https://www.town.haboro.lg.jp/shisetsu/sports/ski-byu.html"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Haboro Town ski bus",
+     "zhTW": "羽幌町滑雪場巴士"
+    },
+    "from": {
+     "en": "Haboro Terminal",
+     "zhTW": "羽幌巴士總站"
+    },
+    "to": {
+     "en": "Ski area",
+     "zhTW": "滑雪場"
+    },
+    "minutes": 22,
+    "note": {
+     "en": "4 a day on weekdays, 3 on weekends, holidays and winter break; no service Jan 1-3; fare not listed",
+     "zhTW": "平日每日4班，週末假日及寒假每日3班；1/1-1/3停駛；未標示票價"
+    },
+    "url": "https://www.town.haboro.lg.jp/shisetsu/sports/ski-byu.html"
+   }
+  ],
   "source": "https://www.town.haboro.lg.jp/shisetsu/sports/ski-byu.html"
  }
 }

@@ -1,7 +1,29 @@
 {
  "id": "jam-fukui-katsuyama",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Fantasy Site summit",
+    "zhTW": "Fantasy區山頂"
+   },
+   "url": "https://youtube.com/live/7OIrfZo8kRA"
+  },
+  {
+   "label": {
+    "en": "Variety Site summit",
+    "zhTW": "Variety區山頂"
+   },
+   "url": "https://youtube.com/live/WLXLQ-TdVMc"
+  },
+  {
+   "label": {
+    "en": "Variety Site front slope",
+    "zhTW": "Variety區正面雪道"
+   },
+   "url": "https://youtube.com/live/xYGewTT0x8c"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://jamresort.jp/access/",

@@ -1,7 +1,15 @@
 {
  "id": "ani",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://www.youtube.com/channel/UCGUDBjnhvBPvK1YXT7K59oA/live"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://www.aniski.jp/access/",
@@ -15,6 +23,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -70,5 +79,32 @@
  "contact": {
   "phone": "0186-82-3311",
   "source": "https://www.aniski.jp/ski/"
+ },
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Moriyoshi-san Shuttle (Kitaakita City, run by Ani Taxi)",
+     "zhTW": "森吉山接駁車（北秋田市，阿仁計程車營運）"
+    },
+    "from": {
+     "en": "Aniai Station (Akita Nairiku Line)",
+     "zhTW": "秋田內陸線阿仁合站"
+    },
+    "to": {
+     "en": "Moriyoshi-san Ani Ski Area",
+     "zhTW": "森吉山阿仁滑雪場"
+    },
+    "adult": 2400,
+    "child": 1200,
+    "reservation": true,
+    "note": {
+     "en": "Shared taxi-type shuttle; book by phone (0186-82-3115) or web (web fare 2,300 / 1,150 yen); fares from Nov 1 2026; routes also from Odate-Noshiro Airport and JR Takanosu",
+     "zhTW": "共乘計程車型接駁車，需電話（0186-82-3115）或網路預約（網路價大人2,300日圓／兒童1,150日圓）；2026/11/1起票價；另有大館能代機場、JR鷹巢站等路線"
+    },
+    "url": "https://www.city.kitaakita.akita.jp/archive/contents-6573"
+   }
+  ],
+  "source": "https://www.aniski.jp/ski/access/"
  }
 }

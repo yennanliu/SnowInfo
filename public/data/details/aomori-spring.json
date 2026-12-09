@@ -1,7 +1,15 @@
 {
  "id": "aomori-spring",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Live camera",
+    "zhTW": "即時攝影機"
+   },
+   "url": "https://aomorispring.com/ja/ski/live-camera"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://aomorispring.com/ja/access",

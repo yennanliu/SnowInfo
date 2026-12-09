@@ -1,7 +1,15 @@
 {
  "id": "hakuba-iwatake",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Summit",
+    "zhTW": "山頂"
+   },
+   "url": "https://iwatake.panomax.com/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://iwatake-mountain-resort.com/access/",
@@ -55,5 +63,73 @@
   "phone": "0261-72-2474",
   "form": "https://iwatake-mountain-resort.com/contact",
   "source": "https://iwatake-mountain-resort.com/winter"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Alpico Kotsu",
+     "zhTW": "Alpico交通"
+    },
+    "from": {
+     "en": "Nagano Station East Exit",
+     "zhTW": "長野站東口"
+    },
+    "to": {
+     "en": "Hakuba Iwatake Mountain Resort",
+     "zhTW": "白馬岩岳山度假村"
+    },
+    "minutes": 80,
+    "adult": 3500,
+    "reservation": true,
+    "note": {
+     "en": "Nagano-Hakuba limited express, winter timetable Dec 12 2026 - Mar 26 2027; winter fare; reserved runs",
+     "zhTW": "長野白馬線特急巴士，冬季班表2026/12/12至2027/3/26；冬季票價；預約制班次"
+    },
+    "url": "https://www.alpico.co.jp/traffic/express/nagano_hakuba/"
+   },
+   {
+    "operator": {
+     "en": "Hakuba village shuttle",
+     "zhTW": "白馬村內接駁巴士"
+    },
+    "from": {
+     "en": "JR Hakuba Station / Happo Bus Terminal",
+     "zhTW": "JR白馬站／八方巴士總站"
+    },
+    "to": {
+     "en": "Iwatake Gondola",
+     "zhTW": "岩岳纜車站"
+    },
+    "free": true,
+    "note": {
+     "en": "Free village shuttle, Dec 18 2026 - Mar 28 2027; timetable PDF on the resort site",
+     "zhTW": "村內免費接駁巴士，2026/12/18至2027/3/28；時刻表見滑雪場官網PDF"
+    },
+    "url": "https://iwatake-mountain-resort.com/access"
+   },
+   {
+    "operator": {
+     "en": "Alpico Kotsu",
+     "zhTW": "Alpico交通"
+    },
+    "from": {
+     "en": "Shinjuku (Tokyo)",
+     "zhTW": "新宿（東京）"
+    },
+    "to": {
+     "en": "Iwatake via Hakuba",
+     "zhTW": "經白馬至岩岳"
+    },
+    "minutes": 320,
+    "note": {
+     "en": "Highway bus Shinjuku-Hakuba",
+     "zhTW": "新宿白馬線高速巴士"
+    },
+    "url": "https://www.alpico.co.jp/traffic/express/hakuba_shinjuku/"
+   }
+  ],
+  "source": "https://iwatake-mountain-resort.com/access"
  }
 }

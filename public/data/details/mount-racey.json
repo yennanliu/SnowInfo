@@ -4,5 +4,59 @@
  "contact": {
   "phone": "0123-52-5151",
   "source": "https://mountracey-resort.com/company/"
+ },
+ "liveCams": [
+  {
+   "label": {
+    "en": "Slope camera",
+    "zhTW": "雪場攝影機"
+   },
+   "url": "https://mountracey-resort.com/skiarea/livecamera/"
+  }
+ ],
+ "bus": {
+  "routes": [
+   {
+    "operator": {
+     "en": "Hokkaido Chuo Bus",
+     "zhTW": "北海道中央巴士"
+    },
+    "from": {
+     "en": "Sapporo Station",
+     "zhTW": "札幌站"
+    },
+    "to": {
+     "en": "Hotel Mount Racey",
+     "zhTW": "Mount Racey飯店"
+    },
+    "minutes": 99,
+    "note": {
+     "en": "Express Yubari, 3 a day, no reservations",
+     "zhTW": "高速夕張號，每日3班，不需預約"
+    },
+    "url": "https://mountracey-resort.com/access/"
+   },
+   {
+    "operator": {
+     "en": "Yutetsu Bus",
+     "zhTW": "夕鐵巴士"
+    },
+    "from": {
+     "en": "Shin-Sapporo Station",
+     "zhTW": "新札幌站"
+    },
+    "to": {
+     "en": "Hotel Mount Racey",
+     "zhTW": "Mount Racey飯店"
+    },
+    "minutes": 120,
+    "note": {
+     "en": "Sapporo Express line via Oyachi Bus Terminal, change at Yutetsu Honsha Terminal; 5 a day, some weekdays or weekends only",
+     "zhTW": "札幌急行線，經大谷地巴士總站，於夕鐵本社總站轉車；每日5班，部分班次僅平日或假日"
+    },
+    "url": "https://mountracey-resort.com/access/"
+   }
+  ],
+  "source": "https://mountracey-resort.com/access/"
  }
 }

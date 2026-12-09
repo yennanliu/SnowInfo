@@ -1,6 +1,6 @@
 {
  "id": "snow-resort-romance-no-kamisama",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -11,6 +11,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -19,7 +20,8 @@
      "zhTW": "一日券（平日）"
     },
     "adult": 5500,
-    "child": 3000
+    "child": 3000,
+    "senior": 5000
    },
    {
     "type": "day",
@@ -28,7 +30,8 @@
      "zhTW": "一日券（週末假日）"
     },
     "adult": 6200,
-    "child": 3000
+    "child": 3000,
+    "senior": 5700
    },
    {
     "type": "half",
@@ -37,7 +40,27 @@
      "zhTW": "午後券（12:00起）"
     },
     "adult": 5000,
-    "child": 3000
+    "child": 3000,
+    "senior": 4500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "2-day pass (2 weekdays)",
+     "zhTW": "二日券（平日×2）"
+    },
+    "adult": 10500,
+    "child": 4000,
+    "senior": 9500
+   },
+   {
+    "type": "other",
+    "label": {
+     "en": "10-ride ticket",
+     "zhTW": "10次回數券"
+    },
+    "adult": 5800,
+    "child": 5800
    },
    {
     "type": "single",
@@ -47,13 +70,23 @@
     },
     "adult": 700,
     "child": 700
+   },
+   {
+    "type": "season",
+    "label": {
+     "en": "Season pass (from Nov 1)",
+     "zhTW": "季票（11/1起）"
+    },
+    "adult": 58500,
+    "child": 25000,
+    "senior": 53500
    }
   ],
-  "source": "https://kijimadaira-ski.com/charge",
   "notes": {
-   "en": "Adult = junior high and older; child = elementary pupils; seniors 60+ 5,000 / 5,700 yen. Preschoolers free (500 yen IC card deposit).",
-   "zhTW": "大人為國中生以上；兒童為小學生；60歲以上平日5,000／假日5,700日圓。學齡前免費（IC卡押金500日圓）。"
-  }
+   "en": "Season opens Sat Dec 12. Adult = junior high and older; child = elementary pupils; senior 60+. Preschoolers free (500 yen IC card deposit). Multi-day passes cost more if they include weekend days.",
+   "zhTW": "12/12（六）開始營業。大人為國中生以上；兒童為小學生；長者60歲以上。學齡前免費（IC卡押金500日圓）。多日券含週末假日時價格較高。"
+  },
+  "source": "https://kijimadaira-ski.com/charge"
  },
  "bus": {
   "routes": [

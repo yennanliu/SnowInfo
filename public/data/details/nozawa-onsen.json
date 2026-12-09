@@ -1,7 +1,36 @@
 {
  "id": "nozawa-onsen",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Yamabiko D Course (1,615m)",
+    "zhTW": "Yamabiko D雪道（1,615m）"
+   },
+   "url": "https://nozawaski.com/winter/course/livecam_map/"
+  },
+  {
+   "label": {
+    "en": "Paradise slope (1,230m)",
+    "zhTW": "Paradise雪場（1,230m）"
+   },
+   "url": "https://nozawaski.com/winter/course/livecam_map/"
+  },
+  {
+   "label": {
+    "en": "Hikage slope (660m)",
+    "zhTW": "日影雪場（660m）"
+   },
+   "url": "https://nozawaski.com/winter/course/livecam_map/"
+  },
+  {
+   "label": {
+    "en": "Nagasaka slope (616m)",
+    "zhTW": "長坂雪場（616m）"
+   },
+   "url": "https://nozawaski.com/winter/course/livecam_map/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://nozawaski.com/winter/access/train-bus/",

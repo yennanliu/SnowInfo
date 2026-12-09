@@ -1,7 +1,15 @@
 {
  "id": "charmant-hiuchi",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Center house",
+    "zhTW": "中心大樓前"
+   },
+   "url": "https://www.youtube.com/watch?v=DqfAm-bWy7g"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://charmant-hiuchi.jp/access/",
@@ -15,6 +23,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",

@@ -1,7 +1,15 @@
 {
  "id": "ishiuchi-maruyama",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Summit, Uonuma basin view",
+    "zhTW": "山頂（魚沼盆地景觀）"
+   },
+   "url": "https://ishiuchi.or.jp/winter/livecamera/"
+  }
+ ],
  "courses": [],
  "access": {
   "source": "https://ishiuchi.or.jp/winter/access/",
@@ -15,6 +23,7 @@
   }
  },
  "tickets": {
+  "season": "2026-27",
   "rows": [
    {
     "type": "day",
@@ -23,7 +32,8 @@
      "zhTW": "彈性一日券（8.5小時）"
     },
     "adult": 8500,
-    "child": 4200
+    "child": 4200,
+    "senior": 6800
    },
    {
     "type": "day",
@@ -32,7 +42,8 @@
      "zhTW": "全日券"
     },
     "adult": 9400,
-    "child": 4700
+    "child": 4700,
+    "senior": 7600
    },
    {
     "type": "hours",
@@ -40,7 +51,9 @@
      "en": "4-hour pass",
      "zhTW": "4小時券"
     },
-    "adult": 6500
+    "adult": 6500,
+    "senior": 5300,
+    "child": 3200
    },
    {
     "type": "night",
@@ -49,7 +62,8 @@
      "zhTW": "夜間券"
     },
     "adult": 3800,
-    "child": 2000
+    "child": 2000,
+    "senior": 3200
    }
   ],
   "source": "https://ishiuchi.or.jp/winter/price/",

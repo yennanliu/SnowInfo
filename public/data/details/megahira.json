@@ -1,6 +1,6 @@
 {
  "id": "megahira",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "liveCams": [],
  "courses": [],
  "access": {
@@ -74,5 +74,48 @@
  "contact": {
   "phone": "0829-40-3000",
   "source": "https://www.megahira.co.jp/ski/"
+ },
+ "bus": {
+  "source": "https://www.megahira.co.jp/ski/access/",
+  "routes": [
+   {
+    "operator": {
+     "en": "Hiroshima Electric Railway (Hiroden Bus)",
+     "zhTW": "廣島電鐵（廣電巴士）"
+    },
+    "from": {
+     "en": "Miyauchi-Kushido Station bus stop (JR Sanyo Line)",
+     "zhTW": "宮內串戶站巴士站（JR山陽本線）"
+    },
+    "to": {
+     "en": "Saiki Bunka Center",
+     "zhTW": "佐伯文化中心"
+    },
+    "note": {
+     "en": "Take the bus bound for Tsuda Garage, then change to the Sakura Bus",
+     "zhTW": "搭往津田車庫的巴士，再轉乘櫻花巴士"
+    },
+    "url": "https://www.megahira.co.jp/ski/access/"
+   },
+   {
+    "operator": {
+     "en": "Sakura Bus (Hatsukaichi City)",
+     "zhTW": "櫻花巴士（廿日市市）"
+    },
+    "from": {
+     "en": "Saiki Bunka Center",
+     "zhTW": "佐伯文化中心"
+    },
+    "to": {
+     "en": "Quvele Yoshiwa (next to the ski area)",
+     "zhTW": "Quvele吉和（滑雪場旁）"
+    },
+    "note": {
+     "en": "Bound for Yoshiwa Garage; the ski area is right by the stop",
+     "zhTW": "往吉和車庫方向，下車即達滑雪場"
+    },
+    "url": "https://www.megahira.co.jp/ski/access/"
+   }
+  ]
  }
 }

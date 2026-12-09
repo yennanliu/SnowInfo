@@ -1,7 +1,22 @@
 {
  "id": "shirakaba-kogen-kokusai",
- "checkedAt": "2026-12-08",
- "liveCams": [],
+ "checkedAt": "2026-12-09",
+ "liveCams": [
+  {
+   "label": {
+    "en": "Main course, base",
+    "zhTW": "主雪道山麓"
+   },
+   "url": "https://skiday.app/7dGYnaLArVRaXUDgvrK7/865036045460456/embed"
+  },
+  {
+   "label": {
+    "en": "Main course, top",
+    "zhTW": "主雪道山頂"
+   },
+   "url": "https://skiday.app/7dGYnaLArVRaXUDgvrK7/869223040348839/embed"
+  }
+ ],
  "courses": [],
  "tickets": {
   "rows": [
@@ -49,5 +64,54 @@
  "contact": {
   "phone": "0267-55-6000",
   "source": "https://whitebirch.co.jp/winter-season/kokusai/"
+ },
+ "bus": {
+  "season": "2026-27",
+  "routes": [
+   {
+    "operator": {
+     "en": "Alpico Kotsu",
+     "zhTW": "Alpico交通"
+    },
+    "from": {
+     "en": "JR Chino Station (west exit, stop 3)",
+     "zhTW": "JR茅野站（西口3號乘車處）"
+    },
+    "to": {
+     "en": "Higashi-Shirakabako",
+     "zhTW": "東白樺湖"
+    },
+    "minutes": 42,
+    "adult": 2000,
+    "child": 1000,
+    "note": {
+     "en": "Shirakabako-Kurumayama line, 4 a day (2 only on weekends, holidays and Dec 29 - Jan 4); cash only on board; walk to the ski shuttle stop at Lakeside Plaza",
+     "zhTW": "白樺湖・車山高原線，每日4班（其中2班僅週末、假日及12/29至1/4行駛）；車上僅收現金；下車步行至Lakeside Plaza轉乘滑雪場巡迴巴士"
+    },
+    "url": "https://www.alpico.co.jp/traffic/local/chino/shirakabako/"
+   },
+   {
+    "operator": {
+     "en": "Shirakaba Kogen Co.",
+     "zhTW": "白樺高原株式會社"
+    },
+    "from": {
+     "en": "Shirakabako Lakeside Plaza",
+     "zhTW": "白樺湖Lakeside Plaza"
+    },
+    "to": {
+     "en": "Shirakaba Kogen Kokusai Ski Area",
+     "zhTW": "白樺高原國際滑雪場"
+    },
+    "adult": 1000,
+    "child": 500,
+    "note": {
+     "en": "Ski area loop bus, daily Dec 19 2026 - Mar 28 2027; fare is an all-day pass (13+ 1,000 yen, ages 3-12 500 yen); free with a Kokusai/2in1 day ticket",
+     "zhTW": "滑雪場巡迴巴士，2026/12/19至2027/3/28每日運行；票價為全日無限搭乘（13歲以上1,000日圓、3至12歲500日圓）；持國際/2in1共通一日券免費"
+    },
+    "url": "https://whitebirch.co.jp/winter-season/menu-winter/"
+   }
+  ],
+  "source": "https://whitebirch.co.jp/winter-season/access/"
  }
 }

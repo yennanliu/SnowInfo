@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { withTimeout } from './async';
 import { Attribution } from './components/Attribution';
+import { DataUpdated } from './components/DataUpdated';
+import { TrailMap } from './pages/TrailMap';
+import { lastChecked } from './stats';
 import { BackToTop } from './components/BackToTop';
 import { CompareTray } from './components/CompareButton';
 import { CompareContext, type CompareSelection } from './compareContext';
@@ -149,6 +152,8 @@ export function App() {
     page = <Compare views={state.views} lang={lang} />;
   } else if (route.name === 'list') {
     page = <ResortList state={state} weather={weather} filters={filters} onFiltersChange={setFilters} lang={lang} />;
+  } else if (route.name === 'trailmap' && state.status === 'ready') {
+    page = <TrailMap view={state.views.find((v) => v.resort.id === route.id)} lang={lang} />;
   } else if (state.status !== 'ready') {
     page = <ResortList state={state} weather={weather} filters={filters} onFiltersChange={setFilters} lang={lang} />;
   } else {
@@ -190,6 +195,9 @@ export function App() {
       <main>
         {page}
       </main>
+      <div class="site-updated">
+        <DataUpdated weather={weather} resortsChecked={state.status === 'ready' ? lastChecked(state.views) : null} lang={lang} />
+      </div>
       <Attribution lang={lang} />
       {route.name !== 'compare' && <CompareTray lang={lang} />}
       <BackToTop lang={lang} />

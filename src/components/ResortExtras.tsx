@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import {
-  ACCESS_KINDS, COURSE_LEVELS, courseSummary, currentSeason, formatLength, formatYen,
-  type Access, type AccessKind, type Bus, type Course, type LiveCam, type Localized, type Tickets,
+  ACCESS_KINDS, COURSE_LEVELS, courseSummary, currentSeason, formatLength, formatYen, telHref,
+  type Access, type AccessKind, type Bus, type Contact, type Course, type LiveCam, type Localized, type Tickets,
 } from '../data/details';
 import { hostOf } from '../format';
 import { t, type Lang } from '../i18n';
@@ -297,6 +297,59 @@ export function BusRoutes({ bus, lang, today }: BusProps) {
         <a class="button" href={bus.source} target="_blank" rel="noopener">
           {t(lang, 'bus.official')} <span aria-hidden="true">↗</span>
         </a>
+      </p>
+    </section>
+  );
+}
+
+interface ContactProps {
+  contact: Contact;
+  lang: Lang;
+}
+
+/** Phone, email and enquiry form, as the resort's official site gives them. */
+export function ContactPanel({ contact, lang }: ContactProps) {
+  return (
+    <section class="panel contact">
+      <h2>{t(lang, 'contact.title')}</h2>
+      <ul class="contact__list">
+        {contact.phone && (
+          <li>
+            <a class="contact__item" href={telHref(contact.phone)}>
+              <span class="contact__icon" aria-hidden="true">📞</span>
+              <span class="contact__text">
+                <span class="contact__label">{t(lang, 'contact.phone')}</span>{' '}
+                <span class="contact__value">{contact.phone}</span>
+              </span>
+            </a>
+          </li>
+        )}
+        {contact.email && (
+          <li>
+            <a class="contact__item" href={`mailto:${contact.email}`}>
+              <span class="contact__icon" aria-hidden="true">✉️</span>
+              <span class="contact__text">
+                <span class="contact__label">{t(lang, 'contact.email')}</span>{' '}
+                <span class="contact__value">{contact.email}</span>
+              </span>
+            </a>
+          </li>
+        )}
+        {contact.form && (
+          <li>
+            <a class="contact__item" href={contact.form} target="_blank" rel="noopener">
+              <span class="contact__icon" aria-hidden="true">📝</span>
+              <span class="contact__text">
+                <span class="contact__label">{t(lang, 'contact.form')}</span>{' '}
+                <span class="contact__value">{hostOf(contact.form)}</span>
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        )}
+      </ul>
+      <p class="muted">
+        {t(lang, 'contact.note')} {t(lang, 'detail.source')}: <External href={contact.source}>{hostOf(contact.source)}</External>
       </p>
     </section>
   );

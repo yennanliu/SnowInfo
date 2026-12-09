@@ -1,4 +1,4 @@
-import { coursesFromRuns, runsForCourse, courseSummary, currentSeason, formatLength, formatYen, hasDetails, loadDetails, parseDetails } from './details';
+import { coursesFromRuns, runsForCourse, courseSummary, currentSeason, formatLength, formatYen, hasDetails, loadDetails, parseDetails, telHref } from './details';
 import type { Run } from './pistes';
 
 const L = (en: string) => ({ en, zhTW: `${en}（中）` });
@@ -125,6 +125,39 @@ describe('parseDetails: buses', () => {
     const { details, errors } = parseDetails({ ...good, bus: { ...bus, routes: [{ ...route, fareType: 'package' }, { ...route, fareType: 'tour' }] } });
     expect(errors).toEqual(['bus.routes[1].fareType must be "package"']);
     expect(details?.bus?.routes[0]?.fareType).toBe('package');
+  });
+});
+
+describe('parseDetails: contact', () => {
+  const base = { id: 'teine', checkedAt: '2026-12-09' };
+  const source = 'https://sapporo-teine.com/snow/';
+
+  it('keeps a phone, email and form with their source', () => {
+    const { details, errors } = parseDetails({
+      ...base,
+      contact: { phone: '011-681-3191', email: 'info@teine.jp', form: 'https://sapporo-teine.com/contact/', source },
+    });
+    expect(errors).toEqual([]);
+    expect(details?.contact).toEqual({ phone: '011-681-3191', email: 'info@teine.jp', form: 'https://sapporo-teine.com/contact/', source });
+    expect(hasDetails(details!)).toBe(true);
+  });
+
+  it('accepts a contact with only a form', () => {
+    expect(parseDetails({ ...base, contact: { form: 'https://x.jp/inquiry', source } }).details?.contact).toEqual({ form: 'https://x.jp/inquiry', source });
+  });
+
+  it('rejects numbers, emails and forms that are not right, and a contact with no way to reach anyone', () => {
+    expect(parseDetails({ ...base, contact: { phone: '+81 11 681 3191', source } }).errors).toEqual(['contact.phone must look like 011-681-3191', 'contact needs a phone, email or form']);
+    expect(parseDetails({ ...base, contact: { phone: '011-681-3191', email: 'info at teine', source } }).errors).toEqual(['contact.email is not an email address']);
+    expect(parseDetails({ ...base, contact: { form: 'http://x.jp/form', phone: '011-681-3191', source } }).errors).toEqual(['contact.form must be an https url']);
+    expect(parseDetails({ ...base, contact: { phone: '011-681-3191' } }).errors).toEqual(['contact needs a source url']);
+  });
+});
+
+describe('telHref', () => {
+  it('dials the number with Japan’s country code', () => {
+    expect(telHref('011-681-3191')).toBe('tel:+81116813191');
+    expect(telHref('0120-12-3456')).toBe('tel:+81120123456');
   });
 });
 

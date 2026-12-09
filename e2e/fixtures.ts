@@ -88,6 +88,8 @@ async function mockApis(page: Page, opts: { weatherFails?: boolean } = {}): Prom
     await page.route(host, (route) => route.fulfill({ contentType: 'image/png', body: PNG }));
   }
   await page.route('https://tiles.openfreemap.org/**', (route) => route.fulfill({ contentType: 'application/json', body: STYLE }));
+  // Run names on the trail map load fonts; an empty glyph range draws no text but no error either.
+  await page.route('https://tiles.openfreemap.org/fonts/**', (route) => route.fulfill({ contentType: 'application/x-protobuf', body: Buffer.alloc(0) }));
   await page.route('https://elevation-tiles-prod.s3.amazonaws.com/**', (route) => route.fulfill({ contentType: 'image/png', body: DEM }));
   return mocks;
 }

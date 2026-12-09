@@ -57,7 +57,7 @@ describe('Landing', () => {
 
   it('searches by going to the list with the query', () => {
     render(<Landing state={{ status: 'ready', views }} weather={weather} lang="en" />);
-    fireEvent.input(screen.getByRole('searchbox', { name: 'Find a resort' }), { target: { value: 'furano' } });
+    fireEvent.input(screen.getByRole('combobox', { name: 'Find a resort' }), { target: { value: 'furano' } });
     fireEvent.submit(screen.getByRole('search'));
     expect(window.location.hash).toBe('#/resorts?q=furano');
   });

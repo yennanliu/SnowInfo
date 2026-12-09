@@ -162,10 +162,34 @@ test.describe('landing page', () => {
     await expect(page).toHaveURL(/#\/resorts\?status=open$/);
     await expect(page.getByRole('button', { name: /^Open ?\(\d+\)$/ })).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('link', { name: 'Home' }).click();
-    await page.getByRole('searchbox', { name: 'Find a resort' }).fill('kamui ski');
-    await page.getByRole('button', { name: 'Search' }).click();
+    await page.getByRole('combobox', { name: 'Find a resort' }).fill('kamui ski');
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Kamui Ski Links']);
     expect(consoleErrors).toEqual([]);
+  });
+
+  test('suggests resorts while typing and opens one from the keyboard', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./');
+    await page.keyboard.press('/');
+    const box = page.getByRole('combobox', { name: 'Find a resort' });
+    await expect(box).toBeFocused();
+    await box.fill('tomamu');
+    const options = page.getByRole('listbox', { name: 'Matching resorts' }).getByRole('option');
+    await expect(options.first()).toContainText('Hoshino Resorts TOMAMU');
+    await box.press('ArrowDown');
+    await expect(options.first()).toHaveAttribute('aria-selected', 'true');
+    await box.press('Enter');
+    await expect(page).toHaveURL(/#\/resort\/hoshino-resorts-tomamu$/);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test('shows when each kind of data was last updated', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./');
+    const updated = page.locator('.site-updated').getByRole('region', { name: 'Data updated' });
+    await expect(updated.locator('dt', { hasText: 'Snow & weather' }).locator('+ dd')).toHaveText(/^\w{3} \d+, \d\d:\d\d JST · .+ · refreshed every 3 hours$/);
+    await expect(updated.locator('dt', { hasText: 'Resort info' }).locator('+ dd')).toHaveText(/^\w{3} \d+, 20\d\d$/);
   });
 
   test('old list links still open the filtered list', async ({ page, apis }) => {
@@ -252,6 +276,33 @@ test.describe('resort detail', () => {
     expect(consoleErrors).toEqual([]);
   });
 
+  test('shows how to contact the resort, from its official site', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resort/sapporo-teine');
+    const contact = page.locator('.panel', { has: page.getByRole('heading', { name: 'Contact the resort' }) });
+    await expect(contact.getByRole('link', { name: /Phone 011-682-6000/ })).toHaveAttribute('href', 'tel:+81116826000');
+    await expect(contact.getByRole('link', { name: 'sapporo-teine.com' })).toHaveAttribute('href', 'https://sapporo-teine.com/snow/');
+  });
+
+  test('opens the full trail map with named runs, totals and a run list', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./#/resort/sapporo-teine');
+    await page.getByRole('link', { name: /Open the full trail map/ }).click();
+    await expect(page).toHaveURL(/#\/resort\/sapporo-teine\/map$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/trail map$/);
+    await expect(page.locator('.trail-stats')).toContainText('Named runs');
+    await expect(page.locator('.trail-page .maplibregl-canvas')).toBeVisible();
+    const run = page.locator('.trail-run').first();
+    await run.click();
+    await expect(run).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.trail-map__showing')).toBeVisible();
+    await page.getByRole('searchbox', { name: 'Find a run' }).fill('zzzz');
+    await expect(page.getByText('No run matches.')).toBeVisible();
+    await page.getByRole('link', { name: /^← / }).click();
+    await expect(page).toHaveURL(/#\/resort\/sapporo-teine$/);
+    expect(consoleErrors).toEqual([]);
+  });
+
   test('draws OpenStreetMap runs and lifts with a legend', async ({ page, apis }) => {
     void apis;
     await page.goto('./#/resort/kamui-ski-links');
@@ -311,7 +362,7 @@ test.describe('Trip plans page', () => {
       await expect(page.locator('.plan').first()).toBeVisible();
       const results = await new AxeBuilder({ page }).analyze();
       const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     });
   }
 });
@@ -348,7 +399,7 @@ test.describe('AI planner page', () => {
       await expect(page.locator('.audit-list')).toBeVisible();
       const results = await new AxeBuilder({ page }).analyze();
       const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     });
   }
 });
@@ -410,7 +461,7 @@ test.describe('compare page', () => {
       await expect(page.locator('.compare__table')).toBeVisible();
       const results = await new AxeBuilder({ page }).analyze();
       const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     });
   }
 });
@@ -419,15 +470,16 @@ test.describe('accessibility', () => {
   for (const [path, colorScheme] of [
     ['./', 'light'], ['./#/resorts', 'light'], ['./#/resort/furano', 'light'],
     ['./', 'dark'], ['./#/resorts', 'dark'], ['./#/resort/furano', 'dark'],
+    ['./#/resort/sapporo-teine/map', 'light'], ['./#/resort/sapporo-teine/map', 'dark'],
   ] as const) {
     test(`no serious axe violations on ${path} (${colorScheme})`, async ({ page, apis }) => {
       void apis;
       await page.emulateMedia({ colorScheme });
       await page.goto(path);
-      await expect(page.locator('.card, .detail h1, .hero h1').first()).toBeVisible();
+      await expect(page.locator('.card, .detail h1, .hero h1, .trail-page h1').first()).toBeVisible();
       const results = await new AxeBuilder({ page }).exclude('.maplibregl-map').analyze();
       const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+      expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     });
   }
 });

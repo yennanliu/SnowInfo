@@ -1,12 +1,13 @@
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { markersFor } from '../components/mapMarkers';
-import { BusRoutes, Courses, GettingThere, LiveCams, TicketPrices } from '../components/ResortExtras';
+import { BusRoutes, ContactPanel, Courses, GettingThere, LiveCams, TicketPrices } from '../components/ResortExtras';
 import { ResortMap } from '../components/ResortMap';
 import { SnowChart } from '../components/SnowChart';
 import { SnowDepthMeter } from '../components/SnowDepthMeter';
 import { LevelWeather } from '../components/LevelWeather';
 import { CompareButton } from '../components/CompareButton';
+import { DataUpdated } from '../components/DataUpdated';
 import { ShareButton } from '../components/ShareButton';
 import { SkillFitView } from '../components/SkillFitView';
 import { StatusBadge } from '../components/StatusBadge';
@@ -21,6 +22,7 @@ import { aboutFacts, hostOf, seasonSummary } from '../format';
 import { displayName, formatFullDate, placeName, t, type Lang } from '../i18n';
 import type { WeatherState } from './ResortList';
 import { SITE_TITLE } from '../site';
+import { trailMapHref } from '../router';
 
 
 interface Props {
@@ -157,6 +159,13 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
           <CompareButton id={resort.id} name={name.primary} lang={lang} />
         </div>
         {status.note && <p class="card__note">{lang === 'en' ? status.note.en : status.note.zhTW}</p>}
+        <DataUpdated
+          class="updated--hero"
+          weather={weather}
+          resortsChecked={resort.checkedAt}
+          officialChecked={details?.checkedAt ?? null}
+          lang={lang}
+        />
       </header>
 
       <div class="detail__main">
@@ -255,6 +264,14 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
           )}
           {!tm && <p class="muted">{t(lang, 'detail.trailMapNone')}</p>}
           {tm && <h3 class="panel__sub">{t(lang, 'detail.runsMap')}</h3>}
+          <a class="trail-open" href={trailMapHref(resort.id)}>
+            <span class="trail-open__icon" aria-hidden="true">⛷</span>
+            <span class="trail-open__text">
+              <strong>{t(lang, 'trail.open')}</strong>
+              <span>{t(lang, 'trail.openHint')}</span>
+            </span>
+            <span class="trail-open__arrow" aria-hidden="true">→</span>
+          </a>
           <div ref={mapRef}>
           {picked && highlight.length > 0 && (
             <p class="map-showing" role="status">
@@ -340,6 +357,8 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
         {details?.tickets && <TicketPrices tickets={details.tickets} lang={lang} today={today} />}
 
         <GettingThere access={details?.access} lang={lang} at={resort.location} />
+
+        {details?.contact && <ContactPanel contact={details.contact} lang={lang} />}
 
         <section class="panel">
           <h2>{t(lang, 'detail.links')}</h2>

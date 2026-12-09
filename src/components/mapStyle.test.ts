@@ -1,6 +1,6 @@
 import type { StyleSpecification } from 'maplibre-gl';
 import { FREE_TILES } from './basemaps';
-import { buildStyle, highlightFilter, labelField, localize, pisteGeoJSON, VECTOR_STYLES } from './mapStyle';
+import { buildStyle, GLYPHS, highlightFilter, labelField, localize, pisteGeoJSON, VECTOR_STYLES } from './mapStyle';
 
 const vector: StyleSpecification = {
   version: 8,
@@ -40,9 +40,21 @@ describe('pisteGeoJSON', () => {
       (l) => `lift ${l.type}`,
     );
     expect(fc.features).toEqual([
-      { type: 'Feature', properties: { kind: 'run', difficulty: 'easy', label: 'run A', idx: 0 }, geometry: { type: 'LineString', coordinates: [[142, 43], [142.1, 43.1]] } },
-      { type: 'Feature', properties: { kind: 'lift', difficulty: '', label: 'lift gondola', idx: -1 }, geometry: { type: 'LineString', coordinates: [[142, 43], [142.2, 43.2]] } },
+      { type: 'Feature', properties: { kind: 'run', difficulty: 'easy', label: 'run A', name: 'A', idx: 0 }, geometry: { type: 'LineString', coordinates: [[142, 43], [142.1, 43.1]] } },
+      { type: 'Feature', properties: { kind: 'lift', difficulty: '', label: 'lift gondola', name: '', idx: -1 }, geometry: { type: 'LineString', coordinates: [[142, 43], [142.2, 43.2]] } },
     ]);
+  });
+});
+
+describe('pisteGeoJSON run names', () => {
+  it('writes the name given for each run, by index', () => {
+    const fc = pisteGeoJSON(
+      { runs: [{ name: '北かべ', difficulty: 'expert', line: [[43, 142], [43.1, 142.1]] }], lifts: [{ name: 'Pair 1', type: 'chair_lift', line: [[43, 142], [43.2, 142.2]] }] },
+      () => '',
+      () => '',
+      (_, i) => `run ${i}: 北壁`,
+    );
+    expect(fc.features.map((f) => f.properties.name)).toEqual(['run 0: 北壁', 'Pair 1']);
   });
 });
 
@@ -57,6 +69,22 @@ describe('buildStyle', () => {
     expect(ids.slice(0, 2)).toEqual(['background', 'water']);
     expect(ids.slice(-5)).toEqual(['runs-highlight', 'runs-casing', 'runs', 'runs-freeride', 'lifts']);
     expect(style.sources.pistes).toEqual({ type: 'geojson', data: empty });
+  });
+
+  it('writes run and lift names on top when asked, without other label changes', async () => {
+    const plain = await buildStyle({ kind: 'standard', maps: free, dark: false, lang: 'en', pistes: empty, snowMap: false }, fetchStyle);
+    expect(plain.layers.map((l) => l.id)).not.toContain('runs-label');
+    const named = await buildStyle({ kind: 'standard', maps: free, dark: false, lang: 'en', pistes: empty, snowMap: false, pisteNames: true }, fetchStyle);
+    expect(named.layers.map((l) => l.id).slice(-2)).toEqual(['lifts-label', 'runs-label']);
+    const runs = named.layers.find((l) => l.id === 'runs-label');
+    expect(runs).toMatchObject({ type: 'symbol', layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'] } });
+    expect(named.glyphs).toBe(vector.glyphs);
+  });
+
+  it('adds fonts for run names to raster base maps, which have none', async () => {
+    const style = await buildStyle({ kind: 'photo', maps: free, dark: true, lang: 'en', pistes: empty, snowMap: false, pisteNames: true }, fetchStyle);
+    expect(style.glyphs).toBe(GLYPHS);
+    expect(style.layers.find((l) => l.id === 'runs-label')?.paint).toMatchObject({ 'text-halo-color': '#0b1118' });
   });
 
   it('adds the OpenSnowMap overlay only when there are no saved runs', async () => {

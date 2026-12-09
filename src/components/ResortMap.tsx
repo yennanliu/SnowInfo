@@ -21,6 +21,11 @@ interface Props {
   pistes?: boolean;
   pisteData?: PisteData | null;
   runLabel?: (r: Run) => string;
+  /** Write run and lift names along the lines; `runName` gives the text for each run. */
+  pisteNames?: boolean;
+  runName?: (r: Run, idx: number) => string;
+  /** Changes when the label functions give new text, e.g. once official course names arrive. */
+  labelKey?: string;
   /** Indexes of runs in `pisteData` to highlight and zoom to, e.g. a course picked in the table. */
   highlight?: number[];
   liftLabel?: (l: Lift) => string;
@@ -84,7 +89,7 @@ const isTouch = () => typeof window.matchMedia === 'function' && window.matchMed
 const flagSize = (zoom: number) => (zoom < 7 ? 'small' : zoom < 9 ? 'medium' : 'large');
 
 export function ResortMap({
-  markers, pistes = false, pisteData = null, runLabel, liftLabel, layerNames, threeD, tapToMove,
+  markers, pistes = false, pisteData = null, runLabel, liftLabel, pisteNames = false, runName, labelKey = '', layerNames, threeD, tapToMove,
   highlight, center, zoom = 5, bounds, fitToMarkers = false, viewKey = '', label, legend, lang, class: className,
 }: Props) {
   const box = useRef<HTMLDivElement>(null);
@@ -166,29 +171,30 @@ export function ResortMap({
   }, [lang, Boolean(layerNames)]);
 
   // Label functions are often recreated each render; the labels only change with the data or language.
-  const labels = useRef({ runLabel, liftLabel });
-  labels.current = { runLabel, liftLabel };
+  const labels = useRef({ runLabel, liftLabel, runName });
+  labels.current = { runLabel, liftLabel, runName };
   const pisteCollection = useMemo(
     () => pisteGeoJSON(
       pisteData ?? { runs: [], lifts: [] },
       labels.current.runLabel ?? ((r) => r.name ?? ''),
       labels.current.liftLabel ?? ((l) => l.name ?? ''),
+      labels.current.runName,
     ),
-    [pisteData, lang],
+    [pisteData, lang, labelKey],
   );
 
   // The whole style: rebuilt when the base map, theme, language or runs change.
   useEffect(() => {
     if (!ready || !maps) return;
     let cancelled = false;
-    const options = { kind, maps, dark, lang, pistes: pisteCollection, snowMap: pistes && !pisteData };
+    const options = { kind, maps, dark, lang, pistes: pisteCollection, snowMap: pistes && !pisteData, pisteNames };
     const apply = (style: Awaited<ReturnType<typeof buildStyle>>) => { if (!cancelled) ready.map.setStyle(style, { diff: false }); };
     void buildStyle(options, (u) => fetch(u))
       .then(apply)
       // OpenFreeMap unreachable: fall back to the GSI pale map.
       .catch(() => buildStyle({ ...options, noVector: true }, (u) => fetch(u)).then(apply));
     return () => { cancelled = true; };
-  }, [ready, maps, kind, dark, lang, pisteCollection, pistes]);
+  }, [ready, maps, kind, dark, lang, pisteCollection, pistes, pisteNames]);
 
   // 3D terrain: needs the elevation source, so it is set again after each style load.
   useEffect(() => {

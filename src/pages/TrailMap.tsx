@@ -1,0 +1,262 @@
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { ResortMap } from '../components/ResortMap';
+import { formatLength, loadDetails, type Course, type ResortDetails } from '../data/details';
+import { LEGEND, loadPistes, type Lift, type PisteData, type Run } from '../data/pistes';
+import { filterRuns, runLevel as runLevelOf, RUN_LEVELS, trailLifts, trailRuns, trailStats, type RunLevel, type TrailRun } from '../data/trailMap';
+import type { ResortView } from '../filters';
+import { displayName, placeName, t, type Lang } from '../i18n';
+import { resortHref } from '../router';
+import { SITE_TITLE } from '../site';
+
+interface Props {
+  view: ResortView | undefined;
+  lang: Lang;
+  /** For tests: where runs and course names come from. */
+  loaders?: {
+    pistes: (id: string) => Promise<PisteData | null>;
+    details: (id: string) => Promise<ResortDetails | null>;
+  };
+}
+
+type Loaded<T> = { status: 'loading' } | { status: 'ready'; value: T };
+
+const DEFAULT_LOADERS = { pistes: (id: string) => loadPistes(id), details: (id: string) => loadDetails(id) };
+
+/** A course name in the reader's language, else as mapped. */
+const courseName = (run: TrailRun, lang: Lang): string =>
+  (lang === 'zh-TW' ? run.course?.nameZhTW : run.course?.nameEn) ?? run.name;
+
+const LIFT_TYPES = [
+  'gondola', 'cable_car', 'mixed_lift', 'chair_lift', 'drag_lift', 't-bar', 'j-bar', 'platter', 'rope_tow', 'magic_carpet', 'zip_line',
+] as const;
+const liftType = (type: string, lang: Lang) =>
+  t(lang, (LIFT_TYPES as readonly string[]).includes(type) ? `lift.${type as (typeof LIFT_TYPES)[number]}` : 'lift.other');
+
+/** The full-page trail map: every OpenStreetMap run and lift with its name, a run list to fly to, and totals. */
+export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
+  const id = view?.resort.id;
+  const [pistes, setPistes] = useState<Loaded<PisteData | null>>({ status: 'loading' });
+  const [details, setDetails] = useState<ResortDetails | null>(null);
+  useEffect(() => {
+    let current = true;
+    setPistes({ status: 'loading' });
+    setDetails(null);
+    if (id) {
+      void loaders.pistes(id).then((value) => current && setPistes({ status: 'ready', value }));
+      void loaders.details(id).then((d) => current && setDetails(d));
+    }
+    return () => { current = false; };
+  }, [id]);
+
+  const name = view ? displayName(view.resort, lang).primary : '';
+  useEffect(() => {
+    if (!name) return;
+    document.title = `${t(lang, 'trail.title', { name })} — SnowInfo`;
+    return () => { document.title = SITE_TITLE; };
+  }, [name, lang]);
+
+  const data = pistes.status === 'ready' ? pistes.value : null;
+  const courses: Course[] = details?.courses ?? [];
+  const runs = useMemo(() => (data ? trailRuns(data, courses) : []), [data, details]);
+  const lifts = useMemo(() => (data ? trailLifts(data) : []), [data]);
+  const stats = useMemo(() => (data ? trailStats(data, runs) : null), [data, runs]);
+  // Each mapped piece of a run is written with the run's name in the reader's language.
+  const nameByIdx = useMemo(() => {
+    const m = new Map<number, string>();
+    for (const r of runs) for (const i of r.idx) m.set(i, courseName(r, lang));
+    return m;
+  }, [runs, lang]);
+
+  const [query, setQuery] = useState('');
+  const [level, setLevel] = useState<RunLevel | 'all'>('all');
+  const [picked, setPicked] = useState<TrailRun | null>(null);
+  useEffect(() => setPicked(null), [id]);
+  const shown = useMemo(
+    () => filterRuns(runs, query).filter((r) => level === 'all' || r.level === level),
+    [runs, query, level],
+  );
+
+  const wrap = useRef<HTMLDivElement>(null);
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const onChange = () => setFull(document.fullscreenElement === wrap.current && Boolean(wrap.current));
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+  const canFull = typeof document !== 'undefined' && Boolean(document.fullscreenEnabled);
+  const toggleFull = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void wrap.current?.requestFullscreen?.();
+  };
+
+  if (!view) {
+    return (
+      <section class="detail">
+        <a href="#/resorts" class="back-link">{t(lang, 'detail.back')}</a>
+        <p class="empty">{t(lang, 'detail.notFound')}</p>
+      </section>
+    );
+  }
+  const { resort } = view;
+  const levelLabel = (l: RunLevel) => t(lang, l === 'other' ? 'piste.other' : `piste.${l}`);
+  const runLabel = (r: Run) => {
+    const local = nameByIdx.get(data?.runs.indexOf(r) ?? -1);
+    return `${local ?? r.name ?? t(lang, 'trail.unnamed')} · ${levelLabel(runLevelOf(r.difficulty))}`;
+  };
+  const liftLabel = (l: Lift) => l.name ?? t(lang, 'piste.lift');
+  const osm = `https://www.openstreetmap.org/#map=15/${resort.location.lat}/${resort.location.lon}`;
+  const tm = resort.trailMap;
+
+  return (
+    <article class="trail-page">
+      <a href={resortHref(resort.id)} class="back-link">{t(lang, 'trail.back', { name })}</a>
+      <header class="trail-page__head">
+        <div>
+          <h1>{t(lang, 'trail.title', { name })}</h1>
+          <p class="muted">{placeName(resort, lang)}</p>
+        </div>
+        {stats && (
+          <dl class="trail-stats">
+            <div><dt>{t(lang, 'trail.runs')}</dt><dd>{stats.runs}</dd></div>
+            <div><dt>{t(lang, 'trail.lifts')}</dt><dd>{stats.lifts}</dd></div>
+            <div><dt>{t(lang, 'trail.totalKm')}</dt><dd>{`${stats.totalKm} km`}</dd></div>
+            {stats.longest && (
+              <div><dt>{t(lang, 'trail.longest')}</dt><dd>{formatLength(stats.longest.lengthM)}</dd></div>
+            )}
+          </dl>
+        )}
+      </header>
+
+      {stats && stats.totalKm > 0 && (
+        <div class="trail-levels" role="img" aria-label={RUN_LEVELS.map((l) => `${levelLabel(l)} ${stats.kmByLevel[l]} km`).join(', ')}>
+          {RUN_LEVELS.filter((l) => stats.kmByLevel[l] > 0).map((l) => (
+            <span key={l} class={`trail-levels__bar trail-levels__bar--${l}`} style={{ flexGrow: stats.kmByLevel[l] }}>
+              <span>{`${levelLabel(l)} ${stats.kmByLevel[l]} km`}</span>
+            </span>
+          ))}
+        </div>
+      )}
+
+      <div class={`trail-layout${data ? '' : ' trail-layout--nodata'}`}>
+        <div class="trail-map" ref={wrap}>
+          {picked && (
+            <p class="map-showing trail-map__showing" role="status">
+              <span>{t(lang, 'detail.mapShowing', { name: courseName(picked, lang) })}</span>
+              <button type="button" class="link-button" onClick={() => setPicked(null)}>{t(lang, 'detail.mapShowAll')}</button>
+            </p>
+          )}
+          <ResortMap
+            markers={[]}
+            pistes
+            pisteData={data}
+            pisteNames
+            runName={(_, i) => nameByIdx.get(i) ?? ''}
+            labelKey={details?.checkedAt ?? ''}
+            highlight={picked?.idx ?? []}
+            runLabel={runLabel}
+            liftLabel={liftLabel}
+            layerNames={{ standard: t(lang, 'map.standard'), photo: t(lang, 'map.photo'), terrain: t(lang, 'map.terrain') }}
+            threeD={t(lang, 'map.threeD')}
+            center={[resort.location.lat, resort.location.lon]}
+            zoom={14}
+            label={t(lang, 'trail.title', { name })}
+            lang={lang}
+            class={full ? 'map--trail map--full' : 'map--trail'}
+          />
+          {canFull && (
+            <button type="button" class="trail-map__full" aria-pressed={full} onClick={toggleFull}>
+              {t(lang, full ? 'trail.exitFull' : 'trail.full')}
+            </button>
+          )}
+          <ul class="legend trail-map__legend" aria-label={t(lang, 'detail.runsMap')}>
+            {LEGEND.map((k) => (
+              <li key={k}><span class={`legend__line legend__line--${k}`} aria-hidden="true" />{t(lang, `piste.${k}`)}</li>
+            ))}
+          </ul>
+        </div>
+
+        {data ? (
+          <aside class="trail-panel" aria-label={t(lang, 'trail.runList')}>
+            <input
+              type="search"
+              class="trail-panel__search"
+              aria-label={t(lang, 'trail.findRun')}
+              placeholder={t(lang, 'trail.findRun')}
+              value={query}
+              onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
+            />
+            <div class="trail-panel__levels" role="group" aria-label={t(lang, 'course.level')}>
+              {(['all', ...RUN_LEVELS] as const).map((l) => (
+                <button key={l} type="button" class={`chip trail-chip trail-chip--${l}`} aria-pressed={level === l} onClick={() => setLevel(l)}>
+                  {l === 'all' ? t(lang, 'filters.all') : levelLabel(l)}
+                </button>
+              ))}
+            </div>
+            <h2 class="trail-panel__title">{t(lang, 'trail.runList')} <span class="muted">{`(${shown.length})`}</span></h2>
+            {shown.length ? (
+              <ul class="trail-runs">
+                {shown.map((r) => (
+                  <li key={r.idx[0]}>
+                    <button
+                      type="button"
+                      class={`trail-run trail-run--${r.level}`}
+                      aria-pressed={picked === r}
+                      onClick={() => setPicked(picked === r ? null : r)}
+                    >
+                      <span class="trail-run__bar" aria-hidden="true" />
+                      <span class="trail-run__name">
+                        {courseName(r, lang)}
+                        {courseName(r, lang) !== r.name && <span class="trail-run__local" lang="ja">{r.name}</span>}
+                      </span>
+                      <span class="trail-run__meta">
+                        <span>{levelLabel(r.level)}</span>
+                        <span>{formatLength(r.lengthM)}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="muted">{t(lang, runs.length ? 'trail.noMatch' : 'trail.noNamedRuns')}</p>
+            )}
+            {lifts.length > 0 && (
+              <details class="trail-lifts">
+                <summary>{t(lang, 'trail.liftList', { n: lifts.length })}</summary>
+                <ul>
+                  {lifts.map((l, i) => (
+                    <li key={i}>
+                      <span class="trail-lifts__name">{l.name ?? liftType(l.type, lang)}</span>
+                      <span class="muted">{`${liftType(l.type, lang)} · ${formatLength(l.lengthM)}`}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </aside>
+        ) : (
+          pistes.status === 'ready' && <p class="trail-panel muted">{t(lang, 'trail.noData')}</p>
+        )}
+      </div>
+
+      <section class="trail-sources">
+        {tm && (
+          <p>
+            {t(lang, 'trail.official')}{' '}
+            {tm.pdfUrl && <a href={tm.pdfUrl} target="_blank" rel="noopener">{t(lang, 'detail.pdfMap')}</a>}
+            {tm.pdfUrl && ' · '}
+            {tm.imageUrl && !tm.pdfUrl && <a href={tm.imageUrl} target="_blank" rel="noopener">{t(lang, 'trail.officialImage')}</a>}
+            {tm.imageUrl && !tm.pdfUrl && ' · '}
+            <a href={tm.officialPage} target="_blank" rel="noopener">{t(lang, 'detail.officialMap')}</a>
+          </p>
+        )}
+        <p class="muted">
+          {t(lang, 'trail.osmCredit')}{' '}
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>{' '}
+          (<a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>) ·{' '}
+          <a href={`https://www.opensnowmap.org/?zoom=14&lat=${resort.location.lat}&lon=${resort.location.lon}`} target="_blank" rel="noopener">OpenSnowMap</a>{' '}
+          · <a href={osm} target="_blank" rel="noopener">{t(lang, 'trail.improve')}</a>
+        </p>
+      </section>
+    </article>
+  );
+}

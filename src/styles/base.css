@@ -113,6 +113,8 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 .muted { color: var(--muted); margin: 4px 0 12px; }
 .error { color: #b91c1c; }
 .empty { padding: 32px 0; color: var(--muted); }
+.empty p { margin: 0 0 8px; }
+.empty__near a { font-weight: 600; }
 .banner {
   background: color-mix(in srgb, var(--st-no_snow) 12%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--st-no_snow) 40%, var(--border));
@@ -690,6 +692,10 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
   width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); cursor: pointer;
   display: grid; place-items: center; color: #fff; background: var(--accent-strong); box-shadow: var(--shadow-hover);
 }
+/* Wide screens: centre it in the margin beside the 1320px page, clear of the content (see GUTTER_QUERY). */
+@media (min-width: 1440px) {
+  .back-to-top { right: calc((100vw - 1320px) / 4 - 24px); }
+}
 
 /* MapLibre's control icons are dark; lighten them on dark surfaces. */
 :root[data-theme='dark'] .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) brightness(1.4); }
@@ -1201,3 +1207,12 @@ body:has(.compare-tray) main { padding-bottom: 88px; }
 .fold__summary:hover .fold__more { background: var(--border); }
 .fold__body { border-top: 1px solid var(--border); padding: 10px 0 16px; }
 @media (prefers-reduced-motion: reduce) { .fold__more::after { transition: none; } }
+
+/* Ski areas of a resort made of several (Shiga Kogen) */
+.areas__zone + .areas__zone { margin-top: 6px; }
+.areas__note { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+.areas td { white-space: nowrap; }
+@media (min-width: 640px) {
+  .areas { table-layout: fixed; }
+  .areas thead th:first-child { width: 44%; }
+}

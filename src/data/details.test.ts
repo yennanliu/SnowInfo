@@ -250,3 +250,31 @@ describe('runsForCourse', () => {
     expect(runsForCourse({ name: 'コース' }, runs)).toEqual([]);
   });
 });
+
+describe('parseDetails: ski areas', () => {
+  const base = { id: 'shiga-kogen', checkedAt: '2026-12-09' };
+  const areasSource = 'https://www.shigakogen-ski.or.jp/lift/index.php';
+  const giant = {
+    name: 'ジャイアントスキー場', nameEn: 'Giant', nameZhTW: '巨人滑雪場',
+    zone: { en: 'Sun Valley', zhTW: '太陽谷' }, lifts: 2, runs: 3, baseM: 1330, topM: 1590, longestM: 1000,
+    trailMap: 'https://x.jp/giant.svg', url: 'https://x.jp/lift/giant/', note: { en: 'Race slope', zhTW: '競賽雪道' },
+  };
+
+  it('keeps each area with its numbers, map and page', () => {
+    const { details, errors } = parseDetails({ ...base, areas: [giant, { name: '渋峠スキー場', url: 'https://x.jp/s/' }], areasSource });
+    expect(errors).toEqual([]);
+    expect(details?.areas).toEqual([giant, { name: '渋峠スキー場', url: 'https://x.jp/s/' }]);
+    expect(details?.areasSource).toBe(areasSource);
+    expect(details && hasDetails(details)).toBe(true);
+  });
+
+  it('rejects areas without a page, bad numbers, a base above the top, and a missing source', () => {
+    expect(parseDetails({ ...base, areas: [{ name: 'x' }], areasSource }).errors).toEqual(['areas[0] needs a name and an official url']);
+    expect(parseDetails({ ...base, areas: [{ ...giant, lifts: 2.5, zone: 'Sun Valley' }], areasSource }).errors).toEqual([
+      'areas[0].zone needs en and zhTW',
+      'areas[0].lifts must be a whole number from 1 to 100',
+    ]);
+    expect(parseDetails({ ...base, areas: [{ ...giant, baseM: 1600 }], areasSource }).errors).toEqual(['areas[0] base is above its top']);
+    expect(parseDetails({ ...base, areas: [giant] }).errors).toEqual(['areasSource must be the official page listing the areas']);
+  });
+});

@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import {
   ACCESS_KINDS, COURSE_LEVELS, courseSummary, currentSeason, formatLength, formatYen, telHref,
-  type Access, type AccessKind, type Bus, type Contact, type Course, type LiveCam, type Localized, type Tickets,
+  type Access, type AccessKind, type Bus, type Contact, type Course, type SkiArea, type LiveCam, type Localized, type Tickets,
 } from '../data/details';
 import { hostOf } from '../format';
 import { t, type Lang } from '../i18n';
@@ -364,5 +364,88 @@ export function ContactPanel({ contact, lang }: ContactProps) {
         {t(lang, 'contact.note')} {t(lang, 'detail.source')}: <External href={contact.source}>{hostOf(contact.source)}</External>
       </p>
     </section>
+  );
+}
+
+/** "18 areas · 4 zones · 48 lifts · 1,330–2,307 m": what a closed areas section still tells. */
+export function areasSummary(areas: SkiArea[], lang: Lang): string {
+  const zones = new Set(areas.flatMap((a) => (a.zone ? [a.zone.en] : []))).size;
+  const lifts = areas.reduce((n, a) => n + (a.lifts ?? 0), 0);
+  const bases = areas.flatMap((a) => (a.baseM ? [a.baseM] : []));
+  const tops = areas.flatMap((a) => (a.topM ? [a.topM] : []));
+  return [
+    t(lang, 'areas.count', { n: areas.length }),
+    zones > 1 && t(lang, 'areas.zones', { n: zones }),
+    lifts > 0 && t(lang, 'areas.liftsTotal', { n: lifts }),
+    bases.length > 0 && tops.length > 0 && `${Math.min(...bases).toLocaleString('en')}–${Math.max(...tops).toLocaleString('en')} m`,
+  ].filter(Boolean).join(' · ');
+}
+
+/** The areas of a resort that is several ski areas on one ticket, grouped by zone. */
+export function SkiAreas({ areas, source, lang }: { areas: SkiArea[]; source?: string | undefined; lang: Lang }) {
+  const zones: { zone: SkiArea['zone']; areas: SkiArea[] }[] = [];
+  for (const a of areas) {
+    const group = zones.find((z) => z.zone?.en === a.zone?.en);
+    if (group) group.areas.push(a);
+    else zones.push({ zone: a.zone, areas: [a] });
+  }
+  const name = (a: SkiArea) => {
+    const shown = lang === 'en' ? a.nameEn : a.nameZhTW;
+    return (
+      <>
+        <a href={a.url} target="_blank" rel="noopener" lang={shown ? (lang === 'en' ? 'en' : undefined) : 'ja'}>{shown ?? a.name}</a>
+        {shown && <span class="courses__orig" lang="ja">{a.name}</span>}
+      </>
+    );
+  };
+  return (
+    <Fold id="areas" title={t(lang, 'detail.areas')} summary={areasSummary(areas, lang)} lang={lang}>
+      <p class="muted">{t(lang, 'areas.intro')}</p>
+      {zones.map(({ zone, areas: list }) => (
+        <div key={zone?.en ?? ''} class="areas__zone">
+          {zone && <h3 class="panel__sub">{text(zone, lang)}</h3>}
+          <div class="table-scroll" tabIndex={0} role="region" aria-label={zone ? text(zone, lang) : t(lang, 'detail.areas')}>
+            <table class="courses areas">
+              <thead>
+                <tr>
+                  <th scope="col">{t(lang, 'areas.area')}</th>
+                  <th scope="col" class="num">{t(lang, 'areas.lifts')}</th>
+                  <th scope="col" class="num">{t(lang, 'areas.runs')}</th>
+                  <th scope="col" class="num">{t(lang, 'areas.elevation')}</th>
+                  <th scope="col" class="num">{t(lang, 'areas.longest')}</th>
+                  <th scope="col">{t(lang, 'areas.map')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {list.map((a) => (
+                  <tr key={a.url + a.name}>
+                    <th scope="row">
+                      {name(a)}
+                      {a.note && <span class="areas__note">{text(a.note, lang)}</span>}
+                    </th>
+                    <td class="num">{a.lifts ?? '—'}</td>
+                    <td class="num">{a.runs ?? '—'}</td>
+                    <td class="num">{a.baseM && a.topM ? `${a.baseM.toLocaleString('en')}–${a.topM.toLocaleString('en')} m` : '—'}</td>
+                    <td class="num">{a.longestM ? formatLength(a.longestM) : '—'}</td>
+                    <td>
+                      {a.trailMap ? (
+                        <External href={a.trailMap}>{t(lang, 'areas.mapLink')}<span aria-hidden="true">↗</span></External>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+      {source && (
+        <p class="muted">
+          {t(lang, 'detail.coursesFrom')} <External href={source}>{hostOf(source)}</External>
+        </p>
+      )}
+    </Fold>
   );
 }

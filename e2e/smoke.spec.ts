@@ -80,6 +80,22 @@ test.describe('resort list', () => {
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Jozankei Mikasa Ski Area']);
   });
 
+  test('search ignores spaces and hyphens and offers names a typo away', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resorts');
+    const box = page.getByRole('combobox', { name: 'Search by name or town' });
+    for (const q of ['kamuiski', 'kamui-ski']) {
+      await box.fill(q);
+      await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Kamui Ski Links']);
+    }
+    await box.fill('定山溪');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Jozankei Mikasa Ski Area']);
+    await box.fill('kamuu ski links');
+    await expect(page.getByText('No resorts match these filters.')).toBeVisible();
+    await page.locator('.empty__near').getByRole('link', { name: 'Kamui Ski Links' }).click();
+    await expect(page).toHaveURL(/#\/resort\/kamui-ski-links$/);
+  });
+
   test('filters by city or town', async ({ page, apis, isMobile }) => {
     void apis;
     await page.goto('./#/resorts');
@@ -285,6 +301,19 @@ test.describe('resort detail', () => {
     await page.goto('./#/resort/mount-racey');
     await expect(page.getByRole('link', { name: /Directions in Google Maps/ })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Lift tickets' })).toHaveCount(0);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test('lists the ski areas of a resort made of several, by zone', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./#/resort/shiga-kogen');
+    const areas = page.locator('.fold--areas');
+    await expect(areas.getByRole('heading', { name: 'Ski areas' })).toBeVisible();
+    await expect(areas.locator('.fold__facts')).toHaveText(/^18 areas · 4 zones · \d+ lifts · 1,330–2,307 m$/);
+    await areas.locator('summary').click();
+    const giant = areas.getByRole('row', { name: /Giant/ });
+    await expect(giant.getByRole('link', { name: 'Giant' })).toHaveAttribute('href', /^https:\/\/www\.shigakogen-ski\.or\.jp\//);
+    await expect(giant.getByRole('link', { name: /Map/ })).toHaveAttribute('href', /\.svg$/);
     expect(consoleErrors).toEqual([]);
   });
 

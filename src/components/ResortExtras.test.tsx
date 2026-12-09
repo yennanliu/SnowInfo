@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/preact';
-import { BusRoutes, busSummary, ContactPanel, Courses, GettingThere, LiveCams, TicketPrices } from './ResortExtras';
-import type { Bus, Course, Tickets } from '../data/details';
+import { areasSummary, BusRoutes, busSummary, ContactPanel, SkiAreas, Courses, GettingThere, LiveCams, TicketPrices } from './ResortExtras';
+import type { Bus, Course, SkiArea, Tickets } from '../data/details';
 
 const L = (en: string, zhTW = `${en}中`) => ({ en, zhTW });
 
@@ -202,5 +202,37 @@ describe('ContactPanel', () => {
     render(<ContactPanel contact={{ phone: '0261-72-2236', source: 'https://x.jp/' }} lang="en" />);
     expect(screen.getAllByRole('listitem')).toHaveLength(1);
     expect(screen.queryByText('Email')).toBeNull();
+  });
+});
+
+describe('SkiAreas', () => {
+  const zone = (en: string) => ({ en, zhTW: `${en}區` });
+  const areas: SkiArea[] = [
+    { name: 'ジャイアントスキー場', nameEn: 'Giant', nameZhTW: '巨人滑雪場', zone: zone('Sun Valley'), lifts: 2, runs: 3, baseM: 1330, topM: 1590, longestM: 1000, trailMap: 'https://x.jp/giant.svg', url: 'https://x.jp/giant/', note: L('Race slope', '競賽雪道') },
+    { name: '蓮池スキー場', nameEn: 'Hasuike', zone: zone('Sun Valley'), lifts: 1, url: 'https://x.jp/hasuike/' },
+    { name: '横手山スキー場', nameEn: 'Yokoteyama', nameZhTW: '橫手山滑雪場', zone: zone('Yokoteyama'), lifts: 8, baseM: 1705, topM: 2307, url: 'https://x.jp/yokoteyama/' },
+  ];
+
+  it('sums the areas up for the closed section', () => {
+    expect(areasSummary(areas, 'en')).toBe('3 areas · 2 zones · 11 lifts · 1,330–2,307 m');
+    expect(areasSummary([areas[1]!], 'zh-TW')).toBe('1 個滑雪區 · 1 座纜車');
+  });
+
+  it('lists the areas by zone with their numbers, map and page', () => {
+    render(<SkiAreas areas={areas} source="https://x.jp/lift/" lang="en" />);
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Sun Valley', 'Yokoteyama']);
+    const giant = screen.getByRole('row', { name: /Giant/ });
+    expect(within(giant).getAllByRole('cell').map((c) => c.textContent)).toEqual(['2', '3', '1,330–1,590 m', '1,000 m', 'Map↗']);
+    expect(within(giant).getByRole('link', { name: 'Giant' }).getAttribute('href')).toBe('https://x.jp/giant/');
+    expect(within(giant).getByRole('link', { name: /Map/ }).getAttribute('href')).toBe('https://x.jp/giant.svg');
+    expect(within(giant).getByText('Race slope')).toBeTruthy();
+    expect(within(screen.getByRole('row', { name: /Hasuike/ })).getAllByRole('cell').map((c) => c.textContent)).toEqual(['1', '—', '—', '—', '—']);
+    expect(screen.getByRole('link', { name: 'x.jp' }).getAttribute('href')).toBe('https://x.jp/lift/');
+  });
+
+  it('uses the Chinese name in zh-TW and the Japanese one when there is none', () => {
+    render(<SkiAreas areas={areas} lang="zh-TW" />);
+    expect(screen.getByRole('link', { name: '巨人滑雪場' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: '蓮池スキー場' }).getAttribute('lang')).toBe('ja');
   });
 });

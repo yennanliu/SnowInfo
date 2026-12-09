@@ -42,8 +42,9 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
     setPistes({ status: 'loading' });
     setDetails(null);
     if (id) {
-      void loaders.pistes(id).then((value) => current && setPistes({ status: 'ready', value }));
-      void loaders.details(id).then((d) => current && setDetails(d));
+      // A failed load shows the "no runs mapped" message instead of loading forever.
+      void loaders.pistes(id).catch(() => null).then((value) => current && setPistes({ status: 'ready', value }));
+      void loaders.details(id).catch(() => null).then((d) => current && setDetails(d));
     }
     return () => { current = false; };
   }, [id]);

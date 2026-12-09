@@ -114,6 +114,12 @@ describe('TrailMap', () => {
     expect(screen.queryByRole('complementary')).toBeNull();
   });
 
+  it('stops loading when a loader fails', async () => {
+    const failing = { pistes: () => Promise.reject(new Error('offline')), details: () => Promise.reject(new Error('offline')) };
+    render(<TrailMap view={view} lang="en" loaders={failing} />);
+    expect(await screen.findByText(/No runs are mapped in OpenStreetMap here yet/)).toBeTruthy();
+  });
+
   it('says the resort was not found', () => {
     render(<TrailMap view={undefined} lang="en" loaders={loaders()} />);
     expect(screen.getByText(/not found|couldn’t find|No resort/i)).toBeTruthy();

@@ -1227,7 +1227,6 @@ export function formatDateFor(lang: Lang, isoDate: string): string {
   return lang === 'zh-TW' ? `${m}月${d}日` : `${MONTHS_EN[m - 1]} ${d}`;
 }
 
-/** "2026-12-07" -> "Dec 7, 2026" / "2026年12月7日". */
 /** "2 h ago", "3 天前": how long before `now` the time `iso` was. */
 export function timeAgo(lang: Lang, iso: string, now: Date): string {
   const minutes = Math.floor((now.getTime() - new Date(iso).getTime()) / 60_000);
@@ -1237,6 +1236,7 @@ export function timeAgo(lang: Lang, iso: string, now: Date): string {
   return t(lang, 'time.daysAgo', { n: Math.floor(minutes / 1440) });
 }
 
+/** "2026-12-07" -> "Dec 7, 2026" / "2026年12月7日". */
 export function formatFullDate(lang: Lang, isoDate: string): string {
   const y = isoDate.slice(0, 4);
   return lang === 'zh-TW' ? `${y}年${formatDateFor(lang, isoDate)}` : `${formatDateFor(lang, isoDate)}, ${y}`;

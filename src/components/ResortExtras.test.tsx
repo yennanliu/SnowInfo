@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/preact';
-import { BusRoutes, ContactPanel, Courses, GettingThere, LiveCams, TicketPrices } from './ResortExtras';
+import { BusRoutes, busSummary, ContactPanel, Courses, GettingThere, LiveCams, TicketPrices } from './ResortExtras';
 import type { Bus, Course, Tickets } from '../data/details';
 
 const L = (en: string, zhTW = `${en}中`) => ({ en, zhTW });
@@ -157,6 +157,15 @@ describe('BusRoutes', () => {
     expect(within(free).getAllByRole('cell').map((c) => c.textContent)).toEqual(['Resort↗', '—', 'Free', 'Free']);
     expect(screen.getByText('2026–27 season')).toBeTruthy();
     expect(screen.getByRole('link', { name: /Official access page/ }).getAttribute('href')).toBe('https://x.jp/access');
+  });
+
+  it('sums the routes up in a line that stays visible when folded', () => {
+    expect(busSummary(bus, 'en')).toBe('2 routes · from about 3 h · free rides too');
+    const paid = { ...bus, routes: [bus.routes[0]!, { ...bus.routes[0]!, minutes: 95, adult: 1800 }, { ...bus.routes[0]!, adult: 900, fareType: 'package' as const }] };
+    expect(busSummary(paid, 'zh-TW')).toBe('3 條路線 · 最快 約 1 小時 35 分鐘 · 最低 ¥1,800');
+    expect(busSummary({ ...bus, routes: [{ ...bus.routes[1]!, free: false }] }, 'en')).toBe('1 route');
+    render(<BusRoutes bus={bus} lang="en" today="2026-12-07" />);
+    expect(screen.getByText('2 routes · from about 3 h · free rides too', { selector: '.fold__facts' })).toBeTruthy();
   });
 
   it('marks tour-package prices', () => {

@@ -213,6 +213,7 @@ test.describe('resort detail', () => {
   test('picking a course highlights it on the map', async ({ page, apis }) => {
     void apis;
     await page.goto('./#/resort/sapporo-teine');
+    await page.locator('.fold--courses summary').click();
     const pick = page.locator('.course-pick').first();
     await pick.click();
     await expect(pick).toHaveAttribute('aria-pressed', 'true');
@@ -243,7 +244,18 @@ test.describe('resort detail', () => {
     await expect(page.getByRole('row', { name: /1-day pass/ })).toContainText('¥9,000');
     await expect(page.getByRole('link', { name: /Official ticket page/ })).toHaveAttribute('href', /^https:/);
     await expect(page.getByRole('heading', { name: 'Courses' })).toBeVisible();
-    await page.getByRole('button', { name: /Show all \d+ courses/ }).click();
+    const courses = page.locator('.fold--courses');
+    await expect(courses.locator('.fold__facts')).toContainText(/\d+ courses/);
+    await expect(courses.getByRole('table')).toBeHidden();
+    await courses.locator('summary').click();
+    await courses.getByRole('button', { name: /Show all \d+ courses/ }).click();
+    await page.reload();
+    await expect(page.locator('.fold--courses').getByRole('table')).toBeVisible();
+    const bus = page.locator('.fold--bus');
+    await expect(bus.getByRole('heading', { name: 'Buses' })).toBeVisible();
+    await expect(bus.locator('.fold__facts')).toContainText(/\d+ routes?/);
+    await bus.locator('summary').click();
+    await expect(bus.getByRole('table')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Getting there' })).toBeVisible();
     await expect(page.getByRole('link', { name: /Directions in Google Maps/ })).toBeVisible();
     expect(consoleErrors).toEqual([]);

@@ -1,6 +1,6 @@
 {
  "id": "sapporo-moiwayama",
- "checkedAt": "2026-12-07",
+ "checkedAt": "2026-12-09",
  "liveCams": [
   {
    "label": {
@@ -282,5 +282,10 @@
    }
   ],
   "source": "https://sapporo-moiwa.jp/access"
+ },
+ "contact": {
+  "phone": "050-3662-8715",
+  "form": "https://sapporo-moiwa.jp/contact/",
+  "source": "https://sapporo-moiwa.jp/contact/"
  }
 }

@@ -5,6 +5,7 @@ import {
 } from '../data/details';
 import { hostOf } from '../format';
 import { t, type Lang } from '../i18n';
+import { Fold } from './Fold';
 
 const text = (l: Localized, lang: Lang) => (lang === 'en' ? l.en : l.zhTW);
 const External = ({ href, children }: { href: string; children: preact.ComponentChildren }) => (
@@ -73,9 +74,7 @@ export function Courses({ courses, lang, source, canPick, onPick, picked = null 
   ].filter(Boolean);
 
   return (
-    <section class="panel">
-      <h2>{t(lang, 'detail.courses')}</h2>
-      <p class="courses__facts">{facts.join(' · ')}</p>
+    <Fold id="courses" title={t(lang, 'detail.courses')} summary={facts.join(' · ')} lang={lang}>
       <div class="level-bar" aria-hidden="true">
         {levels.map((l) => (
           <span key={l} class={`level-bar__part lv--${l}`} style={{ flexGrow: sum.byLevel[l] }} />
@@ -144,7 +143,7 @@ export function Courses({ courses, lang, source, canPick, onPick, picked = null 
           t(lang, 'detail.coursesOsm')
         )}
       </p>
-    </section>
+    </Fold>
   );
 }
 
@@ -250,14 +249,27 @@ interface BusProps {
   today: string;
 }
 
+/** "3 routes · from 1 h 20 min · from ¥1,500": what a closed bus section still tells. Package prices are left out of "from". */
+export function busSummary(bus: Bus, lang: Lang): string {
+  const n = bus.routes.length;
+  const minutes = bus.routes.map((r) => r.minutes).filter((m): m is number => m !== undefined);
+  const fares = bus.routes.filter((r) => !r.free && r.fareType !== 'package').map((r) => r.adult).filter((y): y is number => y !== undefined);
+  return [
+    n === 1 ? t(lang, 'bus.routesOne') : t(lang, 'bus.routes', { n }),
+    minutes.length > 0 && t(lang, 'bus.fastest', { time: formatMinutes(lang, Math.min(...minutes)) }),
+    bus.routes.some((r) => r.free)
+      ? t(lang, 'bus.someFree')
+      : fares.length > 0 && t(lang, 'bus.cheapest', { fare: formatYen(Math.min(...fares)) }),
+  ].filter(Boolean).join(' · ');
+}
+
 export function BusRoutes({ bus, lang, today }: BusProps) {
   const season = bus.season;
   const pretty = (x: string) => x.replace('-', '–');
   const fare = (free: boolean | undefined, n: number | undefined) =>
     free ? t(lang, 'bus.free') : n !== undefined ? formatYen(n) : '—';
   return (
-    <section class="panel">
-      <h2>{t(lang, 'detail.bus')}</h2>
+    <Fold id="bus" title={t(lang, 'detail.bus')} summary={busSummary(bus, lang)} lang={lang}>
       {season && <p class="tickets__season">{t(lang, 'bus.season', { season: pretty(season) })}</p>}
       {season && season < currentSeason(today) && (
         <p class="card__note">{t(lang, 'bus.oldSeason', { season: pretty(season) })}</p>
@@ -298,7 +310,7 @@ export function BusRoutes({ bus, lang, today }: BusProps) {
           {t(lang, 'bus.official')} <span aria-hidden="true">↗</span>
         </a>
       </p>
-    </section>
+    </Fold>
   );
 }
 

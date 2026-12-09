@@ -1177,3 +1177,27 @@ body:has(.compare-tray) main { padding-bottom: 88px; }
 .contact__text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .contact__label { font-size: 0.78rem; color: var(--muted); }
 .contact__value { font-weight: 700; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+/* ---------- Folding panels (courses, buses) ---------- */
+.fold { padding-top: 0; padding-bottom: 0; }
+.fold__summary {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px;
+  padding: 16px 0; cursor: pointer; list-style: none;
+}
+.fold__summary::-webkit-details-marker { display: none; }
+.fold__summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.panel .fold__title { grid-column: 1; margin: 0; }
+.fold__facts { grid-column: 1; font-size: 0.9rem; color: var(--muted); }
+.fold__more {
+  grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.85rem; font-weight: 600; color: var(--accent-text, var(--accent)); white-space: nowrap;
+  padding: 6px 10px; border-radius: 999px; background: var(--surface-2);
+}
+.fold__more::after {
+  content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px); transition: transform 0.15s;
+}
+.fold[open] .fold__more::after { transform: rotate(-135deg) translateY(-2px); }
+.fold__summary:hover .fold__more { background: var(--border); }
+.fold__body { border-top: 1px solid var(--border); padding: 10px 0 16px; }
+@media (prefers-reduced-motion: reduce) { .fold__more::after { transition: none; } }

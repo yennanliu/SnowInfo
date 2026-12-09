@@ -1,4 +1,4 @@
-import { parseCsv } from './csv';
+import { formatCsv, parseCsv } from './csv';
 
 describe('parseCsv', () => {
   it('parses a header and rows into records', () => {
@@ -38,5 +38,21 @@ describe('parseCsv', () => {
 
   it('throws on an unterminated quote', () => {
     expect(() => parseCsv('a\n"oops\n')).toThrow(/quote/);
+  });
+});
+
+describe('formatCsv', () => {
+  it('quotes only fields with commas, quotes or newlines', () => {
+    const rows = [{ id: 'x', note: 'one, two' }, { id: 'y', note: 'say "hi"' }, { id: 'z', note: 'plain' }];
+    expect(formatCsv(['id', 'note'], rows)).toBe('id,note\nx,"one, two"\ny,"say ""hi"""\nz,plain\n');
+  });
+
+  it('writes the given newline and empty strings for missing fields', () => {
+    expect(formatCsv(['a', 'b'], [{ a: '1' }], '\r\n')).toBe('a,b\r\n1,\r\n');
+  });
+
+  it('round-trips with parseCsv', () => {
+    const text = 'id,note\r\nx,"line1\nline2"\r\ny,\r\n';
+    expect(formatCsv(['id', 'note'], parseCsv(text), '\r\n')).toBe(text);
   });
 });

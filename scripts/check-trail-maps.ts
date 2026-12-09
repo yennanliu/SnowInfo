@@ -1,40 +1,36 @@
 /**
- * Measures every linked trail map image and lists the ones too small to read.
- * A blurry image with an official PDF should be dropped so the page offers the
- * PDF instead; one without a PDF needs a larger official image, if the resort
- * has one. See data/README.md. Prints Markdown; exits 1 with --strict when a
+ * Measures every linked trail map image, writes its long side to
+ * trail_map_image_px in data/resort-list.csv, and lists the images too small
+ * to read. validate-data then rejects a small image that has a PDF next to it
+ * (see data/README.md); a small one without a PDF needs a larger official
+ * image, if the resort has one. Prints Markdown; exits 1 with --strict when a
  * small image still has a PDF next to it.
  *
  *   npm run trail-maps
  */
-import { loadResortList } from './loadResortList';
-import { imageSize } from './imageSize';
-import { classifyTrailMaps, formatTrailMapReport, longSide, type Measured } from './trailMaps';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { formatCsv } from '../src/data/csv';
+import { CSV_COLUMNS, rowToResort } from '../src/data/resortList';
+import { loadResortList, RESORT_LIST_PATH } from './loadResortList';
+import { applyImageSizes, classifyTrailMaps, formatTrailMapReport, mapPool, measureImage, type Measured } from './trailMaps';
 
 const { rows } = loadResortList();
-const withImage = rows.filter((r) => r.trail_map_image);
+const maps = rows.map(rowToResort).flatMap((r) =>
+  r.trailMap?.imageUrl ? [{ id: r.id, url: r.trailMap.imageUrl, pdf: Boolean(r.trailMap.pdfUrl) }] : [],
+);
 
-async function measure(url: string): Promise<number | string> {
-  try {
-    // Sent with a foreign referer, as the browser does when the site links it.
-    const res = await fetch(url, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (SnowInfo data check)', Referer: 'https://example.com/' },
-      signal: AbortSignal.timeout(30_000),
-    });
-    if (!res.ok) return `HTTP ${res.status}`;
-    return longSide(imageSize(new Uint8Array(await res.arrayBuffer()))) ?? 'not an image';
-  } catch (e) {
-    return e instanceof Error ? e.message : String(e);
-  }
-}
+// Several resorts can share one image: download each URL once.
+const sideByUrl = new Map<string, number | string>();
+await mapPool([...new Set(maps.map((m) => m.url))], 8, async (url) => {
+  sideByUrl.set(url, await measureImage(url));
+});
+const results: Measured[] = maps.map((m) => ({ id: m.id, side: sideByUrl.get(m.url) ?? 'not measured', pdf: m.pdf }));
 
-const results: Measured[] = [];
-for (let i = 0; i < withImage.length; i += 8) {
-  const batch = withImage.slice(i, i + 8);
-  const sides = await Promise.all(batch.map((r) => measure(r.trail_map_image ?? '')));
-  batch.forEach((r, j) => results.push({ id: r.id ?? '', side: sides[j] ?? '', pdf: Boolean(r.trail_map_pdf) }));
-}
+const changed = applyImageSizes(rows, results);
+const newline = readFileSync(RESORT_LIST_PATH, 'utf-8').includes('\r\n') ? '\r\n' : '\n';
+writeFileSync(RESORT_LIST_PATH, formatCsv(CSV_COLUMNS, rows, newline));
 
 const report = classifyTrailMaps(results);
 console.log(formatTrailMapReport(report, results.length));
+console.log(changed.length ? `Updated trail_map_image_px: ${changed.join(', ')}` : 'No image size changed.');
 if (process.argv.includes('--strict') && report.dropImage.length) process.exit(1);

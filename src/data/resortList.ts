@@ -9,7 +9,7 @@ export const CSV_COLUMNS = [
   'id', 'name_ja', 'name_en', 'name_zh_tw', 'prefecture', 'region',
   'municipality_en', 'municipality_ja', 'lat', 'lon', 'season_2026_27',
   'season_note', 'listed_on', 'navitime_url', 'snowjapan_url',
-  'official_url', 'trail_map_image', 'trail_map_pdf', 'trail_map_page',
+  'official_url', 'trail_map_image', 'trail_map_image_px', 'trail_map_pdf', 'trail_map_page',
   'intro_en', 'intro_zh_tw', 'elevation_base_m', 'elevation_top_m', 'runs', 'lifts',
   'longest_run_km', 'facts_source', 'notes', 'checked_at',
 ] as const;
@@ -22,6 +22,12 @@ const REQUIRED = [
   'id', 'name_ja', 'name_en', 'prefecture', 'region', 'lat', 'lon',
   'season_2026_27', 'listed_on', 'checked_at',
 ] as const;
+
+/**
+ * A trail map image whose long side is under this many pixels is too blurry to
+ * read course names: when the resort also has a PDF, the page offers that.
+ */
+export const TRAIL_MAP_MIN_PX = 1200;
 
 const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // Rough bounding box around Japan's ski areas.
@@ -180,6 +186,14 @@ export function validateRows(rows: Row[], header: readonly string[]): string[] {
     }
     if ((get(r, 'trail_map_image') || get(r, 'trail_map_pdf')) && !get(r, 'trail_map_page')) {
       fail('trail_map_page is required when trail_map_image or trail_map_pdf is set');
+    }
+    const px = get(r, 'trail_map_image_px');
+    if (get(r, 'trail_map_image') && !/^\d+$/.test(px)) {
+      fail('trail_map_image_px must be the image\'s long side in pixels (npm run trail-maps)');
+    } else if (px && !get(r, 'trail_map_image')) {
+      fail('trail_map_image_px is set but trail_map_image is empty');
+    } else if (px && Number(px) < TRAIL_MAP_MIN_PX && get(r, 'trail_map_pdf')) {
+      fail(`trail_map_image is blurry (${px} px, under ${TRAIL_MAP_MIN_PX}): leave it empty so the page offers trail_map_pdf`);
     }
   });
   return errors;

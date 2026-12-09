@@ -58,3 +58,14 @@ function parseRows(text: string): string[][] {
   if (field !== '' || row.length > 0) endRow();
   return rows;
 }
+
+/**
+ * Writes records back as CSV, quoting only fields that need it, so a file
+ * parsed with parseCsv and written unchanged comes back byte for byte.
+ */
+export function formatCsv(header: readonly string[], rows: Record<string, string>[], newline = '\n'): string {
+  const field = (v: string) => (/[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+  return [header.join(','), ...rows.map((r) => header.map((h) => field(r[h] ?? '')).join(','))]
+    .map((line) => line + newline)
+    .join('');
+}

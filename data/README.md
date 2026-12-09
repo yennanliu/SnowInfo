@@ -44,6 +44,7 @@ Coverage: 157 have an `official_url`, 156 an intro, 104 a lift count, 98 a run c
 | `navitime_url`, `snowjapan_url` | When listed there | Source page for the row |
 | `official_url` | Later | The resort's official website |
 | `trail_map_image` | No | Direct link to the official course map image on the resort's own site (linked, never copied) |
+| `trail_map_image_px` | With `trail_map_image` | The image's long side in pixels, written by `npm run trail-maps` |
 | `trail_map_pdf` | No | Direct link to the official course map PDF |
 | `trail_map_page` | With either of the above | Official page that shows the course map |
 
@@ -66,7 +67,9 @@ Trail maps were searched for every resort in December 2026: 44 have an image and
 
 Trail map columns were filled on 2026-12-07 for 45 resorts, from official sites only. Each image or PDF was checked to load when linked from another site. 56 of the resorts with an official site publish no course map. Where a site also offers a 1024 px version of a very large image (Canmore), that version is used.
 
-**Sharp maps first (2026-12-09).** A course map image whose long side is under 1200 px is too blurry to read course names. When the resort also publishes the map as a PDF, `trail_map_image` is left empty, so the page offers the PDF instead (Sapporo Teine, Kiroro, Iwate Kogen, Akakura Onsen, Hakodate Nanae and others: 11 resorts). Without a PDF, use the largest official version of the image (for example the original behind a WordPress `-980x980` thumbnail); a small image stays only when the resort has nothing larger. Run `npm run trail-maps` to measure every image: it lists small images, split by whether a PDF exists, and exits 1 with `--strict` while a small image still has a PDF next to it.
+**Sharp maps first.** A course map image whose long side is under 1200 px (`TRAIL_MAP_MIN_PX` in `src/data/resortList.ts`) is too blurry to read course names. When the resort also publishes the map as a PDF, leave `trail_map_image` empty so the page offers the PDF; `validate-data` rejects a small image next to a PDF. Without a PDF, use the largest official version of the image (for example the original behind a WordPress `-980x980` thumbnail); a small image stays only when the resort has nothing larger.
+
+`npm run trail-maps` measures every image from the first bytes of its download (it stops once the size is known), writes `trail_map_image_px`, and lists small images, split by whether a PDF exists. An image it cannot reach keeps its last size. Run it after adding or changing any `trail_map_image`. `--strict` exits 1 while a small image still has a PDF next to it.
 
 `name_zh_tw` was filled on 2026-12-07 for all 126 rows, by these rules:
 - Use the name in common use in Taiwan where there is one: 二世谷, 留壽都, 喜樂樂, 札幌手稻, 神居.

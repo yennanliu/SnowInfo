@@ -26,7 +26,7 @@ Of the 126 Hokkaido rows, 112 have a planned season, 12 are unconfirmed, and 2 a
 
 **Everything else** (names, season, official site, intro, numbers, trail map, details) was read from each resort's official site on 2026-12-08, by the same rules as the Hokkaido rows. Many resorts had announced an opening date but no closing date: those rows are `unconfirmed` until a closing date is published (98 planned, 64 unconfirmed). Renamed resorts use their current name in `name_ja`, with the old name in `notes`. Every row has a `notes` value with what to check, for example season dates read from ticket-price periods, prices still marked 2025-26, or lift counts taken from a lift-status list.
 
-Coverage: 157 have an `official_url`, 156 an intro, 104 a lift count, 98 a run count; 95 a trail map image and 24 more a PDF or page only.
+Coverage: 157 have an `official_url`, 156 an intro, 104 a lift count, 98 a run count; 91 a trail map image and 28 more a PDF or page only.
 
 ### Columns
 
@@ -47,7 +47,7 @@ Coverage: 157 have an `official_url`, 156 an intro, 104 a lift count, 98 a run c
 | `trail_map_pdf` | No | Direct link to the official course map PDF |
 | `trail_map_page` | With either of the above | Official page that shows the course map |
 
-Trail maps were searched for every resort in December 2026: 51 have an image and 4 more only a PDF or page. The rest, mostly small town hills, publish no map we could find. Images are checked to load with a foreign referer, since the site links to them. Sahoro's image is the resort's illustrated slope map without course names, and Rubeshibe Happodai's is the city's photo of the map signboard.
+Trail maps were searched for every resort in December 2026: 44 have an image and 11 more only a PDF or page. The rest, mostly small town hills, publish no map we could find. Images are checked to load with a foreign referer, since the site links to them. Sahoro's image is the resort's illustrated slope map without course names, and Rubeshibe Happodai's is the city's photo of the map signboard.
 | `intro_en`, `intro_zh_tw` | No, but both or neither | One or two sentences about the ski area, written by us from its official site |
 | `elevation_base_m`, `elevation_top_m` | No | Base and summit elevation in metres, whole numbers; summit must be above base |
 | `runs`, `lifts` | No | Number of courses and lifts (rope tows count as lifts), whole numbers |
@@ -64,7 +64,9 @@ Trail maps were searched for every resort in December 2026: 51 have an image and
 4. **A resort stops operating:** set `season_2026_27` to `not_operating` and keep the row, so its id stays stable.
 5. **Each pre-season (October):** add a `season_YYYY_YY` column for the new season, re-check every row against SnowJapan's "ski areas not operating" news and official sites, and update `checked_at`.
 
-Trail map columns were filled on 2026-12-07 for 45 resorts, from official sites only. Each image or PDF was checked to load when linked from another site. 56 of the resorts with an official site publish no course map. Where a site also offers a 1024 px version of a very large image (Kiroro, Canmore), that version is used.
+Trail map columns were filled on 2026-12-07 for 45 resorts, from official sites only. Each image or PDF was checked to load when linked from another site. 56 of the resorts with an official site publish no course map. Where a site also offers a 1024 px version of a very large image (Canmore), that version is used.
+
+**Sharp maps first (2026-12-09).** A course map image whose long side is under 1200 px is too blurry to read course names. When the resort also publishes the map as a PDF, `trail_map_image` is left empty, so the page offers the PDF instead (Sapporo Teine, Kiroro, Iwate Kogen, Akakura Onsen, Hakodate Nanae and others: 11 resorts). Without a PDF, use the largest official version of the image (for example the original behind a WordPress `-980x980` thumbnail); a small image stays only when the resort has nothing larger. Run `npm run trail-maps` to measure every image: it lists small images, split by whether a PDF exists, and exits 1 with `--strict` while a small image still has a PDF next to it.
 
 `name_zh_tw` was filled on 2026-12-07 for all 126 rows, by these rules:
 - Use the name in common use in Taiwan where there is one: 二世谷, 留壽都, 喜樂樂, 札幌手稻, 神居.

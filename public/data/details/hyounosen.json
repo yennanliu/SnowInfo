@@ -36,5 +36,10 @@
    "en": "Weekday prices; weekends/holidays are ¥4,800 or ¥5,300 adult (¥2,500/¥3,000 child) depending on the calendar. Child = elementary school; under school age free. Women ride free on Wednesdays (not holidays).",
    "zhTW": "以上為平日價格；週末假日依日曆為大人4,800或5,300日圓（兒童2,500／3,000日圓）。兒童為小學生，學齡前免費。每週三女性免費（假日除外）。"
   }
+ },
+ "contact": {
+  "phone": "079-667-7219",
+  "form": "https://www.hyounosen.jp/contact",
+  "source": "https://www.hyounosen.jp/"
  }
 }

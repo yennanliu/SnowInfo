@@ -82,5 +82,10 @@
   ],
   "source": "https://mount-fuji.jp/en/fujiten_shuttlebus/",
   "season": "2026-27"
+ },
+ "contact": {
+  "phone": "0555-85-2000",
+  "form": "https://www.fujiten.net/contact/",
+  "source": "https://www.fujiten.net/"
  }
 }

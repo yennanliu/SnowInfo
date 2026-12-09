@@ -98,5 +98,10 @@
   ],
   "source": "https://jxj.co.jp/access/",
   "season": "2026-27"
+ },
+ "contact": {
+  "phone": "0237-41-5555",
+  "form": "https://jxj.co.jp/contact/",
+  "source": "https://jxj.co.jp/"
  }
 }

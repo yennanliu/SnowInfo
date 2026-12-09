@@ -219,5 +219,10 @@
    }
   ],
   "source": "https://niseko-moiwa.jp/about-moiwa/"
+ },
+ "contact": {
+  "email": "moiwa1@niseko-moiwa.jp",
+  "form": "https://niseko-moiwa.jp/contact/",
+  "source": "https://niseko-moiwa.jp/company/"
  }
 }

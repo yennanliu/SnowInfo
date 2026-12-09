@@ -107,5 +107,10 @@
    }
   ],
   "source": "https://norn.co.jp/winter/access/"
+ },
+ "contact": {
+  "phone": "0278-72-6688",
+  "form": "https://norn.co.jp/winter/contact/",
+  "source": "https://norn.co.jp/winter/"
  }
 }

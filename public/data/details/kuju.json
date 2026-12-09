@@ -100,5 +100,10 @@
    }
   ],
   "source": "https://www.kujyuski.co.jp/facility/access"
+ },
+ "contact": {
+  "phone": "0973-79-2200",
+  "form": "https://www.kujyuski.co.jp/contact",
+  "source": "https://www.kujyuski.co.jp/"
  }
 }

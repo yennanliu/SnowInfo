@@ -75,5 +75,10 @@
    }
   ],
   "source": "https://seasidevalley.com/access/"
+ },
+ "contact": {
+  "phone": "025-558-2244",
+  "form": "https://seasidevalley.com/contact/",
+  "source": "https://seasidevalley.com/"
  }
 }

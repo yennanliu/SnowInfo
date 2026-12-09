@@ -41,5 +41,9 @@
    "en": "Date-based pricing: adult prices are the lowest weekday rate ('from'); weekends from ¥6,500 (1-day) / ¥5,500 (afternoon). Child = up to elementary school, with lower prices for 2nd-5th child. Includes kids' park and moving walkway.",
    "zhTW": "依日期浮動定價：大人為平日最低價（起），週末一日券6,500日圓起、午後券5,500日圓起。兒童為小學生以下，第2～5位兒童更便宜。含兒童公園及移動步道。"
   }
+ },
+ "contact": {
+  "phone": "0749-55-0123",
+  "source": "https://www.okuibuki.co.jp/"
  }
 }

@@ -89,5 +89,10 @@
    }
   ],
   "source": "https://okutone.jp/"
+ },
+ "contact": {
+  "phone": "0278-72-8101",
+  "form": "https://okutone.jp/contact/",
+  "source": "https://okutone.jp/contact/"
  }
 }

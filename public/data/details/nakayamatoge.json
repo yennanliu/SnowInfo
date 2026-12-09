@@ -138,5 +138,10 @@
    }
   ],
   "source": "https://nakayama-ski.com/access"
+ },
+ "contact": {
+  "phone": "0136-33-3373",
+  "form": "https://nakayama-ski.com/contact",
+  "source": "https://nakayama-ski.com/contact"
  }
 }

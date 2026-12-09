@@ -39,7 +39,7 @@ and highest lift station, at their height (`elevationM`). The main figures are
 for the resort's map point, often in a lower grid cell; quote the summit for
 snow up top and the base for the bottom. All are model estimates.
 
-### `details/<id>.json`: facts read from the official site (about 245 resorts)
+### `details/<id>.json`: facts read from the official site (about 260 resorts)
 
 - `checkedAt`: when the site was read.
 - `courses[]`: `name` (Japanese), `nameEn`, `nameZhTW`, `level` (`beginner`,
@@ -53,6 +53,9 @@ snow up top and the base for the bottom. All are model estimates.
   (sold as a tour package, not a bus fare), `note`, `url`; `source`.
 - `access`: `car`, `transit`, `airport`, `parking` text, with `source`.
 - `liveCams[]`: `label`, `url`.
+- `contact`: `phone` (Japanese format, e.g. `011-682-6000`), `email`, `form`
+  (official enquiry form), `source`. Some town-run hills give the town
+  office's number. Staff usually answer in Japanese.
 
 A missing file (HTTP 404) means no details yet: use the official site.
 

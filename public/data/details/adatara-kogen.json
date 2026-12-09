@@ -55,5 +55,10 @@
    "en": "Weekday prices. Weekends, holidays and 30 Dec-5 Jan cost more (1-day pass 4,500 yen adult, 2,800 yen child). Adult = junior-high to 59; child = elementary school and younger; seniors 60+ pay 3,200 yen weekdays. Closed on some Wednesdays.",
    "zhTW": "平日價格。週末、國定假日及12/30至1/5較貴（一日券大人4,500日圓、兒童2,800日圓）。大人為國中生至59歲，兒童為小學生以下；60歲以上長者平日一日券3,200日圓。部分週三休館。"
   }
+ },
+ "contact": {
+  "phone": "0243-24-2141",
+  "form": "https://www.adatara-resort.com/inquiry/index.html",
+  "source": "https://www.adatara-resort.com/ski/"
  }
 }

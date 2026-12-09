@@ -50,5 +50,9 @@
    "en": "Shared ticket with Yomase Onsen. Child = elementary pupils; seniors 50-64 4,600 yen, 65+ 3,600 yen; preschoolers free.",
    "zhTW": "與夜間瀨溫泉滑雪場共通。兒童為小學生；50至64歲4,600日圓，65歲以上3,600日圓；學齡前免費。"
   }
+ },
+ "contact": {
+  "form": "https://x-jam.jp/contact/",
+  "source": "https://x-jam.jp/contact/"
  }
 }

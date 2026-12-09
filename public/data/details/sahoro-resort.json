@@ -356,5 +356,10 @@
    }
   ],
   "source": "https://sahoro-resort.com/access"
+ },
+ "contact": {
+  "phone": "0156-64-4121",
+  "form": "https://sahoro-resort.com/inquiry",
+  "source": "https://sahoro-resort.com/inquiry"
  }
 }

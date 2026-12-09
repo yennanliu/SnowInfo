@@ -409,5 +409,10 @@
    }
   ],
   "source": "https://www.kiroro.co.jp/ja/access-winter/"
+ },
+ "contact": {
+  "phone": "0135-34-7171",
+  "form": "https://www.kiroro.co.jp/ja/contact-us/",
+  "source": "https://www.kiroro.co.jp/ja/"
  }
 }

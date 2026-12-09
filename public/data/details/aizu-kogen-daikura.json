@@ -94,5 +94,10 @@
    }
   ],
   "source": "https://daikura.net/access/"
+ },
+ "contact": {
+  "phone": "0241-64-2121",
+  "form": "https://daikura.net/contact/",
+  "source": "https://daikura.net/"
  }
 }

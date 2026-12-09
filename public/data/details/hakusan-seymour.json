@@ -57,5 +57,11 @@
    "en": "Child = age 4 to elementary school; seniors (60+) 4,000 yen for 1 day.",
    "zhTW": "兒童為4歲至小學生；60歲以上長者一日券4,000日圓。"
   }
+ },
+ "contact": {
+  "phone": "076-273-0331",
+  "email": "info@sam-hakusan.com",
+  "form": "https://www.sam-hakusan.com/seymour/contactus/",
+  "source": "https://www.sam-hakusan.com/seymour/contactus/"
  }
 }

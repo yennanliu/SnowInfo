@@ -76,5 +76,10 @@
    }
   ],
   "source": "https://www.ninox.co.jp/access/"
+ },
+ "contact": {
+  "phone": "0254-29-3315",
+  "form": "https://www.ninox.co.jp/contact/",
+  "source": "https://www.ninox.co.jp/"
  }
 }

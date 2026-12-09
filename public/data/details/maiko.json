@@ -76,5 +76,10 @@
    }
   ],
   "source": "https://www.maiko-resort.com/winter/access.html"
+ },
+ "contact": {
+  "phone": "025-783-4100",
+  "form": "https://www.maiko-resort.com/corporate/contact.html",
+  "source": "https://www.maiko-resort.com/winter/"
  }
 }

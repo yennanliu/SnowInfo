@@ -1,0 +1,74 @@
+name: Data cross-check
+
+# Compares our data with independent sources (npm run cross-check):
+# - weather: Open-Meteo snow depth and temperature vs JMA AMeDAS stations
+# - resort data: official locations and elevations vs OpenStreetMap runs and
+#   lifts and two terrain models (Open-Meteo and GSI)
+# - lift tickets: saved prices vs the official ticket pages today; an LLM
+#   reads a page when the numbers alone don't match
+# Runs every Wednesday (and by hand). The report goes to the run summary and
+# an artifact; error-level findings are filed as one issue, updated in place.
+# The LLM part needs a GEMINI_API_KEY or OPENAI_API_KEY repository secret;
+# without one, ticket differences are listed unread.
+on:
+  schedule:
+    - cron: '37 1 * * 3' # Wednesday 10:37 JST, after the 09:00 JST weather run
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Checks to run: any of resort,tickets,weather'
+        default: 'resort,tickets,weather'
+      llm_max:
+        description: Ticket pages the LLM may read
+        default: '40'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: data-cross-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Cross-check
+        id: check
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if npm run --silent cross-check -- --only "${{ inputs.only || 'resort,tickets,weather' }}" \
+              --llm-max "${{ inputs.llm_max || '40' }}" --report cross-check.md --json cross-check.json --strict > /dev/null; then
+            echo "errors=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "errors=true" >> "$GITHUB_OUTPUT"
+          fi
+          # No report means the script itself failed (a source down, a bug): fail the run rather than file an issue.
+          test -f cross-check.md || exit 1
+          cat cross-check.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cross-check
+          path: cross-check.*
+      - name: File or update the issue
+        if: steps.check.outputs.errors == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title='Data cross-check: sources disagree'
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file cross-check.md
+          else
+            gh issue create --title "$title" --body-file cross-check.md
+          fi

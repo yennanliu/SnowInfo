@@ -23,6 +23,8 @@ jobs:
         run: npm run validate-data
       - name: Season check (a report; never fails the build)
         run: npm run season-check
+      - name: Cross-check resort locations against OpenStreetMap (offline)
+        run: npm run cross-check -- --offline --strict --report cross-check.md && cat cross-check.md >> "$GITHUB_STEP_SUMMARY"
       - name: Typecheck
         run: npm run typecheck
       - name: Lint

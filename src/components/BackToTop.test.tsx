@@ -29,18 +29,18 @@ describe('BackToTop', () => {
     vi.unstubAllGlobals();
   });
 
-  it('appears when scrolling back up from far down and scrolls to the top', () => {
+  it('appears when scrolling back up from far down and scrolls to the top', async () => {
     const go = vi.fn();
     vi.stubGlobal('scrollTo', go);
     Object.defineProperty(document.documentElement, 'scrollHeight', { value: 10_000, configurable: true });
     render(<BackToTop lang="en" />);
     expect(screen.queryByRole('button', { name: 'Back to top' })).toBeNull();
-    scrollTo(3000);
+    await scrollTo(3000);
     expect(screen.queryByRole('button', { name: 'Back to top' })).toBeNull();
-    scrollTo(2600);
+    await scrollTo(2600);
     fireEvent.click(screen.getByRole('button', { name: 'Back to top' }));
     expect(go).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
-    scrollTo(2900);
+    await scrollTo(2900);
     expect(screen.queryByRole('button', { name: 'Back to top' })).toBeNull();
   });
 });

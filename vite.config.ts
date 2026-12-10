@@ -8,8 +8,19 @@ export default defineConfig({
   // MapLibre (~1.1 MB, 300 kB gzipped) is its own chunk, loaded only when a map is shown.
   build: { chunkSizeWarningLimit: 1200 },
   test: {
-    environment: 'jsdom',
     globals: true,
-    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts', '.agents/skills/**/*.test.mjs', 'evals/**/*.test.mjs'],
+    // Components get a DOM; everything else runs in plain Node, which starts much faster.
+    // A .ts test that needs a DOM says so with a `// @vitest-environment jsdom` first line.
+    projects: [
+      { extends: true, test: { name: 'dom', environment: 'jsdom', include: ['src/**/*.test.tsx'] } },
+      {
+        extends: true,
+        test: {
+          name: 'node',
+          environment: 'node',
+          include: ['src/**/*.test.ts', 'scripts/**/*.test.ts', '.agents/skills/**/*.test.mjs', 'evals/**/*.test.mjs'],
+        },
+      },
+    ],
   },
 });

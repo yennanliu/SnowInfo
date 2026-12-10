@@ -81,7 +81,7 @@ export function TravelPlans({ lang, views, load = () => loadPlans() }: Props) {
     return () => {
       live = false;
     };
-    // Load once; `load` is only swapped in tests.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once; `load` is only swapped in tests.
   }, []);
 
   return (

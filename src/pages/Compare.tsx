@@ -46,9 +46,10 @@ export function Compare({ views, lang, load = loadDetails }: Props) {
   /** The city the bus and distance rows start from; null follows the resorts picked. */
   const [fromId, setFromId] = useState<string | null>(null);
 
+  const idsKey = ids.join(',');
   useEffect(() => {
     let current = true;
-    const missing = ids.filter((id) => !(id in details));
+    const missing = idsKey.split(',').filter((id) => id && !(id in details));
     if (missing.length) {
       void Promise.all(missing.map(async (id) => [id, await load(id)] as const)).then((pairs) => {
         if (current) setDetails((d) => ({ ...d, ...Object.fromEntries(pairs) }));
@@ -57,7 +58,8 @@ export function Compare({ views, lang, load = loadDetails }: Props) {
     return () => {
       current = false;
     };
-  }, [ids.join(',')]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetch only for a new selection; `details` is what it fills in, and `load` is only swapped in tests.
+  }, [idsKey]);
 
   const others = useMemo(
     () => views.filter((v) => !ids.includes(v.resort.id)).sort((a, b) => displayName(a.resort, lang).primary.localeCompare(displayName(b.resort, lang).primary, lang)),

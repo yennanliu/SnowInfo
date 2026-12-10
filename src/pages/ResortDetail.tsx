@@ -1,5 +1,6 @@
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { AlertPanel } from '../components/AlertBanner';
 import { markersFor } from '../components/mapMarkers';
 import { BusRoutes, ContactPanel, Courses, GettingThere, LiveCams, SkiAreas, TicketPrices } from '../components/ResortExtras';
 import { ResortMap } from '../components/ResortMap';
@@ -117,7 +118,7 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
     );
   }
 
-  const { resort, status, conditions } = view;
+  const { resort, status, conditions, alerts } = view;
   const runLabel = (r: Run) => {
     const k = legendKey(r.difficulty);
     const level = t(lang, k ? `piste.${k}` : 'piste.other');
@@ -159,6 +160,7 @@ export function ResortDetail({ view, weather, lang, today, backHref, outlookDeps
           <CompareButton id={resort.id} name={name.primary} lang={lang} />
         </div>
         {status.note && <p class="card__note">{lang === 'en' ? status.note.en : status.note.zhTW}</p>}
+        {alerts && alerts.length > 0 && <AlertPanel alerts={alerts} lang={lang} />}
         <DataUpdated
           class="updated--hero"
           weather={weather}

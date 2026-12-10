@@ -42,6 +42,8 @@ Japan has no public, CORS-enabled API for ski resort operating status, so the si
 | Season dates (planned opening and closing) | Official resort announcements | Same file, `season` field | Once a season, when resorts announce |
 | Snow depth, recent snowfall, temperature | [Open-Meteo](https://open-meteo.com/) forecast API, free tier | `fetch` from the browser, batched coordinates, cached in `localStorage` for 1 hour | Hourly |
 | Confirmed status ("opened today", "delayed") | Official resort news, entered by hand | `public/data/status-overrides.json` | As needed, by a pull request |
+| Weather warnings (blizzard, heavy snow, storm) | [JMA](https://www.jma.go.jp/bosai/warning/) (気象庁) warnings and special warnings for the resort's municipality | The weather job fetches them into `public/data/alerts.json`; not shown when the file is over 6 hours old | Every 3 hours |
+| Closures ("closed today", "lifts stopped") | Official resort news, entered by hand | `public/data/closures.json`, with the day or days it applies | As needed, by a pull request |
 | Trail map | Official trail map image or PDF, plus OpenStreetMap piste data | Link or image URL in `resorts.json`; piste overlay tiles from [OpenSnowMap](https://www.opensnowmap.org/) on the map | Once a season |
 
 Rules for the data:
@@ -236,11 +238,12 @@ The site has three pages: a landing page, a resort list with a map, and a resort
   - The search box suggests resort names as you type and has a one-tap clear button.
   - Each status chip shows how many resorts it would give with the other filters; chips that would give none are dashed and muted.
   - A "Fresh snow" chip keeps resorts with 10 cm or more of snowfall in the last 7 days (`fresh=1` in the URL).
+  - When any resort matching the other filters has a weather warning or closure, a red banner says how many, with "Show only these" (`alerts=1` in the URL).
   - Active filters appear as removable tokens under the chips, with "Clear all". Clearing keeps the sort and list/map view, since they arrange results rather than narrow them.
 - Sort: status (open first), snow depth, name, planned opening date.
 - Maps open centred on Japan's main islands and zoom to the results only when a place filter (search, region, prefecture or town) is set; status chips don't move the map.
 - Wide screens (960 px and up): a map of all of Japan on the left, sticky while the cards scroll on the right; one flag per shown resort, coloured by status, with a legend for the colours and a popup giving status, snow depth and a link. Narrow screens: a List / Map toggle instead, with the map fitted to the shown resorts. Cards come 60 at a time with a "Show more" button; placeholder cards hold the space until weather arrives, so cards don't jump when statuses change.
-- Card content: name (EN or zh-TW, with Japanese below), prefecture, status badge, estimated snow depth with a small bar against the depth needed to open, planned season dates.
+- Card content: name (EN or zh-TW, with Japanese below), prefecture, status badge, the most serious alert when there is one (red for JMA special warnings and closures, amber for warnings and partial closures, with "+N more"), estimated snow depth with a small bar against the depth needed to open, planned season dates.
 
 ### Resort detail (`#/resort/:id`)
 
@@ -248,7 +251,7 @@ On wide screens (1024 px and up) the season, ticket prices, getting there and li
 
 | Block | Content |
 | --- | --- |
-| Hero | Name in three languages, prefecture, status badge with "Official" or "Estimated" label, "Visit official site" button when the official URL is known |
+| Hero | Name in three languages, prefecture, status badge with "Official" or "Estimated" label, "Visit official site" button when the official URL is known; below it, every weather warning and closure in force, most serious first, with when it was issued and a link to JMA or the official notice |
 | Season | Planned opening and closing dates, days until opening or closing |
 | Snow now | Estimated snow depth, 7-day snowfall, 3-day forecast snowfall, temperature; a meter of depth against the ~30 cm needed to open; a daily snowfall chart (7 past days, today, 3 forecast days); last-fetched time |
 | Weather and outlook | Current weather. **Season at a glance**: one or two plain sentences, then three tiles: opening (planned date and countdown, the date the model's snow got 30 cm deep this season or usually does, and that date in each of the last 3 seasons), season length (planned days, and the average days a winter with 30 cm or more, November to March) and snowfall since November 1 against the same date in the last 3 seasons. Then the last and next 14 days against normal, and a **November to March chart**: this season, each of the last 3 seasons and the 10-season normal as lines, with filters for what to show (season snowfall, weekly snowfall, snow depth, temperature), which seasons, and which months; a monthly table view. The 14-day snowfall and temperature charts open with a one-line takeaway. Every chart has a readout that follows the pointer, a tap or the arrow keys |

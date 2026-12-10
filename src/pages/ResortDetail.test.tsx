@@ -55,6 +55,26 @@ describe('ResortDetail', () => {
     expect(screen.getByRole('link', { name: /all resorts/i }).getAttribute('href')).toBe('#/?q=fu');
   });
 
+  it('shows weather warnings and closures with their source', () => {
+    const alerts = [
+      { kind: 'blizzard' as const, level: 'special' as const, source: 'jma' as const, since: '2026-12-10T16:00:00+09:00', sourceUrl: 'https://www.jma.go.jp/bosai/warning/#area_code=0139500' },
+      { kind: 'closed' as const, level: 'warning' as const, source: 'official' as const, since: '2026-12-10', sourceUrl: 'https://www.furano.jp/news', note: { en: 'All lifts stopped for the blizzard', zhTW: '暴風雪，所有纜車停駛' } },
+    ];
+    render(<ResortDetail weather={ready} view={{ ...view, alerts }} lang="en" today="2026-12-10" backHref="#/" />);
+    const panel = screen.getByRole('alert', { name: 'Weather warnings and closures' });
+    expect(panel.textContent).toMatch(/Blizzard emergency warning/);
+    expect(panel.textContent).toMatch(/Closed/);
+    expect(panel.textContent).toMatch(/All lifts stopped for the blizzard/);
+    expect(panel.textContent).toMatch(/Issued Dec 10, 16:00 JST/);
+    expect(screen.getByRole('link', { name: /Japan Meteorological Agency/ }).getAttribute('href')).toBe(alerts[0]!.sourceUrl);
+    expect(screen.getByRole('link', { name: /Official notice/ }).getAttribute('href')).toBe(alerts[1]!.sourceUrl);
+  });
+
+  it('shows no alert panel without alerts', () => {
+    render(<ResortDetail weather={ready} view={view} lang="en" today="2026-12-07" backHref="#/" />);
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   it('names the resort in the tab title, and restores it on leaving', async () => {
     const { unmount } = render(<ResortDetail weather={ready} view={view} lang="zh-TW" today="2026-12-07" backHref="#/" />);
     expect(document.title).toBe('富良野滑雪場 — SnowInfo');

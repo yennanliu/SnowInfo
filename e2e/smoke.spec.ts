@@ -524,3 +524,51 @@ test.describe('accessibility', () => {
     });
   }
 });
+
+test.describe('weather warnings and closures', () => {
+  const blizzard = {
+    kind: 'blizzard', level: 'warning', source: 'jma', since: '2027-01-10T09:00:00+09:00',
+    sourceUrl: 'https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0122900&lang=ja',
+  };
+  const mockAlerts = async (page: import('@playwright/test').Page) => {
+    await page.route('**/data/alerts.json', (route) =>
+      route.fulfill({ contentType: 'application/json', body: JSON.stringify({ fetchedAt: '2027-01-10T00:00:00Z', source: 'jma', alerts: { furano: [blizzard] } }) }));
+    await page.route('**/data/closures.json', (route) =>
+      route.fulfill({ contentType: 'application/json', body: JSON.stringify([{ resortId: 'furano', kind: 'partly_closed', from: '2027-01-10', sourceUrl: 'https://www.princehotels.co.jp/ski/furano/', note: { en: 'Ropeway stopped by wind', zhTW: '強風，纜車停駛' } }]) }));
+  };
+
+  test('flags the resort in the list, filters to it and explains on its page', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await mockAlerts(page);
+    await page.goto('./#/resorts');
+    await expect(page.getByText('1 resort has a weather warning or closure now.')).toBeVisible();
+    await page.getByRole('button', { name: 'Show only these' }).click();
+    await expect(page).toHaveURL(/alerts=1/);
+    await expect(page.getByText(/^1 resort$/)).toBeVisible();
+    const card = page.locator('.card');
+    await expect(card).toContainText('Blizzard warning');
+    await expect(card).toContainText('+1 more');
+    await card.getByRole('link').first().click();
+    const panel = page.getByRole('alert', { name: 'Weather warnings and closures' });
+    await expect(panel).toContainText('Blizzard warning');
+    await expect(panel).toContainText('Ropeway stopped by wind');
+    await expect(panel.getByRole('link', { name: /Japan Meteorological Agency/ })).toHaveAttribute('href', blizzard.sourceUrl);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`no serious axe violations on alerts (${colorScheme})`, async ({ page, apis }) => {
+      void apis;
+      await mockAlerts(page);
+      await page.emulateMedia({ colorScheme });
+      await page.goto('./#/resorts?alerts=1');
+      await expect(page.locator('.alert-strip')).toBeVisible();
+      const list = await new AxeBuilder({ page }).include('.banner--alert').include('.card--alert').analyze();
+      expect(list.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
+      await page.goto('./#/resort/furano');
+      await expect(page.locator('.alert-panel')).toBeVisible();
+      const detail = await new AxeBuilder({ page }).include('.alert-panel').analyze();
+      expect(detail.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
+    });
+  }
+});

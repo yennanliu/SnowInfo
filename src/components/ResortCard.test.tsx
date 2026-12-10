@@ -36,4 +36,18 @@ describe('ResortCard', () => {
     const { container } = render(<ResortCard view={view} lang="en" />);
     expect(container.querySelector('.meter')).toBeTruthy();
   });
+
+  it('flags a resort with a weather warning, most serious first', () => {
+    const blizzard = { kind: 'blizzard' as const, level: 'warning' as const, source: 'jma' as const, since: '2026-12-10T16:00:00+09:00', sourceUrl: 'https://www.jma.go.jp/x' };
+    const closed = { ...blizzard, kind: 'closed' as const, source: 'official' as const };
+    const { container } = render(<ResortCard view={{ ...view, alerts: [closed, blizzard] }} lang="zh-TW" />);
+    expect(screen.getByText('停止營業')).toBeTruthy();
+    expect(screen.getByText('另有 1 則')).toBeTruthy();
+    expect(container.querySelector('.card--alert')).toBeTruthy();
+  });
+
+  it('shows no alert line without alerts', () => {
+    const { container } = render(<ResortCard view={view} lang="en" />);
+    expect(container.querySelector('.alert-strip')).toBeNull();
+  });
 });

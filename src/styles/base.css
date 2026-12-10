@@ -639,9 +639,16 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
   .chip { min-height: 36px; padding: 6px 14px; }
   .lang-switch button, .pill-switch button, .segmented button { min-height: 36px; min-width: 40px; }
   .pill-switch button { justify-content: center; }
-  .link-button { min-height: 36px; }
+  .link-button { min-height: 40px; }
   .filters select, .filters__search, .filters__toggle { min-height: 44px; }
   .token__remove, .filters__clear { width: 32px; height: 32px; }
+  .seg__btn, .back-link, .winter__months select { min-height: 40px; }
+  .back-link { display: inline-flex; align-items: center; }
+  .course-pick { min-height: 40px; align-items: center; }
+  .course-pick__pin { margin-top: 0; }
+  /* iOS Safari zooms the page into any field under 16 px when it gets focus, and does not zoom back.
+     !important: component rules set smaller sizes with more specific selectors. */
+  select, textarea, input:not([type='checkbox']):not([type='radio']):not([type='range']) { font-size: max(16px, 1em) !important; }
 }
 @media (max-width: 600px) {
   main, .site-header, .site-footer, .site-updated {
@@ -664,7 +671,8 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
   .site-header { gap: 8px; }
   .site-nav { order: 3; flex-basis: 100%; margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
   /* Five tabs: let them share the row and shrink, so the page never scrolls sideways. */
-  .site-nav a { flex: 1 1 0; min-width: 0; text-align: center; padding: 6px 4px; font-size: 0.85rem; line-height: 1.25; overflow-wrap: anywhere; display: grid; place-items: center; }
+  /* Lines break between words only ("AI / planner"), never inside one ("Resort / s"); keep-all does the same for Chinese. */
+  .site-nav a { flex: 1 1 auto; min-width: 0; text-align: center; padding: 6px 4px; font-size: 0.85rem; line-height: 1.25; overflow-wrap: normal; word-break: keep-all; display: grid; place-items: center; min-height: 40px; }
   .stats-row { grid-template-columns: 1fr 1fr; gap: 10px; }
   .stat { padding: 12px 14px; }
   .stat__value { font-size: 1.2rem; }
@@ -676,6 +684,12 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
   .site-title a { gap: 8px; }
   .map { height: 420px; }
   .detail__hero h1 { font-size: 1.6rem; }
+}
+/* Narrow phones (iPhone SE, small Android): the logo without its name, so the logo and the
+   switches share one row, and smaller tab labels so each word fits. */
+@media (max-width: 380px) {
+  .site-title__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .site-nav a { font-size: 0.8rem; padding: 6px 2px; }
 }
 
 /* Detail page: two columns on wide screens */
@@ -1007,7 +1021,7 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 /* Compare resorts */
 .compare-button {
   position: relative; z-index: 1; /* above the card's full-size link */
-  font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; min-height: 36px;
+  font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; min-height: 40px;
   color: var(--accent); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
 }
 .card .compare-button { margin-top: 8px; }
@@ -1215,4 +1229,10 @@ body:has(.compare-tray) main { padding-bottom: 88px; }
 @media (min-width: 640px) {
   .areas { table-layout: fixed; }
   .areas thead th:first-child { width: 44%; }
+}
+
+/* Phones: cards that sit side by side on wider screens get the full width.
+   (Last in the file, so it wins over .compare-row above.) */
+@media (max-width: 420px) {
+  .compare-row { grid-template-columns: minmax(0, 1fr); }
 }

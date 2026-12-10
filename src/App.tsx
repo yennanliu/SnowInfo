@@ -86,9 +86,9 @@ export function App() {
       <header class="site-header">
         <div>
           {route.name === 'list' ? (
-            <h1 class="site-title"><a href="#/">{logo}SnowInfo</a></h1>
+            <h1 class="site-title"><a href="#/">{logo}<span class="site-title__text">SnowInfo</span></a></h1>
           ) : (
-            <p class="site-title"><a href="#/">{logo}SnowInfo</a></p>
+            <p class="site-title"><a href="#/">{logo}<span class="site-title__text">SnowInfo</span></a></p>
           )}
           <p class="muted">{t(lang, 'site.tagline')}</p>
         </div>

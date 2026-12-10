@@ -43,9 +43,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Smoke and accessibility tests (desktop + mobile)
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Smoke and accessibility tests (desktop, Android, and iPhone layout checks)
         run: npm run e2e
       - uses: actions/upload-artifact@v4
         if: failure()

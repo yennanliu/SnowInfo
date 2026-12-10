@@ -417,11 +417,12 @@ main { min-height: 100vh; min-height: 100dvh; display: flow-root; }
 .flag-marker:focus-visible .flag__cloth { stroke: var(--text); stroke-width: 2.4; }
 .flag-marker--season_ended .flag, .flag-marker--off_season .flag { opacity: 0.75; }
 
-/* Map chrome */
-.maplibregl-map { font: inherit; }
-.maplibregl-ctrl-group { border: 1px solid var(--border); border-radius: 12px !important; overflow: hidden; box-shadow: var(--shadow) !important; background: var(--surface); }
-.maplibregl-ctrl-group button { width: 34px; height: 34px; }
-.maplibregl-ctrl-attrib { font-size: 0.7rem; }
+/* Map chrome. MapLibre's own stylesheet loads with the map, after this file, so each override
+   needs one more selector than MapLibre's rule to win (div.…, .maplibregl-map …). */
+div.maplibregl-map { font: inherit; }
+.maplibregl-map .maplibregl-ctrl-group { border: 1px solid var(--border); border-radius: 12px !important; overflow: hidden; box-shadow: var(--shadow) !important; background: var(--surface); }
+.maplibregl-map .maplibregl-ctrl-group button { width: 34px; height: 34px; }
+.maplibregl-map .maplibregl-ctrl-attrib { font-size: 0.7rem; }
 .map-popup-wrap .maplibregl-popup-content { border-radius: 14px; box-shadow: var(--shadow-hover); background: var(--surface); color: var(--text); padding: 12px 16px; line-height: 1.4; }
 .map-popup-wrap .maplibregl-popup-close-button { font-size: 1.1rem; padding: 2px 8px; color: var(--muted); }
 .map-popup-wrap.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
@@ -1115,7 +1116,7 @@ body:has(.compare-tray) main { padding-bottom: 88px; }
 @media (prefers-reduced-motion: reduce) { .trail-open { transition: none; } .trail-open:hover { transform: none; } }
 
 /* The full trail-map page. */
-.trail-page__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin: 8px 0 12px; }
+.trail-page__head { margin: 8px 0 12px; }
 .trail-page__head h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.1rem); }
 .trail-page__head p { margin: 2px 0 0; }
 .trail-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
@@ -1137,7 +1138,17 @@ body:has(.compare-tray) main { padding-bottom: 88px; }
 .trail-map { position: relative; }
 .map--trail { height: min(78vh, 820px); min-height: 460px; border-radius: var(--radius); }
 .trail-map:fullscreen { background: var(--bg); padding: 0; }
-.map--full { height: 100vh; border-radius: 0; }
+.map--full { height: 100vh; height: 100dvh; border-radius: 0; }
+/* Full screen without the API (iPhone Safari): the map is fixed over the screen, clear of the notch and home bar. */
+.trail-map--pseudo-full {
+  position: fixed; inset: 0; z-index: 2000; background: var(--bg);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.trail-map--pseudo-full .map-wrap { height: 100%; margin: 0; }
+.trail-map--pseudo-full .map--full { height: 100%; min-height: 0; }
+.trail-map--pseudo-full .trail-map__full, .trail-map--pseudo-full .trail-map__showing { margin-top: env(safe-area-inset-top); }
+.trail-map--pseudo-full .trail-map__legend { margin-bottom: env(safe-area-inset-bottom); }
+html.has-pseudo-full, html.has-pseudo-full body { overflow: hidden; }
 .trail-map__showing { position: absolute; z-index: 5; top: 10px; left: 50%; transform: translateX(-50%); margin: 0; box-shadow: var(--shadow); }
 .trail-map__full {
   position: absolute; z-index: 5; top: 52px; right: 10px; padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 0.85rem; font-weight: 600;
@@ -1235,4 +1246,43 @@ body:has(.compare-tray) main { padding-bottom: 88px; }
    (Last in the file, so it wins over .compare-row above.) */
 @media (max-width: 420px) {
   .compare-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Trail-map page: title and totals side by side on wide screens; on phones the map
+   comes right after the title, then the totals, then the run list. ---------- */
+.trail-page { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; }
+.trail-page > * { grid-column: 1 / -1; }
+.trail-page > .trail-page__head { grid-column: 1; grid-row: 2; }
+.trail-page > .trail-stats { grid-column: 2; grid-row: 2; margin: 8px 0 12px; }
+.trail-page > .trail-layout { align-self: start; }
+.trail-levels__key { display: none; }
+@media (pointer: coarse) {
+  .maplibregl-map .maplibregl-ctrl-group button { width: 40px; height: 40px; }
+  .map-switch button, .map-switch__3d, .trail-map__full { min-height: 40px; }
+}
+@media (max-width: 700px) {
+  .trail-page { display: flex; flex-direction: column; align-items: stretch; }
+  .trail-page > * { order: 6; }
+  .trail-page > .back-link { order: 0; align-self: flex-start; }
+  .trail-page > .trail-page__head { order: 1; margin-bottom: 8px; }
+  .trail-page__head h1 { font-size: 1.35rem; }
+  /* The map and the run list become items of the page, so the totals can go between them. */
+  .trail-page > .trail-layout { display: contents; }
+  .trail-map { order: 2; }
+  .trail-page > .trail-stats { order: 3; margin: 12px 0 8px; }
+  .trail-page > .trail-levels-wrap { order: 4; }
+  .trail-panel { order: 5; max-height: none; }
+  .trail-runs { max-height: 60vh; }
+  .map--trail:not(.map--full) { height: min(72vh, 820px); height: min(72dvh, 820px); min-height: 340px; }
+  .trail-stats > div { flex: 1 1 calc(50% - 8px); min-width: 0; }
+  /* Bars too narrow for labels: a thin bar, and the figures as a key below it. */
+  .trail-levels { height: 10px; margin-bottom: 8px; }
+  .trail-levels__bar span { display: none; }
+  .trail-levels__key { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; margin: 0 0 12px; padding: 0; font-size: 0.9rem; }
+  .trail-levels__key li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .trail-levels__dot { width: 10px; height: 10px; border-radius: 50%; padding: 0; }
+  /* The base-map switch takes the top row (zoom buttons are at the bottom right on phones);
+     full screen sits on the left below it. */
+  .map-switch { left: 10px; }
+  .trail-map__full { top: auto; right: auto; left: 10px; top: 62px; }
 }

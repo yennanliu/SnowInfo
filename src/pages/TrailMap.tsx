@@ -79,15 +79,30 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
   );
 
   const wrap = useRef<HTMLDivElement>(null);
-  const [full, setFull] = useState(false);
+  const [nativeFull, setNativeFull] = useState(false);
   useEffect(() => {
-    const onChange = () => setFull(document.fullscreenElement === wrap.current && Boolean(wrap.current));
+    const onChange = () => setNativeFull(document.fullscreenElement === wrap.current && Boolean(wrap.current));
     document.addEventListener('fullscreenchange', onChange);
     return () => document.removeEventListener('fullscreenchange', onChange);
   }, []);
-  const canFull = typeof document !== 'undefined' && Boolean(document.fullscreenEnabled);
+  // iPhone Safari has no full-screen API for elements: there the map is fixed over the whole screen instead.
+  const hasFullscreenApi = typeof document !== 'undefined' && Boolean(document.fullscreenEnabled);
+  const [pseudoFull, setPseudoFull] = useState(false);
+  useEffect(() => {
+    if (!pseudoFull) return;
+    const root = document.documentElement;
+    root.classList.add('has-pseudo-full'); // stops the page behind from scrolling
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setPseudoFull(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      root.classList.remove('has-pseudo-full');
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [pseudoFull]);
+  const full = nativeFull || pseudoFull;
   const toggleFull = () => {
-    if (document.fullscreenElement) void document.exitFullscreen();
+    if (!hasFullscreenApi) setPseudoFull((f) => !f);
+    else if (document.fullscreenElement) void document.exitFullscreen();
     else void wrap.current?.requestFullscreen?.();
   };
 
@@ -113,11 +128,11 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
     <article class="trail-page">
       <a href={resortHref(resort.id)} class="back-link">{t(lang, 'trail.back', { name })}</a>
       <header class="trail-page__head">
-        <div>
-          <h1>{t(lang, 'trail.title', { name })}</h1>
-          <p class="muted">{placeName(resort, lang)}</p>
-        </div>
-        {stats && (
+        <h1>{t(lang, 'trail.title', { name })}</h1>
+        <p class="muted">{placeName(resort, lang)}</p>
+      </header>
+      {/* Totals and the level bar sit beside the title on wide screens, below the map on phones (CSS grid areas). */}
+      {stats && (
           <dl class="trail-stats">
             <div><dt>{t(lang, 'trail.runs')}</dt><dd>{stats.runs}</dd></div>
             <div><dt>{t(lang, 'trail.lifts')}</dt><dd>{stats.lifts}</dd></div>
@@ -126,10 +141,10 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
               <div><dt>{t(lang, 'trail.longest')}</dt><dd>{formatLength(stats.longest.lengthM)}</dd></div>
             )}
           </dl>
-        )}
-      </header>
+      )}
 
       {stats && stats.totalKm > 0 && (
+        <div class="trail-levels-wrap">
         <div class="trail-levels" role="img" aria-label={RUN_LEVELS.map((l) => `${levelLabel(l)} ${stats.kmByLevel[l]} km`).join(', ')}>
           {RUN_LEVELS.filter((l) => stats.kmByLevel[l] > 0).map((l) => (
             <span key={l} class={`trail-levels__bar trail-levels__bar--${l}`} style={{ flexGrow: stats.kmByLevel[l] }}>
@@ -137,10 +152,17 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
             </span>
           ))}
         </div>
+        {/* On phones the bars are too narrow for their labels: the same figures as a key. */}
+        <ul class="trail-levels__key" aria-label={t(lang, 'trail.levelKey')}>
+          {RUN_LEVELS.filter((l) => stats.kmByLevel[l] > 0).map((l) => (
+            <li key={l}><span class={`trail-levels__dot trail-levels__bar--${l}`} aria-hidden="true" />{`${levelLabel(l)} ${stats.kmByLevel[l]} km`}</li>
+          ))}
+        </ul>
+        </div>
       )}
 
       <div class={`trail-layout${data ? '' : ' trail-layout--nodata'}`}>
-        <div class="trail-map" ref={wrap}>
+        <div class={`trail-map${pseudoFull ? ' trail-map--pseudo-full' : ''}`} ref={wrap}>
           {picked && (
             <p class="map-showing trail-map__showing" role="status">
               <span>{t(lang, 'detail.mapShowing', { name: courseName(picked, lang) })}</span>
@@ -165,11 +187,9 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
             lang={lang}
             class={full ? 'map--trail map--full' : 'map--trail'}
           />
-          {canFull && (
-            <button type="button" class="trail-map__full" aria-pressed={full} onClick={toggleFull}>
-              {t(lang, full ? 'trail.exitFull' : 'trail.full')}
-            </button>
-          )}
+          <button type="button" class="trail-map__full" aria-pressed={full} onClick={toggleFull}>
+            {t(lang, full ? 'trail.exitFull' : 'trail.full')}
+          </button>
           <ul class="legend trail-map__legend" aria-label={t(lang, 'detail.runsMap')}>
             {LEGEND.map((k) => (
               <li key={k}><span class={`legend__line legend__line--${k}`} aria-hidden="true" />{t(lang, `piste.${k}`)}</li>

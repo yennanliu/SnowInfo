@@ -15,3 +15,21 @@ describe('loadOverrides', () => {
     await expect(loadOverrides(async () => { throw new Error('offline'); })).resolves.toEqual({});
   });
 });
+
+describe('loadOverrides: malformed entries', () => {
+  it('drops entries that would fail validate-data instead of trusting them', async () => {
+    const bad = [
+      { ...override, resortId: 'a', status: 'maybe' },
+      { ...override, resortId: 'b', sourceUrl: 'http://x.jp' },
+      { ...override, resortId: 'c', updatedAt: 'yesterday' },
+      { status: 'open' },
+      'furano',
+    ];
+    const fetchFn = vi.fn(async () => new Response(JSON.stringify([...bad, override])));
+    await expect(loadOverrides(fetchFn)).resolves.toEqual({ furano: override });
+  });
+
+  it('treats a file that is not a list as no overrides', async () => {
+    await expect(loadOverrides(async () => new Response(JSON.stringify({ furano: override })))).resolves.toEqual({});
+  });
+});

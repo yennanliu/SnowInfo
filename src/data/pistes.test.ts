@@ -77,3 +77,15 @@ describe('loadPistes', () => {
     expect(await loadPistes('x', async () => { throw new Error('offline'); })).toBeNull();
   });
 });
+
+describe('loadPistes: malformed runs and lifts', () => {
+  it('keeps only runs and lifts whose line is a list of [lat, lon] pairs', async () => {
+    const run = { difficulty: 'easy', line: [[43.7, 142.1], [43.71, 142.11]] };
+    const lift = { type: 'chair_lift', line: [[43.7, 142.1], [43.72, 142.12]] };
+    const file = {
+      runs: [run, { difficulty: 'easy', line: 'x' }, { difficulty: 'easy', line: [[43.7]] }, null, { difficulty: 'steep', line: run.line }],
+      lifts: [lift, { type: 'chair_lift', line: [['43', '142']] }, { line: lift.line }],
+    };
+    expect(await loadPistes('x', async () => new Response(JSON.stringify(file)))).toEqual({ runs: [run], lifts: [lift] });
+  });
+});

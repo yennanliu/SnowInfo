@@ -1,6 +1,7 @@
 import type { Conditions, DailySnow, LevelConditions, Resort } from '../types';
 import type { ResortLevels } from './levels';
-import { SNAPSHOT_PATH, snapshotUsable, type Snapshot } from './snapshot';
+import { isOpenMeteoLocation, readConditionsById } from './conditionsShape';
+import { SNAPSHOT_PATH, snapshotUsable } from './snapshot';
 
 export const CHUNK_SIZE = 100;
 export const CACHE_TTL_MS = 60 * 60 * 1000;
@@ -80,13 +81,16 @@ export function parseLocation(data: OpenMeteoLocation, now: Date): Conditions {
 async function fetchLocations(points: { lat: number; lon: number; elevation?: number }[], fetchFn: WeatherDeps['fetchFn']): Promise<OpenMeteoLocation[]> {
   const res = await fetchFn(buildForecastUrl(points));
   if (!res.ok) throw new Error(`Open-Meteo request failed (HTTP ${res.status})`);
-  const body = (await res.json()) as OpenMeteoLocation | OpenMeteoLocation[];
-  return Array.isArray(body) ? body : [body];
+  const body: unknown = await res.json();
+  const list: unknown[] = Array.isArray(body) ? body : [body];
+  if (!list.every(isOpenMeteoLocation)) throw new Error('Open-Meteo sent an unexpected response');
+  if (list.length !== points.length) throw new Error(`Open-Meteo sent ${list.length} of ${points.length} places`);
+  return list;
 }
 
 /**
  * Weather at each resort's lowest and highest lift station, at their height:
- * two requests per chunk of resorts (all bases, then all summits).
+ * two requests per chunk of resorts (all bases and all summits), all sent at once.
  */
 export async function fetchLevelConditions(
   resorts: { id: string; levels: ResortLevels }[],
@@ -94,11 +98,17 @@ export async function fetchLevelConditions(
 ): Promise<Record<string, { base: LevelConditions; summit: LevelConditions }>> {
   const now = deps.now();
   const out: Record<string, { base: LevelConditions; summit: LevelConditions }> = {};
-  for (const group of chunk(resorts, CHUNK_SIZE)) {
-    const [bases, summits] = [
-      await fetchLocations(group.map((r) => ({ lat: r.levels.base.lat, lon: r.levels.base.lon, elevation: r.levels.base.m })), deps.fetchFn),
-      await fetchLocations(group.map((r) => ({ lat: r.levels.summit.lat, lon: r.levels.summit.lon, elevation: r.levels.summit.m })), deps.fetchFn),
-    ];
+  const groups = chunk(resorts, CHUNK_SIZE);
+  const fetched = await Promise.all(
+    groups.map((group) =>
+      Promise.all([
+        fetchLocations(group.map((r) => ({ lat: r.levels.base.lat, lon: r.levels.base.lon, elevation: r.levels.base.m })), deps.fetchFn),
+        fetchLocations(group.map((r) => ({ lat: r.levels.summit.lat, lon: r.levels.summit.lon, elevation: r.levels.summit.m })), deps.fetchFn),
+      ]),
+    ),
+  );
+  groups.forEach((group, g) => {
+    const [bases, summits] = fetched[g]!;
     group.forEach((r, i) => {
       const b = bases[i];
       const s = summits[i];
@@ -109,7 +119,7 @@ export async function fetchLevelConditions(
       };
       out[r.id] = { base: level(b, r.levels.base.m), summit: level(s, r.levels.summit.m) };
     });
-  }
+  });
   return out;
 }
 
@@ -122,8 +132,11 @@ interface CacheEntry {
 function readCache(storage: StorageLike | null, ids: string, now: number): ConditionsById | null {
   if (!storage) return null;
   try {
-    const entry = JSON.parse(storage.getItem(CACHE_KEY) ?? 'null') as CacheEntry | null;
-    if (entry && entry.ids === ids && now - entry.savedAt < CACHE_TTL_MS) return entry.data;
+    const entry = JSON.parse(storage.getItem(CACHE_KEY) ?? 'null') as Partial<CacheEntry> | null;
+    if (entry && entry.ids === ids && typeof entry.savedAt === 'number' && now - entry.savedAt < CACHE_TTL_MS) {
+      const data = readConditionsById(entry.data);
+      if (data && ids.split(',').every((id) => id in data)) return data;
+    }
   } catch {
     // Corrupt entry: fall through and refetch.
   }
@@ -146,13 +159,14 @@ export async function fetchConditions(resorts: Located[], deps: WeatherDeps): Pr
   if (cached) return cached;
 
   const result: ConditionsById = {};
-  for (const group of chunk(resorts, CHUNK_SIZE)) {
-    const locations = await fetchLocations(group.map((r) => r.location), deps.fetchFn);
+  const groups = chunk(resorts, CHUNK_SIZE);
+  const fetched = await Promise.all(groups.map((group) => fetchLocations(group.map((r) => r.location), deps.fetchFn)));
+  groups.forEach((group, g) => {
     group.forEach((r, i) => {
-      const loc = locations[i];
+      const loc = fetched[g]?.[i];
       if (loc) result[r.id] = parseLocation(loc, now);
     });
-  }
+  });
   writeCache(deps.storage, { savedAt: now.getTime(), ids, data: result });
   return result;
 }
@@ -165,12 +179,13 @@ export async function loadConditions(resorts: Located[], deps: WeatherDeps): Pro
   try {
     const res = await deps.fetchFn(SNAPSHOT_PATH);
     if (res.ok) {
-      const snap = (await res.json()) as Partial<Snapshot>;
+      const snap = (await res.json()) as { fetchedAt?: unknown; conditions?: unknown } | null;
+      const conditions = readConditionsById(snap?.conditions);
       if (
-        typeof snap.fetchedAt === 'string' && snap.conditions && typeof snap.conditions === 'object' &&
-        snapshotUsable(snap as Snapshot, resorts.map((r) => r.id), deps.now())
+        typeof snap?.fetchedAt === 'string' && conditions &&
+        snapshotUsable({ fetchedAt: snap.fetchedAt, source: 'open-meteo', conditions }, resorts.map((r) => r.id), deps.now())
       ) {
-        return snap.conditions;
+        return conditions;
       }
     }
   } catch {

@@ -119,7 +119,7 @@ const ridge = (
 );
 
 export function Landing({ state, weather, lang }: Props) {
-  const views = state.status === 'ready' ? state.views : [];
+  const views = useMemo(() => (state.status === 'ready' ? state.views : []), [state]);
   const ready = state.status === 'ready';
   const counted = ready && weather.status !== 'loading';
   const summary = useMemo(() => openSummary(views, DEFAULT_FILTERS), [views]);

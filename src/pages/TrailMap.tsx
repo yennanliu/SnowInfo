@@ -47,6 +47,7 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
       void loaders.details(id).catch(() => null).then((d) => current && setDetails(d));
     }
     return () => { current = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `loaders` is only swapped in tests; reload when the resort changes.
   }, [id]);
 
   const name = view ? displayName(view.resort, lang).primary : '';
@@ -57,8 +58,8 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
   }, [name, lang]);
 
   const data = pistes.status === 'ready' ? pistes.value : null;
-  const courses: Course[] = details?.courses ?? [];
-  const runs = useMemo(() => (data ? trailRuns(data, courses) : []), [data, details]);
+  const courses: Course[] = useMemo(() => details?.courses ?? [], [details]);
+  const runs = useMemo(() => (data ? trailRuns(data, courses) : []), [data, courses]);
   const lifts = useMemo(() => (data ? trailLifts(data) : []), [data]);
   const stats = useMemo(() => (data ? trailStats(data, runs) : null), [data, runs]);
   // Each mapped piece of a run is written with the run's name in the reader's language.

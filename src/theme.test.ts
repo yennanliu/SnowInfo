@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { applyTheme, readTheme, THEME_KEY } from './theme';
 
 describe('theme', () => {

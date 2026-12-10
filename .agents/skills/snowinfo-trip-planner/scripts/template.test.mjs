@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Checks the HTML trip-plan template. Run by the repository's `npm test` (Vitest, jsdom).
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';

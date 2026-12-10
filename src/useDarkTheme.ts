@@ -18,6 +18,6 @@ export function useDarkTheme(): boolean {
     const observer = new MutationObserver(update);
     observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     return () => observer.disconnect();
-  }, [systemDark]);
+  }, [root, systemDark]);
   return dark;
 }

@@ -104,7 +104,7 @@ export function App() {
   const dataReady = data.status === 'ready';
   useEffect(() => {
     if (!dataReady) return;
-    const id = setTimeout(() => ResortDetail.preload().catch(() => {}), 2000);
+    const id = setTimeout(() => void ResortDetail.preload().catch(() => {}), 2000);
     return () => clearTimeout(id);
   }, [dataReady]);
 

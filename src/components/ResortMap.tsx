@@ -1,3 +1,8 @@
+/* eslint-disable react-hooks/exhaustive-deps --
+ * The map's effects are keyed on value keys (boundsKey, viewKey, labelKey,
+ * highlightKey, the Google session), not on the arrays and objects they come
+ * from: a parent that passes a new array with the same contents must not
+ * recreate the map, rebuild its style or zoom it again. */
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Map as MapLibreMap, Marker, Popup } from 'maplibre-gl';
 // MapLibre loads its worker from next to its own module, which bundling breaks; ship it as an asset instead.

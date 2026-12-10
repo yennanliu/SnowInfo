@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { isDarkTheme } from './useDarkTheme';
 
 describe('isDarkTheme', () => {

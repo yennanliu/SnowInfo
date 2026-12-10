@@ -33,7 +33,7 @@ interface Props {
 }
 
 export function ResortList({ state, weather, filters, onFiltersChange, lang }: Props) {
-  const views = state.status === 'ready' ? state.views : [];
+  const views = useMemo(() => (state.status === 'ready' ? state.views : []), [state]);
   const prefectures = useMemo(() => [...new Set(views.map((v) => v.resort.prefecture))].sort(), [views]);
   const towns = useMemo(() => townOptions(views, filters, lang), [views, filters, lang]);
   const counts = useMemo(() => statusCounts(views, filters), [views, filters]);

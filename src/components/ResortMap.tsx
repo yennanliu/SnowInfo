@@ -3,7 +3,7 @@
  * highlightKey, the Google session), not on the arrays and objects they come
  * from: a parent that passes a new array with the same contents must not
  * recreate the map, rebuild its style or zoom it again. */
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Map as MapLibreMap, Marker, Popup } from 'maplibre-gl';
 // MapLibre loads its worker from next to its own module, which bundling breaks; ship it as an asset instead.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
@@ -114,6 +114,17 @@ export function ResortMap({
   const dark = useDarkTheme();
   const boundsKey = bounds ? bounds.flat().join(',') : '';
 
+  // Size classes (map--trail, map--full…) go on with classList: MapLibre adds its own classes to this
+  // element, and a `class` attribute that changes on re-render would wipe them (as full screen did).
+  // A layout effect, declared before the map is created, so the map starts at its final size.
+  useLayoutEffect(() => {
+    const node = box.current;
+    const names = (className ?? '').split(/\s+/).filter(Boolean);
+    if (!node || !names.length) return;
+    node.classList.add(...names);
+    return () => node.classList.remove(...names);
+  }, [className]);
+
   // Create the map once per view setting; style, flags and runs are updated separately below.
   useEffect(() => {
     let cancelled = false;
@@ -137,7 +148,9 @@ export function ResortMap({
         dragPan: !lock,
       });
       map = created;
-      created.addControl(new ml.NavigationControl({ showCompass: false }), 'top-left');
+      // Phones zoom with two fingers; their zoom buttons go to the bottom right, as in phone map apps,
+      // leaving the top of a narrow map to the base-map switch.
+      created.addControl(new ml.NavigationControl({ showCompass: false }), isTouch() ? 'bottom-right' : 'top-left');
       created.touchZoomRotate.disableRotation();
       if (lock) created.touchZoomRotate.disable();
       // Smaller flags when zoomed out, so a whole region's resorts don't pile up.
@@ -333,7 +346,7 @@ export function ResortMap({
   const kinds: BaseKind[] = ['standard', 'photo', 'terrain'];
   return (
     <div class="map-wrap">
-      <div ref={box} class={className ? `map ${className}` : 'map'} role="region" aria-label={label} />
+      <div ref={box} class="map" role="region" aria-label={label} />
       {(layerNames || threeD) && (
         <div class="map-switch">
           {layerNames && (

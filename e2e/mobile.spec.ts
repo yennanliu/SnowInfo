@@ -101,3 +101,83 @@ test.describe('resort page on a phone', () => {
     }
   });
 });
+
+/** Pairs of map controls that overlap on screen. */
+async function overlappingControls(page: Page, scope: string): Promise<string[]> {
+  return page.locator(scope).evaluate((root) => {
+    const els = [...root.querySelectorAll('.maplibregl-ctrl-group, .maplibregl-ctrl-attrib, .map-switch__group, .map-switch__3d, .trail-map__full, .trail-map__legend')]
+      .filter((el) => el.getBoundingClientRect().width > 0);
+    const out: string[] = [];
+    els.forEach((a, i) => els.slice(i + 1).forEach((b) => {
+      const r = a.getBoundingClientRect();
+      const s = b.getBoundingClientRect();
+      if (r.left < s.right && s.left < r.right && r.top < s.bottom && s.top < r.bottom) out.push(`${a.className} / ${b.className}`);
+    }));
+    return out;
+  });
+}
+
+test.describe('trail map page on a phone', () => {
+  test('shows the map in the first screen, with the totals below it', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resort/sapporo-teine/map');
+    const map = page.locator('.trail-map .maplibregl-map');
+    await expect(map).toBeVisible();
+    const vh = page.viewportSize()!.height;
+    const box = (await map.boundingBox())!;
+    expect(box.y).toBeLessThan(vh * 0.6);
+    expect(box.height).toBeGreaterThan(vh * 0.5);
+    const stats = (await page.locator('.trail-stats').boundingBox())!;
+    expect(stats.y).toBeGreaterThan(box.y + box.height);
+    await noSidewaysScroll(page);
+  });
+
+  test('names every difficulty in full', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resort/sapporo-teine/map');
+    const key = page.locator('.trail-levels__key li');
+    await expect(key.first()).toBeVisible();
+    const cut = await key.evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent));
+    expect(cut).toEqual([]);
+    expect(await key.allTextContents()).toEqual(expect.arrayContaining([expect.stringMatching(/^Beginner \d/)]));
+  });
+
+  test('map controls do not cover each other and are big enough to tap', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resort/sapporo-teine/map');
+    await expect(page.locator('.trail-map .map-switch__group')).toBeVisible();
+    expect(await overlappingControls(page, '.trail-map')).toEqual([]);
+    const small = await page.locator('.trail-map').evaluate((root) =>
+      [...root.querySelectorAll('.maplibregl-ctrl-group button, .map-switch button, .trail-map__full')]
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width > 0 && r.height < 39).length,
+    );
+    expect(small).toBe(0);
+  });
+
+  test('the resort page map keeps its controls apart too', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resort/sapporo-teine');
+    const map = page.locator('.detail .map-wrap').first();
+    await map.scrollIntoViewIfNeeded();
+    await expect(map.locator('.map-switch__group')).toBeVisible();
+    expect(await overlappingControls(page, '.detail .map-wrap >> nth=0')).toEqual([]);
+  });
+
+  test('full screen works, also on iPhone where Safari has no full-screen API', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resort/sapporo-teine/map');
+    const button = page.getByRole('button', { name: 'Full screen' });
+    await expect(button).toBeVisible();
+    await button.click();
+    const vp = page.viewportSize()!;
+    await expect.poll(async () => {
+      const b = await page.locator('.trail-map .maplibregl-map').boundingBox();
+      return b && Math.round(b.width) >= vp.width - 1 && Math.round(b.height) >= vp.height - 1;
+    }).toBe(true);
+    expect(await overlappingControls(page, '.trail-map')).toEqual([]);
+    await page.getByRole('button', { name: 'Exit full screen' }).click();
+    await expect(page.getByRole('button', { name: 'Full screen' })).toBeVisible();
+    await expect.poll(async () => (await page.locator('.trail-map .maplibregl-map').boundingBox())!.width).toBeLessThan(vp.width);
+  });
+});

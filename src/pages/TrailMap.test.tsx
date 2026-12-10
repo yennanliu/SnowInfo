@@ -125,3 +125,35 @@ describe('TrailMap', () => {
     expect(screen.getByText(/not found|couldn’t find|No resort/i)).toBeTruthy();
   });
 });
+
+describe('TrailMap on a phone', () => {
+  afterEach(() => {
+    document.documentElement.classList.remove('has-pseudo-full');
+  });
+
+  it('names each difficulty with its length in a key that never cuts the words', async () => {
+    render(<TrailMap view={view} lang="en" loaders={loaders()} />);
+    const key = await screen.findByRole('list', { name: 'Length by level' });
+    expect(within(key).getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      expect.stringMatching(/^Beginner \d/),
+      expect.stringMatching(/^Intermediate \d/),
+      expect.stringMatching(/^Advanced \d/),
+    ]);
+  });
+
+  it('fills the screen without the full-screen API (iPhone Safari), and Escape or the button leaves', async () => {
+    // jsdom, like iPhone Safari, has no document.fullscreenEnabled.
+    render(<TrailMap view={view} lang="en" loaders={loaders()} />);
+    const wrap = document.querySelector('.trail-map')!;
+    fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
+    expect(wrap.classList.contains('trail-map--pseudo-full')).toBe(true);
+    expect(document.documentElement.classList.contains('has-pseudo-full')).toBe(true);
+    expect(screen.getByRole('button', { name: 'Exit full screen' }).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(wrap.classList.contains('trail-map--pseudo-full')).toBe(false);
+    expect(document.documentElement.classList.contains('has-pseudo-full')).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Exit full screen' }));
+    expect(wrap.classList.contains('trail-map--pseudo-full')).toBe(false);
+  });
+});

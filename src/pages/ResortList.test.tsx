@@ -142,4 +142,20 @@ describe('ResortList', () => {
     render(<ResortList {...props} weather={{ status: 'error' }} state={{ status: 'ready', views: [] }} />);
     expect(screen.getByRole('status').textContent).toMatch(/season dates only/);
   });
+
+  it('says how many resorts have alerts and filters to them', () => {
+    const blizzard = { kind: 'blizzard' as const, level: 'warning' as const, source: 'jma' as const, since: '', sourceUrl: 'https://www.jma.go.jp/' };
+    const views = [{ ...view('f', 'Furano'), alerts: [blizzard] }, view('b', 'Biei')];
+    const onFiltersChange = vi.fn();
+    render(<ResortList {...props} onFiltersChange={onFiltersChange} state={{ status: 'ready', views }} />);
+    expect(screen.getByText(/1 resort has a weather warning or closure now/)).toBeTruthy();
+    expect(screen.getByText('Blizzard warning')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Show only these' }));
+    expect(onFiltersChange).toHaveBeenCalledWith({ ...DEFAULT_FILTERS, alerts: true });
+  });
+
+  it('shows no alert banner when no resort has one', () => {
+    render(<ResortList {...props} state={{ status: 'ready', views: [view('b', 'Biei')] }} />);
+    expect(screen.queryByText(/weather warning or closure/)).toBeNull();
+  });
 });

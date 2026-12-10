@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { withTimeout } from './async';
+import { loadAlerts, type AlertsById } from './data/alerts';
 import { loadOverrides } from './data/loadOverrides';
 import { loadResorts } from './data/loadResorts';
 import { computeStatus, todayInJapan } from './data/status';
@@ -31,8 +32,11 @@ export function useResortData(): {
   const [data, setData] = useState<DataState>({ status: 'loading' });
   const [conditions, setConditions] = useState<Record<string, Conditions>>({});
   const [weather, setWeather] = useState<WeatherState>({ status: 'loading' });
+  const [alerts, setAlerts] = useState<AlertsById>({});
 
   useEffect(() => {
+    // Alerts are extra: they fill in when they arrive, and their failure is silent.
+    void loadAlerts((u) => fetch(u), new Date(), todayInJapan(new Date())).then(setAlerts);
     Promise.all([loadResorts(), loadOverrides()])
       .then(([resorts, overrides]) => {
         setData({ status: 'ready', resorts, overrides });
@@ -54,10 +58,16 @@ export function useResortData(): {
     if (data.status !== 'ready') return data;
     const views: ResortView[] = data.resorts.map((resort) => {
       const c = conditions[resort.id] ?? null;
-      return { resort, conditions: c, status: computeStatus(resort, c, data.overrides[resort.id] ?? null, today) };
+      const a = alerts[resort.id];
+      return {
+        resort,
+        conditions: c,
+        status: computeStatus(resort, c, data.overrides[resort.id] ?? null, today),
+        ...(a?.length ? { alerts: a } : {}),
+      };
     });
     return { status: 'ready', views };
-  }, [data, conditions, today]);
+  }, [data, conditions, alerts, today]);
 
   const knownIds = useMemo(
     () => (data.status === 'ready' ? new Set(data.resorts.map((r) => r.id)) : null),

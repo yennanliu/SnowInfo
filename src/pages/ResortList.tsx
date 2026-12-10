@@ -52,6 +52,10 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
     () => ({ standard: t(lang, 'map.standard'), photo: t(lang, 'map.photo'), terrain: t(lang, 'map.terrain') }),
     [lang],
   );
+  const alertCount = useMemo(
+    () => filterViews(views, { ...filters, alerts: false }).filter((v) => v.alerts?.length).length,
+    [views, filters],
+  );
   const summary = useMemo(() => openSummary(views, filters), [views, filters]);
   const checked = useMemo(() => lastChecked(views), [views]);
   // Place filters zoom the map to their results; with none, it shows all of Japan.
@@ -146,6 +150,15 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
         suggestions={suggestions}
         profileCounts={levelCounts}
       />
+      {(alertCount > 0 || filters.alerts) && (
+        <div role="status" class="banner banner--alert">
+          <span aria-hidden="true">⚠ </span>
+          {alertCount === 1 ? t(lang, 'list.alertsOne') : t(lang, 'list.alerts', { n: alertCount })}{' '}
+          <button type="button" class="link-button" onClick={() => onFiltersChange({ ...filters, alerts: !filters.alerts })}>
+            {filters.alerts ? t(lang, 'list.alertsAll') : t(lang, 'list.alertsShow')}
+          </button>
+        </div>
+      )}
       {weather.status === 'error' && (
         <p role="status" class="banner">{t(lang, 'weather.unavailable')}</p>
       )}

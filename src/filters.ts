@@ -1,3 +1,4 @@
+import type { ResortAlert } from './data/alerts';
 import { displayName, prefectureZh, t, type Lang } from './i18n';
 import { FEATURES, matchesProfile, type Feature } from './data/profile';
 import { SKILL_STAGES, type SkillStage } from './data/skill';
@@ -8,6 +9,8 @@ export interface ResortView {
   resort: Resort;
   status: StatusResult;
   conditions: Conditions | null;
+  /** JMA weather warnings and official closures in force, most serious first. */
+  alerts?: ResortAlert[];
 }
 
 export const SORTS = ['status', 'snow', 'name', 'opening'] as const;
@@ -22,6 +25,8 @@ export interface Filters {
   statuses: SnowStatus[];
   /** Only resorts with fresh snow: at least FRESH_SNOW_CM in the last 7 days. */
   fresh: boolean;
+  /** Only resorts with a weather warning or closure. */
+  alerts: boolean;
   /** Only resorts that suit every one of these levels. */
   levels: SkillStage[];
   /** Only resorts with every one of these features. */
@@ -34,20 +39,21 @@ export const LIST_MODES = ['list', 'map'] as const;
 export type ListMode = (typeof LIST_MODES)[number];
 
 export const DEFAULT_FILTERS: Filters = {
-  q: '', regions: [], prefectures: [], towns: [], statuses: [], fresh: false, levels: [], features: [], sort: 'status', view: 'list',
+  q: '', regions: [], prefectures: [], towns: [], statuses: [], fresh: false, alerts: false, levels: [], features: [], sort: 'status', view: 'list',
 };
 
 export const FRESH_SNOW_CM = 10;
 
 export function filterViews(views: ResortView[], f: Filters): ResortView[] {
   const q = searchKey(f.q);
-  return views.filter(({ resort, status, conditions }) => {
+  return views.filter(({ resort, status, conditions, alerts }) => {
     if (q && !resortSearchText(resort).includes(q)) return false;
     if (f.regions.length && !f.regions.includes(resort.region)) return false;
     if (f.prefectures.length && !f.prefectures.includes(resort.prefecture)) return false;
     if (f.towns.length && !f.towns.includes(resort.municipality.en)) return false;
     if (f.statuses.length && !f.statuses.includes(status.status)) return false;
     if (f.fresh && (conditions?.snowfall7dCm ?? 0) < FRESH_SNOW_CM) return false;
+    if (f.alerts && !alerts?.length) return false;
     if (!matchesProfile(resort.profile, f.levels, f.features)) return false;
     return true;
   });
@@ -106,6 +112,7 @@ export function activeTokens(f: Filters, lang: Lang, towns: TownOption[]): Filte
     tokens.push({ key: `status:${s}`, label: t(lang, `status.${s}`), remove: (x) => ({ ...x, statuses: x.statuses.filter((y) => y !== s) }) });
   }
   if (f.fresh) tokens.push({ key: 'fresh', label: t(lang, 'filters.fresh'), remove: (x) => ({ ...x, fresh: false }) });
+  if (f.alerts) tokens.push({ key: 'alerts', label: t(lang, 'filters.alerts'), remove: (x) => ({ ...x, alerts: false }) });
   for (const s of f.levels) {
     tokens.push({ key: `level:${s}`, label: t(lang, 'filters.goodFor', { name: t(lang, `skill.${s}`) }), remove: (x) => ({ ...x, levels: x.levels.filter((y) => y !== s) }) });
   }
@@ -167,6 +174,7 @@ export function queryToFilters(query: string): Filters {
     towns: list(p.get('town')),
     statuses: list(p.get('status')).filter((s): s is SnowStatus => (SNOW_STATUSES as readonly string[]).includes(s)),
     fresh: p.get('fresh') === '1',
+    alerts: p.get('alerts') === '1',
     levels: list(p.get('level')).filter((s): s is SkillStage => (SKILL_STAGES as readonly string[]).includes(s)),
     features: list(p.get('feat')).filter((s): s is Feature => (FEATURES as readonly string[]).includes(s)),
     sort: (SORTS as readonly string[]).includes(sort ?? '') ? (sort as SortKey) : DEFAULT_FILTERS.sort,
@@ -182,6 +190,7 @@ export function filtersToQuery(f: Filters): string {
   if (f.towns.length) p.set('town', f.towns.join(','));
   if (f.statuses.length) p.set('status', f.statuses.join(','));
   if (f.fresh) p.set('fresh', '1');
+  if (f.alerts) p.set('alerts', '1');
   if (f.levels.length) p.set('level', f.levels.join(','));
   if (f.features.length) p.set('feat', f.features.join(','));
   if (f.sort !== DEFAULT_FILTERS.sort) p.set('sort', f.sort);

@@ -52,6 +52,13 @@ Maps are drawn with MapLibre GL. By default they use the free OpenFreeMap vector
 
 The key is built into the page as `VITE_GOOGLE_MAPS_KEY`, so it is visible to visitors; the referrer restriction is what protects it. Locally, put `VITE_GOOGLE_MAPS_KEY=...` in `.env.local`. When the key is missing or Google refuses it, the maps keep the free OpenFreeMap map. Aerial photos always come from GSI. Runs, lifts and flags are drawn the same way on either base map.
 
+## Weather warnings and closures
+
+Resorts with serious weather or a closure are flagged on their card and at the top of their page, and the list can be narrowed to them.
+
+- **Weather warnings** come from JMA (気象庁): blizzard (暴風雪), heavy snow (大雪) and storm (暴風) warnings and special warnings for the resort's municipality. The "Update weather data" workflow saves them in `public/data/alerts.json` every 3 hours; the site ignores the file when it is more than 6 hours old. Advisories (注意報) are left out. Most resorts match their municipality by name; for municipalities JMA splits into parts, `JMA_AREA_PICKS` in `src/data/alerts.ts` names the part. The job warns about resorts it can't place.
+- **Closures** are entered by hand from official resort news in `public/data/closures.json`: `resortId`, `kind` (`closed` or `partly_closed`), `from` and optionally `until` (YYYY-MM-DD, Japan time), `sourceUrl` (https) and optionally `note: { en, zhTW }`. A closure shows only on its days. `npm run validate-data` checks the file.
+
 ## Status overrides
 
 `public/data/status-overrides.json` holds statuses confirmed from official resort news. Each entry needs `resortId`, `status`, `sourceUrl` (https) and `updatedAt` (YYYY-MM-DD), and optionally `note: { en, zhTW }`. An entry older than 7 days is ignored. `npm run validate-data` checks the file. Pushes to `main` deploy to GitHub Pages.

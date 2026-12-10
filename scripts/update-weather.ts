@@ -3,6 +3,8 @@
  * - public/data/conditions.json: the latest snapshot (also served with the site), with
  *   the weather at the base and summit lift stations from public/data/levels.json
  * - data/history/YYYY-MM.csv: one row per resort per day (Japan time)
+ * - public/data/alerts.json: JMA blizzard, heavy-snow and storm warnings in force
+ *   at each resort's municipality (src/data/alerts.ts)
  * Run by .github/workflows/update-weather.yml every 3 hours; `npm run weather` locally.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -11,8 +13,10 @@ import { rowToResort, validateRows } from '../src/data/resortList';
 import { historyRows, mergeHistory, snapshotJson } from '../src/data/snapshot';
 import { todayInJapan } from '../src/data/status';
 import { LEVELS_PATH, levelPoints, parseLevelsFile, type ResortLevels } from '../src/data/levels';
+import { alertsJson, fetchJmaAlerts } from '../src/data/alerts';
 import { fetchConditions, fetchLevelConditions } from '../src/data/weather';
 import type { StatusOverride } from '../src/types';
+import { errorDetail, fetchWithRetry } from './fetchRetry';
 import { loadResortList } from './loadResortList';
 
 const path = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -51,6 +55,21 @@ try {
 
 const fetchedAt = now.toISOString();
 writeFileSync(path('public/data/conditions.json'), snapshotJson(fetchedAt, conditions));
+
+// Weather warnings: a JMA failure keeps the old file, which the site stops showing after 6 hours.
+try {
+  const jma = await fetchJmaAlerts(resorts, async (url) => {
+    const res = await fetchWithRetry(url, { tries: 2, timeoutMs: 20_000, backoffMs: 3_000 });
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+    return res.json();
+  });
+  if (jma.unmatched.length) console.warn(`No JMA area for: ${jma.unmatched.join(', ')} (add them to JMA_AREA_PICKS)`);
+  if (jma.failedOffices.length) console.warn(`No JMA warnings from offices: ${jma.failedOffices.join(', ')}`);
+  writeFileSync(path('public/data/alerts.json'), alertsJson(fetchedAt, jma.alerts));
+  console.log(`Weather warnings at ${Object.keys(jma.alerts).length} resorts`);
+} catch (e) {
+  console.warn(`No JMA weather warnings this time: ${errorDetail(e)}`);
+}
 
 const month = todayInJapan(now).slice(0, 7);
 mkdirSync(path('data/history'), { recursive: true });

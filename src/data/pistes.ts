@@ -96,7 +96,16 @@ export function pisteBounds(d: PisteData): [LatLon, LatLon] | null {
   return [[Math.min(...lats), Math.min(...lons)], [Math.max(...lats), Math.max(...lons)]];
 }
 
-/** The saved runs and lifts for a resort, or null when there are none. */
+const isLine = (v: unknown): v is LatLon[] =>
+  Array.isArray(v) &&
+  v.every((p) => Array.isArray(p) && p.length === 2 && p.every((n) => typeof n === 'number' && Number.isFinite(n)));
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
+const isName = (v: unknown) => v === undefined || typeof v === 'string';
+const isRun = (v: unknown): v is Run =>
+  isObj(v) && isLine(v.line) && isName(v.name) && (DIFFICULTIES as readonly unknown[]).includes(v.difficulty);
+const isLift = (v: unknown): v is Lift => isObj(v) && isLine(v.line) && isName(v.name) && typeof v.type === 'string';
+
+/** The saved runs and lifts for a resort, or null when there are none. Malformed runs and lifts are left out. */
 export async function loadPistes(
   id: string,
   fetchFn: (url: string) => Promise<Response> = (u) => fetch(u),
@@ -104,8 +113,9 @@ export async function loadPistes(
   try {
     const res = await fetchFn(`./data/pistes/${id}.json`);
     if (!res.ok) return null;
-    const d = (await res.json()) as Partial<PisteData>;
-    return Array.isArray(d.runs) && Array.isArray(d.lifts) ? { runs: d.runs, lifts: d.lifts } : null;
+    const d = (await res.json()) as { runs?: unknown; lifts?: unknown } | null;
+    if (!Array.isArray(d?.runs) || !Array.isArray(d.lifts)) return null;
+    return { runs: d.runs.filter(isRun), lifts: d.lifts.filter(isLift) };
   } catch {
     return null;
   }

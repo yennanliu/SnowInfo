@@ -212,3 +212,84 @@ describe('weather at the base and summit', () => {
     expect(await fetchLevelConditions([], { fetchFn, storage: null, now: () => NOW })).toEqual({});
   });
 });
+
+describe('weather requests: shape checks and parallel chunks', () => {
+  const resorts = Array.from({ length: 150 }, (_, i) => ({ id: `r${i}`, location: { lat: 43 + i / 1000, lon: 142 } }));
+  const countOf = (url: string) => new URL(url).searchParams.get('latitude')!.split(',').length;
+
+  /** A fetch that answers after a short delay and records how many requests were open at once. */
+  function slowFetch() {
+    const stats = { inFlight: 0, peak: 0 };
+    const fetchFn = vi.fn(async (url: string) => {
+      stats.inFlight++;
+      stats.peak = Math.max(stats.peak, stats.inFlight);
+      await new Promise((r) => setTimeout(r, 5));
+      stats.inFlight--;
+      return new Response(JSON.stringify(Array.from({ length: countOf(url) }, () => location())));
+    });
+    return { fetchFn, stats };
+  }
+
+  it('sends the chunk requests at the same time, not one after another', async () => {
+    const { fetchFn, stats } = slowFetch();
+    const result = await fetchConditions(resorts, { fetchFn, storage: null, now: () => NOW });
+    expect(stats.peak).toBe(2);
+    expect(Object.keys(result)).toHaveLength(150);
+  });
+
+  it('asks for the base and the summit points at the same time', async () => {
+    const { fetchFn, stats } = slowFetch();
+    const levels = { base: { lat: 43.1, lon: 141.1, m: 350 }, summit: { lat: 43.07, lon: 141.19, m: 990 } };
+    await fetchLevelConditions([{ id: 'teine', levels }], { fetchFn, storage: null, now: () => NOW });
+    expect(stats.peak).toBe(2);
+  });
+
+  it('throws when Open-Meteo answers with an unexpected shape', async () => {
+    for (const body of [{ error: true }, [{ current: { time: 1 } }, location()], [location(), { hourly: null }]]) {
+      const fetchFn = vi.fn(async () => new Response(JSON.stringify(body)));
+      await expect(fetchConditions(resorts.slice(0, 2), { fetchFn, storage: null, now: () => NOW })).rejects.toThrow(/unexpected/i);
+    }
+  });
+
+  it('throws when Open-Meteo returns fewer places than asked for', async () => {
+    const fetchFn = vi.fn(async () => new Response(JSON.stringify([location()])));
+    await expect(fetchConditions(resorts.slice(0, 2), { fetchFn, storage: null, now: () => NOW })).rejects.toThrow(/1 of 2/);
+  });
+
+  it('refetches when the cached data is not valid conditions', async () => {
+    const data = new Map<string, string>();
+    const storage = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v) };
+    storage.setItem(CACHE_KEY, JSON.stringify({ savedAt: NOW.getTime(), ids: 'r0', data: { r0: { snowDepthCm: 'deep' } } }));
+    const { fetchFn } = slowFetch();
+    const result = await fetchConditions(resorts.slice(0, 1), { fetchFn, storage, now: () => NOW });
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+    expect(result.r0?.snowDepthCm).toBe(42);
+  });
+});
+
+describe('loadConditions: checking the saved snapshot', () => {
+  const resorts = [{ id: 'a', location: { lat: 43, lon: 142 } }, { id: 'b', location: { lat: 43.1, lon: 142 } }];
+  const good = parseLocation(location(), NOW);
+  const snapshotWith = (b: unknown) => ({ fetchedAt: '2026-12-06T23:00:00Z', source: 'open-meteo', conditions: { a: good, b } });
+  const fetchWith = (snap: unknown) =>
+    vi.fn(async (url: string) =>
+      new Response(url === './data/conditions.json' ? JSON.stringify(snap) : JSON.stringify([location(), location()])),
+    );
+  const liveCalls = (f: ReturnType<typeof fetchWith>) => f.mock.calls.filter(([u]) => u.startsWith('https://')).length;
+
+  it('fetches live when a resort’s saved conditions are malformed', async () => {
+    for (const bad of [null, 'x', { ...good, snowDepthCm: '42' }, { ...good, daily: 'none' }, { ...good, daily: [{ date: 1 }] }]) {
+      const fetchFn = fetchWith(snapshotWith(bad));
+      await loadConditions(resorts, { fetchFn, storage: null, now: () => NOW });
+      expect(liveCalls(fetchFn)).toBe(1);
+    }
+  });
+
+  it('reads a missing temperature (saved as null, since JSON has no NaN) as NaN', async () => {
+    const fetchFn = fetchWith(JSON.parse(JSON.stringify(snapshotWith({ ...good, tempC: Number.NaN }))));
+    const result = await loadConditions(resorts, { fetchFn, storage: null, now: () => NOW });
+    expect(liveCalls(fetchFn)).toBe(0);
+    expect(result.b?.tempC).toBeNaN();
+    expect(result.a?.tempC).toBe(-4.2);
+  });
+});

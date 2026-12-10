@@ -121,6 +121,19 @@ export async function loadPistes(
   }
 }
 
+/**
+ * Why an Overpass answer cannot be trusted, or null when it is complete. A query
+ * that times out or runs out of memory still answers HTTP 200, with a remark and
+ * partial (often no) elements: saving that would delete every resort's runs.
+ */
+export function overpassError(data: unknown): string | null {
+  if (typeof data !== 'object' || data === null || !Array.isArray((data as { elements?: unknown }).elements)) {
+    return 'Overpass sent no elements';
+  }
+  const remark = (data as { remark?: unknown }).remark;
+  return typeof remark === 'string' && /error/i.test(remark) ? `Overpass: ${remark}` : null;
+}
+
 /** Japanese trail-map colours: green beginner, red intermediate, black advanced. */
 export const RUN_STYLE: Record<Difficulty, { color: string; weight: number; dashArray?: string }> = {
   novice: { color: '#16a34a', weight: 3 },

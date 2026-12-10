@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { rowToResort, validateRows } from '../src/data/resortList';
-import { historyRows, mergeHistory, type Snapshot } from '../src/data/snapshot';
+import { historyRows, mergeHistory, snapshotJson } from '../src/data/snapshot';
 import { todayInJapan } from '../src/data/status';
 import { LEVELS_PATH, levelPoints, parseLevelsFile, type ResortLevels } from '../src/data/levels';
 import { fetchConditions, fetchLevelConditions } from '../src/data/weather';
@@ -49,14 +49,8 @@ try {
   console.warn(`No base and summit weather this time: ${(e as Error).message}`);
 }
 
-// Sorted by id, one resort per line, so diffs stay readable.
-const snapshot: Snapshot = { fetchedAt: now.toISOString(), source: 'open-meteo', conditions: {} };
-const ids = Object.keys(conditions).sort();
-const body = ids.map((id) => `    ${JSON.stringify(id)}: ${JSON.stringify(conditions[id])}`).join(',\n');
-writeFileSync(
-  path('public/data/conditions.json'),
-  `{\n  "fetchedAt": ${JSON.stringify(snapshot.fetchedAt)},\n  "source": "open-meteo",\n  "conditions": {\n${body}\n  }\n}\n`,
-);
+const fetchedAt = now.toISOString();
+writeFileSync(path('public/data/conditions.json'), snapshotJson(fetchedAt, conditions));
 
 const month = todayInJapan(now).slice(0, 7);
 mkdirSync(path('data/history'), { recursive: true });
@@ -64,4 +58,4 @@ const historyFile = path(`data/history/${month}.csv`);
 const existing = existsSync(historyFile) ? readFileSync(historyFile, 'utf-8') : '';
 writeFileSync(historyFile, mergeHistory(existing, historyRows(resorts, conditions, overrides, now)));
 
-console.log(`Saved weather for ${ids.length} resorts (${snapshot.fetchedAt}); history: data/history/${month}.csv`);
+console.log(`Saved weather for ${Object.keys(conditions).length} resorts (${fetchedAt}); history: data/history/${month}.csv`);

@@ -23,8 +23,9 @@ import { todayInJapan } from '../src/data/status';
 import { resortsToUpdate, seasonRanges, toNormalsFile, type NormalsFile } from '../src/data/normals';
 import { computeNormals, historyUrl, seasonStartYear, type HistoryResponse } from '../src/data/outlook';
 import { rowToResort } from '../src/data/resortList';
-import { errorDetail, fetchWithRetry } from './fetchRetry';
+import { fetchWithRetry } from './fetchRetry';
 import { loadResortList } from './loadResortList';
+import { fillNormals, RateLimited } from './normalsQueue';
 import { nodeFetch } from './nodeFetch';
 
 const path = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -56,7 +57,6 @@ const preferred = new Set(existsSync(DETAILS) ? readdirSync(DETAILS).map((f) => 
 const todo = resortsToUpdate(resorts.map((r) => r.id), only.size ? new Map() : existing, season, preferred, max);
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-class RateLimited extends Error {}
 
 async function history(lat: number, lon: number): Promise<HistoryResponse> {
   const merged: HistoryResponse = { daily: { time: [], snowfall_sum: [], temperature_2m_max: [], temperature_2m_min: [] } };
@@ -73,37 +73,25 @@ async function history(lat: number, lon: number): Promise<HistoryResponse> {
   return merged;
 }
 
-const MAX_FAILS_IN_A_ROW = 3;
-const savedIds: string[] = [];
-let failsInARow = 0;
-for (const id of todo) {
-  const r = resorts.find((x) => x.id === id)!;
-  try {
+const { saved: savedIds, failed } = await fillNormals(todo, {
+  log: (m) => console.log(m),
+  warn: (m) => console.warn(m),
+  fill: async (id) => {
+    const r = resorts.find((x) => x.id === id)!;
     const normals = computeNormals(await history(r.location.lat, r.location.lon), season);
     if (!normals) {
       console.warn(`${id}: no complete season, skipped`);
-      continue;
+      return 'skipped';
     }
     const file = toNormalsFile(id, season, normals, new Date().toISOString());
     writeFileSync(`${DIR}${id}.json`, `${JSON.stringify(file)}\n`);
-    savedIds.push(id);
-    failsInARow = 0;
     console.log(`${id}: ${normals.seasons} seasons`);
-  } catch (e) {
-    if (e instanceof RateLimited) {
-      console.warn(`Open-Meteo rate limit reached; stopping. ${e.message.slice(0, 200)}`);
-      break;
-    }
-    console.warn(`${id}: ${errorDetail(e)}`);
-    if (++failsInARow >= MAX_FAILS_IN_A_ROW) {
-      console.warn(`${MAX_FAILS_IN_A_ROW} resorts in a row failed; stopping.`);
-      break;
-    }
-  }
-}
+    return 'saved';
+  },
+});
 const left = resortsToUpdate(resorts.map((r) => r.id), new Map([...existing, ...savedIds.map((id) => [id, season] as const)]), season, preferred, Infinity).length;
 console.log(`Saved normals for ${savedIds.length} resorts (season ${season}-${String((season + 1) % 100).padStart(2, '0')}); ${left} still to do.`);
-if (todo.length && !savedIds.length) {
+if (failed) {
   console.error(`Saved nothing out of ${todo.length} resorts to do; see the errors above.`);
   process.exitCode = 1;
 }

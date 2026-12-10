@@ -1,4 +1,4 @@
-import { areaQuery, loadPistes, near, overpassQuery, parseOverpass, pisteBounds } from './pistes';
+import { areaQuery, loadPistes, near, overpassError, overpassQuery, parseOverpass, pisteBounds } from './pistes';
 
 const sample = {
   elements: [
@@ -87,5 +87,21 @@ describe('loadPistes: malformed runs and lifts', () => {
       lifts: [lift, { type: 'chair_lift', line: [['43', '142']] }, { line: lift.line }],
     };
     expect(await loadPistes('x', async () => new Response(JSON.stringify(file)))).toEqual({ runs: [run], lifts: [lift] });
+  });
+});
+
+describe('overpassError', () => {
+  it('reports a query that timed out or ran out of memory (HTTP 200, partial data)', () => {
+    expect(overpassError({ elements: [], remark: 'runtime error: Query timed out in "query" at line 1 after 61 seconds.' }))
+      .toMatch(/timed out/);
+    expect(overpassError({ elements: [], remark: 'runtime error: Query run out of memory using about 2048 MB of RAM.' }))
+      .toMatch(/out of memory/);
+  });
+
+  it('accepts a complete answer, and treats a missing element list as an error', () => {
+    expect(overpassError(sample)).toBeNull();
+    expect(overpassError({ elements: [] })).toBeNull();
+    expect(overpassError({})).toMatch(/no elements/);
+    expect(overpassError(null)).toMatch(/no elements/);
   });
 });

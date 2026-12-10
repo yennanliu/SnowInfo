@@ -105,7 +105,7 @@ test.describe('resort page on a phone', () => {
 /** Pairs of map controls that overlap on screen. */
 async function overlappingControls(page: Page, scope: string): Promise<string[]> {
   return page.locator(scope).evaluate((root) => {
-    const els = [...root.querySelectorAll('.maplibregl-ctrl-group, .map-switch__group, .map-switch__3d, .trail-map__full')]
+    const els = [...root.querySelectorAll('.maplibregl-ctrl-group, .maplibregl-ctrl-attrib, .map-switch__group, .map-switch__3d, .trail-map__full, .trail-map__legend')]
       .filter((el) => el.getBoundingClientRect().width > 0);
     const out: string[] = [];
     els.forEach((a, i) => els.slice(i + 1).forEach((b) => {
@@ -175,6 +175,7 @@ test.describe('trail map page on a phone', () => {
       const b = await page.locator('.trail-map .maplibregl-map').boundingBox();
       return b && Math.round(b.width) >= vp.width - 1 && Math.round(b.height) >= vp.height - 1;
     }).toBe(true);
+    expect(await overlappingControls(page, '.trail-map')).toEqual([]);
     await page.getByRole('button', { name: 'Exit full screen' }).click();
     await expect(page.getByRole('button', { name: 'Full screen' })).toBeVisible();
     await expect.poll(async () => (await page.locator('.trail-map .maplibregl-map').boundingBox())!.width).toBeLessThan(vp.width);

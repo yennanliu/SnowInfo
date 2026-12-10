@@ -1146,7 +1146,7 @@ body:has(.compare-tray) main { padding-bottom: 88px; }
 }
 .trail-map--pseudo-full .map-wrap { height: 100%; margin: 0; }
 .trail-map--pseudo-full .map--full { height: 100%; min-height: 0; }
-.trail-map--pseudo-full .trail-map__full, .trail-map--pseudo-full .trail-map__showing { margin-top: env(safe-area-inset-top); }
+.trail-map--pseudo-full .trail-map__full { margin-top: env(safe-area-inset-top); }
 .trail-map--pseudo-full .trail-map__legend { margin-bottom: env(safe-area-inset-bottom); }
 html.has-pseudo-full, html.has-pseudo-full body { overflow: hidden; }
 .trail-map__showing { position: absolute; z-index: 5; top: 10px; left: 50%; transform: translateX(-50%); margin: 0; box-shadow: var(--shadow); }
@@ -1281,8 +1281,20 @@ html.has-pseudo-full, html.has-pseudo-full body { overflow: hidden; }
   .trail-levels__key { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; margin: 0 0 12px; padding: 0; font-size: 0.9rem; }
   .trail-levels__key li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .trail-levels__dot { width: 10px; height: 10px; border-radius: 50%; padding: 0; }
-  /* The base-map switch takes the top row (zoom buttons are at the bottom right on phones);
-     full screen sits on the left below it. */
+  /* The base-map switch takes the top row (zoom buttons are at the bottom right on phones); full
+     screen sits above the zoom buttons, so it never depends on how tall the switch wraps. */
   .map-switch { left: 10px; }
-  .trail-map__full { top: auto; right: auto; left: 10px; top: 62px; }
+  .map-switch button { white-space: nowrap; }
+  /* Full screen goes below the switch on the left: the switch's labels never wrap, so its height is
+     fixed, while the bottom-right stack (zoom, attribution) changes height as the credit folds. */
+  .trail-map__full { top: 66px; left: 10px; right: auto; bottom: auto; }
+  .trail-map:not(.trail-map--pseudo-full) .trail-map__showing { position: static; transform: none; margin: 0 0 8px; justify-content: space-between; }
+  .trail-map--pseudo-full .trail-map__showing { top: calc(116px + env(safe-area-inset-top)); }
+  /* The legend would cover the zoom buttons on a narrow map: below the map instead, and in full
+     screen kept clear of the buttons on the right. */
+  .trail-map:not(.trail-map--pseudo-full) .trail-map__legend { position: static; margin: 8px 0 0; padding: 0; background: none; box-shadow: none; }
+  .trail-map--pseudo-full .trail-map__legend { max-width: calc(100% - 150px); }
+}
+@media (max-width: 380px) {
+  .map-switch button { padding: 5px 8px; }
 }

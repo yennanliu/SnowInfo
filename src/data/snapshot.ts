@@ -21,6 +21,18 @@ export function snapshotUsable(s: Snapshot, resortIds: readonly string[], now: D
   return resortIds.every((id) => id in s.conditions);
 }
 
+/**
+ * public/data/conditions.json as written by the weather job: sorted by id, one
+ * resort per line, so each run's diff shows which resorts changed.
+ */
+export function snapshotJson(fetchedAt: string, conditions: Record<string, Conditions>): string {
+  const body = Object.keys(conditions)
+    .sort()
+    .map((id) => `    ${JSON.stringify(id)}: ${JSON.stringify(conditions[id])}`)
+    .join(',\n');
+  return `{\n  "fetchedAt": ${JSON.stringify(fetchedAt)},\n  "source": "open-meteo",\n  "conditions": {\n${body}\n  }\n}\n`;
+}
+
 /** Columns of data/history/YYYY-MM.csv: one row per resort per day (Japan time). */
 export const HISTORY_COLUMNS = [
   'date', 'id', 'status', 'snow_depth_cm', 'snowfall_today_cm', 'snowfall_7d_cm',

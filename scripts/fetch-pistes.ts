@@ -7,7 +7,7 @@
  */
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { areaQuery, near, parseOverpass } from '../src/data/pistes';
+import { areaQuery, near, overpassError, parseOverpass } from '../src/data/pistes';
 import { rowToResort } from '../src/data/resortList';
 import { loadResortList } from './loadResortList';
 
@@ -42,7 +42,11 @@ for (const r of resorts) byRegion.set(r.region, [...(byRegion.get(r.region) ?? [
 
 let saved = 0;
 for (const [region, group] of byRegion) {
-  const all = parseOverpass((await query(areaQuery(group.map((r) => r.location), 0.05))) as Parameters<typeof parseOverpass>[0]);
+  const answer = await query(areaQuery(group.map((r) => r.location), 0.05));
+  // A partial answer would delete runs that are still there: stop, keeping the saved files.
+  const problem = overpassError(answer);
+  if (problem) throw new Error(`${region}: ${problem}. Nothing saved for this region; try again later.`);
+  const all = parseOverpass(answer as Parameters<typeof parseOverpass>[0]);
   console.log(`Overpass, ${region}: ${all.runs.length} runs, ${all.lifts.length} lifts`);
   saved += save(group, all);
   if (byRegion.size > 1) await sleep(5_000);

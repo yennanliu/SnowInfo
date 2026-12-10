@@ -1,4 +1,5 @@
-import { HISTORY_COLUMNS, historyRows, mergeHistory, snapshotUsable, type Snapshot } from './snapshot';
+import { readConditionsById } from './conditionsShape';
+import { HISTORY_COLUMNS, historyRows, mergeHistory, snapshotJson, snapshotUsable, type Snapshot } from './snapshot';
 import { makeResort } from '../test/fixtures';
 import type { Conditions } from '../types';
 
@@ -65,5 +66,27 @@ describe('snapshotUsable', () => {
     expect(snapshotUsable(snap('2026-12-06T20:00:00Z', ['a', 'b']), ['a', 'b'], NOW)).toBe(false);
     expect(snapshotUsable(snap('2026-12-06T22:00:00Z', ['a']), ['a', 'b'], NOW)).toBe(false);
     expect(snapshotUsable(snap('2026-12-07T02:00:00Z', ['a', 'b']), ['a', 'b'], NOW)).toBe(false);
+  });
+});
+
+describe('snapshotJson', () => {
+  const c = (depth: number, tempC = -3): Conditions => ({
+    snowDepthCm: depth, snowfall7dCm: 1, forecast3dCm: 2, daily: [{ date: '2026-12-07', cm: 1, kind: 'today' }], tempC, fetchedAt: '2026-12-07T00:00:00.000Z',
+  });
+
+  it('writes one resort per line, sorted by id, so diffs stay readable', () => {
+    const text = snapshotJson('2026-12-07T00:00:00.000Z', { teine: c(40), furano: c(80) });
+    const lines = text.split('\n');
+    expect(lines[0]).toBe('{');
+    expect(lines.filter((l) => l.startsWith('    "')).map((l) => l.slice(5, l.indexOf('"', 5)))).toEqual(['furano', 'teine']);
+    expect(text.endsWith('}\n')).toBe(true);
+  });
+
+  it('reads back as the same snapshot, through the checks the site runs', () => {
+    const conditions = { furano: c(80), teine: c(40, Number.NaN) };
+    const parsed = JSON.parse(snapshotJson('2026-12-07T00:00:00.000Z', conditions)) as Snapshot;
+    expect(parsed.fetchedAt).toBe('2026-12-07T00:00:00.000Z');
+    expect(parsed.source).toBe('open-meteo');
+    expect(readConditionsById(parsed.conditions)).toEqual(conditions);
   });
 });

@@ -2,7 +2,7 @@
 
 [繁體中文](improve-list.zh-tw.md)
 
-Updated 8 December 2026, after the resort list grew to all of Japan (#29). This is the one list of what to build next; the older [roadmap](roadmap.en.md) is archived and its open items are here. Within each group, items are in rough priority order; ★ marks the ones to do first.
+Updated 8 December 2026, after the resort list grew to all of Japan (#29); the codebase review of 10 December added group 6. This is the one list of what to build next; the older [roadmap](roadmap.en.md) is archived and its open items are here. Within each group, items are in rough priority order; ★ marks the ones to do first.
 
 Figures are as of 2026-12-08, from `node .agents/skills/snowinfo-trip-planner/scripts/snowinfo.mjs audit --all`. Run it for today's numbers.
 
@@ -14,6 +14,12 @@ Figures are as of 2026-12-08, from `node .agents/skills/snowinfo-trip-planner/sc
 - AI answer-quality evals (`evals/`, `evals.yml`): #26, #27
 - Booking-ready plans and a cost calculator in the AI skill (`costs.mjs`): #28
 - Resorts outside Hokkaido (162 main resorts): #29
+- Codebase review, December 2026:
+  - Weather, override and piste data are checked when loaded; weather requests run in parallel: #50
+  - Pages and the map stylesheet load on demand (main JS 79 → 50 kB gzipped, main CSS 134 → 63 kB): #51
+  - Lint for hook dependencies and unhandled promises; non-DOM tests run in Node (`npm test` ~5.5 → 3.4 s): #52
+  - App state moved into tested hooks: #53
+  - Tests for the untested components and the data-writing scripts; `npm run pistes` no longer deletes runs when Overpass sends a partial answer: #54
 
 ## 1. Data coverage and accuracy
 
@@ -89,3 +95,15 @@ Figures are as of 2026-12-08, from `node .agents/skills/snowinfo-trip-planner/sc
 27. **Accessibility review** of the charts with a screen reader, and a keyboard-friendly tooltip instead of the native title tooltip.
 28. **A preview image per resort** for the `resort/<id>/` share pages.
 29. **Privacy-friendly analytics** (for example GoatCounter), to learn which resorts and features people use.
+
+## 6. Engineering
+
+From the December 2026 codebase review.
+
+30. **Keep the weather snapshots out of `main`.**
+    - The weather job commits `public/data/conditions.json` (180 kB) and `data/history/` about 8 times a day. Over a season that is over a thousand automatic commits, which grow the repository and bury the code changes in `git log`.
+    - Options: commit them to a separate `data` branch and have the deploy read it from there, or have the deploy fetch the weather itself and commit only `data/history/`.
+31. **Bring outdated notes up to date.**
+    - `update-weather.yml` says "126 locations x 8 runs". Each run now asks for 768 locations (288 resorts, plus the base and summit of 240), about 6,100 calls a day against Open-Meteo's 10,000 a day, not "well under" it.
+    - In this list, item 10 is out of date: normals are at 99 of 288 resorts (10 December) and growing each day, and the job already fails when it saves nothing.
+    - Item 25 is partly done: the weekly "Check links" workflow checks the official links.

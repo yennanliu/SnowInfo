@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Map as MapLibreMap, Marker, Popup } from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
 // MapLibre loads its worker from next to its own module, which bundling breaks; ship it as an asset instead.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { pisteBounds, type Lift, type PisteData, type Run } from '../data/pistes';
@@ -12,6 +11,13 @@ import { flagHtml, type MarkerData } from './mapMarkers';
 import { buildStyle, highlightFilter, pisteGeoJSON, type BaseKind } from './mapStyle';
 
 type MapLibre = typeof import('maplibre-gl');
+
+/**
+ * MapLibre's code and its stylesheet, fetched together the first time a map is
+ * shown, so neither is in the main bundle.
+ */
+const loadMapLibre = (): Promise<MapLibre> =>
+  Promise.all([import('maplibre-gl'), import('maplibre-gl/dist/maplibre-gl.css')]).then(([ml]) => ml);
 export type Bounds = [[number, number], [number, number]];
 type Basemaps = { standard: Basemap; terrain: Basemap | null; photo: Basemap | null };
 
@@ -107,7 +113,7 @@ export function ResortMap({
   useEffect(() => {
     let cancelled = false;
     let map: MapLibreMap | null = null;
-    void import('maplibre-gl').then((ml) => {
+    void loadMapLibre().then((ml) => {
       if (cancelled || !box.current) return;
       ml.setWorkerUrl(new URL(workerUrl, document.baseURI).href);
       const lock = Boolean(tapToMove) && isTouch();

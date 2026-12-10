@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { withTimeout } from './async';
 import { Attribution } from './components/Attribution';
 import { DataUpdated } from './components/DataUpdated';
-import { TrailMap } from './pages/TrailMap';
 import { lastChecked } from './stats';
 import { BackToTop } from './components/BackToTop';
 import { CompareTray } from './components/CompareButton';
@@ -16,16 +15,23 @@ import { computeStatus, todayInJapan } from './data/status';
 import { loadConditions } from './data/weather';
 import { filtersToQuery, queryToFilters, type Filters, type ResortView } from './filters';
 import { detectLang, t, type Lang } from './i18n';
-import { AiPlanner } from './pages/AiPlanner';
-import { Compare } from './pages/Compare';
+import { lazyPage } from './lazy';
 import { Landing } from './pages/Landing';
-import { ResortDetail } from './pages/ResortDetail';
 import { ResortList, type LoadState, type WeatherState } from './pages/ResortList';
-import { TravelPlans } from './pages/TravelPlans';
-import { AI_PATH, listHref as toListHref, PLANS_PATH, useHashRoute } from './router';
+import { AI_PATH, listHref as toListHref, PLANS_PATH, useHashRoute, type Route } from './router';
 import type { Conditions, Resort, StatusOverride } from './types';
 import { applyTheme, readTheme, THEME_KEY, type Theme } from './theme';
 import { hashQuery } from './url';
+
+// The landing page and the list are in the main bundle; the other pages load when first shown.
+const AiPlanner = lazyPage(() => import('./pages/AiPlanner').then((m) => m.AiPlanner));
+const Compare = lazyPage(() => import('./pages/Compare').then((m) => m.Compare));
+const ResortDetail = lazyPage(() => import('./pages/ResortDetail').then((m) => m.ResortDetail));
+const TrailMap = lazyPage(() => import('./pages/TrailMap').then((m) => m.TrailMap));
+const TravelPlans = lazyPage(() => import('./pages/TravelPlans').then((m) => m.TravelPlans));
+const PAGE_FOR: Partial<Record<Route['name'], { preload: () => Promise<unknown> }>> = {
+  ai: AiPlanner, compare: Compare, resort: ResortDetail, trailmap: TrailMap, plans: TravelPlans,
+};
 
 const LANG_KEY = 'snowinfo:lang';
 /** After this, show season-only status instead of waiting for Open-Meteo. */
@@ -89,6 +95,18 @@ export function App() {
   }, [filters, route.name]);
 
   useEffect(() => window.scrollTo?.(0, 0), [route.name]);
+
+  // Fetch this page's code while the data loads, instead of after; then, when
+  // the browser is idle, the resort page, which most visits open next.
+  useEffect(() => {
+    PAGE_FOR[route.name]?.preload().catch(() => {});
+  }, [route.name]);
+  const dataReady = data.status === 'ready';
+  useEffect(() => {
+    if (!dataReady) return;
+    const id = setTimeout(() => ResortDetail.preload().catch(() => {}), 2000);
+    return () => clearTimeout(id);
+  }, [dataReady]);
 
   // A shared comparison link becomes the selection; on the compare page the link follows the selection.
   const linkIds = route.name === 'compare' ? route.ids.join(',') : null;

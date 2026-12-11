@@ -1,7 +1,7 @@
 import {
   alertsJson, closureAlerts, closureProblems, fetchJmaAlerts, jmaAreaAlerts, jmaAreaFor, jmaOfficeOf, jmaPageUrl,
-  JMA_AREA_URL, jmaWarningUrl, loadAlerts, mergeAlerts, readAlertsFile, sortAlerts, validateClosures,
-  type JmaAreaFile, type JmaWarningFile, type ResortAlert,
+  JMA_AREA_URL, jmaProblem, jmaWarningUrl, loadAlerts, mergeAlerts, readAlertsFile, sortAlerts, validateClosures,
+  type JmaAreaFile, type JmaWarningFile, type JmaWarningReport, type ResortAlert,
 } from './alerts';
 
 const area: JmaAreaFile = {
@@ -47,19 +47,23 @@ describe('jmaOfficeOf', () => {
   });
 });
 
-const file = (warnings: Record<string, { code: string; status: string }[]>): JmaWarningFile => ({
-  reportDatetime: '2026-12-10T16:00:00+09:00',
-  areaTypes: [
-    { areas: [{ code: '016010', warnings: [{ code: '02', status: '発表' }] }] },
-    { areas: Object.entries(warnings).map(([code, w]) => ({ code, warnings: w })) },
-  ],
+type Kinds = Record<string, { code?: string; status: string }[]>;
+/** One JMA report; warning/data/r8/<office>.json holds the latest report of each type. */
+const report = (kinds: Kinds, reportDatetime = '2026-12-10T16:00:00+09:00', dataTypeCode = 'VPWW61'): JmaWarningReport => ({
+  reportDatetime,
+  dataTypeCode,
+  warning: {
+    class10Items: [{ areaCode: '016010', kinds: [{ code: '02', status: '発表' }] }],
+    class20Items: Object.entries(kinds).map(([areaCode, k]) => ({ areaCode, kinds: k })),
+  },
 });
+const file = (kinds: Kinds): JmaWarningFile => [report(kinds)];
 
 describe('jmaAreaAlerts', () => {
   it('keeps blizzard, heavy-snow and storm warnings in force, most serious first', () => {
     const out = jmaAreaAlerts(file({
       '0139500': [{ code: '06', status: '継続' }, { code: '32', status: '発表' }, { code: '13', status: '発表' }],
-      '0140000': [{ code: '02', status: '解除' }, { code: '12', status: '継続' }],
+      '0140000': [{ code: '02', status: '解除' }, { code: '12', status: '継続' }, { status: '発表警報・注意報はなし' }],
     }));
     expect(out).toEqual({
       '0139500': [
@@ -67,6 +71,42 @@ describe('jmaAreaAlerts', () => {
         { kind: 'heavy_snow', level: 'warning', source: 'jma', since: '2026-12-10T16:00:00+09:00', sourceUrl: jmaPageUrl('0139500') },
       ],
     });
+  });
+
+  it('counts an upgrade to a warning as in force, and a downgrade from one as not', () => {
+    const out = jmaAreaAlerts(file({
+      '0139500': [{ code: '06', status: '注意報から警報' }, { code: '05', status: '警報から注意報' }],
+      '0140000': [{ code: '36', status: '警報から特別警報' }, { code: '02', status: '特別警報から警報' }],
+    }));
+    expect(out['0139500']?.map((a) => a.kind)).toEqual(['heavy_snow']);
+    expect(out['0140000']?.map((a) => `${a.kind}/${a.level}`)).toEqual(['heavy_snow/special', 'blizzard/warning']);
+  });
+
+  it('joins the reports of every type, each dated by its own report', () => {
+    const out = jmaAreaAlerts([
+      report({ '0139500': [{ code: '05', status: '発表' }] }, '2026-12-10T10:00:00+09:00', 'VPWW55'),
+      report({ '0139500': [{ code: '06', status: '継続' }] }, '2026-12-10T16:00:00+09:00', 'VPWW61'),
+      report({ '0139500': [{ code: '05', status: '解除' }] }, '2026-12-09T08:00:00+09:00', 'VPWW58'),
+    ]);
+    expect(out['0139500']?.map((a) => `${a.kind}@${a.since}`)).toEqual([
+      'heavy_snow@2026-12-10T16:00:00+09:00',
+      'storm@2026-12-10T10:00:00+09:00',
+    ]);
+  });
+});
+
+describe('jmaProblem', () => {
+  const now = new Date('2026-12-11T01:00:00Z');
+  it('is fine when a report is recent', () => {
+    expect(jmaProblem({ failedOffices: ['200000'], officeCount: 2, newestReport: '2026-12-11T09:00:00+09:00' }, now)).toBeNull();
+    expect(jmaProblem({ failedOffices: [], officeCount: 0, newestReport: null }, now)).toBeNull();
+  });
+  it('flags a source whose newest report is days old', () => {
+    expect(jmaProblem({ failedOffices: [], officeCount: 2, newestReport: '2026-05-28T04:03:00+09:00' }, now)).toMatch(/stale/);
+  });
+  it('flags every office failing, or no report at all', () => {
+    expect(jmaProblem({ failedOffices: ['016000', '200000'], officeCount: 2, newestReport: null }, now)).toMatch(/no JMA office/);
+    expect(jmaProblem({ failedOffices: [], officeCount: 2, newestReport: null }, now)).toMatch(/no JMA report/);
   });
 });
 
@@ -88,6 +128,19 @@ describe('fetchJmaAlerts', () => {
     expect(out.unmatched).toEqual(['lost']);
     expect(out.failedOffices).toEqual(['200000']);
     expect(urls.filter((u) => u === jmaWarningUrl('016000'))).toHaveLength(1);
+    expect(out.newestReport).toBe('2026-12-10T16:00:00+09:00');
+  });
+
+  it('reads the r8 warning files', () => {
+    expect(jmaWarningUrl('016000')).toBe('https://www.jma.go.jp/bosai/warning/data/r8/016000.json');
+  });
+
+  it('counts an office whose file is not a list of reports as failed', async () => {
+    const out = await fetchJmaAlerts([place('niseko', 'ニセコ町')], async (url) =>
+      url === JMA_AREA_URL ? area : { reportDatetime: '2026-05-28T04:03:00+09:00', areaTypes: [] },
+    );
+    expect(out.failedOffices).toEqual(['016000']);
+    expect(out.newestReport).toBeNull();
   });
 
   it('fails when the area list is not what it expects', async () => {

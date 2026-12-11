@@ -151,7 +151,7 @@ Ride times are left out where the operator doesn't state one plainly. Check thes
 
 ## Weather data
 
-Saved by `.github/workflows/update-weather.yml` every 3 hours, or by `npm run weather` locally. The source is the [Open-Meteo](https://open-meteo.com/) forecast API (weather-model estimates, not resort reports), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Open-Meteo when you reuse the data.
+Saved by `.github/workflows/update-weather.yml` every 3 hours, or by `npm run weather` locally. The source is the [Open-Meteo](https://open-meteo.com/) forecast API (weather-model estimates, not resort reports), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Open-Meteo when you reuse the data. Before saving, the job checks the new weather (`src/data/weatherSanity.ts`): values out of range, snow gone at most resorts since the last run, or the same temperature everywhere make it stop without saving, so the last good snapshot stays and the failed run gets noticed.
 
 ### Resort page outlook (live, not saved)
 

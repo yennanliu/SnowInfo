@@ -5,6 +5,8 @@
  * - data/history/YYYY-MM.csv: one row per resort per day (Japan time)
  * - public/data/alerts.json: JMA blizzard, heavy-snow and storm warnings in force
  *   at each resort's municipality (src/data/alerts.ts)
+ * Nothing is saved when the new weather fails the checks in src/data/weatherSanity.ts
+ * (values out of range, snow gone at most resorts at once, one temperature everywhere).
  * Run by .github/workflows/update-weather.yml every 3 hours; `npm run weather` locally.
  */
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -15,7 +17,8 @@ import { todayInJapan } from '../src/data/status';
 import { LEVELS_PATH, levelPoints, parseLevelsFile, type ResortLevels } from '../src/data/levels';
 import { alertsJson, fetchJmaAlerts, jmaProblem } from '../src/data/alerts';
 import { fetchConditions, fetchLevelConditions } from '../src/data/weather';
-import type { StatusOverride } from '../src/types';
+import { weatherProblems } from '../src/data/weatherSanity';
+import type { Conditions, StatusOverride } from '../src/types';
 import { errorDetail, fetchWithRetry } from './fetchRetry';
 import { loadResortList } from './loadResortList';
 
@@ -53,8 +56,22 @@ try {
   console.warn(`No base and summit weather this time: ${(e as Error).message}`);
 }
 
+// Nothing is saved when the new weather looks broken: the last good snapshot stays.
+const conditionsPath = path('public/data/conditions.json');
+let previous: Record<string, Conditions> | null = null;
+try {
+  previous = (JSON.parse(readFileSync(conditionsPath, 'utf-8')) as { conditions?: Record<string, Conditions> }).conditions ?? null;
+} catch {
+  // No earlier snapshot to compare with.
+}
+const problems = weatherProblems(conditions, previous);
+if (problems.length) {
+  console.error(`The new weather looks wrong, nothing saved (${problems.length} problems):\n${problems.slice(0, 30).join('\n')}`);
+  process.exit(1);
+}
+
 const fetchedAt = now.toISOString();
-writeFileSync(path('public/data/conditions.json'), snapshotJson(fetchedAt, conditions));
+writeFileSync(conditionsPath, snapshotJson(fetchedAt, conditions));
 
 // Weather warnings: a JMA failure keeps the old file, which the site stops showing after 6 hours.
 // A JMA problem never stops the weather from being saved, but it is reported to the

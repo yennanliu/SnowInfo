@@ -31,7 +31,12 @@ export type AlertsById = Record<string, ResortAlert[]>;
 // JMA warnings
 
 export const JMA_AREA_URL = 'https://www.jma.go.jp/bosai/common/const/area.json';
-export const jmaWarningUrl = (office: string) => `https://www.jma.go.jp/bosai/warning/data/warning/${office}.json`;
+/**
+ * JMA's warning file for one forecast office. Since JMA's new warning system
+ * (May 2026) this is warning/data/r8/; the old warning/data/warning/ files
+ * stopped updating on 2026-05-28.
+ */
+export const jmaWarningUrl = (office: string) => `https://www.jma.go.jp/bosai/warning/data/r8/${office}.json`;
 export const jmaPageUrl = (area: string) =>
   `https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=${area}&lang=ja`;
 
@@ -44,8 +49,16 @@ export const JMA_CODES: Record<string, { kind: AlertKind; level: AlertLevel }> =
   '06': { kind: 'heavy_snow', level: 'warning' }, // 大雪警報
   '05': { kind: 'storm', level: 'warning' }, // 暴風警報
 };
-/** Warning statuses that mean "in force": newly issued or continued. */
-const IN_FORCE = new Set(['発表', '継続']);
+/**
+ * Whether a warning status means "in force" for a code of the given level:
+ * newly issued, continued, or raised to it (注意報から警報, 警報から特別警報).
+ * A status that lowers it (警報から注意報) or lifts it (解除) does not count.
+ */
+function inForce(status: string, level: AlertLevel): boolean {
+  if (status === '発表' || status === '継続') return true;
+  const to = /から(.+)$/.exec(status)?.[1];
+  return level === 'special' ? to === '特別警報' : to === '警報';
+}
 
 /**
  * The JMA area (class20) for resorts whose municipality JMA splits into parts, or
@@ -84,11 +97,23 @@ export interface JmaAreaFile {
   class20s: Record<string, { name: string; parent: string }>;
 }
 
-/** The slice of a JMA warning file (warning/data/warning/<office>.json) used here. */
-export interface JmaWarningFile {
+/**
+ * The slice of one JMA warning report used here. JMA splits its warnings into
+ * several report types (dataTypeCode VPWW55, VPWW56, ...); an office's file
+ * holds the latest report of each type.
+ */
+export interface JmaWarningReport {
   reportDatetime: string;
-  areaTypes: { areas: { code: string; warnings: { code: string; status: string }[] }[] }[];
+  dataTypeCode?: string;
+  warning: {
+    /** Wider areas (class10); not used, resorts are placed by class20 area. */
+    class10Items?: { areaCode: string; kinds?: { code?: string; status: string }[] }[];
+    class20Items?: { areaCode: string; kinds?: { code?: string; status: string }[] }[];
+  };
 }
+
+/** A JMA warning file (warning/data/r8/<office>.json). */
+export type JmaWarningFile = JmaWarningReport[];
 
 type Placed = Pick<Resort, 'id' | 'municipality'>;
 
@@ -114,32 +139,47 @@ export function jmaOfficeOf(code: string, area: JmaAreaFile): string | null {
   return office && office in area.offices ? office : null;
 }
 
-/** Warnings in force for each class20 area of one warning file. */
+/**
+ * Warnings in force for each class20 area of one warning file, joined over its
+ * reports. A warning in more than one report is dated by the newest.
+ */
 export function jmaAreaAlerts(file: JmaWarningFile): Record<string, ResortAlert[]> {
-  const out: Record<string, ResortAlert[]> = {};
-  for (const type of file.areaTypes) {
-    for (const a of type.areas) {
-      if (!/^\d{7}$/.test(a.code)) continue; // class20 codes only; offices list wider areas too
-      const alerts: ResortAlert[] = [];
-      for (const w of a.warnings ?? []) {
-        const def = JMA_CODES[w.code];
-        if (!def || !IN_FORCE.has(w.status)) continue;
+  const byArea: Record<string, ResortAlert[]> = {};
+  const newestFirst = [...file].sort((a, b) => Date.parse(b.reportDatetime) - Date.parse(a.reportDatetime));
+  for (const report of newestFirst) {
+    for (const item of report.warning.class20Items ?? []) {
+      if (!/^\d{7}$/.test(item.areaCode)) continue;
+      const alerts = (byArea[item.areaCode] ??= []);
+      for (const k of item.kinds ?? []) {
+        const def = k.code ? JMA_CODES[k.code] : undefined;
+        if (!def || !inForce(k.status, def.level)) continue;
         if (alerts.some((x) => x.kind === def.kind && x.level === def.level)) continue;
-        alerts.push({ ...def, source: 'jma', since: file.reportDatetime, sourceUrl: jmaPageUrl(a.code) });
+        alerts.push({ ...def, source: 'jma', since: report.reportDatetime, sourceUrl: jmaPageUrl(item.areaCode) });
       }
-      if (alerts.length) out[a.code] = sortAlerts(alerts);
     }
   }
+  const out: Record<string, ResortAlert[]> = {};
+  for (const [code, alerts] of Object.entries(byArea)) if (alerts.length) out[code] = sortAlerts(alerts);
   return out;
+}
+
+/** The newest report time in a warning file, or null when it has none. */
+export function newestJmaReport(file: JmaWarningFile): string | null {
+  const times = file.map((r) => r.reportDatetime).filter((t) => !Number.isNaN(Date.parse(t)));
+  return times.length ? times.reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a)) : null;
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
+function isWarningReport(v: unknown): v is JmaWarningReport {
+  if (!isObj(v) || typeof v.reportDatetime !== 'string' || !isObj(v.warning)) return false;
+  const items = v.warning.class20Items;
+  if (items === undefined) return true;
+  return Array.isArray(items) && items.every((i) => isObj(i) && typeof i.areaCode === 'string' && (i.kinds === undefined || Array.isArray(i.kinds)));
+}
+
 function isWarningFile(v: unknown): v is JmaWarningFile {
-  return (
-    isObj(v) && typeof v.reportDatetime === 'string' && Array.isArray(v.areaTypes) &&
-    v.areaTypes.every((t) => isObj(t) && Array.isArray(t.areas) && t.areas.every((a) => isObj(a) && typeof a.code === 'string'))
-  );
+  return Array.isArray(v) && v.length > 0 && v.every(isWarningReport);
 }
 
 function isAreaFile(v: unknown): v is JmaAreaFile {
@@ -154,7 +194,7 @@ function isAreaFile(v: unknown): v is JmaAreaFile {
 export async function fetchJmaAlerts(
   resorts: Placed[],
   fetchJson: (url: string) => Promise<unknown>,
-): Promise<{ alerts: AlertsById; unmatched: string[]; failedOffices: string[] }> {
+): Promise<{ alerts: AlertsById; unmatched: string[]; failedOffices: string[]; officeCount: number; newestReport: string | null }> {
   const area = await fetchJson(JMA_AREA_URL);
   if (!isAreaFile(area)) throw new Error('JMA sent an unexpected area list');
   const unmatched: string[] = [];
@@ -168,12 +208,15 @@ export async function fetchJmaAlerts(
   const offices = [...new Set(placed.map((p) => p.office))].sort();
   const failedOffices: string[] = [];
   const byArea: Record<string, ResortAlert[]> = {};
+  let newestReport: string | null = null;
   await Promise.all(
     offices.map(async (office) => {
       try {
         const file = await fetchJson(jmaWarningUrl(office));
         if (!isWarningFile(file)) throw new Error('unexpected file');
         Object.assign(byArea, jmaAreaAlerts(file));
+        const newest = newestJmaReport(file);
+        if (newest && (!newestReport || Date.parse(newest) > Date.parse(newestReport))) newestReport = newest;
       } catch {
         failedOffices.push(office);
       }
@@ -184,16 +227,35 @@ export async function fetchJmaAlerts(
     const a = byArea[p.code];
     if (a?.length) alerts[p.id] = a;
   }
-  return { alerts, unmatched, failedOffices: failedOffices.sort() };
+  return { alerts, unmatched, failedOffices: failedOffices.sort(), officeCount: offices.length, newestReport };
 }
 
 // ---------------------------------------------------------------------------
 // public/data/alerts.json
 
 export const ALERTS_PATH = './data/alerts.json';
-/** The job runs every 3 hours; an older file is out of date and not shown. */
+/** The weather job aims to run every 3 hours; an older file is out of date and not shown. */
 export const ALERTS_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 const CLOCK_SKEW_MS = 10 * 60 * 1000;
+
+/**
+ * JMA reports somewhere in Japan many times a day. When even the newest report
+ * of all offices is this old, the source has stopped updating (as the old
+ * warning files did when JMA changed its system) and the job should say so.
+ */
+export const JMA_STALE_MS = 2 * 24 * 60 * 60 * 1000;
+
+/** Why the JMA warnings can't be trusted this run, or null when they can. */
+export function jmaProblem(
+  { failedOffices, officeCount, newestReport }: { failedOffices: readonly string[]; officeCount: number; newestReport: string | null },
+  now: Date,
+): string | null {
+  if (officeCount > 0 && failedOffices.length === officeCount) return `no JMA office file could be read (${officeCount} offices)`;
+  if (newestReport === null) return officeCount > 0 ? 'no JMA report in any office file' : null;
+  const age = now.getTime() - Date.parse(newestReport);
+  if (age > JMA_STALE_MS) return `the newest JMA warning report is from ${newestReport}: the source looks stale`;
+  return null;
+}
 
 /** public/data/alerts.json as the weather job writes it: one resort per line, sorted by id. */
 export function alertsJson(fetchedAt: string, alerts: AlertsById): string {

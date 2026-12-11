@@ -27,7 +27,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run weather
+      - id: weather
+        run: npm run weather
       - name: Commit and push if changed
         run: |
           git config user.name 'github-actions[bot]'
@@ -42,4 +43,13 @@ jobs:
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             sleep 5
           done
+          exit 1
+      # The weather is saved even when JMA's warnings could not be read; the run
+      # still fails, so a broken or stale warning source gets noticed.
+      - name: Fail if the JMA warnings could not be read
+        if: steps.weather.outputs.alerts_problem != ''
+        env:
+          PROBLEM: ${{ steps.weather.outputs.alerts_problem }}
+        run: |
+          echo "::error title=JMA weather warnings::$PROBLEM"
           exit 1

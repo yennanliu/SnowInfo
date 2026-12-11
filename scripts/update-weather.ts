@@ -7,13 +7,13 @@
  *   at each resort's municipality (src/data/alerts.ts)
  * Run by .github/workflows/update-weather.yml every 3 hours; `npm run weather` locally.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { rowToResort, validateRows } from '../src/data/resortList';
 import { historyRows, mergeHistory, snapshotJson } from '../src/data/snapshot';
 import { todayInJapan } from '../src/data/status';
 import { LEVELS_PATH, levelPoints, parseLevelsFile, type ResortLevels } from '../src/data/levels';
-import { alertsJson, fetchJmaAlerts } from '../src/data/alerts';
+import { alertsJson, fetchJmaAlerts, jmaProblem } from '../src/data/alerts';
 import { fetchConditions, fetchLevelConditions } from '../src/data/weather';
 import type { StatusOverride } from '../src/types';
 import { errorDetail, fetchWithRetry } from './fetchRetry';
@@ -57,6 +57,9 @@ const fetchedAt = now.toISOString();
 writeFileSync(path('public/data/conditions.json'), snapshotJson(fetchedAt, conditions));
 
 // Weather warnings: a JMA failure keeps the old file, which the site stops showing after 6 hours.
+// A JMA problem never stops the weather from being saved, but it is reported to the
+// workflow (alerts_problem), which fails the run after committing, so it gets noticed.
+let alertsProblem: string | null;
 try {
   const jma = await fetchJmaAlerts(resorts, async (url) => {
     const res = await fetchWithRetry(url, { tries: 2, timeoutMs: 20_000, backoffMs: 3_000 });
@@ -65,10 +68,17 @@ try {
   });
   if (jma.unmatched.length) console.warn(`No JMA area for: ${jma.unmatched.join(', ')} (add them to JMA_AREA_PICKS)`);
   if (jma.failedOffices.length) console.warn(`No JMA warnings from offices: ${jma.failedOffices.join(', ')}`);
-  writeFileSync(path('public/data/alerts.json'), alertsJson(fetchedAt, jma.alerts));
-  console.log(`Weather warnings at ${Object.keys(jma.alerts).length} resorts`);
+  alertsProblem = jmaProblem(jma, now);
+  if (!alertsProblem) {
+    writeFileSync(path('public/data/alerts.json'), alertsJson(fetchedAt, jma.alerts));
+    console.log(`Weather warnings at ${Object.keys(jma.alerts).length} resorts (newest JMA report ${jma.newestReport ?? 'none'})`);
+  }
 } catch (e) {
-  console.warn(`No JMA weather warnings this time: ${errorDetail(e)}`);
+  alertsProblem = `JMA failed: ${errorDetail(e)}`;
+}
+if (alertsProblem) {
+  console.warn(`No JMA weather warnings this time: ${alertsProblem}`);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `alerts_problem=${alertsProblem.replace(/\n/g, ' ')}\n`);
 }
 
 const month = todayInJapan(now).slice(0, 7);

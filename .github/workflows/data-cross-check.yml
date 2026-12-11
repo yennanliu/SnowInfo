@@ -6,23 +6,27 @@ name: Data cross-check
 #   lifts and two terrain models (Open-Meteo and GSI)
 # - lift tickets: saved prices vs the official ticket pages today; an LLM
 #   reads a page when the numbers alone don't match
-# Runs right after the data it checks is updated, so it validates what was just
-# saved: when an "Update weather data" run succeeds, the first one each morning
-# (09:00-11:59 JST) is checked (weather and resort data), and on Wednesday the
-# lift tickets too, which costs LLM calls. Resort and ticket data change only
-# through pull requests, where CI runs the offline resort check. Also by hand.
+# When: "Update weather data" starts this (only=auto) after it saves new weather,
+# so the check sees what was just saved. "auto" runs what is due
+# (scripts/syncPlan.ts): resort and weather once a Japan day, lift tickets (which
+# cost LLM calls) once a week from Wednesday. Two daily schedules catch the days
+# the weather job doesn't get to run. Resort and ticket data change only through
+# pull requests, where CI runs the offline resort check. Also by hand, with the
+# checks to run.
+# What ran is recorded as the cross-check-weather and cross-check-tickets
+# artifacts, which is how "auto" knows what is due.
 # The report goes to the run summary and an artifact; error-level findings are
 # filed as one issue, updated in place.
 # The LLM part needs a GEMINI_API_KEY or OPENAI_API_KEY repository secret;
 # without one, ticket differences are listed unread.
 on:
-  workflow_run:
-    workflows: [Update weather data]
-    types: [completed]
+  schedule:
+    - cron: '23 6 * * *' # 15:23 JST
+    - cron: '23 13 * * *' # 22:23 JST
   workflow_dispatch:
     inputs:
       only:
-        description: 'Checks to run: any of resort,tickets,weather'
+        description: 'Checks to run: any of resort,tickets,weather, or auto (what is due)'
         default: 'resort,tickets,weather'
       llm_max:
         description: Ticket pages the LLM may read
@@ -31,41 +35,43 @@ on:
 permissions:
   contents: read
   issues: write
+  actions: read
 
 concurrency:
   group: data-cross-check
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  # Decides whether this weather run is the one to check, and which checks to run.
+  # Decides which checks to run.
   plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
     outputs:
       only: ${{ steps.plan.outputs.only }}
     steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts/syncPlan.ts
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
       - id: plan
         env:
-          EVENT: ${{ github.event_name }}
-          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-          STARTED: ${{ github.event.workflow_run.run_started_at }}
-          ONLY: ${{ inputs.only }}
+          GH_TOKEN: ${{ github.token }}
+          ONLY: ${{ inputs.only || 'auto' }}
         run: |
-          if [ "$EVENT" = workflow_dispatch ]; then
-            only="${ONLY:-resort,tickets,weather}"
-          elif [ "$CONCLUSION" != success ]; then
-            only=''
-          else
-            hour=$(TZ=Asia/Tokyo date -d "$STARTED" +%-H)
-            weekday=$(TZ=Asia/Tokyo date -d "$STARTED" +%u)
-            only=''
-            if [ "$hour" -ge 9 ] && [ "$hour" -lt 12 ]; then
-              only='resort,weather'
-              [ "$weekday" = 3 ] && only='resort,tickets,weather'
-            fi
+          if [ "$ONLY" != auto ]; then
+            echo "only=$ONLY" >> "$GITHUB_OUTPUT"
+            echo "Checks to run: $ONLY"
+            exit 0
           fi
-          echo "only=$only" >> "$GITHUB_OUTPUT"
-          echo "Checks to run: ${only:-none}"
+          # The newest unexpired run of a check on main, from its marker artifact.
+          last() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$1&per_page=30" \
+              --jq '[.artifacts[] | select((.expired | not) and .workflow_run.head_branch == "main") | .created_at] | max // ""'
+          }
+          node scripts/syncPlan.ts cross-check "$(last cross-check-weather)" "$(last cross-check-tickets)" >> "$GITHUB_OUTPUT"
 
   check:
     needs: plan
@@ -98,6 +104,19 @@ jobs:
         with:
           name: cross-check
           path: cross-check.*
+      # Markers for "auto" (see the top): which checks this run completed.
+      - if: github.ref == 'refs/heads/main' && contains(needs.plan.outputs.only, 'weather')
+        uses: actions/upload-artifact@v4
+        with:
+          name: cross-check-weather
+          path: cross-check.json
+          retention-days: 30
+      - if: github.ref == 'refs/heads/main' && contains(needs.plan.outputs.only, 'tickets')
+        uses: actions/upload-artifact@v4
+        with:
+          name: cross-check-tickets
+          path: cross-check.json
+          retention-days: 30
       - name: File or update the issue
         if: steps.check.outputs.errors == 'true' && github.ref == 'refs/heads/main'
         env:

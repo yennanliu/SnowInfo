@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-17T16:06:33.274Z",
+  "fetchedAt": "2026-12-17T20:50:28.028Z",
   "source": "jma",
   "alerts": {
-    "okushiri-sakuragaoka": [{"kind":"storm","level":"warning","source":"jma","since":"2026-12-17T22:10:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0136700&lang=ja"}]
+    "okushiri-sakuragaoka": [{"kind":"storm","level":"warning","source":"jma","since":"2026-12-18T04:22:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0136700&lang=ja"}]
   }
 }

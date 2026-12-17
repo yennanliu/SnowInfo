@@ -1,5 +1,7 @@
 {
-  "fetchedAt": "2026-12-17T08:55:51.206Z",
+  "fetchedAt": "2026-12-17T16:06:33.274Z",
   "source": "jma",
-  "alerts": {}
+  "alerts": {
+    "okushiri-sakuragaoka": [{"kind":"storm","level":"warning","source":"jma","since":"2026-12-17T22:10:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0136700&lang=ja"}]
+  }
 }

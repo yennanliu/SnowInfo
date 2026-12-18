@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T06:37:14.538Z",
+  "fetchedAt": "2026-12-18T13:54:51.741Z",
   "source": "jma",
   "alerts": {
     "boyodai": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-18T14:33:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148200&lang=ja"}],

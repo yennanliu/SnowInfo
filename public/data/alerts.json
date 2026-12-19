@@ -1,14 +1,14 @@
 {
-  "fetchedAt": "2026-12-19T02:14:06.302Z",
+  "fetchedAt": "2026-12-19T07:58:19.842Z",
   "source": "jma",
   "alerts": {
-    "boyodai": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-18T14:33:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148200&lang=ja"}],
-    "haboro-chomin-skijo-byu": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-18T14:33:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148401&lang=ja"}],
+    "boyodai": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-19T15:25:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148200&lang=ja"}],
+    "haboro-chomin-skijo-byu": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-19T15:25:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148401&lang=ja"}],
     "kamiyuchi": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-18T13:27:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0121400&lang=ja"}],
-    "kowa": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-18T14:33:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148600&lang=ja"}],
-    "mashike-choei-syokanbetsudake": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-18T14:33:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148100&lang=ja"}],
-    "shosanbetsu-mura": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-18T14:33:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148500&lang=ja"}],
-    "teshio-chomin": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-18T14:33:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148700&lang=ja"}],
+    "kowa": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-19T15:25:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148600&lang=ja"}],
+    "mashike-choei-syokanbetsudake": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-19T15:25:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148100&lang=ja"}],
+    "shosanbetsu-mura": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-19T15:25:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148500&lang=ja"}],
+    "teshio-chomin": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-19T15:25:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148700&lang=ja"}],
     "wakkanai-komadori": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-18T13:27:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0121400&lang=ja"}]
   }
 }

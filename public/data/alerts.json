@@ -1,5 +1,13 @@
 {
-  "fetchedAt": "2026-12-20T00:59:38.950Z",
+  "fetchedAt": "2026-12-20T06:22:12.780Z",
   "source": "jma",
-  "alerts": {}
+  "alerts": {
+    "blanche-takayama": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T15:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2035000&lang=ja"}],
+    "karuizawa-prince": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T15:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2032100&lang=ja"}],
+    "saku-ski-garden-parada": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T15:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2021700&lang=ja"}],
+    "shirakaba-2in1": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T15:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2032400&lang=ja"}],
+    "shirakaba-kogen-kokusai": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T15:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2032400&lang=ja"}],
+    "sugadaira-kogen": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T15:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2020300&lang=ja"}],
+    "yunomaru": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T15:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2021900&lang=ja"}]
+  }
 }

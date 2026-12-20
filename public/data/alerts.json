@@ -1,24 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T13:21:07.436Z",
+  "fetchedAt": "2026-12-20T18:24:28.587Z",
   "source": "jma",
-  "alerts": {
-    "blanche-takayama": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2035000&lang=ja"}],
-    "edelweiss": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T16:07:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0920603&lang=ja"}],
-    "fujimi-panorama": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2036200&lang=ja"}],
-    "jiigatake": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2021200&lang=ja"}],
-    "karuizawa-prince": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2032100&lang=ja"}],
-    "kashimayari": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2021200&lang=ja"}],
-    "kiso-fukushima": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2043200&lang=ja"}],
-    "kurumayama-kogen-skypark": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2021400&lang=ja"}],
-    "nikko-yumoto-onsen": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T16:07:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0920602&lang=ja"}],
-    "ontake": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2042900&lang=ja"}],
-    "pilatus-tateshina": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2021400&lang=ja"}],
-    "saku-ski-garden-parada": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2021700&lang=ja"}],
-    "shirakaba-2in1": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2032400&lang=ja"}],
-    "shirakaba-kogen-kokusai": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2032400&lang=ja"}],
-    "shirakabako-royal-hill": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2021400&lang=ja"}],
-    "sugadaira-kogen": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2020300&lang=ja"}],
-    "yabuhara-kogen": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2042500&lang=ja"}],
-    "yunomaru": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-20T20:28:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2021900&lang=ja"}]
-  }
+  "alerts": {}
 }

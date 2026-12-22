@@ -36,7 +36,48 @@
 - 每個 3D 雪場有幾條人工挑選的「推薦路線」（每座 3 到 4 條）。
 - 他們 146 座雪場中有 25 座有 3D 頁。
 
-我們看不出他們用哪一套地圖函式庫（頁面要在真的瀏覽器裡執行才看得到）。這不影響：我們已在用的 MapLibre 就能做到這些。
+### 3D 頁是怎麼做的
+
+以下是 2026 年 12 月 22 日從頁面公開的 HTML、JavaScript 檔案與它載入的資料檔看出來的。對方的檔名與版本隨時可能改變。
+
+**框架。** Next.js（App Router，`/_next/static/…`，路由 `app/[locale]/resorts/[slug]/3d`）搭配 React、Tailwind CSS 的 class 名稱，並用 zod 檢查 API 回應。
+
+**3D 引擎：three.js r160，不是地圖函式庫。** 頁面沒有用 MapLibre、Mapbox、Cesium 或 deck.gl。按下「載入 3D 地形」後，先檢查瀏覽器支援 WebGL2，再按需載入兩個程式區塊：
+
+| 區塊 | 大小（原始／gzip） | 內容 |
+|---|---|---|
+| three.js | 508 kB／126 kB | 函式庫本身；畫布標記為 `data-engine="three.js r160"` |
+| 他們的檢視器 | 132 kB／53 kB | 自己寫的程式，匯出 `createViewer`、`buildGraph`、`planRoute`、`runs`、`forest`、`cable`、`flightPath`、`smoothLine`、`centerline`、`grade`、`sampler` 等 |
+
+也就是說，3D 場景和路線規劃（`buildGraph` → `planRoute`）都是在 three.js 上自己寫的，背後沒有現成的「3D 滑雪地圖」函式庫。
+
+**資料：每座雪場一包預先做好的「3D 資料包」**，放在獨立網域，依日期分版本（例如 `https://3d.snowcompass.app/hakuba-iwatake/2026-12-21.2/`）。`manifest.json`（格式 `resort-3d-v1`）列出：
+
+- `terrain.heightmap`：`near.bin`，513 × 513 的高度格網（`uint16-dm`，單位公寸），涵蓋雪場周圍半徑約 4 公里。另有範圍較大的 `far.bin` 與 `far.webp` 背景（半徑 32 公里），畫出遠方山脈。
+- 地面影像：桌機用 `near.webp`、手機用 `overview.webp`，加上 `snow.webp` 雪地紋理，以及更細的圖磚層級（`mid`、`hd`、`trace`）。
+- 圖層：`buildings.json`、`landmarks.json`、`vegetation.json`、`pois.json`。樹木依植被資料，以大量重複的積雪樹木圖像畫出。
+- `cameraPresets`（命名視角，例如從山頂看白馬三山）與 `home` 預設視角。
+- `sizes`：每座雪場手機版約 7.4 MB、桌機版約 7.8 MB。
+- 資料來源：國土地理院（高度與航空照片）、OpenStreetMap（ODbL）、環境省生物多樣性中心（植被，政府標準利用規約 2.0）、Wikidata（CC0）。
+
+**雪道與纜車**來自他們的 API `/api/resorts/<slug>/piste-map?locale=…`：OpenStreetMap 雪道（`name`、`names`、`difficulty`、`pisteType`）、纜車（`liftType`、`occupancy`、`durationSeconds`、`bubble`）與雪場範圍的 GeoJSON，附 OSM 標示。這和我們的 `public/data/pistes/<id>.json` 是同一類資料。
+
+**手機。** 檢視器在手機、記憶體 4 GB 以下或 4 核以下的裝置上降低畫質，像素比上限 1.6，並用霧遮住遠處邊緣。
+
+**推薦路線**各有一張靜態圖（`/resorts/3d/routes/hakuba-iwatake/<route>.webp`），應是從 3D 場景截出來的。
+
+### 我們能用同樣的工具嗎？
+
+| 方案 | 需要做什麼 | 適不適合我們 |
+|---|---|---|
+| **A. MapLibre 3D 地形（現有）** | 沿用 `ResortMap` 的 3D 開關，雪道與纜車貼在地形上，用 `runs-highlight` 畫路線 | **先做這個。** 不需新套件，284 座雪場一次就有，地形圖磚按需串流，底圖、資料來源標示與測試都已完成。看起來是傾斜的地圖，不像遊戲場景：沒有樹、沒有天空，雪道線條看起來是平的 |
+| **B. three.js 加自己寫的檢視器（他們的做法）** | 加入 `three`（gzip 後約 126 kB，只在 3D 頁載入），寫一個檢視器，再加一個建置步驟替每座雪場做資料包：從國土地理院圖磚取高度與地面影像，從我們的 pistes 檔取雪道與纜車，可選樹木與建築 | **做得到，但工程很大。** 這就是他們網站的樣子，也適合靜態網站（資料包是放在 GitHub Pages 的靜態檔案）。但所有東西都要自己寫：鏡頭操作、標籤、點選、手機畫質分級和資料包產生器。每座雪場約 7 MB，所以只適合少數精選雪場；GitHub Pages 整個網站也有 1 GB 上限 |
+| **C. MapLibre 加 three.js 自訂圖層** | 透過 MapLibre 的 custom layer API，在地圖裡加入 three.js 物件（纜車支柱、3D 標籤、樹木） | **若 A 看起來太平，之後再做。** 圖磚、地形與來源標示仍由 MapLibre 負責，只加需要的部分；兩邊的鏡頭要小心對齊 |
+| D. Cesium、deck.gl、Mapbox GL | 換一套引擎 | **不用。** Cesium 有好幾 MB，為地球儀設計；deck.gl 多了我們用不到的 React 式圖層；Mapbox GL 需要付費 token。這些能做的 MapLibre 都已經能做 |
+
+引擎不是難的地方。大家想要的路線規劃，是單純的路網程式（3.2 節），在 A、B、C 上都一樣。Snow Compass 的 `buildGraph` 與 `planRoute`，和我們提議的 `src/data/route.ts` 是同一個概念。
+
+建議：先在現有的 MapLibre 3D 地圖（A）上做路網與規劃器。等規劃器可用、也知道哪些雪場值得多花功夫後，再決定要不要做 three.js 場景（B 或 C）。我們不使用他們的程式碼或資料；他們用的來源（國土地理院、OSM、環境省植被圖、Wikidata）我們也能在相同的標示條件下使用。
 
 ## 二、我們已經有的
 

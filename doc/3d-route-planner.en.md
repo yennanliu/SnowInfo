@@ -36,7 +36,48 @@ The server sends an empty shell; everything is drawn in the browser. What the sh
 - Each 3D resort has a few hand-picked "recommended routes" (3 or 4 each).
 - 25 of their 146 resorts have a 3D page.
 
-We could not see which map library they use (the page needs a real browser to run). It does not matter: MapLibre, which we already use, does all of this.
+### How the 3D page is built
+
+Read from the page's public HTML, its JavaScript files and the data files they load, on 22 December 2026. Their file names and versions can change at any time.
+
+**Framework.** Next.js (App Router, `/_next/static/…`, route `app/[locale]/resorts/[slug]/3d`) with React, Tailwind CSS class names and zod to check API answers.
+
+**3D engine: three.js r160, not a map library.** The page does not use MapLibre, Mapbox, Cesium or deck.gl. When you press "load 3D terrain" it checks for WebGL2, then loads two chunks on demand:
+
+| Chunk | Size (raw / gzipped) | What it is |
+|---|---|---|
+| three.js | 508 kB / 126 kB | The library itself; the canvas is tagged `data-engine="three.js r160"` |
+| Their viewer | 132 kB / 53 kB | Their own code. Exports `createViewer`, `buildGraph`, `planRoute`, `runs`, `forest`, `cable`, `flightPath`, `smoothLine`, `centerline`, `grade`, `sampler`… |
+
+So both the 3D scene and the route planner (`buildGraph` → `planRoute`) are hand-written on top of three.js. There is no ready-made "3D ski map" library behind it.
+
+**Data: a prebuilt "3D pack" per resort**, on its own host, versioned by date (for example `https://3d.snowcompass.app/hakuba-iwatake/2026-12-21.2/`). `manifest.json` (contract `resort-3d-v1`) lists:
+
+- `terrain.heightmap`: `near.bin`, a 513 × 513 grid of heights (`uint16-dm`, decimetres) covering a radius of about 4 km around the resort. A wider `far.bin` + `far.webp` backdrop (32 km radius) gives the distant mountains.
+- Ground pictures: `near.webp` for desktop, `overview.webp` for phones, a `snow.webp` grain, and extra tile levels (`mid`, `hd`, `trace`).
+- Layers: `buildings.json`, `landmarks.json`, `vegetation.json`, `pois.json`. Trees are drawn as instanced sprites with snow on them, from vegetation data.
+- `cameraPresets` (named views, such as the three Hakuba peaks seen from the top) and a `home` view.
+- `sizes`: about 7.4 MB per resort on phones and 7.8 MB on desktop.
+- Credits: GSI (elevation and aerial photos), OpenStreetMap (ODbL), Japan's Ministry of the Environment Biodiversity Center (vegetation, Government Standard Terms 2.0) and Wikidata (CC0).
+
+**Runs and lifts** come from their API, `/api/resorts/<slug>/piste-map?locale=…`: GeoJSON of OpenStreetMap runs (`name`, `names`, `difficulty`, `pisteType`), lifts (`liftType`, `occupancy`, `durationSeconds`, `bubble`) and the ski area outline, with the OSM credit. This is the same kind of data as our `public/data/pistes/<id>.json`.
+
+**Phones.** The viewer lowers quality on phones and on devices with 4 GB of memory or 4 cores or fewer, caps the pixel ratio at 1.6, and adds fog to hide the far edge.
+
+**Recommended routes** have their own still pictures (`/resorts/3d/routes/hakuba-iwatake/<route>.webp`), presumably rendered from the 3D scene.
+
+### Could we use the same tools?
+
+| Option | What it takes | Fit for us |
+|---|---|---|
+| **A. MapLibre 3D terrain (what we have)** | Our `ResortMap` 3D toggle, runs and lifts draped on terrain, route drawn with `runs-highlight` | **Do this first.** No new library, works for all 284 resorts at once, terrain tiles stream as needed, base maps, credits and tests already done. Looks like a tilted map, not a game scene: no trees, no sky, flat-looking run lines |
+| **B. three.js with our own viewer (their way)** | Add `three` (~126 kB gzipped, loaded only on the 3D page), write a viewer, and a build step that makes a pack per resort: heightmap and ground picture from GSI tiles, runs and lifts from our pistes files, optional trees and buildings | **Possible, but a big project.** It is the look on their site, and it fits a static site (packs are static files on GitHub Pages). But all the work is ours: camera controls, labels, picking, the phone quality levels and the pack builder. About 7 MB per resort, so only for a short list of featured resorts. GitHub Pages also limits a site to 1 GB |
+| **C. MapLibre + a three.js custom layer** | three.js objects (lift towers, 3D labels, trees) added inside the MapLibre map through its custom layer API | **Later, if A looks too flat.** Keeps tiles, terrain and credits from MapLibre and adds only what we need. Lining up both cameras takes care |
+| D. Cesium, deck.gl, Mapbox GL | A different engine | **No.** Cesium is several MB and built for globes; deck.gl adds React-style layers we don't need; Mapbox GL needs a paid token. MapLibre already does what they would |
+
+The engine is not the hard part. The route planner, which is the feature people want, is plain graph code (section 3.2) and works the same on A, B or C. Snow Compass's `buildGraph` and `planRoute` are the same idea as our proposed `src/data/route.ts`.
+
+Recommendation: build the graph and the planner on the MapLibre 3D map we have (A). Decide about a three.js scene (B or C) once the planner works and we know which resorts are worth the extra effort. We copy none of their code or data; the sources they use (GSI, OSM, the Ministry of the Environment's vegetation map, Wikidata) are open to us too, under the same credits.
 
 ## 2. What we already have
 

@@ -1,5 +1,23 @@
 {
-  "fetchedAt": "2026-12-25T03:09:15.598Z",
+  "fetchedAt": "2026-12-25T10:35:46.459Z",
   "source": "jma",
-  "alerts": {}
+  "alerts": {
+    "aomori-spring": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-25T18:33:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0232100&lang=ja"}],
+    "asarigawa-onsen": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-25T18:18:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0120300&lang=ja"}],
+    "consadole-niki-ski-park": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-25T18:18:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0140700&lang=ja"}],
+    "fus-snow-area": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-25T18:18:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0110000&lang=ja"}],
+    "hakkoda": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-25T18:33:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0220100&lang=ja"}],
+    "jozankei-mikasa": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-25T18:18:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0110000&lang=ja"}],
+    "kiroro-snow-world": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-25T18:18:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0140900&lang=ja"}],
+    "ninox": [{"kind":"storm","level":"warning","source":"jma","since":"2026-12-25T18:07:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=1520600&lang=ja"}],
+    "okushiri-sakuragaoka": [{"kind":"blizzard","level":"warning","source":"jma","since":"2026-12-25T16:16:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0136700&lang=ja"}],
+    "otaru-tenguyama": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-25T18:18:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0120300&lang=ja"}],
+    "sapporo-bankei": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-25T18:18:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0110000&lang=ja"}],
+    "sapporo-kokusai": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-25T18:18:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0110000&lang=ja"}],
+    "sapporo-moiwayama": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-25T18:18:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0110000&lang=ja"}],
+    "sapporo-teine": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-25T18:18:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0110000&lang=ja"}],
+    "snow-cruise-onze": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-25T18:18:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0120300&lang=ja"}],
+    "tainai": [{"kind":"storm","level":"warning","source":"jma","since":"2026-12-25T18:07:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=1522700&lang=ja"}],
+    "takino-snow-world": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-25T18:18:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0110000&lang=ja"}]
+  }
 }

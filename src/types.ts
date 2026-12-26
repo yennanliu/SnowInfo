@@ -47,6 +47,10 @@ export interface Resort {
   trailMap?: { imageUrl?: string; pdfUrl?: string; officialPage: string };
   /** Level fit and features, worked out at build time from the course lists; absent without course data. */
   profile?: ResortProfile;
+  /** The resort has a ski graph, so its trail map page has the route planner. Set at build time; Hokkaido only. */
+  hasRoutes?: true;
+  /** How many recommended routes it has, when it has any. */
+  recommendedRoutes?: number;
 }
 
 /** Weather-model conditions at the resort's coordinates (Open-Meteo). */

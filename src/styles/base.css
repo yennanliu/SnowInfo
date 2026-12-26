@@ -1223,6 +1223,33 @@ html.has-pseudo-full, html.has-pseudo-full body { overflow: hidden; }
 .trail-lifts summary { cursor: pointer; font-weight: 600; }
 .trail-lifts ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
 .trail-lifts li { display: flex; flex-direction: column; font-size: 0.9rem; }
+/* Route planner: badge on cards, chip in the filters, strip above the list. */
+.chip--routes { --st: #7c3aed; }
+.card__routes {
+  position: relative; z-index: 1; /* above the name link that covers the card */
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 2px 10px; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 600; text-decoration: none; color: #6d28d9; background: color-mix(in srgb, #7c3aed 12%, transparent);
+}
+.card__routes:hover { background: color-mix(in srgb, #7c3aed 22%, transparent); }
+.card__routes-n { font-weight: 400; }
+.route-strip { margin: 12px 0; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.route-strip__head h2 { margin: 0; font-size: 1.05rem; }
+.route-strip__head p { margin: 2px 0 10px; font-size: 0.88rem; }
+.route-strip__list { list-style: none; margin: 0 0 6px; padding: 0 0 4px; display: flex; gap: 10px; overflow-x: auto; }
+.route-strip__list li { flex: 0 0 auto; }
+.route-strip__item {
+  display: flex; flex-direction: column; gap: 2px; width: 190px; height: 100%; padding: 10px 12px; border-radius: 12px; text-decoration: none; color: inherit;
+  border: 1px solid var(--border); border-top: 4px solid #7c3aed; background: var(--bg);
+}
+.route-strip__item:hover { background: color-mix(in srgb, #7c3aed 8%, var(--bg)); }
+.route-strip__name { font-weight: 600; }
+.route-strip__place { font-size: 0.8rem; color: var(--muted); }
+.route-strip__n { margin-top: auto; padding-top: 6px; font-size: 0.82rem; color: #6d28d9; font-weight: 600; }
+:root[data-theme='dark'] .card__routes, :root[data-theme='dark'] .route-strip__n { color: #c4b5fd; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .card__routes, :root:not([data-theme='light']) .route-strip__n { color: #c4b5fd; }
+}
+
 /* Route planner: a tab of the trail map panel. */
 .trail-tabs { align-self: flex-start; }
 .route-planner { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; }

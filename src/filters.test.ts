@@ -130,7 +130,7 @@ describe('sortViews', () => {
 
 describe('query string sync', () => {
   it('round-trips filters through a query string', () => {
-    const f = { q: 'niseko', regions: ['hokkaido' as const], prefectures: ['Hokkaido'], towns: ['Asahikawa City', 'Otaru City'], statuses: ['open' as const, 'no_snow' as const], fresh: true, alerts: true, levels: ['firstTimer' as const, 'carving' as const], features: ['night' as const], sort: 'snow' as const, view: 'map' as const };
+    const f = { q: 'niseko', regions: ['hokkaido' as const], prefectures: ['Hokkaido'], towns: ['Asahikawa City', 'Otaru City'], statuses: ['open' as const, 'no_snow' as const], fresh: true, alerts: true, routes: true, levels: ['firstTimer' as const, 'carving' as const], features: ['night' as const], sort: 'snow' as const, view: 'map' as const };
     expect(queryToFilters(filtersToQuery(f))).toEqual(f);
   });
 
@@ -155,6 +155,20 @@ describe('fresh snow filter', () => {
 });
 
 const blizzard = { kind: 'blizzard' as const, level: 'warning' as const, source: 'jma' as const, since: '', sourceUrl: 'https://www.jma.go.jp/' };
+
+describe('route planner filter', () => {
+  it('keeps resorts with a route planner, and is in the URL and the tokens', () => {
+    const views = [view('a'), view('b'), view('c')];
+    views[1] = { ...views[1]!, resort: { ...views[1]!.resort, hasRoutes: true } };
+    expect(filterViews(views, { ...DEFAULT_FILTERS, routes: true }).map((v) => v.resort.id)).toEqual(['b']);
+    expect(filtersToQuery({ ...DEFAULT_FILTERS, routes: true })).toBe('routes=1');
+    expect(queryToFilters('routes=1').routes).toBe(true);
+    expect(queryToFilters('').routes).toBe(false);
+    const [token] = activeTokens({ ...DEFAULT_FILTERS, routes: true }, 'zh-TW', []);
+    expect(token!.label).toBe('路線規劃');
+    expect(token!.remove({ ...DEFAULT_FILTERS, routes: true }).routes).toBe(false);
+  });
+});
 
 describe('alerts filter', () => {
   it('keeps only resorts with a warning or closure', () => {

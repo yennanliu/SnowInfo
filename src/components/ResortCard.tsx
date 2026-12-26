@@ -1,7 +1,7 @@
 import type { ResortView } from '../filters';
 import { seasonSummary } from '../format';
 import { displayName, placeName, t, type Lang } from '../i18n';
-import { resortHref } from '../router';
+import { resortHref, trailMapHref } from '../router';
 import { AlertStrip, alertTone } from './AlertBanner';
 import { CompareButton } from './CompareButton';
 import { SnowDepthMeter } from './SnowDepthMeter';
@@ -32,6 +32,13 @@ export function ResortCard({ view, lang, level = 2 }: { view: ResortView; lang: 
       )}
       {conditions && <SnowDepthMeter depthCm={conditions.snowDepthCm} lang={lang} compact />}
       <p class="card__season">{seasonSummary(resort, lang)}</p>
+      {resort.hasRoutes && (
+        <a class="card__routes" href={trailMapHref(resort.id)} title={t(lang, 'filters.routesHint')}>
+          {t(lang, 'card.routes')}
+          {resort.recommendedRoutes ? ' ' : null}
+          {resort.recommendedRoutes ? <span class="card__routes-n">{t(lang, 'card.routesN', { n: resort.recommendedRoutes })}</span> : null}
+        </a>
+      )}
       <CompareButton id={resort.id} name={name.primary} lang={lang} />
     </article>
   );

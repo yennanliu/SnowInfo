@@ -123,4 +123,12 @@ describe('FilterBar', () => {
     setup();
     expect(screen.queryByRole('group', { name: 'Active filters' })).toBeNull();
   });
+
+  it('toggles the route planner filter', () => {
+    const onChange = setup();
+    const chip = screen.getByRole('button', { name: /^Route planner/ });
+    expect(chip.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(chip);
+    expect(onChange).toHaveBeenCalledWith({ ...DEFAULT_FILTERS, routes: true });
+  });
 });

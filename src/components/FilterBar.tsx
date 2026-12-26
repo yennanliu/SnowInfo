@@ -163,6 +163,16 @@ export function FilterBar({ filters, onChange, lang, prefectures, towns, counts,
           <span aria-hidden="true">❄</span>
           {t(lang, 'filters.fresh')}
         </button>
+        <button
+          type="button"
+          class="chip chip--routes"
+          aria-pressed={filters.routes}
+          title={t(lang, 'filters.routesHint')}
+          aria-label={`${t(lang, 'filters.routes')} (${t(lang, 'filters.routesHint')})`}
+          onClick={() => set({ routes: !filters.routes })}
+        >
+          {t(lang, 'filters.routes')}
+        </button>
       </div>
 
       {profileCounts && <ProfileFilters filters={filters} onChange={onChange} counts={profileCounts} lang={lang} />}

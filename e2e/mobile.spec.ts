@@ -136,8 +136,8 @@ test.describe('trail map page on a phone', () => {
     void apis;
     await page.goto('./#/resort/furano/map');
     await page.getByRole('button', { name: 'Routes' }).click();
-    await page.getByLabel('Start').selectOption({ index: 1 });
-    const end = page.getByLabel('End');
+    await page.getByLabel('Start', { exact: true }).selectOption({ index: 1 });
+    const end = page.getByLabel('End', { exact: true });
     await end.selectOption({ index: (await end.locator('option').count()) - 1 });
     await expect(page.getByRole('list', { name: 'Route steps' }).getByRole('listitem').first()).toBeVisible();
     await noSidewaysScroll(page);

@@ -332,8 +332,8 @@ test.describe('resort detail', () => {
     await expect(page.getByText('Choose a start and an end')).toBeVisible();
     // 3D terrain comes on with the planner.
     await expect(page.locator('.map-switch__3d')).toHaveAttribute('aria-pressed', 'true');
-    const start = page.getByLabel('Start');
-    const end = page.getByLabel('End');
+    const start = page.getByLabel('Start', { exact: true });
+    const end = page.getByLabel('End', { exact: true });
     // The lowest station to the highest: the list is sorted by height.
     await start.selectOption({ index: 1 });
     await end.selectOption({ index: (await end.locator('option').count()) - 1 });
@@ -346,6 +346,13 @@ test.describe('resort detail', () => {
     await page.getByRole('button', { name: 'Beginner runs only' }).click();
     await expect(steps.first()).toBeVisible();
     await expect(page.locator('.trail-page .maplibregl-canvas')).toBeVisible();
+    // A recommended route replaces the planned one, and is drawn the same way.
+    const picks = page.getByRole('region', { name: 'Recommended routes' }).getByRole('button');
+    await expect(picks.first()).toContainText(/\d+ min · Lifts: \d+/);
+    await picks.first().click();
+    await expect(picks.first()).toHaveAttribute('aria-pressed', 'true');
+    await expect(steps.first()).toBeVisible();
+    await expect(page.locator('.route-stop').first()).toBeVisible();
     await page.getByRole('button', { name: 'Runs and lifts' }).click();
     await expect(page.getByRole('searchbox', { name: 'Find a run' })).toBeVisible();
     await expect(page.locator('.route-stop')).toHaveCount(0);

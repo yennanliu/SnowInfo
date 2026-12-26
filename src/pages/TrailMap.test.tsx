@@ -230,6 +230,25 @@ describe('TrailMap route planner', () => {
     expect(steps()).toEqual(['Ski Kitakabe (HZ-4)']);
   });
 
+  it('offers the recommended routes that work here, and shows one when it is picked', async () => {
+    const picks = [
+      { id: 'lap', title: { en: 'A beginner lap', zhTW: '初學者一圈' }, avoid: 'beginner' as const, points: [[43, 141.2], [43.01, 141.2], [43, 141.2]] as [number, number][] },
+      { id: 'lost', title: { en: 'Nowhere', zhTW: '不存在' }, avoid: 'none' as const, points: [[44, 141.2], [43, 141.2]] as [number, number][] },
+    ];
+    render(<TrailMap view={view} lang="en" loaders={{ ...withGraph(), recommended: vi.fn(async () => picks) }} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Routes' }));
+    const list = within(screen.getByRole('region', { name: 'Recommended routes' }));
+    expect(list.getAllByRole('button').map((b) => b.textContent)).toEqual(['A beginner lap14 min · Lifts: 1']);
+    fireEvent.click(list.getByRole('button', { name: /A beginner lap/ }));
+    expect(steps()).toEqual(['Take Pair 1', 'Ski an unnamed run']);
+    expect(screen.getByTestId('map').dataset.route).toBe('lift,run');
+    // Choosing your own ends goes back to the planner.
+    choose('Start', /top/);
+    choose('End', /bottom/);
+    expect(list.getByRole('button', { name: /A beginner lap/ }).getAttribute('aria-pressed')).toBe('false');
+    expect(steps()).toEqual(['Ski Kitakabe (HZ-4)']);
+  });
+
   it('writes the steps in Traditional Chinese and goes back to the run list', async () => {
     await openRoutes('zh-TW');
     choose('起點', /山麓站/);

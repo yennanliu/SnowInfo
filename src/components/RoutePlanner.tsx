@@ -1,6 +1,6 @@
 import { formatLength } from '../data/details';
 import type { Difficulty } from '../data/pistes';
-import type { Avoid, Plan, RouteStep, Station } from '../data/route';
+import type { Avoid, Plan, Route, RouteStep, Station } from '../data/route';
 import type { SkiGraph } from '../data/skiGraph';
 import { runLevel } from '../data/trailMap';
 import { t, type Lang, type MessageKey } from '../i18n';
@@ -18,6 +18,10 @@ interface Props {
   picking: RouteEnd | null;
   /** The route for the chosen ends; null until both are chosen. */
   plan: Plan | null;
+  /** Picked routes for this resort that work on its graph, and the one being shown. */
+  recommended?: { id: string; title: string; route: Route }[];
+  shownRecommended?: string | null;
+  onRecommended?: (id: string | null) => void;
   /** A run's name in the reader's language, when the official course list has it. */
   localName: (name: string) => string;
   onEnd: (end: RouteEnd, node: number | null) => void;
@@ -59,7 +63,10 @@ export function stepMeta(lang: Lang, s: RouteStep): string {
 }
 
 /** Start, end and options of the route planner, and the route as a list of steps. */
-export function RoutePlanner({ graph, stations, lang, from, to, avoid, picking, plan, localName, onEnd, onAvoid, onPicking }: Props) {
+export function RoutePlanner({
+  graph, stations, lang, from, to, avoid, picking, plan, localName, onEnd, onAvoid, onPicking,
+  recommended = [], shownRecommended = null, onRecommended,
+}: Props) {
   const stationLabel = (s: Station) =>
     t(lang, 'route.station', {
       name: s.name ?? liftType(s.liftType, lang),
@@ -95,6 +102,22 @@ export function RoutePlanner({ graph, stations, lang, from, to, avoid, picking, 
 
   return (
     <div class="route-planner">
+      {recommended.length > 0 && (
+        <section class="route-rec" aria-labelledby="route-rec-title">
+          <h2 id="route-rec-title" class="trail-panel__title">{t(lang, 'route.recommended')}</h2>
+          <ul>
+            {recommended.map((r) => (
+              <li key={r.id}>
+                <button type="button" class="route-rec__item" aria-pressed={shownRecommended === r.id} onClick={() => onRecommended?.(shownRecommended === r.id ? null : r.id)}>
+                  <span class="route-rec__title">{r.title}</span>
+                  <span class="route-rec__meta">{t(lang, 'route.recMeta', { time: minutesText(lang, r.route.minutes), n: r.route.lifts })}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <h2 class="trail-panel__title">{t(lang, 'route.own')}</h2>
+        </section>
+      )}
       {endField('from', from)}
       {endField('to', to)}
       {picking && <p class="route-planner__picking" role="status">{t(lang, 'route.picking')}</p>}

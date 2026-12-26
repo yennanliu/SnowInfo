@@ -95,6 +95,27 @@ Source data from SnowJapan is used for the list, names and coordinates only; det
 
 `difficulty` is OSM's `piste:difficulty` (`novice`, `easy`, `intermediate`, `advanced`, `expert`, `freeride`, or `unknown`). Resorts with nothing mapped get no file, and their page falls back to the OpenSnowMap overlay. Re-run it once a season, or for a few resorts: `npm run pistes -- kamui-ski-links furano`. Neighbouring resorts that share a mountain, such as the Niseko areas, can include each other's runs.
 
+## Ski ways for the route planner (data/ski-ways/)
+
+`npm run ski-ways` saves the runs, connection pistes and lifts of each **Hokkaido** resort from [OpenStreetMap](https://www.openstreetmap.org/copyright) (© OpenStreetMap contributors, ODbL), within 3 km of the resort's location, to `data/ski-ways/<id>.json`. It is the same source as `public/data/pistes/`, with what a route planner needs on top. These files are build-only: the site never loads them, and the map still draws `public/data/pistes/`.
+
+```json
+{ "ways": [{ "id": 22650058, "kind": "lift", "name": "…", "liftType": "gondola", "nodes": [242920379, 242920378], "line": [[lat, lon], …], "durationMin": 8 }] }
+```
+
+| Field | Meaning |
+| --- | --- |
+| `id` | OSM way id |
+| `kind` | `run` (`piste:type=downhill`), `connection` (`piste:type=connection`) or `lift` |
+| `difficulty` | Runs and connections: OSM's `piste:difficulty`, or `unknown` |
+| `liftType` | Lifts: the OSM `aerialway` value |
+| `nodes` | The OSM node id of each point of `line`. Two ways that share a node id are joined |
+| `twoWay` | Tagged as usable both ways (`piste:oneway=no`, `oneway=no`, `aerialway:access=both`) |
+| `durationMin` | Lifts: ride time from `aerialway:duration` |
+| `area` | A run drawn as a closed outline instead of a line |
+
+Only Hokkaido is fetched: the other regions have no route planner. Re-run it once a season, or for a few resorts: `npm run ski-ways -- furano kiroro-snow-world`. `scripts/skiWays.data.test.ts` checks the files in CI. Design and plan: [pull request #64](https://github.com/yennanliu/SnowInfo/pull/64).
+
 ## Resort details (public/data/details/)
 
 Live cameras, courses, getting there, buses, lift ticket prices and contact details, read from each resort's official site, one file per resort at `public/data/details/<id>.json`:

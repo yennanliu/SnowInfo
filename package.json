@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "validate-data": "tsx scripts/validate-data.ts",
     "pistes": "tsx scripts/fetch-pistes.ts",
+    "ski-ways": "tsx scripts/fetch-ski-ways.ts",
     "weather": "tsx scripts/update-weather.ts",
     "e2e": "playwright test",
     "og-image": "tsx scripts/og/render.ts",

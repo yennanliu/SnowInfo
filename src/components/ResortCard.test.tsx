@@ -50,4 +50,14 @@ describe('ResortCard', () => {
     const { container } = render(<ResortCard view={view} lang="en" />);
     expect(container.querySelector('.alert-strip')).toBeNull();
   });
+
+  it('links to the route planner where the resort has one, with its number of routes', () => {
+    render(<ResortCard view={view} lang="en" />);
+    expect(screen.queryByRole('link', { name: /Route planner/ })).toBeNull();
+    render(<ResortCard view={{ ...view, resort: { ...sampleResort, hasRoutes: true, recommendedRoutes: 3 } }} lang="en" />);
+    const badge = screen.getByRole('link', { name: 'Route planner 3 routes' });
+    expect(badge.getAttribute('href')).toBe('#/resort/furano/map');
+    render(<ResortCard view={{ ...view, resort: { ...sampleResort, id: 'x', hasRoutes: true } }} lang="zh-TW" />);
+    expect(screen.getByRole('link', { name: '路線規劃' }).getAttribute('href')).toBe('#/resort/x/map');
+  });
 });

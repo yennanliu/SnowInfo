@@ -45,7 +45,7 @@ const details: ResortDetails = {
 };
 const view: ResortView = {
   resort: makeResort({
-    id: 'teine', name: { ja: 'サッポロテイネ', en: 'Sapporo Teine', zhTW: '札幌手稻' },
+    id: 'teine', name: { ja: 'サッポロテイネ', en: 'Sapporo Teine', zhTW: '札幌手稻' }, hasRoutes: true,
     trailMap: { pdfUrl: 'https://sapporo-teine.com/map.pdf', officialPage: 'https://sapporo-teine.com/snow/course' },
   }),
   status: { status: 'open', source: 'estimated' },
@@ -159,12 +159,14 @@ describe('TrailMap route planner', () => {
   };
   const steps = () => within(screen.getByRole('list', { name: /Route steps|路線步驟/ })).getAllByRole('listitem').map((li) => li.querySelector('.route-step__title')?.textContent);
 
-  it('has no Routes tab without a ski graph, and asks for none outside Hokkaido', async () => {
+  it('has no Routes tab without a ski graph, and asks for none where the resort is not flagged', async () => {
     render(<TrailMap view={view} lang="en" loaders={withGraph(null)} />);
     await screen.findByRole('searchbox', { name: 'Find a run' });
     expect(screen.queryByRole('button', { name: 'Routes' })).toBeNull();
     const honshu = withGraph();
-    render(<TrailMap view={{ ...view, resort: { ...view.resort, id: 'zao', region: 'tohoku' } }} lang="en" loaders={honshu} />);
+    const { hasRoutes: _flag, ...unflagged } = view.resort;
+    void _flag;
+    render(<TrailMap view={{ ...view, resort: { ...unflagged, id: 'zao' } }} lang="en" loaders={honshu} />);
     await waitFor(() => expect(honshu.pistes).toHaveBeenCalled());
     expect(honshu.graph).not.toHaveBeenCalled();
   });

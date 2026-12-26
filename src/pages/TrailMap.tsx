@@ -51,8 +51,8 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
   const id = view?.resort.id;
   const [pistes, setPistes] = useState<Loaded<PisteData | null>>({ status: 'loading' });
   const [details, setDetails] = useState<ResortDetails | null>(null);
-  // The route planner: only Hokkaido resorts have a ski graph.
-  const hasGraph = view?.resort.region === 'hokkaido';
+  // The route planner: only resorts flagged at build time have a ski graph to load.
+  const hasGraph = view?.resort.hasRoutes === true;
   const [graph, setGraph] = useState<SkiGraph | null>(null);
   const [picks, setPicks] = useState<RecommendedRoute[]>([]);
   useEffect(() => {

@@ -359,6 +359,21 @@ test.describe('resort detail', () => {
     expect(consoleErrors).toEqual([]);
   });
 
+  test('finds resorts with a route planner from the list: strip, filter and badge', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resorts');
+    const strip = page.getByRole('region', { name: 'Plan a route on the 3D map' });
+    await expect(strip.getByRole('link').first()).toContainText('recommended routes');
+    await strip.getByRole('button', { name: /^All \d+ resorts with a route planner$/ }).click();
+    await expect(page).toHaveURL(/routes=1/);
+    await expect(strip).toHaveCount(0);
+    await expect(page.locator('.list-bar__count')).toHaveText('28 resorts');
+    const badge = page.locator('.card').first().getByRole('link', { name: /Route planner/ });
+    await badge.click();
+    await expect(page).toHaveURL(/#\/resort\/[^/]+\/map$/);
+    await expect(page.getByRole('button', { name: 'Routes' })).toBeVisible();
+  });
+
   test('has no Routes tab where there is no ski graph', async ({ page, apis }) => {
     void apis;
     await page.goto('./#/resort/sapporo-teine/map');

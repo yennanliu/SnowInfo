@@ -4,16 +4,16 @@
  * from: a parent that passes a new array with the same contents must not
  * recreate the map, rebuild its style or zoom it again. */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { Map as MapLibreMap, Marker, Popup } from 'maplibre-gl';
+import type { GeoJSONSource, Map as MapLibreMap, Marker, Popup } from 'maplibre-gl';
 // MapLibre loads its worker from next to its own module, which bundling breaks; ship it as an asset instead.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import { pisteBounds, type Lift, type PisteData, type Run } from '../data/pistes';
+import { pisteBounds, type LatLon, type Lift, type PisteData, type Run } from '../data/pistes';
 import type { Lang } from '../i18n';
 import { SNOW_STATUSES } from '../types';
 import { useDarkTheme } from '../useDarkTheme';
 import { chooseBasemaps, googleCopyright, GOOGLE_KEY, type Basemap } from './basemaps';
 import { flagHtml, type MarkerData } from './mapMarkers';
-import { buildStyle, highlightFilter, pisteGeoJSON, type BaseKind } from './mapStyle';
+import { buildStyle, highlightFilter, pisteGeoJSON, routeGeoJSON, type BaseKind, type RouteLine } from './mapStyle';
 
 type MapLibre = typeof import('maplibre-gl');
 
@@ -44,6 +44,14 @@ interface Props {
   layerNames?: { standard: string; photo: string; terrain: string };
   /** Label for a 3D terrain toggle; without it there is none. */
   threeD?: string;
+  /** Turn 3D terrain on (when this becomes true); the reader can still switch it off. */
+  tilt?: boolean;
+  /** A planned route to draw over the runs and zoom to. */
+  route?: RouteLine[];
+  /** Numbered points along the route, e.g. where you change from a lift to a run. */
+  stops?: { at: LatLon; label: string; title: string }[];
+  /** Called with the point clicked on the map. The map shows a crosshair while it is set. */
+  onPick?: (p: LatLon) => void;
   /** On touch screens, let one finger scroll the page until the map is tapped. */
   tapToMove?: string;
   /** Fixed view. */
@@ -102,6 +110,7 @@ const flagSize = (zoom: number) => (zoom < 7 ? 'small' : zoom < 9 ? 'medium' : '
 export function ResortMap({
   markers, pistes = false, pisteData = null, runLabel, liftLabel, pisteNames = false, runName, labelKey = '', layerNames, threeD, tapToMove,
   highlight, center, zoom = 5, bounds, fitToMarkers = false, viewKey = '', label, legend, lang, class: className,
+  tilt = false, route, stops, onPick,
 }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState<{ ml: MapLibre; map: MapLibreMap } | null>(null);
@@ -113,6 +122,11 @@ export function ResortMap({
   const [credit, setCredit] = useState('');
   const dark = useDarkTheme();
   const boundsKey = bounds ? bounds.flat().join(',') : '';
+  useEffect(() => {
+    if (tilt) setTilted(true);
+  }, [tilt]);
+  const pick = useRef(onPick);
+  pick.current = onPick;
 
   // Size classes (map--trail, map--full…) go on with classList: MapLibre adds its own classes to this
   // element, and a `class` attribute that changes on re-render would wipe them (as full screen did).
@@ -175,6 +189,7 @@ export function ResortMap({
           if (text) hover.setLngLat(e.lngLat).setText(text).addTo(created);
         });
       }
+      created.on('click', (e) => pick.current?.([e.lngLat.lat, e.lngLat.lng]));
       setLocked(lock);
       setReady({ ml, map: created });
     });
@@ -291,6 +306,42 @@ export function ResortMap({
     map.fitBounds(lngLatBounds(b), { padding: 60, maxZoom: 16, duration: 700 });
   }, [ready, pisteData, styleTick, highlightKey]);
 
+  // The planned route: draw it and zoom to it. Set again after each style load, which empties the source.
+  const routeKey = (route ?? []).map((s) => `${s.kind}:${s.line.length}:${s.line[0]?.join(',')}:${s.line[s.line.length - 1]?.join(',')}`).join('|');
+  useEffect(() => {
+    if (!ready || styleTick === 0) return;
+    const { map } = ready;
+    try {
+      void (map.getSource('route') as GeoJSONSource | undefined)?.setData(routeGeoJSON(route ?? []));
+    } catch {
+      // The style is being replaced; its 'style.load' runs this again.
+    }
+  }, [ready, styleTick, routeKey]);
+  useEffect(() => {
+    const points = (route ?? []).flatMap((s) => s.line);
+    if (!ready || !points.length) return;
+    const lats = points.map((p) => p[0]);
+    const lons = points.map((p) => p[1]);
+    const b: Bounds = [[Math.min(...lats), Math.min(...lons)], [Math.max(...lats), Math.max(...lons)]];
+    const camera = ready.map.cameraForBounds(lngLatBounds(b), { padding: 70, maxZoom: 16 });
+    if (!camera) return;
+    // A tilted view widens what is near the camera, so the flat fit would cut the route's ends: stand back a little.
+    // The pitch is the one the map is heading for, as 3D may still be easing in when the route arrives.
+    ready.map.easeTo({ ...camera, zoom: (camera.zoom ?? 14) - (tilted ? 0.7 : 0), pitch: tilted ? 62 : 0, duration: 700 });
+  }, [ready, routeKey]);
+
+  // Numbered stops along the route.
+  const stopsKey = (stops ?? []).map((s) => `${s.label}:${s.at.join(',')}:${s.title}`).join('|');
+  useEffect(() => {
+    if (!ready) return;
+    const added = (stops ?? []).map((s) => {
+      const node = el('div', 'route-stop', s.label);
+      node.title = s.title;
+      return new ready.ml.Marker({ element: node }).setLngLat([s.at[1], s.at[0]]).addTo(ready.map);
+    });
+    return () => added.forEach((m) => m.remove());
+  }, [ready, stopsKey]);
+
   // Zoom to the drawn runs when they arrive.
   useEffect(() => {
     if (!ready || !pisteData) return;
@@ -345,7 +396,7 @@ export function ResortMap({
 
   const kinds: BaseKind[] = ['standard', 'photo', 'terrain'];
   return (
-    <div class="map-wrap">
+    <div class={onPick ? 'map-wrap map-wrap--picking' : 'map-wrap'}>
       <div ref={box} class="map" role="region" aria-label={label} />
       {(layerNames || threeD) && (
         <div class="map-switch">

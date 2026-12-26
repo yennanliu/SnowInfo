@@ -132,6 +132,17 @@ test.describe('trail map page on a phone', () => {
     await noSidewaysScroll(page);
   });
 
+  test('fits the route planner and its steps on the screen', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resort/furano/map');
+    await page.getByRole('button', { name: 'Routes' }).click();
+    await page.getByLabel('Start').selectOption({ index: 1 });
+    const end = page.getByLabel('End');
+    await end.selectOption({ index: (await end.locator('option').count()) - 1 });
+    await expect(page.getByRole('list', { name: 'Route steps' }).getByRole('listitem').first()).toBeVisible();
+    await noSidewaysScroll(page);
+  });
+
   test('names every difficulty in full', async ({ page, apis }) => {
     void apis;
     await page.goto('./#/resort/sapporo-teine/map');

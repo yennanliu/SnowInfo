@@ -1,6 +1,6 @@
 import type { StyleSpecification } from 'maplibre-gl';
 import { FREE_TILES } from './basemaps';
-import { buildStyle, GLYPHS, highlightFilter, labelField, localize, pisteGeoJSON, VECTOR_STYLES } from './mapStyle';
+import { buildStyle, GLYPHS, highlightFilter, labelField, localize, pisteGeoJSON, VECTOR_STYLES, routeGeoJSON } from './mapStyle';
 
 const vector: StyleSpecification = {
   version: 8,
@@ -67,8 +67,16 @@ describe('buildStyle', () => {
     expect(fetchStyle).toHaveBeenCalledWith(VECTOR_STYLES.dark);
     const ids = style.layers.map((l) => l.id);
     expect(ids.slice(0, 2)).toEqual(['background', 'water']);
-    expect(ids.slice(-5)).toEqual(['runs-highlight', 'runs-casing', 'runs', 'runs-freeride', 'lifts']);
+    expect(ids.slice(-9, -4)).toEqual(['runs-highlight', 'runs-casing', 'runs', 'runs-freeride', 'lifts']);
     expect(style.sources.pistes).toEqual({ type: 'geojson', data: empty });
+  });
+
+  it('has an empty route source and its layers above the runs and lifts', async () => {
+    const style = await buildStyle({ kind: 'standard', maps: free, dark: false, lang: 'en', pistes: empty, snowMap: false }, fetchStyle);
+    expect(style.layers.map((l) => l.id).slice(-4)).toEqual(['route-casing', 'route-ski', 'route-ride', 'route-walk']);
+    expect(style.sources.route).toEqual({ type: 'geojson', data: empty });
+    const named = await buildStyle({ kind: 'standard', maps: free, dark: false, lang: 'en', pistes: empty, snowMap: false, pisteNames: true }, fetchStyle);
+    expect(named.layers.map((l) => l.id).slice(-6, -2)).toEqual(['route-casing', 'route-ski', 'route-ride', 'route-walk']);
   });
 
   it('writes run and lift names on top when asked, without other label changes', async () => {
@@ -123,6 +131,17 @@ describe('buildStyle fallback', () => {
     );
     expect(style.sources.base).toMatchObject({ type: 'raster', tiles: [FREE_TILES.standard.url] });
     expect(style.layers.map((l) => l.id)).not.toContain('hillshade');
+  });
+});
+
+describe('routeGeoJSON', () => {
+  it('turns the steps of a route into lon/lat lines with their kind', () => {
+    const data = routeGeoJSON([{ kind: 'lift', line: [[43, 142], [43.01, 142.02]] }, { kind: 'run', line: [[43.01, 142.02], [43, 142.01]] }]);
+    expect(data.features.map((f) => [f.properties.kind, f.geometry.coordinates])).toEqual([
+      ['lift', [[142, 43], [142.02, 43.01]]],
+      ['run', [[142.02, 43.01], [142.01, 43]]],
+    ]);
+    expect(routeGeoJSON([])).toEqual({ type: 'FeatureCollection', features: [] });
   });
 });
 

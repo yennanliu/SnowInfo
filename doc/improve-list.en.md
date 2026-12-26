@@ -75,6 +75,8 @@ Figures are as of 2026-12-08, from `node .agents/skills/snowinfo-trip-planner/sc
     - Still missing: multi-day and season passes as structured data, and package prices on resort pages and in the compare view.
 17. **Where to stay, on the site.** The AI skill already suggests hotels on the bus route (#28); the site has nothing yet. No live prices, but for each resort list the usual lodging areas, how to reach the slopes and links to official hotels.
 
+Planned separately: **a route planner on the 3D map, for Hokkaido resorts** (pick a start and an end; it lines up the lifts and runs). See the [design notes](3d-route-planner.en.md) and the [plan](3d-route-planner-plan.en.md).
+
 ## 4. AI skill
 
 18. **MCP server.** Wrap `find`, `resort` and `audit` as MCP tools so the Claude app and other places that cannot run scripts can query precisely, without reading JSON by hand.

@@ -5,7 +5,7 @@ A static, frontend-only website for Japan's ski resorts: season dates, snow stat
 - Design: [doc/design-doc.en.md](doc/design-doc.en.md) · [繁體中文](doc/design-doc.zh-tw.md)
 - Plan: [doc/plan.en.md](doc/plan.en.md) · [繁體中文](doc/plan.zh-tw.md)
 - What to build next, with priorities: [doc/improve-list.en.md](doc/improve-list.en.md) · [繁體中文](doc/improve-list.zh-tw.md) (the older [roadmap](doc/roadmap.en.md) is archived)
-- Design notes for a 3D resort view and route planner (not built yet): [doc/3d-route-planner.en.md](doc/3d-route-planner.en.md) · [繁體中文](doc/3d-route-planner.zh-tw.md)
+- Design notes for a 3D resort view and route planner, Hokkaido only (not built yet): [doc/3d-route-planner.en.md](doc/3d-route-planner.en.md) · [繁體中文](doc/3d-route-planner.zh-tw.md); the order of work: [doc/3d-route-planner-plan.en.md](doc/3d-route-planner-plan.en.md) · [繁體中文](doc/3d-route-planner-plan.zh-tw.md)
 - Resort data: [data/resort-list.csv](data/resort-list.csv) ([how to maintain it](data/README.md))
 - Ask an AI assistant (Claude, Codex, Gemini) to plan a ski trip from this data: [doc/llm-skills.en.md](doc/llm-skills.en.md) · [繁體中文](doc/llm-skills.zh-tw.md) · on the site: [AI planner](https://yennj12.js.org/SnowInfo/#/ai) and [trip plans](https://yennj12.js.org/SnowInfo/#/plans) made with it (`public/plans/`, listed in `public/data/plans.json`)
 

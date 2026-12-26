@@ -4,7 +4,8 @@ import { Overview } from '../components/Overview';
 import { JAPAN_BOUNDS, markersFor, statusLegend } from '../components/mapMarkers';
 import { ResortCard } from '../components/ResortCard';
 import { ResortMap } from '../components/ResortMap';
-import { filterViews, LIST_MODES, profileCounts, sortViews, statusCounts, townOptions, type Filters, type ResortView } from '../filters';
+import { RouteStrip } from '../components/RouteStrip';
+import { DEFAULT_FILTERS, filtersToQuery, filterViews, LIST_MODES, profileCounts, sortViews, statusCounts, townOptions, type Filters, type ResortView } from '../filters';
 import { displayName, t, type Lang } from '../i18n';
 import { resortHref } from '../router';
 import { suggestResorts } from '../search';
@@ -68,6 +69,7 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
   if (state.status === 'loading') return <p class="muted">{t(lang, 'list.loading')}</p>;
   if (state.status === 'error') return <p role="alert" class="error">{state.message}</p>;
 
+  const plainList = filtersToQuery({ ...filters, sort: DEFAULT_FILTERS.sort, view: DEFAULT_FILTERS.view }) === '';
   const left = shown.length - limit;
   const countText = shown.length === 1 ? t(lang, 'list.countOne') : t(lang, 'list.count', { n: shown.length });
   const listBar = (
@@ -150,6 +152,8 @@ export function ResortList({ state, weather, filters, onFiltersChange, lang }: P
         suggestions={suggestions}
         profileCounts={levelCounts}
       />
+      {/* Only on the plain list: with a filter set, the reader is looking for something else. */}
+      {plainList && <RouteStrip views={views} lang={lang} onShowAll={() => onFiltersChange({ ...filters, routes: true })} />}
       {(alertCount > 0 || filters.alerts) && (
         <div role="status" class="banner banner--alert">
           <span aria-hidden="true">⚠ </span>

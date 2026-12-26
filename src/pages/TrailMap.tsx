@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { ResortMap } from '../components/ResortMap';
+import { RoutePlanner, stepTitle, type RouteEnd } from '../components/RoutePlanner';
 import { formatLength, loadDetails, type Course, type ResortDetails } from '../data/details';
-import { LEGEND, loadPistes, type Lift, type PisteData, type Run } from '../data/pistes';
+import { LEGEND, loadPistes, type LatLon, type Lift, type PisteData, type Run } from '../data/pistes';
+import { loadRecommended, resolveRecommended, type RecommendedRoute } from '../data/recommended';
+import { liftStations, nearestNode, planWithFallback, type Avoid } from '../data/route';
+import { loadGraph, type SkiGraph } from '../data/skiGraph';
 import { filterRuns, runLevel as runLevelOf, RUN_LEVELS, trailLifts, trailRuns, trailStats, type RunLevel, type TrailRun } from '../data/trailMap';
 import type { ResortView } from '../filters';
 import { displayName, placeName, t, type Lang } from '../i18n';
@@ -15,12 +19,22 @@ interface Props {
   loaders?: {
     pistes: (id: string) => Promise<PisteData | null>;
     details: (id: string) => Promise<ResortDetails | null>;
+    graph?: (id: string) => Promise<SkiGraph | null>;
+    recommended?: (id: string) => Promise<RecommendedRoute[]>;
   };
 }
 
 type Loaded<T> = { status: 'loading' } | { status: 'ready'; value: T };
 
-const DEFAULT_LOADERS = { pistes: (id: string) => loadPistes(id), details: (id: string) => loadDetails(id) };
+const DEFAULT_LOADERS = {
+  pistes: (id: string) => loadPistes(id),
+  details: (id: string) => loadDetails(id),
+  graph: (id: string) => loadGraph(id),
+  recommended: (id: string) => loadRecommended().then((all) => all[id] ?? []),
+};
+
+/** A tap on the map picks the nearest point of the ski graph within this distance. */
+const PICK_REACH_M = 250;
 
 /** A course name in the reader's language, else as mapped. */
 const courseName = (run: TrailRun, lang: Lang): string =>
@@ -37,10 +51,18 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
   const id = view?.resort.id;
   const [pistes, setPistes] = useState<Loaded<PisteData | null>>({ status: 'loading' });
   const [details, setDetails] = useState<ResortDetails | null>(null);
+  // The route planner: only resorts flagged at build time have a ski graph to load.
+  const hasGraph = view?.resort.hasRoutes === true;
+  const [graph, setGraph] = useState<SkiGraph | null>(null);
+  const [picks, setPicks] = useState<RecommendedRoute[]>([]);
   useEffect(() => {
     let current = true;
     setPistes({ status: 'loading' });
     setDetails(null);
+    setGraph(null);
+    setPicks([]);
+    if (id && hasGraph && loaders.graph) void loaders.graph(id).catch(() => null).then((g) => current && setGraph(g));
+    if (id && hasGraph && loaders.recommended) void loaders.recommended(id).catch(() => []).then((r) => current && setPicks(r));
     if (id) {
       // A failed load shows the "no runs mapped" message instead of loading forever.
       void loaders.pistes(id).catch(() => null).then((value) => current && setPistes({ status: 'ready', value }));
@@ -48,7 +70,7 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
     }
     return () => { current = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `loaders` is only swapped in tests; reload when the resort changes.
-  }, [id]);
+  }, [id, hasGraph]);
 
   const name = view ? displayName(view.resort, lang).primary : '';
   useEffect(() => {
@@ -77,6 +99,58 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
     () => filterRuns(runs, query).filter((r) => level === 'all' || r.level === level),
     [runs, query, level],
   );
+
+  const [tab, setTab] = useState<'runs' | 'routes'>('runs');
+  const [from, setFrom] = useState<number | null>(null);
+  const [to, setTo] = useState<number | null>(null);
+  const [avoid, setAvoid] = useState<Avoid>('none');
+  const [picking, setPicking] = useState<RouteEnd | null>(null);
+  const [shownPick, setShownPick] = useState<string | null>(null);
+  useEffect(() => {
+    setShownPick(null);
+    setTab('runs');
+    setFrom(null);
+    setTo(null);
+    setPicking(null);
+  }, [id]);
+  const routes = tab === 'routes' && graph !== null;
+  const stations = useMemo(() => (graph ? liftStations(graph) : []), [graph]);
+  // Recommended routes that still work on this graph; a broken one is left out (validate-data reports it).
+  const recommended = useMemo(
+    () => (graph ? picks.flatMap((r) => {
+      const { route } = resolveRecommended(graph, r);
+      return route ? [{ id: r.id, title: lang === 'zh-TW' ? r.title.zhTW : r.title.en, route }] : [];
+    }) : []),
+    [graph, picks, lang],
+  );
+  const plan = useMemo(() => {
+    const pick = recommended.find((r) => r.id === shownPick);
+    if (pick) return { route: pick.route, relaxed: false };
+    return graph && from !== null && to !== null ? planWithFallback(graph, from, to, avoid) : null;
+  }, [graph, from, to, avoid, recommended, shownPick]);
+  // A run's official name in the reader's language, keyed by its name on the map.
+  const localName = useMemo(() => {
+    const m = new Map(runs.map((r) => [r.name, courseName(r, lang)]));
+    return (n: string) => m.get(n) ?? n;
+  }, [runs, lang]);
+  const steps = useMemo(() => (routes ? plan?.route?.steps ?? [] : []), [routes, plan]);
+  const stops = useMemo(() => {
+    if (!graph || !routes) return [];
+    const at = (node: number): LatLon => [graph.nodes[node]![0], graph.nodes[node]![1]];
+    const numbered = steps.map((s, i) => ({ at: at(s.from), label: String(i + 1), title: stepTitle(lang, s, localName) }));
+    if (numbered.length || from === null) return numbered;
+    // Only a start so far: mark it, so a tap on the map shows where it landed.
+    return [{ at: at(from), label: '•', title: t(lang, 'route.startStop') }];
+  }, [graph, routes, steps, from, lang, localName]);
+  const onPick = (p: LatLon) => {
+    if (!graph || !picking) return;
+    const node = nearestNode(graph, p, PICK_REACH_M);
+    if (node === null) return;
+    (picking === 'from' ? setFrom : setTo)(node);
+    setShownPick(null);
+    // After the start, the next tap sets the end.
+    setPicking(picking === 'from' && to === null ? 'to' : null);
+  };
 
   const wrap = useRef<HTMLDivElement>(null);
   const [nativeFull, setNativeFull] = useState(false);
@@ -163,7 +237,7 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
 
       <div class={`trail-layout${data ? '' : ' trail-layout--nodata'}`}>
         <div class={`trail-map${pseudoFull ? ' trail-map--pseudo-full' : ''}`} ref={wrap}>
-          {picked && (
+          {picked && !routes && (
             <p class="map-showing trail-map__showing" role="status">
               <span>{t(lang, 'detail.mapShowing', { name: courseName(picked, lang) })}</span>
               <button type="button" class="link-button" onClick={() => setPicked(null)}>{t(lang, 'detail.mapShowAll')}</button>
@@ -176,7 +250,11 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
             pisteNames
             runName={(_, i) => nameByIdx.get(i) ?? ''}
             labelKey={details?.checkedAt ?? ''}
-            highlight={picked?.idx ?? []}
+            highlight={routes ? [] : picked?.idx ?? []}
+            tilt={routes}
+            route={steps}
+            stops={stops}
+            {...(routes && picking ? { onPick } : {})}
             runLabel={runLabel}
             liftLabel={liftLabel}
             layerNames={{ standard: t(lang, 'map.standard'), photo: t(lang, 'map.photo'), terrain: t(lang, 'map.terrain') }}
@@ -199,6 +277,38 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
 
         {data ? (
           <aside class="trail-panel" aria-label={t(lang, 'trail.runList')}>
+            {graph && (
+              <div class="segmented trail-tabs" role="group" aria-label={t(lang, 'route.tabs')}>
+                <button type="button" aria-pressed={tab === 'runs'} onClick={() => setTab('runs')}>{t(lang, 'route.tabRuns')}</button>
+                <button type="button" aria-pressed={tab === 'routes'} onClick={() => setTab('routes')}>{t(lang, 'route.tabRoutes')}</button>
+              </div>
+            )}
+            {routes && graph ? (
+              <RoutePlanner
+                graph={graph}
+                stations={stations}
+                lang={lang}
+                from={from}
+                to={to}
+                avoid={avoid}
+                picking={picking}
+                plan={plan}
+                localName={localName}
+                recommended={recommended}
+                shownRecommended={shownPick}
+                onRecommended={setShownPick}
+                onEnd={(end, node) => {
+                  (end === 'from' ? setFrom : setTo)(node);
+                  setShownPick(null);
+                }}
+                onAvoid={(a) => {
+                  setAvoid(a);
+                  setShownPick(null);
+                }}
+                onPicking={setPicking}
+              />
+            ) : (
+            <>
             <input
               type="search"
               class="trail-panel__search"
@@ -254,6 +364,8 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
                 </ul>
               </details>
             )}
+            </>
+            )}
           </aside>
         ) : (
           pistes.status === 'ready' && <p class="trail-panel muted">{t(lang, 'trail.noData')}</p>
@@ -278,6 +390,12 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
           <a href={`https://www.opensnowmap.org/?zoom=14&lat=${resort.location.lat}&lon=${resort.location.lon}`} target="_blank" rel="noopener">OpenSnowMap</a>{' '}
           · <a href={osm} target="_blank" rel="noopener">{t(lang, 'trail.improve')}</a>
         </p>
+        {graph && (
+          <p class="muted">
+            {t(lang, 'route.heights')}{' '}
+            <a href="https://maps.gsi.go.jp/development/ichiran.html#dem" target="_blank" rel="noopener">国土地理院</a>
+          </p>
+        )}
       </section>
     </article>
   );

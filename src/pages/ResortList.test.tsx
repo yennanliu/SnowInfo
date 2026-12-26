@@ -158,4 +158,41 @@ describe('ResortList', () => {
     render(<ResortList {...props} state={{ status: 'ready', views: [view('b', 'Biei')] }} />);
     expect(screen.queryByText(/weather warning or closure/)).toBeNull();
   });
+
+describe('ResortList route planner strip', () => {
+  const withRoutes = (id: string, en: string, routes?: number): ResortView => ({
+    ...view(id, en),
+    resort: makeResort({ id, name: { ja: id, en }, hasRoutes: true, ...(routes ? { recommendedRoutes: routes } : {}) }),
+  });
+  const views = [view('a', 'Asahi'), withRoutes('k', 'Kiroro', 2), withRoutes('f', 'Furano', 3), withRoutes('m', 'Memuro')];
+
+  it('features the resorts with recommended routes, most routes first, linking to their trail maps', () => {
+    render(<ResortList {...props} state={{ status: 'ready', views }} />);
+    const strip = screen.getByRole('region', { name: 'Plan a route on the 3D map' });
+    const links = [...strip.querySelectorAll('a')];
+    expect(links.map((a) => [a.getAttribute('href'), a.querySelector('.route-strip__n')?.textContent])).toEqual([
+      ['#/resort/f/map', '3 recommended routes'],
+      ['#/resort/k/map', '2 recommended routes'],
+    ]);
+    expect(strip.textContent).toContain('3 Hokkaido resorts so far');
+  });
+
+  it('turns on the route planner filter from the strip, and hides when any filter is set', () => {
+    const onFiltersChange = vi.fn();
+    const { rerender } = render(<ResortList {...props} onFiltersChange={onFiltersChange} state={{ status: 'ready', views }} />);
+    fireEvent.click(screen.getByRole('button', { name: 'All 3 resorts with a route planner' }));
+    expect(onFiltersChange).toHaveBeenCalledWith({ ...DEFAULT_FILTERS, routes: true });
+    rerender(<ResortList {...props} filters={{ ...DEFAULT_FILTERS, routes: true }} state={{ status: 'ready', views }} />);
+    expect(screen.queryByRole('region', { name: 'Plan a route on the 3D map' })).toBeNull();
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent).sort()).toEqual(['Furano', 'Kiroro', 'Memuro']);
+    // Sorting or switching to the map is not a filter.
+    rerender(<ResortList {...props} filters={{ ...DEFAULT_FILTERS, sort: 'snow' }} state={{ status: 'ready', views }} />);
+    expect(screen.getByRole('region', { name: 'Plan a route on the 3D map' })).toBeTruthy();
+  });
+
+  it('has no strip when no resort has recommended routes', () => {
+    render(<ResortList {...props} state={{ status: 'ready', views: [view('a', 'Asahi'), withRoutes('m', 'Memuro')] }} />);
+    expect(screen.queryByRole('region', { name: 'Plan a route on the 3D map' })).toBeNull();
+  });
+});
 });

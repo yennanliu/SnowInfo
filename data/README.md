@@ -95,6 +95,68 @@ Source data from SnowJapan is used for the list, names and coordinates only; det
 
 `difficulty` is OSM's `piste:difficulty` (`novice`, `easy`, `intermediate`, `advanced`, `expert`, `freeride`, or `unknown`). Resorts with nothing mapped get no file, and their page falls back to the OpenSnowMap overlay. Re-run it once a season, or for a few resorts: `npm run pistes -- kamui-ski-links furano`. Neighbouring resorts that share a mountain, such as the Niseko areas, can include each other's runs.
 
+## Ski ways for the route planner (data/ski-ways/)
+
+`npm run ski-ways` saves the runs, connection pistes and lifts of each **Hokkaido** resort from [OpenStreetMap](https://www.openstreetmap.org/copyright) (© OpenStreetMap contributors, ODbL), within 3 km of the resort's location, to `data/ski-ways/<id>.json`. It is the same source as `public/data/pistes/`, with what a route planner needs on top. These files are build-only: the site never loads them, and the map still draws `public/data/pistes/`.
+
+```json
+{ "ways": [{ "id": 22650058, "kind": "lift", "name": "…", "liftType": "gondola", "nodes": [242920379, 242920378], "line": [[lat, lon], …], "durationMin": 8 }] }
+```
+
+| Field | Meaning |
+| --- | --- |
+| `id` | OSM way id |
+| `kind` | `run` (`piste:type=downhill`), `connection` (`piste:type=connection`) or `lift` |
+| `difficulty` | Runs and connections: OSM's `piste:difficulty`, or `unknown` |
+| `liftType` | Lifts: the OSM `aerialway` value |
+| `nodes` | The OSM node id of each point of `line`. Two ways that share a node id are joined |
+| `twoWay` | Tagged as usable both ways (`piste:oneway=no`, `oneway=no`, `aerialway:access=both`) |
+| `durationMin` | Lifts: ride time from `aerialway:duration` |
+| `area` | A run drawn as a closed outline instead of a line |
+
+Only Hokkaido is fetched: the other regions have no route planner. Re-run it once a season, or for a few resorts: `npm run ski-ways -- furano kiroro-snow-world`. `scripts/skiWays.data.test.ts` checks the files in CI. Design and plan: [pull request #64](https://github.com/yennanliu/SnowInfo/pull/64).
+
+## Ski graphs for the route planner (public/data/graph/)
+
+`npm run ski-graph` turns each Hokkaido resort's `data/ski-ways/<id>.json` into a graph the route planner can search, and saves it to `public/data/graph/<id>.json` when it is good enough. Heights come from the Geospatial Information Authority of Japan's elevation tiles ([国土地理院 標高タイル](https://maps.gsi.go.jp/development/ichiran.html#dem), `dem_png`, 10 m grid).
+
+```json
+{ "nodes": [[lat, lon, heightM], …], "edges": [{ "kind": "run", "from": 0, "to": 1, "way": 327058120, "name": "…", "difficulty": "easy", "lengthM": 640, "dropM": 120, "minutes": 2.1, "line": [[lat, lon], …] }] }
+```
+
+How it is built (`src/data/skiGraph.ts`):
+
+- Ways that share an OSM node are joined there, and runs are cut at those nodes.
+- A lift end, or a run end that joins nothing, within 50 m of another line gets a two-way `walk` edge. An end that still joins nothing looks up to 120 m, on the level only (10 m of height). Lifts are joined at their two ends only.
+- Runs go from their higher end to their lower end and lifts from lower to higher, whatever way they were drawn. Flat pistes (ends within 5 m of height), ways tagged two-way, gondolas and cable cars go both ways (`twoWay`).
+- A run drawn as an area becomes two runs, one down each side of its outline.
+- `minutes` is the lift's mapped ride time, or length ÷ a speed for the lift type or the run's difficulty.
+- Only the largest connected part is saved.
+
+A resort gets a graph when it has at least 5 runs and a lift, at least 90% of its runs and lifts are in one connected part, and at most 15% of its runs or lifts are loose ends (a lift top with no way on, a run that ends where no lift can be reached, a run no lift leads to). The script prints every resort with pass or the reason it fails; `-- --report graph.md` also writes that table. Rerun it after `npm run ski-ways`. `scripts/skiGraph.data.test.ts` checks the saved graphs in CI.
+
+## Recommended routes (public/data/routes.json)
+
+A few picked routes for the larger Hokkaido resorts that have a ski graph, shown at the top of the Routes tab on the trail map page:
+
+```json
+{ "furano": [{ "id": "top-to-base", "title": { "en": "From the highest lift down to the base", "zhTW": "從最高的纜車站一路滑到山麓" },
+               "avoid": "none", "points": [[43.32369, 142.33609], [43.33642, 142.36336]] }] }
+```
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Kebab-case, unique within the resort |
+| `title` | English and Traditional Chinese |
+| `avoid` | The runs every leg keeps to: `none`, `advanced` (nothing above intermediate) or `beginner` (novice and easy only) |
+| `points` | Two or more `[lat, lon]` points the route starts at, passes and ends at. A lap repeats its first point |
+
+Routes are saved as points, not run names (half of Hokkaido's runs have no name in OpenStreetMap) and not graph node numbers (they change when the graph is rebuilt). Each point is snapped to the nearest node of the graph, within 100 m, and the legs between points are planned with the route planner.
+
+`npm run validate-data` fails when a route's resort has no graph, a point is too far from the graph, a leg has no route on the runs it keeps to, or a `beginner` route uses a run of unknown difficulty. Run it after `npm run ski-graph`: a rebuilt graph can break a route. The page leaves out a route that no longer works.
+
+The 29 routes for 12 resorts (2026-12-26) were chosen from the graphs by three rules and then read through as step lists; none has been skied. From the lift base nearest the resort's own location: a lap on beginner runs with the longest way down; up to the highest lift station that has a way back below advanced; and from the highest lift station down to the base on any run.
+
 ## Resort details (public/data/details/)
 
 Live cameras, courses, getting there, buses, lift ticket prices and contact details, read from each resort's official site, one file per resort at `public/data/details/<id>.json`:

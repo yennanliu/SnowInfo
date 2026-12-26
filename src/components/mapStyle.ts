@@ -1,7 +1,7 @@
 import type {
   ExpressionSpecification, LayerSpecification, SourceSpecification, StyleSpecification,
 } from 'maplibre-gl';
-import { RUN_STYLE, LIFT_STYLE, type Lift, type PisteData, type Run } from '../data/pistes';
+import { RUN_STYLE, LIFT_STYLE, type LatLon, type Lift, type PisteData, type Run } from '../data/pistes';
 import type { Lang } from '../i18n';
 import type { FeatureCollection, LineString } from 'geojson';
 import type { Basemap } from './basemaps';
@@ -50,6 +50,39 @@ export function localize(style: StyleSpecification, lang: Lang): StyleSpecificat
  * the line when run names are shown.
  */
 export type PisteCollection = FeatureCollection<LineString, { kind: 'run' | 'lift'; difficulty: string; label: string; name: string; idx: number }>;
+
+/** One step of a planned route: `kind` is run, connection, lift or walk. */
+export interface RouteLine {
+  kind: string;
+  line: LatLon[];
+}
+export type RouteCollection = FeatureCollection<LineString, { kind: string }>;
+
+/** A planned route as map lines. Each step is drawn as given, so only the part of a run that is used shows. */
+export function routeGeoJSON(route: RouteLine[]): RouteCollection {
+  return {
+    type: 'FeatureCollection',
+    features: route.map((s) => ({
+      type: 'Feature',
+      properties: { kind: s.kind },
+      geometry: { type: 'LineString', coordinates: s.line.map(([lat, lon]) => [lon, lat]) },
+    })),
+  };
+}
+
+export const ROUTE_COLOR = '#7c3aed';
+
+/** The planned route, above the runs and lifts: solid where you ski, dashed where you ride, dotted where you walk. */
+function routeLayers(): LayerSpecification[] {
+  const lineLayout = { 'line-cap': 'round', 'line-join': 'round' } as const;
+  const kindIs = (...kinds: string[]): ExpressionSpecification => ['in', ['get', 'kind'], ['literal', kinds]];
+  return [
+    { id: 'route-casing', type: 'line', source: 'route', layout: lineLayout, paint: { 'line-color': '#ffffff', 'line-opacity': 0.95, 'line-width': 10 } },
+    { id: 'route-ski', type: 'line', source: 'route', filter: kindIs('run', 'connection'), layout: lineLayout, paint: { 'line-color': ROUTE_COLOR, 'line-width': 6 } },
+    { id: 'route-ride', type: 'line', source: 'route', filter: kindIs('lift'), paint: { 'line-color': ROUTE_COLOR, 'line-width': 6, 'line-dasharray': [1.6, 1] } },
+    { id: 'route-walk', type: 'line', source: 'route', filter: kindIs('walk'), paint: { 'line-color': ROUTE_COLOR, 'line-width': 5, 'line-dasharray': [0.4, 1.2] } },
+  ];
+}
 
 /** Fonts for run and lift names; OpenFreeMap serves them for any base map. */
 export const GLYPHS = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
@@ -189,7 +222,7 @@ export async function buildStyle(o: StyleOptions, fetchFn: (u: string) => Promis
   if (o.snowMap) {
     layers.push({ id: 'snowmap', type: 'raster', source: 'snowmap' });
   }
-  layers.push(...pisteLayers());
+  layers.push(...pisteLayers(), ...routeLayers());
   if (o.pisteNames) layers.push(...pisteLabelLayers(o.dark));
 
   return {
@@ -199,6 +232,8 @@ export async function buildStyle(o: StyleOptions, fetchFn: (u: string) => Promis
       ...base.sources,
       dem: DEM_SOURCE,
       pistes: { type: 'geojson', data: o.pistes },
+      // Filled by ResortMap when there is a route to show.
+      route: { type: 'geojson', data: routeGeoJSON([]) },
       ...(o.snowMap
         ? { snowmap: { type: 'raster', tiles: [MAP_TILES.pistes.url], tileSize: 256, maxzoom: MAP_TILES.pistes.maxZoom, attribution: MAP_TILES.pistes.attribution } }
         : {}),

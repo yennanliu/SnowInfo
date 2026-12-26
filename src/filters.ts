@@ -27,6 +27,8 @@ export interface Filters {
   fresh: boolean;
   /** Only resorts with a weather warning or closure. */
   alerts: boolean;
+  /** Only resorts with the route planner on their trail map page. */
+  routes: boolean;
   /** Only resorts that suit every one of these levels. */
   levels: SkillStage[];
   /** Only resorts with every one of these features. */
@@ -39,7 +41,7 @@ export const LIST_MODES = ['list', 'map'] as const;
 export type ListMode = (typeof LIST_MODES)[number];
 
 export const DEFAULT_FILTERS: Filters = {
-  q: '', regions: [], prefectures: [], towns: [], statuses: [], fresh: false, alerts: false, levels: [], features: [], sort: 'status', view: 'list',
+  q: '', regions: [], prefectures: [], towns: [], statuses: [], fresh: false, alerts: false, routes: false, levels: [], features: [], sort: 'status', view: 'list',
 };
 
 export const FRESH_SNOW_CM = 10;
@@ -54,6 +56,7 @@ export function filterViews(views: ResortView[], f: Filters): ResortView[] {
     if (f.statuses.length && !f.statuses.includes(status.status)) return false;
     if (f.fresh && (conditions?.snowfall7dCm ?? 0) < FRESH_SNOW_CM) return false;
     if (f.alerts && !alerts?.length) return false;
+    if (f.routes && !resort.hasRoutes) return false;
     if (!matchesProfile(resort.profile, f.levels, f.features)) return false;
     return true;
   });
@@ -113,6 +116,7 @@ export function activeTokens(f: Filters, lang: Lang, towns: TownOption[]): Filte
   }
   if (f.fresh) tokens.push({ key: 'fresh', label: t(lang, 'filters.fresh'), remove: (x) => ({ ...x, fresh: false }) });
   if (f.alerts) tokens.push({ key: 'alerts', label: t(lang, 'filters.alerts'), remove: (x) => ({ ...x, alerts: false }) });
+  if (f.routes) tokens.push({ key: 'routes', label: t(lang, 'filters.routes'), remove: (x) => ({ ...x, routes: false }) });
   for (const s of f.levels) {
     tokens.push({ key: `level:${s}`, label: t(lang, 'filters.goodFor', { name: t(lang, `skill.${s}`) }), remove: (x) => ({ ...x, levels: x.levels.filter((y) => y !== s) }) });
   }
@@ -175,6 +179,7 @@ export function queryToFilters(query: string): Filters {
     statuses: list(p.get('status')).filter((s): s is SnowStatus => (SNOW_STATUSES as readonly string[]).includes(s)),
     fresh: p.get('fresh') === '1',
     alerts: p.get('alerts') === '1',
+    routes: p.get('routes') === '1',
     levels: list(p.get('level')).filter((s): s is SkillStage => (SKILL_STAGES as readonly string[]).includes(s)),
     features: list(p.get('feat')).filter((s): s is Feature => (FEATURES as readonly string[]).includes(s)),
     sort: (SORTS as readonly string[]).includes(sort ?? '') ? (sort as SortKey) : DEFAULT_FILTERS.sort,
@@ -191,6 +196,7 @@ export function filtersToQuery(f: Filters): string {
   if (f.statuses.length) p.set('status', f.statuses.join(','));
   if (f.fresh) p.set('fresh', '1');
   if (f.alerts) p.set('alerts', '1');
+  if (f.routes) p.set('routes', '1');
   if (f.levels.length) p.set('level', f.levels.join(','));
   if (f.features.length) p.set('feat', f.features.join(','));
   if (f.sort !== DEFAULT_FILTERS.sort) p.set('sort', f.sort);

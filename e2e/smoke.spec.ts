@@ -325,6 +325,62 @@ test.describe('resort detail', () => {
     await expect(contact.getByRole('link', { name: 'sapporo-teine.com' })).toHaveAttribute('href', 'https://sapporo-teine.com/snow/');
   });
 
+  test('plans a route on a Hokkaido resort: lift stations in, steps and a drawn route out', async ({ page, apis, consoleErrors }) => {
+    void apis;
+    await page.goto('./#/resort/furano/map');
+    await page.getByRole('button', { name: 'Routes' }).click();
+    await expect(page.getByText('Choose a start and an end')).toBeVisible();
+    // 3D terrain comes on with the planner.
+    await expect(page.locator('.map-switch__3d')).toHaveAttribute('aria-pressed', 'true');
+    const start = page.getByLabel('Start', { exact: true });
+    const end = page.getByLabel('End', { exact: true });
+    // The lowest station to the highest: the list is sorted by height.
+    await start.selectOption({ index: 1 });
+    await end.selectOption({ index: (await end.locator('option').count()) - 1 });
+    const steps = page.getByRole('list', { name: 'Route steps' }).getByRole('listitem');
+    await expect(steps.first()).toContainText('Take ');
+    await expect(page.locator('.route-result__summary')).toContainText(/About \d+ min · .* · Lifts: \d+/);
+    await expect(page.locator('.route-stop').first()).toBeVisible();
+    // And back down on beginner runs, or a note that there is no such route.
+    await page.getByRole('button', { name: 'Swap start and end' }).click();
+    await page.getByRole('button', { name: 'Beginner runs only' }).click();
+    await expect(steps.first()).toBeVisible();
+    await expect(page.locator('.trail-page .maplibregl-canvas')).toBeVisible();
+    // A recommended route replaces the planned one, and is drawn the same way.
+    const picks = page.getByRole('region', { name: 'Recommended routes' }).getByRole('button');
+    await expect(picks.first()).toContainText(/\d+ min · Lifts: \d+/);
+    await picks.first().click();
+    await expect(picks.first()).toHaveAttribute('aria-pressed', 'true');
+    await expect(steps.first()).toBeVisible();
+    await expect(page.locator('.route-stop').first()).toBeVisible();
+    await page.getByRole('button', { name: 'Runs and lifts' }).click();
+    await expect(page.getByRole('searchbox', { name: 'Find a run' })).toBeVisible();
+    await expect(page.locator('.route-stop')).toHaveCount(0);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test('finds resorts with a route planner from the list: strip, filter and badge', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resorts');
+    const strip = page.getByRole('region', { name: 'Plan a route on the 3D map' });
+    await expect(strip.getByRole('link').first()).toContainText('recommended routes');
+    await strip.getByRole('button', { name: /^All \d+ resorts with a route planner$/ }).click();
+    await expect(page).toHaveURL(/routes=1/);
+    await expect(strip).toHaveCount(0);
+    await expect(page.locator('.list-bar__count')).toHaveText('28 resorts');
+    const badge = page.locator('.card').first().getByRole('link', { name: /Route planner/ });
+    await badge.click();
+    await expect(page).toHaveURL(/#\/resort\/[^/]+\/map$/);
+    await expect(page.getByRole('button', { name: 'Routes' })).toBeVisible();
+  });
+
+  test('has no Routes tab where there is no ski graph', async ({ page, apis }) => {
+    void apis;
+    await page.goto('./#/resort/sapporo-teine/map');
+    await expect(page.getByRole('searchbox', { name: 'Find a run' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Routes' })).toHaveCount(0);
+  });
+
   test('opens the full trail map with named runs, totals and a run list', async ({ page, apis, consoleErrors }) => {
     void apis;
     await page.goto('./#/resort/sapporo-teine');

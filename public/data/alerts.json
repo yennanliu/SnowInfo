@@ -1,11 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T16:26:38.426Z",
+  "fetchedAt": "2026-12-26T20:30:27.713Z",
   "source": "jma",
-  "alerts": {
-    "hachi-kogen": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-26T21:40:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2822200&lang=ja"}],
-    "hachikita-kogen": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-26T21:40:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2858500&lang=ja"}],
-    "hyounosen": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-26T21:40:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2822200&lang=ja"}],
-    "ojiro": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-26T21:40:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2858500&lang=ja"}],
-    "up-kannabe": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-26T21:40:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2820900&lang=ja"}]
-  }
+  "alerts": {}
 }

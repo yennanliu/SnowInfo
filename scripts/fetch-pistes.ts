@@ -10,25 +10,12 @@ import { fileURLToPath } from 'node:url';
 import { areaQuery, near, overpassError, parseOverpass } from '../src/data/pistes';
 import { rowToResort } from '../src/data/resortList';
 import { loadResortList } from './loadResortList';
+import { overpass } from './overpass';
 
-const ENDPOINT = 'https://overpass-api.de/api/interpreter';
 const RADIUS_M = 3000;
 const OUT_DIR = fileURLToPath(new URL('../public/data/pistes/', import.meta.url));
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-async function query(q: string): Promise<unknown> {
-  for (let attempt = 1; ; attempt++) {
-    const res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'SnowInfo/0.1 (https://github.com/yennanliu/SnowInfo)' },
-      body: new URLSearchParams({ data: q }),
-    });
-    if (res.ok) return res.json();
-    if (attempt >= 5 || ![429, 502, 503, 504].includes(res.status)) throw new Error(`Overpass HTTP ${res.status}`);
-    await sleep(attempt * 15_000); // busy: back off
-  }
-}
 
 const only = new Set(process.argv.slice(2));
 const resorts = loadResortList().rows.map(rowToResort).filter((r) => !only.size || only.has(r.id));
@@ -42,7 +29,7 @@ for (const r of resorts) byRegion.set(r.region, [...(byRegion.get(r.region) ?? [
 
 let saved = 0;
 for (const [region, group] of byRegion) {
-  const answer = await query(areaQuery(group.map((r) => r.location), 0.05));
+  const answer = await overpass(areaQuery(group.map((r) => r.location), 0.05));
   // A partial answer would delete runs that are still there: stop, keeping the saved files.
   const problem = overpassError(answer);
   if (problem) throw new Error(`${region}: ${problem}. Nothing saved for this region; try again later.`);

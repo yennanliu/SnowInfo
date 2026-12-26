@@ -86,12 +86,12 @@ export function planRoute(graph: SkiGraph, from: number, to: number, avoid: Avoi
     at = prev;
   }
   const steps: RouteStep[] = [];
-  let lastWay: number | undefined; // the OSM way of the hop before
   for (const { e, reversed } of hops) {
     const line = reversed ? [...e.line].reverse() : e.line;
     const last = steps[steps.length - 1];
+    // Pieces of one named run, or unnamed pieces of the same level one after another, read as one step.
     const sameWay = last && last.kind === e.kind && e.kind !== 'lift' && e.kind !== 'walk' && last.difficulty === e.difficulty &&
-      (e.name ? last.name === e.name : last.name === undefined && lastWay === e.way);
+      (e.name ? last.name === e.name : last.name === undefined);
     if (last && sameWay) {
       last.to = reversed ? e.from : e.to;
       last.lengthM += e.lengthM;
@@ -113,7 +113,6 @@ export function planRoute(graph: SkiGraph, from: number, to: number, avoid: Avoi
         line: [...line],
       });
     }
-    lastWay = e.way;
   }
   const runs = steps.filter((s) => s.kind === 'run' || s.kind === 'connection');
   const known = runs.map((s) => s.difficulty ?? 'unknown').filter((d) => d !== 'unknown');

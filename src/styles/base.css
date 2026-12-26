@@ -1232,6 +1232,15 @@ html.has-pseudo-full, html.has-pseudo-full body { overflow: hidden; }
   font: inherit; min-width: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text);
 }
 .route-end__pick { --st: var(--accent); grid-column: 2; justify-self: start; padding: 3px 10px; font-size: 0.8rem; }
+.route-rec ul { list-style: none; margin: 6px 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.route-rec__item {
+  width: 100%; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg);
+}
+.route-rec__item:hover { background: color-mix(in srgb, #7c3aed 8%, transparent); }
+.route-rec__item[aria-pressed='true'] { border-color: #7c3aed; background: color-mix(in srgb, #7c3aed 14%, transparent); }
+.route-rec__title { font-weight: 600; }
+.route-rec__meta { font-size: 0.8rem; color: var(--muted); }
 .route-planner__picking { margin: 0; padding: 6px 10px; border-radius: 8px; font-size: 0.88rem; background: color-mix(in srgb, #7c3aed 14%, transparent); }
 .route-planner__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .route-planner__avoid { display: flex; flex-wrap: wrap; gap: 6px; }

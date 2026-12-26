@@ -3,6 +3,7 @@ import { ResortMap } from '../components/ResortMap';
 import { RoutePlanner, stepTitle, type RouteEnd } from '../components/RoutePlanner';
 import { formatLength, loadDetails, type Course, type ResortDetails } from '../data/details';
 import { LEGEND, loadPistes, type LatLon, type Lift, type PisteData, type Run } from '../data/pistes';
+import { loadRecommended, resolveRecommended, type RecommendedRoute } from '../data/recommended';
 import { liftStations, nearestNode, planWithFallback, type Avoid } from '../data/route';
 import { loadGraph, type SkiGraph } from '../data/skiGraph';
 import { filterRuns, runLevel as runLevelOf, RUN_LEVELS, trailLifts, trailRuns, trailStats, type RunLevel, type TrailRun } from '../data/trailMap';
@@ -19,12 +20,18 @@ interface Props {
     pistes: (id: string) => Promise<PisteData | null>;
     details: (id: string) => Promise<ResortDetails | null>;
     graph?: (id: string) => Promise<SkiGraph | null>;
+    recommended?: (id: string) => Promise<RecommendedRoute[]>;
   };
 }
 
 type Loaded<T> = { status: 'loading' } | { status: 'ready'; value: T };
 
-const DEFAULT_LOADERS = { pistes: (id: string) => loadPistes(id), details: (id: string) => loadDetails(id), graph: (id: string) => loadGraph(id) };
+const DEFAULT_LOADERS = {
+  pistes: (id: string) => loadPistes(id),
+  details: (id: string) => loadDetails(id),
+  graph: (id: string) => loadGraph(id),
+  recommended: (id: string) => loadRecommended().then((all) => all[id] ?? []),
+};
 
 /** A tap on the map picks the nearest point of the ski graph within this distance. */
 const PICK_REACH_M = 250;
@@ -47,12 +54,15 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
   // The route planner: only Hokkaido resorts have a ski graph.
   const hasGraph = view?.resort.region === 'hokkaido';
   const [graph, setGraph] = useState<SkiGraph | null>(null);
+  const [picks, setPicks] = useState<RecommendedRoute[]>([]);
   useEffect(() => {
     let current = true;
     setPistes({ status: 'loading' });
     setDetails(null);
     setGraph(null);
+    setPicks([]);
     if (id && hasGraph && loaders.graph) void loaders.graph(id).catch(() => null).then((g) => current && setGraph(g));
+    if (id && hasGraph && loaders.recommended) void loaders.recommended(id).catch(() => []).then((r) => current && setPicks(r));
     if (id) {
       // A failed load shows the "no runs mapped" message instead of loading forever.
       void loaders.pistes(id).catch(() => null).then((value) => current && setPistes({ status: 'ready', value }));
@@ -95,7 +105,9 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
   const [to, setTo] = useState<number | null>(null);
   const [avoid, setAvoid] = useState<Avoid>('none');
   const [picking, setPicking] = useState<RouteEnd | null>(null);
+  const [shownPick, setShownPick] = useState<string | null>(null);
   useEffect(() => {
+    setShownPick(null);
     setTab('runs');
     setFrom(null);
     setTo(null);
@@ -103,10 +115,19 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
   }, [id]);
   const routes = tab === 'routes' && graph !== null;
   const stations = useMemo(() => (graph ? liftStations(graph) : []), [graph]);
-  const plan = useMemo(
-    () => (graph && from !== null && to !== null ? planWithFallback(graph, from, to, avoid) : null),
-    [graph, from, to, avoid],
+  // Recommended routes that still work on this graph; a broken one is left out (validate-data reports it).
+  const recommended = useMemo(
+    () => (graph ? picks.flatMap((r) => {
+      const { route } = resolveRecommended(graph, r);
+      return route ? [{ id: r.id, title: lang === 'zh-TW' ? r.title.zhTW : r.title.en, route }] : [];
+    }) : []),
+    [graph, picks, lang],
   );
+  const plan = useMemo(() => {
+    const pick = recommended.find((r) => r.id === shownPick);
+    if (pick) return { route: pick.route, relaxed: false };
+    return graph && from !== null && to !== null ? planWithFallback(graph, from, to, avoid) : null;
+  }, [graph, from, to, avoid, recommended, shownPick]);
   // A run's official name in the reader's language, keyed by its name on the map.
   const localName = useMemo(() => {
     const m = new Map(runs.map((r) => [r.name, courseName(r, lang)]));
@@ -126,6 +147,7 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
     const node = nearestNode(graph, p, PICK_REACH_M);
     if (node === null) return;
     (picking === 'from' ? setFrom : setTo)(node);
+    setShownPick(null);
     // After the start, the next tap sets the end.
     setPicking(picking === 'from' && to === null ? 'to' : null);
   };
@@ -272,8 +294,17 @@ export function TrailMap({ view, lang, loaders = DEFAULT_LOADERS }: Props) {
                 picking={picking}
                 plan={plan}
                 localName={localName}
-                onEnd={(end, node) => (end === 'from' ? setFrom : setTo)(node)}
-                onAvoid={setAvoid}
+                recommended={recommended}
+                shownRecommended={shownPick}
+                onRecommended={setShownPick}
+                onEnd={(end, node) => {
+                  (end === 'from' ? setFrom : setTo)(node);
+                  setShownPick(null);
+                }}
+                onAvoid={(a) => {
+                  setAvoid(a);
+                  setShownPick(null);
+                }}
                 onPicking={setPicking}
               />
             ) : (

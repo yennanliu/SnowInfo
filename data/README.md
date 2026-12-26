@@ -135,6 +135,28 @@ How it is built (`src/data/skiGraph.ts`):
 
 A resort gets a graph when it has at least 5 runs and a lift, at least 90% of its runs and lifts are in one connected part, and at most 15% of its runs or lifts are loose ends (a lift top with no way on, a run that ends where no lift can be reached, a run no lift leads to). The script prints every resort with pass or the reason it fails; `-- --report graph.md` also writes that table. Rerun it after `npm run ski-ways`. `scripts/skiGraph.data.test.ts` checks the saved graphs in CI.
 
+## Recommended routes (public/data/routes.json)
+
+A few picked routes for the larger Hokkaido resorts that have a ski graph, shown at the top of the Routes tab on the trail map page:
+
+```json
+{ "furano": [{ "id": "top-to-base", "title": { "en": "From the highest lift down to the base", "zhTW": "從最高的纜車站一路滑到山麓" },
+               "avoid": "none", "points": [[43.32369, 142.33609], [43.33642, 142.36336]] }] }
+```
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Kebab-case, unique within the resort |
+| `title` | English and Traditional Chinese |
+| `avoid` | The runs every leg keeps to: `none`, `advanced` (nothing above intermediate) or `beginner` (novice and easy only) |
+| `points` | Two or more `[lat, lon]` points the route starts at, passes and ends at. A lap repeats its first point |
+
+Routes are saved as points, not run names (half of Hokkaido's runs have no name in OpenStreetMap) and not graph node numbers (they change when the graph is rebuilt). Each point is snapped to the nearest node of the graph, within 100 m, and the legs between points are planned with the route planner.
+
+`npm run validate-data` fails when a route's resort has no graph, a point is too far from the graph, a leg has no route on the runs it keeps to, or a `beginner` route uses a run of unknown difficulty. Run it after `npm run ski-graph`: a rebuilt graph can break a route. The page leaves out a route that no longer works.
+
+The 29 routes for 12 resorts (2026-12-26) were chosen from the graphs by three rules and then read through as step lists; none has been skied. From the lift base nearest the resort's own location: a lap on beginner runs with the longest way down; up to the highest lift station that has a way back below advanced; and from the highest lift station down to the base on any run.
+
 ## Resort details (public/data/details/)
 
 Live cameras, courses, getting there, buses, lift ticket prices and contact details, read from each resort's official site, one file per resort at `public/data/details/<id>.json`:

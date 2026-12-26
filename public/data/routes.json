@@ -1,0 +1,616 @@
+{
+ "asarigawa-onsen": [
+  {
+   "id": "beginner-lap",
+   "title": {
+    "en": "A beginner lap from the base",
+    "zhTW": "從山麓出發的初學者一圈"
+   },
+   "avoid": "beginner",
+   "points": [
+    [
+     43.14376,
+     141.03589
+    ],
+    [
+     43.1381,
+     141.02546
+    ],
+    [
+     43.14376,
+     141.03589
+    ]
+   ]
+  },
+  {
+   "id": "top-to-base",
+   "title": {
+    "en": "From the highest lift down to the base",
+    "zhTW": "從最高的纜車站一路滑到山麓"
+   },
+   "avoid": "none",
+   "points": [
+    [
+     43.1312,
+     141.01557
+    ],
+    [
+     43.14376,
+     141.03589
+    ]
+   ]
+  }
+ ],
+ "furano": [
+  {
+   "id": "top-and-back",
+   "title": {
+    "en": "Up to the top and back, no advanced runs",
+    "zhTW": "上山頂再滑回山麓（避開上級雪道）"
+   },
+   "avoid": "advanced",
+   "points": [
+    [
+     43.3439,
+     142.36011
+    ],
+    [
+     43.33698,
+     142.3265
+    ],
+    [
+     43.3439,
+     142.36011
+    ]
+   ]
+  },
+  {
+   "id": "top-to-base",
+   "title": {
+    "en": "From the highest lift down to the base",
+    "zhTW": "從最高的纜車站一路滑到山麓"
+   },
+   "avoid": "none",
+   "points": [
+    [
+     43.33698,
+     142.3265
+    ],
+    [
+     43.3439,
+     142.36011
+    ]
+   ]
+  }
+ ],
+ "hoshino-resorts-tomamu": [
+  {
+   "id": "beginner-lap",
+   "title": {
+    "en": "A beginner lap from the base",
+    "zhTW": "從山麓出發的初學者一圈"
+   },
+   "avoid": "beginner",
+   "points": [
+    [
+     43.06515,
+     142.62204
+    ],
+    [
+     43.0785,
+     142.60957
+    ],
+    [
+     43.06515,
+     142.62204
+    ]
+   ]
+  },
+  {
+   "id": "top-and-back",
+   "title": {
+    "en": "Up to the top and back, no advanced runs",
+    "zhTW": "上山頂再滑回山麓（避開上級雪道）"
+   },
+   "avoid": "advanced",
+   "points": [
+    [
+     43.06515,
+     142.62204
+    ],
+    [
+     43.07822,
+     142.59733
+    ],
+    [
+     43.06515,
+     142.62204
+    ]
+   ]
+  },
+  {
+   "id": "top-to-base",
+   "title": {
+    "en": "From the highest lift down to the base",
+    "zhTW": "從最高的纜車站一路滑到山麓"
+   },
+   "avoid": "none",
+   "points": [
+    [
+     43.07822,
+     142.59733
+    ],
+    [
+     43.06515,
+     142.62204
+    ]
+   ]
+  }
+ ],
+ "kamui-ski-links": [
+  {
+   "id": "beginner-lap",
+   "title": {
+    "en": "A beginner lap from the base",
+    "zhTW": "從山麓出發的初學者一圈"
+   },
+   "avoid": "beginner",
+   "points": [
+    [
+     43.70392,
+     142.18761
+    ],
+    [
+     43.69528,
+     142.2123
+    ],
+    [
+     43.70392,
+     142.18761
+    ]
+   ]
+  },
+  {
+   "id": "top-to-base",
+   "title": {
+    "en": "From the highest lift down to the base",
+    "zhTW": "從最高的纜車站一路滑到山麓"
+   },
+   "avoid": "none",
+   "points": [
+    [
+     43.69528,
+     142.2123
+    ],
+    [
+     43.70392,
+     142.18761
+    ]
+   ]
+  }
+ ],
+ "kiroro-snow-world": [
+  {
+   "id": "beginner-lap",
+   "title": {
+    "en": "A beginner lap from the base",
+    "zhTW": "從山麓出發的初學者一圈"
+   },
+   "avoid": "beginner",
+   "points": [
+    [
+     43.06751,
+     140.99068
+    ],
+    [
+     43.0545,
+     141.00432
+    ],
+    [
+     43.06751,
+     140.99068
+    ]
+   ]
+  },
+  {
+   "id": "top-and-back",
+   "title": {
+    "en": "Up to the top and back, no advanced runs",
+    "zhTW": "上山頂再滑回山麓（避開上級雪道）"
+   },
+   "avoid": "advanced",
+   "points": [
+    [
+     43.06751,
+     140.99068
+    ],
+    [
+     43.05667,
+     141.0267
+    ],
+    [
+     43.06751,
+     140.99068
+    ]
+   ]
+  },
+  {
+   "id": "top-to-base",
+   "title": {
+    "en": "From the highest lift down to the base",
+    "zhTW": "從最高的纜車站一路滑到山麓"
+   },
+   "avoid": "none",
+   "points": [
+    [
+     43.05667,
+     141.0267
+    ],
+    [
+     43.06751,
+     140.99068
+    ]
+   ]
+  }
+ ],
+ "mount-racey": [
+  {
+   "id": "top-and-back",
+   "title": {
+    "en": "Up to the top and back, no advanced runs",
+    "zhTW": "上山頂再滑回山麓（避開上級雪道）"
+   },
+   "avoid": "advanced",
+   "points": [
+    [
+     43.05073,
+     141.96982
+    ],
+    [
+     43.04533,
+     141.98947
+    ],
+    [
+     43.05073,
+     141.96982
+    ]
+   ]
+  },
+  {
+   "id": "top-to-base",
+   "title": {
+    "en": "From the highest lift down to the base",
+    "zhTW": "從最高的纜車站一路滑到山麓"
+   },
+   "avoid": "none",
+   "points": [
+    [
+     43.04533,
+     141.98947
+    ],
+    [
+     43.05073,
+     141.96982
+    ]
+   ]
+  }
+ ],
+ "niseko-annupuri-kokusai": [
+  {
+   "id": "beginner-lap",
+   "title": {
+    "en": "A beginner lap from the base",
+    "zhTW": "從山麓出發的初學者一圈"
+   },
+   "avoid": "beginner",
+   "points": [
+    [
+     42.84759,
+     140.64796
+    ],
+    [
+     42.85705,
+     140.65337
+    ],
+    [
+     42.84759,
+     140.64796
+    ]
+   ]
+  },
+  {
+   "id": "top-and-back",
+   "title": {
+    "en": "Up to the top and back, no advanced runs",
+    "zhTW": "上山頂再滑回山麓（避開上級雪道）"
+   },
+   "avoid": "advanced",
+   "points": [
+    [
+     42.84759,
+     140.64796
+    ],
+    [
+     42.86447,
+     140.66113
+    ],
+    [
+     42.84759,
+     140.64796
+    ]
+   ]
+  },
+  {
+   "id": "top-to-base",
+   "title": {
+    "en": "From the highest lift down to the base",
+    "zhTW": "從最高的纜車站一路滑到山麓"
+   },
+   "avoid": "none",
+   "points": [
+    [
+     42.87082,
+     140.6624
+    ],
+    [
+     42.84759,
+     140.64796
+    ]
+   ]
+  }
+ ],
+ "niseko-hanazono-resort": [
+  {
+   "id": "beginner-lap",
+   "title": {
+    "en": "A beginner lap from the base",
+    "zhTW": "從山麓出發的初學者一圈"
+   },
+   "avoid": "beginner",
+   "points": [
+    [
+     42.89189,
+     140.69912
+    ],
+    [
+     42.87791,
+     140.67712
+    ],
+    [
+     42.89189,
+     140.69912
+    ]
+   ]
+  },
+  {
+   "id": "top-and-back",
+   "title": {
+    "en": "Up to the top and back, no advanced runs",
+    "zhTW": "上山頂再滑回山麓（避開上級雪道）"
+   },
+   "avoid": "advanced",
+   "points": [
+    [
+     42.89189,
+     140.69912
+    ],
+    [
+     42.87309,
+     140.66767
+    ],
+    [
+     42.89189,
+     140.69912
+    ]
+   ]
+  },
+  {
+   "id": "top-to-base",
+   "title": {
+    "en": "From the highest lift down to the base",
+    "zhTW": "從最高的纜車站一路滑到山麓"
+   },
+   "avoid": "none",
+   "points": [
+    [
+     42.87309,
+     140.66767
+    ],
+    [
+     42.89189,
+     140.69912
+    ]
+   ]
+  }
+ ],
+ "niseko-tokyu-grand-hirafu-ski-area": [
+  {
+   "id": "beginner-lap",
+   "title": {
+    "en": "A beginner lap from the base",
+    "zhTW": "從山麓出發的初學者一圈"
+   },
+   "avoid": "beginner",
+   "points": [
+    [
+     42.86145,
+     140.69777
+    ],
+    [
+     42.87128,
+     140.6659
+    ],
+    [
+     42.86145,
+     140.69777
+    ]
+   ]
+  },
+  {
+   "id": "top-to-base",
+   "title": {
+    "en": "From the highest lift down to the base",
+    "zhTW": "從最高的纜車站一路滑到山麓"
+   },
+   "avoid": "none",
+   "points": [
+    [
+     42.87082,
+     140.6624
+    ],
+    [
+     42.86145,
+     140.69777
+    ]
+   ]
+  }
+ ],
+ "niseko-village-ski-resort": [
+  {
+   "id": "beginner-lap",
+   "title": {
+    "en": "A beginner lap from the base",
+    "zhTW": "從山麓出發的初學者一圈"
+   },
+   "avoid": "beginner",
+   "points": [
+    [
+     42.84554,
+     140.67208
+    ],
+    [
+     42.86567,
+     140.66726
+    ],
+    [
+     42.84554,
+     140.67208
+    ]
+   ]
+  },
+  {
+   "id": "top-and-back",
+   "title": {
+    "en": "Up to the top and back, no advanced runs",
+    "zhTW": "上山頂再滑回山麓（避開上級雪道）"
+   },
+   "avoid": "advanced",
+   "points": [
+    [
+     42.84554,
+     140.67208
+    ],
+    [
+     42.86946,
+     140.66211
+    ],
+    [
+     42.84554,
+     140.67208
+    ]
+   ]
+  },
+  {
+   "id": "top-to-base",
+   "title": {
+    "en": "From the highest lift down to the base",
+    "zhTW": "從最高的纜車站一路滑到山麓"
+   },
+   "avoid": "none",
+   "points": [
+    [
+     42.87082,
+     140.6624
+    ],
+    [
+     42.84554,
+     140.67208
+    ]
+   ]
+  }
+ ],
+ "sapporo-bankei": [
+  {
+   "id": "beginner-lap",
+   "title": {
+    "en": "A beginner lap from the base",
+    "zhTW": "從山麓出發的初學者一圈"
+   },
+   "avoid": "beginner",
+   "points": [
+    [
+     43.03029,
+     141.27738
+    ],
+    [
+     43.02428,
+     141.27666
+    ],
+    [
+     43.03029,
+     141.27738
+    ]
+   ]
+  },
+  {
+   "id": "top-to-base",
+   "title": {
+    "en": "From the highest lift down to the base",
+    "zhTW": "從最高的纜車站一路滑到山麓"
+   },
+   "avoid": "none",
+   "points": [
+    [
+     43.02428,
+     141.27666
+    ],
+    [
+     43.03029,
+     141.27738
+    ]
+   ]
+  }
+ ],
+ "sapporo-kokusai": [
+  {
+   "id": "top-and-back",
+   "title": {
+    "en": "Up to the top and back, no advanced runs",
+    "zhTW": "上山頂再滑回山麓（避開上級雪道）"
+   },
+   "avoid": "advanced",
+   "points": [
+    [
+     43.0716,
+     141.08222
+    ],
+    [
+     43.06889,
+     141.05911
+    ],
+    [
+     43.0716,
+     141.08222
+    ]
+   ]
+  },
+  {
+   "id": "top-to-base",
+   "title": {
+    "en": "From the highest lift down to the base",
+    "zhTW": "從最高的纜車站一路滑到山麓"
+   },
+   "avoid": "none",
+   "points": [
+    [
+     43.06889,
+     141.05911
+    ],
+    [
+     43.0716,
+     141.08222
+    ]
+   ]
+  }
+ ]
+}

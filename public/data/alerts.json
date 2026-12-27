@@ -1,14 +1,16 @@
 {
-  "fetchedAt": "2026-12-27T00:09:02.690Z",
+  "fetchedAt": "2026-12-27T06:39:11.567Z",
   "source": "jma",
   "alerts": {
-    "dynaland": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T06:44:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}],
-    "hida-hounoki-daira": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T06:44:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2120300&lang=ja"}],
-    "hirugano-kogen": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T06:44:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}],
-    "meiho": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T06:44:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}],
-    "takasu-snow-park": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T06:44:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}],
-    "washigatake": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T06:44:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}],
-    "whitepia-takasu": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T06:44:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}],
-    "wing-hills-shirotori": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T06:44:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}]
+    "dynaland": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T13:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}],
+    "hida-hounoki-daira": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T13:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2120300&lang=ja"}],
+    "hirugano-kogen": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T13:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}],
+    "jam-fukui-katsuyama": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T11:21:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=1820600&lang=ja"}],
+    "kuzuryu": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T11:21:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=1820500&lang=ja"}],
+    "meiho": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T13:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}],
+    "takasu-snow-park": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T13:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}],
+    "washigatake": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T13:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}],
+    "whitepia-takasu": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T13:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}],
+    "wing-hills-shirotori": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-27T13:14:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2121900&lang=ja"}]
   }
 }

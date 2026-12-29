@@ -1,5 +1,7 @@
 {
-  "fetchedAt": "2026-12-29T09:38:41.738Z",
+  "fetchedAt": "2026-12-29T14:00:31.086Z",
   "source": "jma",
-  "alerts": {}
+  "alerts": {
+    "hakkoda": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-29T21:12:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0220100&lang=ja"}]
+  }
 }

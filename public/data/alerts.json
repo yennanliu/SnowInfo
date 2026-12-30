@@ -1,20 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T21:37:39.993Z",
+  "fetchedAt": "2026-12-30T02:17:29.413Z",
   "source": "jma",
-  "alerts": {
-    "hakuba-cortina": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2048600&lang=ja"}],
-    "hakuba-goryu": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2048500&lang=ja"}],
-    "hakuba-happo-one": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2048500&lang=ja"}],
-    "hakuba-iwatake": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2048500&lang=ja"}],
-    "hakuba-norikura-onsen": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2048600&lang=ja"}],
-    "hakuba-sanosaka": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2048500&lang=ja"}],
-    "hakuba-tsugaike": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2048600&lang=ja"}],
-    "hakuba47": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2048500&lang=ja"}],
-    "iizuna": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2059000&lang=ja"}],
-    "jiigatake": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2021200&lang=ja"}],
-    "kashimayari": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2021200&lang=ja"}],
-    "kurohime-kogen": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2058300&lang=ja"}],
-    "tangram-ski-circus": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2058300&lang=ja"}],
-    "togakushi": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2026-12-30T04:11:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=2020112&lang=ja"}]
-  }
+  "alerts": {}
 }

@@ -1,5 +1,7 @@
 {
-  "fetchedAt": "2026-12-31T15:48:03.009Z",
+  "fetchedAt": "2026-12-31T18:47:53.832Z",
   "source": "jma",
-  "alerts": {}
+  "alerts": {
+    "okushiri-sakuragaoka": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-01T02:53:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0136700&lang=ja"}]
+  }
 }

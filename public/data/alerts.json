@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T17:27:01.692Z",
+  "fetchedAt": "2027-01-01T20:33:04.460Z",
   "source": "jma",
   "alerts": {
     "abashiri-lake-view": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-02T00:15:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0121100&lang=ja"}],
@@ -14,8 +14,7 @@
     "haboro-chomin-skijo-byu": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-01T14:44:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148401&lang=ja"}],
     "higashigaoka": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-01T19:12:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0152000&lang=ja"}],
     "horotachi": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2027-01-01T21:20:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0147200&lang=ja"}],
-    "ishikari-heigen": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-01T14:38:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0130300&lang=ja"}],
-    "iwanai-resort": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-01T14:38:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0140200&lang=ja"}],
+    "ishikari-heigen": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-02T04:48:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0130300&lang=ja"}],
     "kaminokuni-chomin": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-01T09:35:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0136200&lang=ja"}],
     "kamiyuchi": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-01T19:12:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0121400&lang=ja"}],
     "kaze-no-oka-koen": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-02T00:15:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0156300&lang=ja"}],
@@ -45,7 +44,6 @@
     "shimokawacho": [{"kind":"heavy_snow","level":"warning","source":"jma","since":"2027-01-01T21:20:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0146800&lang=ja"}],
     "shiriuchi-choei": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-01T09:35:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0133300&lang=ja"}],
     "shosanbetsu-mura": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-01T14:44:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148500&lang=ja"}],
-    "suttsu-chomin": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-01T14:38:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0139200&lang=ja"}],
     "teshio-chomin": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-01T14:44:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0148700&lang=ja"}],
     "toyotomi-onsen": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-01T19:12:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0151600&lang=ja"}],
     "unabetsu": [{"kind":"blizzard","level":"warning","source":"jma","since":"2027-01-02T00:15:00+09:00","sourceUrl":"https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0154500&lang=ja"}],
